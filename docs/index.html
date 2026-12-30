@@ -182,6 +182,7 @@
 <script src="data.js"></script>
 <script src="analysis.js"></script>
 <script src="alquiler.js"></script>
+<script src="sensibilidad.js"></script>
 <script>
 "use strict";
 const D = window.DATA;
@@ -873,6 +874,28 @@ function tablaSimple(cols, filas){
     `<th class="${i?'num':''}">${c}</th>`).join("")}</tr></thead><tbody>${filas.map(f=>
     `<tr>${f.map((v,i)=>`<td class="${i?'num':''}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+function tornadoModelo(){
+  const S = window.SENS;
+  if(!S || !S.base) return '<div class="muted">Sin datos de sensibilidad.</div>';
+  const b = S.base;
+  const nombres = {beta_baja:"Tolerancia a la distancia −30%", beta_alta:"Tolerancia a la distancia +30%",
+    tasa_baja:"Viajes a pie −20%", tasa_alta:"Viajes a pie +20%",
+    ocupacion_baja:"Ocupación 35% (en vez de 42%)", ocupacion_alta:"Ocupación 50%"};
+  const filas = Object.keys(S).filter(k=>k!=="base").map(k=>{
+    const v = S[k];
+    const pct = (v.pases-b.pases)/b.pases*100;
+    return {nombre: nombres[k]||k, pct, visitas:(v.visitas-b.visitas)/b.visitas*100,
+            fact:(v.facturacion-b.facturacion)/b.facturacion*100};
+  }).sort((a,b2)=>Math.abs(b2.pct)-Math.abs(a.pct));
+  const peor = Math.max(...filas.map(f=>Math.abs(f.pct)),1);
+  return filas.map(f=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:11.5px">
+    <span style="flex:1;color:var(--dim)">${f.nombre}</span>
+    <span style="width:38%;display:flex;${f.pct<0?"justify-content:flex-end":""}">
+      <i style="display:block;height:9px;width:${Math.abs(f.pct)/peor*100}%;background:${f.pct<0?"#ff6b6b":"#5ad1a0"};border-radius:2px"></i></span>
+    <span style="width:58px;text-align:right;font-variant-numeric:tabular-nums">${(f.pct>0?"+":"")+fmt(f.pct,1)} %</span></div>`).join("")
+    + `<div class="muted" style="margin-top:6px">Base: ${fmt(b.pases)} pases/día, ${eur(b.facturacion)}/día de facturación.</div>`;
+}
+
 function renderAnalisis(){
   const A = window.ANALISIS;
   const wrap = document.getElementById("analisisWrap");
@@ -996,6 +1019,12 @@ function renderAnalisis(){
       <div class="muted">Cada escenario reejecuta el modelo entero y se compara con el día laborable base.</div>
       <div class="kpis" style="margin-top:8px">${escCards}</div>
       ${escTablas}
+    </div>
+
+    <div class="card">
+      <h2>Qué supuesto mueve más la ciudad</h2>
+      <div class="muted">Cada fila reejecuta el modelo entero con ese supuesto cambiado y mide cuánto se mueve el paso peatonal. Es el tornado del modelo, no del negocio.</div>
+      ${tornadoModelo()}
     </div>
 
     <div class="card">
