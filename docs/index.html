@@ -1048,6 +1048,7 @@ function renderResumen(){
         <p>· <b>El ranking no es estable.</b> Moviendo los viajes a pie un 20%, ${(window.ROBUSTEZ&&window.ROBUSTEZ.resumen&&window.ROBUSTEZ.resumen.estables_en_todas===0)?"ninguna":((window.ROBUSTEZ&&window.ROBUSTEZ.resumen)?window.ROBUSTEZ.resumen.estables_en_todas:"ninguna")} de las 20 mejores combinaciones sigue arriba. Sirve para descartar zonas, no para elegir portal.</p>
         <p>· <b>Faltan locales.</b> Los ${fmt(D.meta.negocios)} mapeados son los de OpenStreetMap; el comercio real es algo mayor.</p>
         <p>· <b>El comercio simulado factura el ${fmt(A.fuga.cobertura_comercial_pct,0)}% del gasto de los residentes.</b> Con la comarca (25.000 personas) baja al ${fmt(A.fuga.comarca.cobertura_con_comarca_pct,0)}%: cuadra.</p>
+        <p>· <b>Esa lista es para una sociedad con todos los empleados en nómina.</b> Si el dueño trabaja dentro y el alquiler es el de los anuncios más baratos, los tipos viables pasan de 5 a 11: moda, floristería, gimnasio, gourmet. Está en <b>El modelo</b>.</p>
         <p>· <b>Los alquileres reales</b> (${AL?AL.resumen.total:0} anuncios) dan ${AL?fmt(AL.resumen.eur_m2_mediana,2):"–"} €/m² de mediana; el modelo supone 4,5-13 según la calle.</p>
       </div>
     </div>`;

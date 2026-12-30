@@ -99,6 +99,20 @@ docs/MODELO.md    el modelo explicado y sus límites
 | Calles, edificios, locales, río y parques | OpenStreetMap vía Overpass, descarga del 30-12-2026 |
 | Costes, tickets, márgenes y alquileres | Supuestos de trabajo del autor, a la vista en `talavera_sim/catalog.py` |
 
+## El contraste que más enseña
+
+Comparando los locales que ya existen en Talavera con lo que el modelo considera viable:
+
+- Con la cuenta de una sociedad normal (alquiler de la calle, todos los empleados en nómina), el
+  modelo no ve viable ningún tipo de negocio en el **49%** de los 1.121 locales reales.
+- Con la cuenta del **local familiar** (el dueño trabaja dentro, alquiler del cuarto más barato de
+  los anuncios reales), la cifra sin explicar baja al **14%** y los tipos viables pasan de 5 a 11
+  de 19.
+
+No es un fallo del modelo que se pueda parchear con un número: es la diferencia entre montar un
+negocio con estructura y montarlo con las manos. Está en la pestaña **El modelo**, en
+`analytics.analisis_contraste` y en `build_avanzado.recomendador(..., familiar=True)`.
+
 ## Lo que este simulador no sabe
 
 - **Faltan locales.** Los que hay son los mapeados en OpenStreetMap; el comercio real es algo mayor,
