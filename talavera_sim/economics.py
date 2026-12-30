@@ -43,7 +43,7 @@ ASSUMPTIONS = {
     "detour_factor": 1.25,            # network distance / straight-line distance
     "levels_default": {"apartments": 4.0, "residential": 3.0, "terrace": 2.0,
                        "detached": 1.5, "house": 1.5, "yes": 2.5, "commercial": 3.0},
-    # turistas que duermen aquí más la comarca que viene a comprar, por vecino
+    # gente de fuera que anda por la calle un laborable, por vecino
     "visitor_share": round(datos.VISITANTES_DIA / POP_CITY_2025, 4),
     "weather_wet_factor": 0.72,       # footfall multiplier on a rainy day
     "sunday_factor": 0.45,            # footfall multiplier on Sunday vs a normal weekday
@@ -108,6 +108,23 @@ for _motivo, _serie in list(HOURLY.items()):
     _total = sum(_serie)
     HOURLY[_motivo] = [round(v * 100.0 / _total, 4) for v in _serie]
 
+#: Las horas de cada motivo son un supuesto; el total de la ciudad, no: se mide con móviles. Se ajusta cada
+#: hora para que la suma de los motivos dé la curva medida, sin cambiar cuántos viajes hace cada uno.
+for _h in range(6):       # de madrugada, los que salen de los bares y, luego, los que entran a trabajar
+    for _motivo, _peso in (("hosteleria", (.3, .3, .2, .1, .02, 0)), ("paseo", (.2, .15, .1, .05, .02, .02)),
+                           ("trabajo", (.02, .02, .03, .06, .2, .9))):
+        HOURLY[_motivo][_h] = _peso[_h]
+_REAL = datos.MOVILIDAD["horas"]
+for _ in range(60):
+    for _h in range(24):
+        _hay = sum(TRIP_RATES[m] * HOURLY[m][_h] for m in HOURLY) / sum(TRIP_RATES.values())
+        for _motivo in HOURLY:
+            HOURLY[_motivo][_h] *= _REAL[_h] / _hay
+    for _motivo, _serie in HOURLY.items():
+        _total = sum(_serie)
+        HOURLY[_motivo] = [v * 100.0 / _total for v in _serie]
+HOURLY = {m: [round(v, 4) for v in s] for m, s in HOURLY.items()}
+
 #: Weekend redistribution: multipliers applied to the weekday trip rates.
 WEEKEND_RATES = {
     "trabajo": 0.12, "colegio": 0.02, "compra_diaria": 1.15, "compra_ocio": 1.45,
@@ -122,9 +139,9 @@ ECONOMICS = {
     "otros_comercio": (2, 90), "administracion": (8, 400), "alojamiento": (6, 400), "oficinas": (8, 200),
 }
 
-#: €/m² y mes de un local, ajustado a los 27 anuncios que se pudieron situar en su calle (idealista,
-#: dic-2026; R² = 0,48): base para 120 m² en una calle de 2.000 peatones al día.
-ALQUILER = {"base": 6.50, "metros": -0.436, "paso": 0.131, "min": 2.5, "max": 20.0}
+#: €/m² y mes de un local, ajustado a los anuncios que se pudieron situar en su calle (idealista, dic-2026):
+#: base para 120 m² en una calle de 2.000 peatones al día. Lo recalcula ``scripts/alquiler.py``.
+ALQUILER = {**{k: datos.ALQUILER[k] for k in ("base", "metros", "paso")}, "min": 2.5, "max": 20.0}
 
 CATEGORY_LABEL = {
     "supermercado": "Supermercado / alimentación",

@@ -122,6 +122,9 @@
   .busca div:empty{display:none}
   .busca button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
     color:var(--txt);padding:11px 10px;font-size:13px;font-family:inherit}
+  .tocar{width:100%;min-height:42vh;border:0;border-radius:16px;background:var(--accent);color:#06210f;font:inherit;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .tocar b{display:block;font-size:72px;line-height:1.1;font-variant-numeric:tabular-nums} .tocar:active{filter:brightness(.9)}
   .quitar{background:none;border:0;color:var(--dim);font-size:16px;padding:8px}
   .tramo{font-size:12px;margin:16px 4px 8px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   footer{padding:14px 16px 0;color:var(--dim);font-size:10.5px;line-height:1.5;max-width:1100px;margin:0 auto}
@@ -159,6 +162,7 @@
     <button data-tab="reco">Qué abrir y dónde</button>
     <button data-tab="ejemplos">Ejemplos</button>
     <button data-tab="comparar">Comparar</button>
+    <button data-tab="contar">Contar gente</button>
     <button data-tab="analisis">Análisis</button>
     <button data-tab="calles">Calles</button>
     <button data-tab="oport">Dónde falta qué</button>
@@ -272,6 +276,12 @@
         <select id="cmpB" style="width:100%;padding:9px;margin-top:3px"></select></label>
       <div id="cmpOut" style="margin-top:12px"></div>
     </div>
+  </section>
+
+  <section id="tab-contar" class="hidden">
+    <div class="card" id="contarWrap"></div>
+    <div class="card" id="conteosWrap"></div>
+    <div class="card" id="guiaWrap"></div>
   </section>
 
   <section id="tab-calles" class="hidden">
@@ -751,7 +761,7 @@ function renderSelection(){
         <td>${esc(b.n)}</td><td class="muted">${CATNOM[b.c]||b.c}</td>
         <td class="num">${fmt(b.v)}/día</td><td class="num">${b.a?eur(redondea(b.a/12)):"–"}</td></tr>`).join("")}</tbody></table>
         <div class="muted" style="margin-top:4px">Visitas a pie de un día laborable y ventas al mes estimadas.</div>`
-        : '<div class="muted">OpenStreetMap no tiene negocios mapeados en este tramo.</div>'}
+        : '<div class="muted">No hay negocios en el mapa en este tramo.</div>'}
     `;
     el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
       state.sel={kind:"biz", i:+tr.dataset.biz}; renderSelection(); draw();
@@ -809,7 +819,7 @@ function renderSelection(){
         <div class="kpi"><b>${b.a?eur(redondea(b.a)):"–"}</b><span>ventas al año, estimadas</span></div>
       </div>
       <div class="muted" style="margin-top:8px">${sec ? `Un local medio de «${sec.actividad.toLowerCase()}» vende ${eur(redondea(sec.ventas))} al año en
-      Castilla-La Mancha (INE). Este, ${b.a>=sec.ventas?"más":"menos"}, porque el modelo le da ${b.a>=sec.ventas?"más":"menos"} visitas que a los otros del mapa. No es su
+      Castilla-La Mancha (INE). Este, ${b.a>=sec.ventas?"más":"menos"}, por su tamaño, su sitio y los que tiene cerca. No es su
       contabilidad.` : "No vende al público o el INE no da ventas de su actividad, así que no se estima cuánto factura."}</div>
       ${pareja?`<div class="botones"><button class="boton" id="btnComoEste">Probar ${pareja.nombre.split(" /")[0].toLowerCase()} en su calle</button></div>`:""}
     `;
@@ -1018,7 +1028,9 @@ function horarioHTML(type, p, loc, c){
 }
 
 // ---------------------------------------------------------------- los tres primeros años
-const CAJA = {rampa:6, retirada:1000, mes:0};
+const CAJA = {rampa:6, retirada:1000, mes:0, paro:false, extra:false};
+const ayudasDe = p => p.dentro && CAJA.paro ? D.ayudas.filter(a=>CAJA.extra || !a.extra) : [];
+const suma = (l, k) => l.reduce((a,x)=>a+x[k], 0);
 function graficoCaja(serie, claro){
   const w=340, h=130, izq=4, der=4, arr=12, aba=16, n=serie.length, saldos=serie.map(x=>x.saldo);
   const mx=Math.max(0,...saldos), mn=Math.min(0,...saldos), r=(mx-mn)||1;
@@ -1033,7 +1045,8 @@ function graficoCaja(serie, claro){
   </svg>`;
 }
 function cajaHTML(type, p, c){
-  const q = {...CAJA, retirada: p.dentro ? CAJA.retirada : 0}, k = MOT.caja(type, p, c, q);
+  const ayudas = ayudasDe(p), q = {...CAJA, retirada: p.dentro ? CAJA.retirada : 0, ayudas}, k = MOT.caja(type, p, c, q);
+  const casilla = (id, on, t, s) => `<label class="muted" style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input id="${id}" type="checkbox"${on?" checked":""} style="margin-top:3px"><span><b style="color:var(--txt)">${t}</b>${s?"<br>"+s:""}</span></label>`;
   return `<h3>Los tres primeros años</h3>
     <div class="muted">El dinero de tu cuenta desde que abres: empieza en lo que cuesta abrir, vendes la mitad de lo normal y vas subiendo.</div>
     <div class="plano">
@@ -1041,16 +1054,22 @@ function cajaHTML(type, p, c){
       <label class="muted">Sacas al mes (€)<input id="cajaRetirada" type="number" inputmode="numeric" min="0" step="100" value="${q.retirada}"${p.dentro?"":" disabled"}></label>
       <label class="muted">Abres en<select id="cajaMes">${MESES.map((m,i)=>`<option value="${i}"${i===q.mes?" selected":""}>${mesLargo(i)}</option>`).join("")}</select></label>
     </div>
+    ${p.dentro ? casilla("cajaParo", q.paro, "Estoy en paro y me doy de alta de autónomo", q.paro?"":`Hay hasta ${eur(suma(D.ayudas.filter(a=>!a.extra),"euros"))} en ayudas`)
+      + (q.paro ? casilla("cajaExtra", q.extra, "Soy mujer o soy joven", `Suma ${eur(suma(D.ayudas.filter(a=>a.extra),"euros"))} más el segundo año`) : "") : ""}
     <div>${graficoCaja(k.serie)}</div><div class="muted lee">Toca el gráfico para ver cada mes</div>
     ${fila("Dinero que hace falta de verdad", eur(k.hace_falta), k.bache>0 ? `${eur(c.inversion)} para abrir y ${eur(k.bache)} para aguantar hasta el mes ${k.mes_fondo+1}` : "Lo que cuesta abrir: no hay bache después", "suma")}
     ${fila("El mes cubre gastos", k.mes_cubre==null?"no en tres años":"desde el mes "+k.mes_cubre, p.dentro&&q.retirada?`Contando los ${eur(q.retirada)} que sacas`:"")}
     ${fila("Recuperas lo que pusiste", k.mes_vuelta==null?"no en tres años":"en el mes "+k.mes_vuelta)}
+    ${ayudas.length ? fila("Ayudas contadas", eur(suma(ayudas,"euros")), "Se supone que llegan a los nueve meses y, las del segundo año, a los 21")
+      + `<details><summary>Qué ayudas son y qué piden</summary><div class="ejemplo">${ayudas.map(a=>`<p><b>${a.nombre}: ${eur(a.euros)}</b><br>${a.quien}. ${a.requisito}<br><span class="muted">Plazo: ${a.plazo.charAt(0).toLowerCase()+a.plazo.slice(1)}</span></p>`).join("")}
+        <p class="muted">Se piden, no llegan solas, y pueden denegarlas o agotarse. Los importes de la Junta para 2027 salen en prensa; confírmalos en la convocatoria.</p></div></details>` : ""}
     <div class="muted">Con la tarifa plana de autónomos el primer año. Sin préstamo ni impuestos.</div>`;
 }
 function conectaCaja(type, p, c){
   const pinta = ()=>{ const w = document.getElementById("cajaWrap"); w.innerHTML = cajaHTML(type, p, c); conectaCaja(type, p, c); conectaLectura(w); };
   for(const [id,k] of [["cajaRampa","rampa"],["cajaRetirada","retirada"],["cajaMes","mes"]])
     document.getElementById(id).onchange = e=>{ CAJA[k] = Math.max(0, +e.target.value||0); pinta(); };
+  for(const [id,k] of [["cajaParo","paro"],["cajaExtra","extra"]]){ const x = document.getElementById(id); if(x) x.onchange = e=>{ CAJA[k] = e.target.checked; pinta(); }; }
 }
 // al tocar o pasar por una marca, su valor sale escrito debajo
 function conectaLectura(el){
@@ -1098,6 +1117,116 @@ function renderCandidatos(){
     tr.querySelector(".quitar").onclick = e=>{ e.stopPropagation(); CAND.cambia(f.k); renderCandidatos(); };
   });
 }
+
+// ---------------------------------------------------------------- contar peatones con el móvil
+const CONTEO = {
+  lista: (()=>{ try{ const v = JSON.parse(localStorage.getItem("conteos")||"[]");
+    return Array.isArray(v) ? v.filter(q=>q && MOT.lugarDeCalle(q.calle) && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(q.cuando) && q.min>0 && q.n>=0) : []; }catch(e){ return []; } })(),
+  usar: (()=>{ try{ return localStorage.getItem("conteosUsar")!=="0"; }catch(e){ return true; } })(),
+  calle: null, min: 10, vivo: null,
+  todos(){ return [...(D.aforos||[]), ...this.lista]; },
+  guarda(){ try{ localStorage.setItem("conteos", JSON.stringify(this.lista)); localStorage.setItem("conteosUsar", this.usar?"1":"0"); }catch(e){} this.aplica(); },
+  aplica(){ const c = MOT.calibra(this.todos()); this.cal = c; MOT.ponAforo(this.usar && c.vale ? c.factores : null);
+    if(state.loc && state.loc.street){ const l = state.loc.seg==null ? MOT.lugarDeCalle(state.loc.street) : MOT.lugarDeTramo(state.loc.seg); if(l) state.loc.flow = l.flow; } },
+};
+const ahoraLocal = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,16); };
+const reloj = s => `${Math.floor(s/60)}:${String(Math.max(0,Math.floor(s%60))).padStart(2,"0")}`;
+// calles que más ayudan: muy, medio y poco transitadas, para saber si el simulador ordena bien
+function callesParaContar(){
+  const hechas = new Set(CONTEO.todos().map(q=>q.calle)), mias = CAND.lista.map(leeClave).filter(Boolean).map(f=>f.loc.street);
+  const por = [...((window.AVANZADO||{}).captacion||[])].filter(c=>c.peatones>300).sort((a,b)=>b.peatones-a.peatones);
+  const lista = [...mias, ...[0,2,5,10,18,30,50,80].map(i=>(por[i]||{}).calle)];
+  return [...new Set(lista)].filter(c=>c && !hechas.has(c) && MOT.lugarDeCalle(c)).slice(0,8);
+}
+function renderContar(){
+  const el = document.getElementById("contarWrap"), v = CONTEO.vivo;
+  if(v){
+    el.innerHTML = `<h2>${esc(v.calle)}</h2><div class="muted" id="cuenta">Quedan <b>${reloj((v.fin-Date.now())/1000)}</b>. Toca una vez por cada persona que pase.</div>
+      <button class="tocar" id="masUno"><b>${v.n}</b>una persona más</button>
+      <div class="botones"><button class="boton" id="menosUno">Quitar una</button><button class="boton" id="acaba">Terminar ya</button><button class="boton" id="anula">Anular</button></div>`;
+    const num = el.querySelector(".tocar b");
+    document.getElementById("masUno").onclick = ()=>{ num.textContent = ++v.n; };
+    document.getElementById("menosUno").onclick = ()=>{ num.textContent = v.n = Math.max(0, v.n-1); };
+    document.getElementById("acaba").onclick = ()=>acabaConteo();
+    document.getElementById("anula").onclick = ()=>{ clearInterval(v.t); CONTEO.vivo = null; renderContar(); };
+  } else {
+    el.innerHTML = `<h2>Contar gente</h2>
+      <div class="muted">Nadie mide cuánta gente pasa por las calles de Talavera: el simulador lo calcula. Cuéntala tú diez minutos por calle y, con tres calles, se corrige solo.</div>
+      <div class="busca" style="margin-top:10px"><input id="contarBusca" type="text" autocomplete="off" placeholder="${CONTEO.calle?esc(CONTEO.calle):"Escribe la calle…"}" aria-label="Calle donde vas a contar" style="width:100%;padding:9px"><div id="contarLista"></div></div>
+      <div class="tabs2"><button id="aqui">Usar dónde estoy</button></div>
+      <label class="muted">Cuánto rato<select id="contarMin" style="width:100%;padding:9px;margin-top:3px">${[5,10,15,20].map(m=>`<option value="${m}"${m===CONTEO.min?" selected":""}>${m} minutos</option>`).join("")}</select></label>
+      <div class="botones"><button class="boton fuerte" id="empieza"${CONTEO.calle?"":" disabled"}>${CONTEO.calle?`Empezar en ${esc(CONTEO.calle)}`:"Elige una calle para empezar"}</button></div>
+      <div class="muted" id="contarAviso"></div>`;
+    conectaBusca(document.getElementById("contarBusca"), document.getElementById("contarLista"), c=>{ CONTEO.calle = c; renderContar(); });
+    document.getElementById("contarMin").onchange = e=>{ CONTEO.min = +e.target.value; };
+    document.getElementById("empieza").onclick = empiezaConteo;
+    document.getElementById("aqui").onclick = ()=>{
+      const di = t=>{ document.getElementById("contarAviso").textContent = t; };
+      if(!navigator.geolocation) return di("Este navegador no dice dónde estás. Escribe la calle.");
+      di("Buscando…");
+      navigator.geolocation.getCurrentPosition(p=>{ const c = calleEn(p.coords.latitude, p.coords.longitude);
+        if(c){ CONTEO.calle = c; renderContar(); } else di("No hay ninguna calle con nombre a menos de 60 metros. Escríbela."); },
+        ()=>di("No se ha podido saber dónde estás. Escribe la calle."), {enableHighAccuracy:true, timeout:10000});
+    };
+  }
+  renderConteos();
+  const guia = callesParaContar();
+  document.getElementById("guiaWrap").innerHTML = `<h2>Por dónde empezar</h2>
+    <div class="muted">Unas con mucho paso y otras con poco. Así se ve si el simulador las ordena bien.</div>
+    <div class="botones">${guia.map(c=>`<button class="boton" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    <h3>Para que el conteo valga</h3>
+    <div class="muted">· Cuenta las dos aceras y los dos sentidos.<br>· Cuenta a quien va andando, no bicis ni coches. Si alguien pasa dos veces, son dos.<br>
+      · Ve a las calles el mismo día y a horas parecidas, sin lluvia ni fiestas.<br>· Repetir otro día en la misma calle vale más que alargar el rato.</div>`;
+  document.querySelectorAll("#guiaWrap [data-c]").forEach(b=>b.onclick=()=>{ if(CONTEO.vivo) return; CONTEO.calle = b.dataset.c; renderContar(); scrollTo(0,0); });
+}
+function calleEn(lat, lon){
+  const R = 6371008.8, g = Math.PI/180, C = D.meta.centro, x = (lon-C[1])*g*R*Math.cos(C[0]*g), y = (lat-C[0])*g*R;
+  let mejor = null, dm = 60;
+  for(const s of SEG){ if(s[4]<0) continue;
+    const dx=s[2]-s[0], dy=s[3]-s[1], l=dx*dx+dy*dy, t=l?Math.max(0,Math.min(1,((x-s[0])*dx+(y-s[1])*dy)/l)):0, d=Math.hypot(x-s[0]-t*dx, y-s[1]-t*dy);
+    if(d<dm && MOT.lugarDeCalle(NAMES[s[4]])){ dm = d; mejor = NAMES[s[4]]; } }
+  return mejor;
+}
+function empiezaConteo(){
+  const v = CONTEO.vivo = {calle:CONTEO.calle, cuando:ahoraLocal(), ini:Date.now(), fin:Date.now()+CONTEO.min*60000, n:0};
+  try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").then(w=>{ v.luz = w; }).catch(()=>{}); }catch(e){}
+  v.t = setInterval(()=>{ const q = (v.fin-Date.now())/1000, el = document.querySelector("#cuenta b");
+    if(q<=0) acabaConteo(); else if(el) el.textContent = reloj(q); }, 500);
+  renderContar(); scrollTo(0,0);
+}
+function acabaConteo(){
+  const v = CONTEO.vivo; if(!v) return;
+  clearInterval(v.t); CONTEO.vivo = null; if(v.luz) v.luz.release().catch(()=>{});
+  const min = Math.round(Math.min(Date.now(), v.fin)-v.ini)/60000;
+  if(navigator.vibrate) navigator.vibrate(300);
+  if(min>=1){ CONTEO.lista.push({calle:v.calle, cuando:v.cuando, min:Math.round(min*10)/10, n:v.n}); CONTEO.calle = null; CONTEO.guarda(); }
+  renderContar();
+  if(min<1) document.getElementById("contarAviso").textContent = "Menos de un minuto no dice nada: no se ha guardado.";
+}
+function renderConteos(){
+  const el = document.getElementById("conteosWrap"), todos = CONTEO.todos(), c = CONTEO.cal, fijos = (D.aforos||[]).length;
+  if(!todos.length){ el.innerHTML = `<h2>Tus conteos</h2><div class="muted">Aún no hay ninguno. Se quedan en este móvil, y al lado verás cuánta gente esperaba el simulador.</div>`; return; }
+  const faltan = 3 - c.calles.length;
+  el.innerHTML = `<h2>Tus conteos</h2>
+    <table><thead><tr><th>Calle</th><th class="num">Has contado</th><th class="num">Esperaba</th><th class="num">Al día</th><th></th></tr></thead><tbody>
+    ${todos.map((q,i)=>{ const r = MOT.conteo(q); return `<tr><td>${esc(q.calle)}<div class="muted">${q.cuando.slice(8,10)}/${q.cuando.slice(5,7)} a las ${q.cuando.slice(11)} · ${fmt(q.min,q.min%1?1:0)} min</div></td>
+      <td class="num">${fmt(q.n)}</td><td class="num">${fmt(r.espera)}</td><td class="num">${r.laborable==null?"–":fmt(Math.round(r.laborable/50)*50)}</td>
+      <td>${i<fijos?"":`<button class="quitar" data-i="${i-fijos}" aria-label="Quitar">✕</button>`}</td></tr>`; }).join("")}</tbody></table>
+    <div class="muted">«Al día» es lo que saldría en un laborable entero.</div>
+    ${faltan>0 ? `<div class="caso">Con ${faltan===1?"una calle más":`${faltan} calles más`} el simulador puede corregirse.</div>`
+      : `<div class="caso">${Math.abs(Math.log(c.nivel))<0.18?"En conjunto, el simulador acierta con la cantidad de gente.":`En conjunto has contado un ${fmt(Math.abs(c.nivel-1)*100)}% ${c.nivel>1?"más":"menos"} de lo que esperaba.`}
+          ${c.calles.map(x=>x).sort((a,b)=>Math.abs(Math.log(b.factor))-Math.abs(Math.log(a.factor))).slice(0,2).filter(x=>Math.abs(x.factor-1)>0.1)
+            .map(x=>`Frente a las demás, por ${esc(x.calle)} pasa un ${fmt(Math.abs(x.factor-1)*100)}% ${x.factor>1?"más":"menos"} de lo que creía.`).join(" ")}</div>
+        <label class="muted" style="display:flex;gap:8px;align-items:flex-start"><input id="usarConteos" type="checkbox"${CONTEO.usar?" checked":""} style="margin-top:3px">
+          <span><b style="color:var(--txt)">Usarlos en las cuentas</b><br>Corrigen el paso de esas calles en «Probar un negocio», «Comparar» y el informe. Las tablas de «Qué abrir y dónde» no cambian.</span></label>`}
+    <div class="botones"><button class="boton" id="copiaConteos">Copiar mis conteos</button></div>`;
+  el.querySelectorAll(".quitar").forEach(b=>b.onclick=()=>{ CONTEO.lista.splice(+b.dataset.i,1); CONTEO.guarda(); renderContar(); });
+  const u = document.getElementById("usarConteos"); if(u) u.onchange = ()=>{ CONTEO.usar = u.checked; CONTEO.guarda(); };
+  document.getElementById("copiaConteos").onclick = async e=>{
+    const t = "calle;cuando;minutos;personas\n"+todos.map(q=>[q.calle,q.cuando,q.min,q.n].join(";")).join("\n");
+    try{ await navigator.clipboard.writeText(t); e.target.textContent = "Copiados"; }catch(x){ prompt("Copia estos conteos:", t); } };
+}
+const conConteo = calle => CONTEO.usar && CONTEO.cal && CONTEO.cal.vale && CONTEO.cal.factores.has(calle);
 
 function veredicto(type, c, dentro){
   if(c.p50<=0) return ["no","No saldría"];
@@ -1160,7 +1289,7 @@ function renderBizResult(){
     ${b2b ? `<div class="muted">Hay ${fmt(comp.locales.length)} oficinas y asesorías a menos de 1 km. El simulador no les resta clientes: una
         consultoría no vive de su calle, así que aquí solo cambia el alquiler.</div>`
       : comp.locales.length ? `<div class="muted" style="margin-bottom:6px">De los ${eur(c.tienda)} que venderías al mes,
-        ${eur(comp.total)} salen de ${fmt(comp.locales.length)} locales del mapa. El resto, de los que OpenStreetMap no tiene dibujados.</div>
+        ${eur(comp.total)} salen de ${fmt(comp.locales.length)} locales del mapa. El resto, de los que faltan en el mapa.</div>
       <table><thead><tr><th>Local</th><th class="num">Vende</th><th class="num">Pierde</th><th class="num">A</th></tr></thead>
       <tbody>${comp.locales.slice(0,6).map(({b,pierde,m})=>`<tr class="click" data-biz="${BIZ.indexOf(b)}"><td>${esc(b.n)}</td>
       <td class="num">${eur(redondea(b.a/12))}</td><td class="num">${eur(-pierde)}</td>
@@ -1333,17 +1462,18 @@ function descargarCSV(nombre, cabecera, filas){
 }
 
 // sugerencias al escribir: primero las que empiezan así, luego las que lo llevan dentro
-document.getElementById("calleBusca").oninput = e=>{
-  const q = sinTildes(e.target.value.trim()), lista = document.getElementById("calleLista");
+function conectaBusca(caja, lista, alElegir){ caja.oninput = e=>{
+  const q = sinTildes(e.target.value.trim());
   if(q.length<2){ lista.innerHTML = ""; return; }
   const limpio = c => sinTildes(c).replace(/^(calle|avenida|plaza|paseo|ronda|travesia|callejon|camino)( de(l| la| los| las)?)? /,"");
   const hay = MOT.calles.filter(c=>sinTildes(c).includes(q))
     .sort((a,b)=>limpio(b).startsWith(q)-limpio(a).startsWith(q) || a.localeCompare(b,"es")).slice(0,8);
   lista.innerHTML = hay.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join("") || '<div class="muted" style="position:static;padding:10px;border:0">Ninguna calle se llama así.</div>';
   lista.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
-    lista.innerHTML = ""; e.target.value = ""; e.target.blur(); setLocation(MOT.lugarDeCalle(b.dataset.c));
-    document.getElementById("bizResult").scrollIntoView({block:"start"}); });
-};
+    lista.innerHTML = ""; e.target.value = ""; e.target.blur(); alElegir(b.dataset.c); });
+}; }
+conectaBusca(document.getElementById("calleBusca"), document.getElementById("calleLista"), c=>{
+  setLocation(MOT.lugarDeCalle(c)); document.getElementById("bizResult").scrollIntoView({block:"start"}); });
 const sinTildes = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function verCalle(nombre){
   const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===nombre);
@@ -1529,6 +1659,7 @@ function renderAnalisis(){
     ${tarjeta(A.censo, tablaSimple(["Sección","Vecinos","Salían antes","Renta","Más de 65","Menos de 18"],
       A.censo.tabla.map(r=>[r.seccion, fmt(r.vecinos), fmt(r.con_edificios), eur(r.renta), pc(r.mayores_pct,1), pc(r.menores_pct,1)])))}
     ${tarjeta(T, tablaSimple(["Pueblo","Vecinos","Km","Compra aquí"], T.comarca.map(c=>[c.municipio, fmt(c.habitantes), c.km, pct(c.cuota)]))
+      + `<h3>Desde dónde vienen un laborable</h3>` + tablaSimple(["Zona","Personas al día"], T.vienen.map(v=>[v.zona.replace(/^(.+), (La|El|Las|Los)$/,"$2 $1")+(v.agregada?" y pueblos de al lado":""), fmt(v.vienen)]))
       + `<h3>Turistas por mes, 2025</h3>${barras(T.meses, 70, MESES)}`
       + tablaSimple(["De dónde vienen","Turistas en 2025"], [...T.origen, ...T.extranjeros].map(o=>[o.origen, fmt(o.turistas)])))}
     ${tarjeta(A.calles, tablaSimple(["Calle","Peatones/día","Pico/h","Locales","m","Tipo"],
@@ -1543,6 +1674,9 @@ function renderAnalisis(){
     <h3 class="tramo">Los locales</h3>
     ${tarjeta(A.censo_locales, tablaSimple(["Actividad (INE)","En el mapa","Tocan","Vende uno al año"],
       A.censo_locales.tabla.map(r=>[r.actividad.replace("Comercio al por menor de ","").replace(" en establecimientos especializados",""), r.dibujados, fmt(r.tocan), eur(r.ventas_local)])))}
+    ${tarjeta(A.empresas, tablaSimple(["Actividad","Nuevas en un año"], A.empresas.tabla.map(r=>[r.actividad, r.nacen]))
+      + `<h3>Las últimas de cara al público</h3>` + tablaSimple(["Mes","Actividad","Calle"], A.empresas.tiendas.map(t=>[MESES[+t.mes.slice(5)-1]+" "+t.mes.slice(0,4), t.actividad, t.calle]))
+      + `<div class="muted">Fuente: Boletín Oficial del Registro Mercantil. El domicilio de la empresa no siempre es el del local.</div>`)}
     ${tarjeta(A.cobertura, tablaSimple(["Servicio","5 min","10 min","15 min"],
       A.cobertura.tabla.map(r=>[r.servicio, pc(r["5 min"],1), pc(r["10 min"],1), pc(r["15 min"],1)])))}
     ${tarjeta(A.saturacion, tablaSimple(["Categoría","Locales","Por 1.000 vecinos"], A.saturacion.tabla.map(r=>[r.categoria, r.locales, fmt(r.por_1000,2)])))}
@@ -1718,7 +1852,7 @@ function construirInforme(type, p, loc){
   const c = MOT.cuenta(type, p, loc), eq = MOT.equilibrio(type, p, loc), sueldo = MOT.equilibrio(type, p, loc, SMI);
   const v = veredicto(type, c, p.dentro), nomina = MOT.cuenta(type, {...p, dentro:false}, loc), dentro = MOT.cuenta(type, {...p, dentro:true}, loc);
   const serie = MOT.anual(type, p, c), comp = competenciaDe(type, p, loc), r = type.real, b2b = type.canal==="b2b";
-  const caja = MOT.caja(type, p, c, {...CAJA, retirada: p.dentro ? CAJA.retirada : 0}), hor = MOT.horario(type, loc);
+  const caja = MOT.caja(type, p, c, {...CAJA, retirada: p.dentro ? CAJA.retirada : 0, ayudas: ayudasDe(p)}), hor = MOT.horario(type, loc);
   const linea = (x, ...ys) => `<tr><td>${x}</td>${ys.map(y=>`<td class="num">${y}</td>`).join("")}</tr>`;
   const meta = e => !e ? "no se llega" : eur(e.ingresos)+(e.clientes==null?"":` (${cuantosClientes(type, Math.ceil(e.clientes*10)/10)})`);
   document.getElementById("informe").innerHTML = `
@@ -1790,7 +1924,7 @@ function construirInforme(type, p, loc){
     </table>
     <h2>Con qué está hecho</h2>
     <div class="muted">Ventas, compras, sueldos, gasto de los hogares, renta, supervivencia y estacionalidad: INE (2023 a 2025), en euros de
-    noviembre de 2026. Salario mínimo y cuota de autónomos de 2027. Callejero y locales: OpenStreetMap, 30-12-2026.
+    noviembre de 2026. Salario mínimo y cuota de autónomos de 2027. Callejero: OpenStreetMap, 30-12-2026. Locales: OpenStreetMap y Overture Maps. Viajes: basado en datos abiertos MITMA.
     ${p.rentOverride?"El alquiler y los metros son los de un anuncio de ese día.":"Alquiler: ajustado a 27 anuncios de Talavera."}
     El reparto entre calles y el paso de peatones son un cálculo, no un aforo. Antes de impuestos. Es una estimación para descartar y
     priorizar, no un estudio de mercado ni una contabilidad.</div>`;
@@ -1872,7 +2006,7 @@ function renderReco(){
     ${R?`<div class="card">
       <h2>¿Aguanta si cambian los supuestos?</h2>
       <div class="muted">Los datos del INE se quedan quietos. Se cambia lo que no tiene fuente: hasta dónde camina la gente (±30%), cuánto ayuda el paso (la mitad y el
-      doble) y cuántos van en coche. Son ${R.variantes.length} casos.</div>
+      doble), cuántos van en coche y cómo de grandes son las cadenas. Son ${R.variantes.length} casos.</div>
       <div class="caso">Ejemplo: ${minuscula(ejR.tipo)}. La mejor calle es ${esc(ejR.primera)} en ${ejR.primera_siempre} de los ${R.variantes.length} casos. Si acertara otro,
       elegirla te costaría hasta ${eur(ejR.coste)} al mes frente a la mejor de ese caso.</div>
       ${tablaSimple(["Negocio","Te juegas al mes","Dan un sueldo","Lo dan siempre"],
@@ -2149,7 +2283,7 @@ function showTab(name){
       const n = b.parentNode; n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth-b.offsetWidth)/2; }
     else b.removeAttribute("aria-current");
   });
-  ["resumen","mapa","negocio","comparar","calles","oport","analisis","reco","ejemplos","fuentes","modelo"].forEach(t=>{
+  ["resumen","mapa","negocio","comparar","contar","calles","oport","analisis","reco","ejemplos","fuentes","modelo"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
   if(name==="resumen") renderResumen();
@@ -2157,6 +2291,7 @@ function showTab(name){
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
   if(name==="comparar"){ renderCandidatos(); renderComparar(); }
+  if(name==="contar") renderContar();
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
   if(name==="oport"){ renderOport(); renderCubre(); }
   if(name==="ejemplos") renderEjemplos();
@@ -2240,7 +2375,7 @@ function applyHash(){
   document.getElementById("subtitle").textContent =
     `${fmt(m.poblacion)} habitantes · ${fmt(m.negocios)} negocios · ${fmt(m.calles)} calles · ${fmt(m.viajes_peatones_dia)} pases peatonales al día`;
   document.getElementById("foot").innerHTML =
-    `Datos: OpenStreetMap (30-dic-2026) e INE. El reparto entre calles es un modelo propio: ` +
+    `Datos: OpenStreetMap (30-dic-2026), Overture Maps, INE y viajes medidos con móviles (basado en datos abiertos MITMA). El reparto entre calles es un modelo propio: ` +
     `las cifras son estimaciones, no contabilidad.`;
   const kp = document.getElementById("portadaKpis");
   if(kp) kp.innerHTML = `
@@ -2253,6 +2388,7 @@ function applyHash(){
     showTab(b.dataset.go);
     if(b.dataset.go==="negocio"){ document.getElementById("bizResult").scrollIntoView({block:"start"}); }
   });
+  CONTEO.aplica();
   initBizForm();
   actualizaLeyenda();
   resize();

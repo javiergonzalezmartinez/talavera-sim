@@ -6,6 +6,7 @@ publica el INE. Lo que no tiene fuente está en ``SUPUESTOS`` y se enseña como 
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 
@@ -21,6 +22,12 @@ INE = lee("estadisticas")
 SECCIONES = lee("secciones")
 COMARCA = lee("comarca")
 TURISMO = lee("turismo")
+LOCALES = lee("locales_overture")
+MOVILIDAD = lee("movilidad")
+EMPRESAS = lee("borme")
+ALQUILER = lee("alquiler")
+#: Solo si alguien ha pasado el fichero del Catastro por ``scripts/catastro.py``.
+CATASTRO = lee("catastro") if os.path.exists(os.path.join(AQUI, "catastro.json")) else None
 
 #: Euros de 2024 (los de las encuestas) a euros de noviembre de 2026.
 IPC_2024 = INE["precios"]["de_2024"]
@@ -42,21 +49,49 @@ CUOTA_AUTONOMO = [(670, 206.53), (900, 227.19), (1166.70, 268.50), (1300, 300.51
 
 TARIFA_PLANA = 89.5            # 80 € más la cotización de equidad (MEI), los 12 primeros meses
 
+#: Ayudas para quien está en paro y se da de alta como autónomo. ``mes``: cuándo se supone que llega el dinero.
+AYUDAS = [
+    {"id": "cuota1", "nombre": "Cuota de autónomos del primer año", "euros": 960, "mes": 9, "quien": "Junta de Castilla-La Mancha",
+     "requisito": "Apuntado en el paro el día antes del alta.", "plazo": "Del 1 de enero al 15 de julio de 2027, para altas "
+     "entre el 1 de julio de 2026 y el 30 de junio de 2027.", "url": "https://www.jccm.es"},
+    {"id": "inicio", "nombre": "Gastos para empezar", "euros": 3000, "mes": 9, "quien": "Junta de Castilla-La Mancha",
+     "requisito": "Lo mismo que la anterior. Se pide aparte.", "plazo": "El mismo.", "url": "https://www.jccm.es"},
+    {"id": "ipeta", "nombre": "Alta como autónomo en Talavera", "euros": 2000, "mes": 9, "quien": "Ayuntamiento (IPETA)",
+     "requisito": "Estar en paro, tener el domicilio fiscal en Talavera y presentar un plan de empresa.",
+     "plazo": "Hasta que se acabe: hay 20.000 €, o sea, diez ayudas.",
+     "url": "https://talavera.es/noticias/el-ayuntamiento-abre-el-plazo-para-solicitar-las-ayudas-a-la-contratacion-y-al-autoempleo/"},
+    {"id": "cuota2", "nombre": "Cuota de autónomos del segundo año", "euros": 960, "mes": 21, "quien": "Junta de Castilla-La Mancha",
+     "requisito": "Llevar entre 12 y 24 meses de alta.", "plazo": "La convocatoria del segundo año.", "url": "https://www.jccm.es"},
+    {"id": "consolida", "nombre": "Seguir abierto", "euros": 2000, "mes": 21, "quien": "Junta de Castilla-La Mancha",
+     "requisito": "Mujeres, jóvenes o negocios en zonas rurales, con entre 12 y 36 meses de alta.",
+     "plazo": "La convocatoria del segundo año.", "url": "https://www.jccm.es", "extra": True},
+]
+
 #: Empresas de comercio, transporte y hostelería por habitante, Talavera frente a Castilla-La Mancha.
 POB_MUNICIPIO = 84_757
 DENSIDAD = (INE["municipio"]["empresas"]["Comercio, transporte y hostelería"] / POB_MUNICIPIO
             / (INE["municipio"]["clm_comercio_transporte_hosteleria"] / POB_CLM))
 
-#: Gente de fuera un día cualquiera: turistas que duermen aquí y vecinos de la comarca que vienen
-#: a comprar una vez por semana (la frecuencia es un supuesto).
-TURISTAS_DIA = (TURISMO["nacionales"]["total"] + TURISMO["extranjeros"]["total"]) / 365
-COMPRADORES_COMARCA = COMARCA["equivalentes"]
-VISITANTES_DIA = TURISTAS_DIA + COMPRADORES_COMARCA / 7
-
 #: Reparto a pie / en coche de los viajes dentro de la ciudad (PMUS de Talavera).
 A_PIE = 0.4733
+#: Lo que compra la comarca, en vecinos equivalentes. Es un cálculo; los móviles lo confirman: el 23% de las
+#: visitas que no son por trabajo vienen de fuera, y el simulador da a la comarca y las pedanías el 21%.
+TURISTAS_DIA = (TURISMO["nacionales"]["total"] + TURISMO["extranjeros"]["total"]) / 365
+COMPRADORES_COMARCA = COMARCA["equivalentes"]
+#: Los que salen de casa en otro municipio y vienen a Talavera a algo que no es trabajar (móviles, 2024).
+VIENEN = MOVILIDAD["vienen"]
+#: De ellos, los que aparcan y andan por la calle: la misma parte que entre los vecinos (supuesto).
+VISITANTES = {dia: TURISTAS_DIA + n * A_PIE for dia, n in VIENEN.items()}
+VISITANTES_DIA = VISITANTES["laborable"]
 #: De cada 100 viajes, 45,9 son la vuelta a casa (encuesta EDM2018: el 91,8% tiene la casa en un extremo).
 IDA = 1 - 0.918 / 2
+
+
+def aforos() -> list[dict]:
+    """Conteos de peatones hechos en la calle: ``datos/aforos.csv``, con las columnas que copia la app."""
+    with open(os.path.join(AQUI, "aforos.csv"), encoding="utf-8") as fh:
+        return [{"calle": f["calle"], "cuando": f["cuando"], "min": float(f["minutos"]), "n": int(f["personas"])}
+                for f in csv.DictReader(fh, delimiter=";")]
 
 
 def cuota_autonomo(neto_mes: float) -> float:
@@ -115,6 +150,22 @@ def fuentes() -> list[dict]:
         f("La ciudad", "Empresas de comercio, transporte y hostelería",
           _n(INE["municipio"]["empresas"]["Comercio, transporte y hostelería"]), "2026",
           "INE, Directorio de empresas", _ine(82329), "Saber cuánta competencia hay de verdad"),
+        f("Los de fuera", "Vienen cada día laborable, y no a trabajar", _n(VIENEN["laborable"]), "2024",
+          "Basado en datos abiertos MITMA (viajes medidos con móviles)", "https://movilidad-opendata.mitma.es/",
+          "Contar la gente de fuera que anda por la calle"),
+        f("La ciudad", "A qué hora se mueve la gente",
+          f"la hora punta es de {MOVILIDAD['horas'].index(max(MOVILIDAD['horas']))}:00 a "
+          f"{MOVILIDAD['horas'].index(max(MOVILIDAD['horas'])) + 1}:00", "2024",
+          "Basado en datos abiertos MITMA (viajes medidos con móviles)", "https://movilidad-opendata.mitma.es/",
+          "Repartir el paso de cada calle por horas"),
+        f("La ciudad", "Cuánto baja el fin de semana",
+          f"el sábado hay el {_n(MOVILIDAD['finde']['sabado'] * 100)}% de los viajes de un laborable; el domingo, el "
+          f"{_n(MOVILIDAD['finde']['domingo'] * 100)}%", "2024",
+          "Basado en datos abiertos MITMA (viajes medidos con móviles)", "https://movilidad-opendata.mitma.es/",
+          "Calcular el paso del sábado y del domingo"),
+        f("La ciudad", "Locales que faltaban en el mapa", _n(len(LOCALES["nuevos"])), "dic. 2026",
+          "Overture Maps Places", "https://docs.overturemaps.org/guides/places/",
+          "Poner a la competencia donde está"),
         f("Los de fuera", "Turistas que duermen en Talavera",
           _n(TURISMO["nacionales"]["total"] + TURISMO["extranjeros"]["total"]), "2025",
           "INE, turismo con móviles", "https://www.ine.es/experimental/turismo_moviles/experimental_turismo_moviles.htm",
@@ -156,6 +207,12 @@ def fuentes() -> list[dict]:
           "Restar lo que paga el dueño cada mes"),
         f("Las normas", "Tarifa plana para nuevos autónomos", "unos 90 € al mes el primer año", "2027",
           "Seguridad Social", "", "Calcular la caja de los tres primeros años"),
+        f("Las normas", "Ayudas de la Junta a nuevos autónomos", "960 € de cuota, 3.000 € para empezar y 960 € el segundo año", "2027",
+          "Decreto 25/2025 y convocatoria de 2026; los importes de 2027, según la prensa",
+          "https://www.elespanol.com/eldigitalcastillalamancha/economia/20261223/castilla-la-mancha-moviliza-millones-euros-"
+          "impulsar-empleo-emprendimiento-inclusion/1003744505715_0.html", "Calcular la caja de los tres primeros años"),
+        f("Las normas", "Ayuda del Ayuntamiento a nuevos autónomos", "2.000 €", "nov. 2026", "Ayuntamiento de Talavera (IPETA)",
+          AYUDAS[2]["url"], "Calcular la caja de los tres primeros años"),
         f("Las normas", "Fianza de un local", "2 meses", "vigente", "Ley de Arrendamientos Urbanos, art. 36",
           "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003", "Calcular el dinero para abrir"),
         f("Las normas", "Sueldo medio en la región", f"{_n(INE['salarios']['clm_media'])} € brutos al año", "2024",
@@ -175,11 +232,15 @@ SUPUESTOS = [
     ("Cuánto ayuda el paso por delante", "el doble de peatones suma entre un 4% y un 19% de ventas"),
     ("Cuánto puede variar un año malo", "un 30% del margen bruto arriba o abajo"),
     ("Cuánto aguanta una persona", "un 25% más de ventas que la media de su sector antes de contratar"),
-    ("Cada cuánto viene la comarca", "una vez por semana"),
+    ("Cuántos de los que vienen de fuera andan por la calle", "el 47%, como los vecinos; el resto va en coche hasta la puerta"),
+    ("Tamaño de las grandes cadenas", "de 4 a 120 personas por tienda; lo que falta hasta la plantilla del INE se reparte entre los demás locales"),
+    ("Cuánto mercado hay cuando sobran locales", "si hay más de los que tocan por población, la mitad del exceso trae "
+     "clientes nuevos y la otra mitad reparte los que hay"),
     ("Cuánto compra un turista", "en bares, el triple que un vecino; en cerámica, 40 veces más"),
     ("Ticket de cada negocio", "salvo restaurantes, bares y supermercados, es una cifra de trabajo: solo cambia el número de clientes"),
     ("Equipo y primer género", "una cifra por tipo de negocio, a la vista en su ficha"),
     ("Cuánto se tarda en vender lo normal", "seis meses, empezando por la mitad; se puede cambiar"),
     ("Cuántos llegan a cinco años en tu sitio", "la media del INE, movida según el riesgo que calcula el simulador"),
-    ("Paso de cada calle", "sale del modelo; no hay aforos públicos con los que contrastarlo"),
+    ("Cuándo llegan las ayudas", "a los nueve meses las del primer año y a los 21 las del segundo"),
+    ("Paso de cada calle", "sale del modelo; no hay aforos públicos. En «Contar gente» puedes corregirlo con los tuyos"),
 ]

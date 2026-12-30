@@ -1,0 +1,345 @@
+{
+ "desde": "2025-12-31",
+ "hasta": "2026-12-30",
+ "nacen": 154,
+ "meses": [
+  {
+   "mes": "2025-12",
+   "nacen": 2
+  },
+  {
+   "mes": "2026-01",
+   "nacen": 15
+  },
+  {
+   "mes": "2026-02",
+   "nacen": 9
+  },
+  {
+   "mes": "2026-03",
+   "nacen": 20
+  },
+  {
+   "mes": "2026-04",
+   "nacen": 14
+  },
+  {
+   "mes": "2026-05",
+   "nacen": 12
+  },
+  {
+   "mes": "2026-06",
+   "nacen": 12
+  },
+  {
+   "mes": "2026-07",
+   "nacen": 11
+  },
+  {
+   "mes": "2026-08",
+   "nacen": 6
+  },
+  {
+   "mes": "2026-09",
+   "nacen": 14
+  },
+  {
+   "mes": "2026-10",
+   "nacen": 11
+  },
+  {
+   "mes": "2026-11",
+   "nacen": 17
+  },
+  {
+   "mes": "2026-12",
+   "nacen": 11
+  }
+ ],
+ "actividades": [
+  {
+   "actividad": "Servicios a empresas",
+   "nacen": 35
+  },
+  {
+   "actividad": "Construcción",
+   "nacen": 20
+  },
+  {
+   "actividad": "Comercio al por mayor y vehículos",
+   "nacen": 17
+  },
+  {
+   "actividad": "Industria y campo",
+   "nacen": 16
+  },
+  {
+   "actividad": "Comercio",
+   "nacen": 15
+  },
+  {
+   "actividad": "Inmobiliarias",
+   "nacen": 14
+  },
+  {
+   "actividad": "Hostelería",
+   "nacen": 11
+  },
+  {
+   "actividad": "Sanidad",
+   "nacen": 6
+  },
+  {
+   "actividad": "Otras",
+   "nacen": 6
+  },
+  {
+   "actividad": "Ocio y deporte",
+   "nacen": 6
+  },
+  {
+   "actividad": "Servicios personales",
+   "nacen": 4
+  },
+  {
+   "actividad": "Transporte",
+   "nacen": 2
+  },
+  {
+   "actividad": "Educación",
+   "nacen": 2
+  }
+ ],
+ "calles": [
+  {
+   "calle": "Carretera de Extremadura",
+   "nacen": 8
+  },
+  {
+   "calle": "Avenida Francisco Aguirre",
+   "nacen": 6
+  },
+  {
+   "calle": "Avenida de la Constitución",
+   "nacen": 6
+  },
+  {
+   "calle": "Paseo del Prado",
+   "nacen": 5
+  },
+  {
+   "calle": "Calle Cristo de la Guía",
+   "nacen": 4
+  },
+  {
+   "calle": "Calle Trinidad",
+   "nacen": 3
+  },
+  {
+   "calle": "Avenida Juan Carlos I",
+   "nacen": 3
+  },
+  {
+   "calle": "Calle San Clemente",
+   "nacen": 3
+  },
+  {
+   "calle": "Calle Alfares",
+   "nacen": 2
+  },
+  {
+   "calle": "Calle Santa Teresa de Jesús",
+   "nacen": 2
+  },
+  {
+   "calle": "Calle de los Panaderos",
+   "nacen": 2
+  },
+  {
+   "calle": "Calle Miguel Ángel",
+   "nacen": 2
+  }
+ ],
+ "tiendas": [
+  {
+   "mes": "2026-12",
+   "actividad": "Comercio",
+   "calle": "Avenida Francisco Aguirre"
+  },
+  {
+   "mes": "2026-12",
+   "actividad": "Comercio",
+   "calle": "Avenida Francisco Aguirre"
+  },
+  {
+   "mes": "2026-12",
+   "actividad": "Hostelería",
+   "calle": "Calle Lechuga"
+  },
+  {
+   "mes": "2026-12",
+   "actividad": "Comercio",
+   "calle": "Calle Calera"
+  },
+  {
+   "mes": "2026-12",
+   "actividad": "Hostelería",
+   "calle": "Ronda del Cañillo"
+  },
+  {
+   "mes": "2026-11",
+   "actividad": "Hostelería",
+   "calle": "Avenida de la Constitución"
+  },
+  {
+   "mes": "2026-11",
+   "actividad": "Sanidad",
+   "calle": "Calle Sombrerería"
+  },
+  {
+   "mes": "2026-10",
+   "actividad": "Hostelería",
+   "calle": "Plaza del Reloj"
+  },
+  {
+   "mes": "2026-10",
+   "actividad": "Sanidad",
+   "calle": "Calle Miguel Ángel"
+  },
+  {
+   "mes": "2026-10",
+   "actividad": "Hostelería",
+   "calle": "Avenida de la Constitución"
+  },
+  {
+   "mes": "2026-09",
+   "actividad": "Comercio",
+   "calle": "Calle de la Independencia"
+  },
+  {
+   "mes": "2026-09",
+   "actividad": "Hostelería",
+   "calle": "Calle Cabeza del Moro"
+  },
+  {
+   "mes": "2026-09",
+   "actividad": "Comercio",
+   "calle": "Plaza del Pan"
+  },
+  {
+   "mes": "2026-08",
+   "actividad": "Servicios personales",
+   "calle": "Avenida Francisco Aguirre"
+  },
+  {
+   "mes": "2026-07",
+   "actividad": "Comercio",
+   "calle": "Calle San Clemente"
+  },
+  {
+   "mes": "2026-07",
+   "actividad": "Comercio",
+   "calle": "Avenida de la Constitución"
+  },
+  {
+   "mes": "2026-07",
+   "actividad": "Comercio",
+   "calle": "Calle Ciudad de Bron"
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Hostelería",
+   "calle": "Avenida del Príncipe Felipe"
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Sanidad",
+   "calle": null
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Servicios personales",
+   "calle": null
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Comercio",
+   "calle": "Calle Trinidad"
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Sanidad",
+   "calle": "Calle de Juventino Nieto Blanco"
+  },
+  {
+   "mes": "2026-06",
+   "actividad": "Comercio",
+   "calle": "Calle de San Gil"
+  },
+  {
+   "mes": "2026-05",
+   "actividad": "Servicios personales",
+   "calle": "Callejón de la Cerería"
+  },
+  {
+   "mes": "2026-05",
+   "actividad": "Hostelería",
+   "calle": "Calle de San Cristóbal"
+  },
+  {
+   "mes": "2026-05",
+   "actividad": "Servicios personales",
+   "calle": null
+  },
+  {
+   "mes": "2026-05",
+   "actividad": "Hostelería",
+   "calle": "Travesía de San Isidro"
+  },
+  {
+   "mes": "2026-04",
+   "actividad": "Hostelería",
+   "calle": "Plaza Miguel Hernández"
+  },
+  {
+   "mes": "2026-04",
+   "actividad": "Comercio",
+   "calle": null
+  },
+  {
+   "mes": "2026-04",
+   "actividad": "Comercio",
+   "calle": "Calle Trinidad"
+  },
+  {
+   "mes": "2026-03",
+   "actividad": "Hostelería",
+   "calle": "Avenida de Toledo"
+  },
+  {
+   "mes": "2026-02",
+   "actividad": "Comercio",
+   "calle": "Calle de San Cristóbal"
+  },
+  {
+   "mes": "2026-01",
+   "actividad": "Comercio",
+   "calle": "Calle Santa Teresa de Jesús"
+  },
+  {
+   "mes": "2026-01",
+   "actividad": "Sanidad",
+   "calle": "Calle Cristo de la Guía"
+  },
+  {
+   "mes": "2026-01",
+   "actividad": "Comercio",
+   "calle": "Paseo del Prado"
+  },
+  {
+   "mes": "2026-01",
+   "actividad": "Sanidad",
+   "calle": null
+  }
+ ]
+}

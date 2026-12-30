@@ -52,6 +52,21 @@ def sector_de(categoria: str, etiqueta: str) -> str | None:
 
 
 VENTAS = {k: v["ventas"] * datos.IPC_2024 for k, v in datos.INE["ventas_local"].items()}
+#: Personas que trabajan, como poco, en una tienda pequeña.
+PEQUENO = 1.5
+#: Personas que trabajan en un local medio de la región.
+OCUPADOS = {k: v["ocupados"] for k, v in datos.INE["ventas_local"].items()}
 #: Locales que tocan a un municipio como Talavera por su población y su densidad de empresas.
 LOCALES = {k: v["locales_clm"] / datos.POB_CLM * datos.POB_MUNICIPIO * datos.DENSIDAD
            for k, v in datos.INE["ventas_local"].items()}
+
+
+def mercado(sector: str, hay: int) -> float:
+    """Cuántos locales medios caben en lo que gasta la ciudad.
+
+    Si hay menos de los que tocan por población, los que tocan: faltan por dibujar. Si hay más, es que la ciudad
+    atrae a gente de fuera en esa actividad, pero no tanto como para que todos vendan la media: se toma el punto
+    medio (geométrico). Así las tiendas de ropa y los restaurantes cuadran con lo que gastan los hogares.
+    """
+    tocan = LOCALES[sector]
+    return tocan if hay <= tocan else (tocan * hay) ** 0.5

@@ -44,7 +44,10 @@
     const M = D.mercado, COSTES = D.costes, SEG = D.seg, NAMES = D.names, BIZ = D.biz;
     const captacion = new Map(((AV && AV.captacion) || []).map(c => [c.calle, c]));
     const claseDeCalle = new Map(D.streets.map(s => [s.name, s.class]));
-    let pasoPorCalle = null, empleoMedio = null;
+    let pasoPorCalle = null, aforo = new Map();
+    // Lo que corrigen los conteos hechos en la calle: 1 si nadie ha contado en ella
+    const correccion = calle => aforo.get(calle) || 1;
+    const escala = (f, k) => ({wd: f.wd * k, we: f.we * k, su: f.su * k});
 
     // ------------------------------------------------------------ tipos y sitios
     const tipoDe = id => D.catalogo.find(c => c.id === id) || D.catalogo[0];
@@ -74,7 +77,7 @@
       const c = captacion.get(calle);
       if (!c) return null;
       return {x: c.x, y: c.y, street: calle, cls: c.tipo, seg: null,
-              flow: {wd: c.peatones, we: pasoMedio(calle, "we"), su: pasoMedio(calle, "su")}};
+              flow: escala({wd: c.peatones, we: pasoMedio(calle, "we"), su: pasoMedio(calle, "su")}, correccion(calle))};
     }
 
     // Un tramo concreto: el que se toca en el mapa.
@@ -82,7 +85,7 @@
       const s = SEG[i], calle = s[4] >= 0 ? NAMES[s[4]] : "(sin nombre)";
       return {x: (s[0] + s[2]) / 2, y: (s[1] + s[3]) / 2, street: calle, seg: i,
               cls: claseDeCalle.get(calle) || "barrio",
-              flow: {wd: s[FLUJO.wd], we: s[FLUJO.we], su: s[FLUJO.su]}};
+              flow: escala({wd: s[FLUJO.wd], we: s[FLUJO.we], su: s[FLUJO.su]}, correccion(calle))};
     }
 
     // ------------------------------------------------------------ ventas
@@ -236,7 +239,8 @@
 
     // El dinero en la cuenta mes a mes desde que se abre: se empieza vendiendo la mitad y se llega a lo
     // normal en ``rampa`` meses. ``retirada`` es lo que sacas para vivir. ``mes``: 0 es enero.
-    function caja(tipo, p, c, {rampa = 6, retirada = 0, mes = 0, meses = 36} = {}) {
+    // ``ayudas``: [{mes, euros}], lo que se cobra de una vez y no cuenta como venta.
+    function caja(tipo, p, c, {rampa = 6, retirada = 0, mes = 0, meses = 36, ayudas = []} = {}) {
       const variable = p.margin - tipo.real.otros_pct * (1 - COSTES.otros_fijos);
       const fijo = c.alquiler + c.personal + c.otrosFijos;
       const serie = [];
@@ -245,8 +249,9 @@
         const lleno = rampa > 0 ? Math.min(1, 0.5 + 0.5 * i / rampa) : 1;
         const cuota = i < COSTES.meses_tarifa_plana ? COSTES.tarifa_plana : c.cuota;
         const neto = c.ingresos * lleno * tipo.meses[(mes + i) % 12] * variable - fijo - cuota;
-        saldo += neto - retirada;
-        serie.push({neto, saldo});
+        const ayuda = ayudas.reduce((a, x) => a + (x.mes === i + 1 ? x.euros : 0), 0);
+        saldo += neto - retirada + ayuda;
+        serie.push({neto, saldo, ayuda});
       }
       const fondo = Math.min(-c.inversion, ...serie.map(s => s.saldo));
       const vuelta = serie.findIndex(s => s.saldo >= 0);
@@ -270,10 +275,10 @@
     // ------------------------------------------------------------ horario
     // Paso de cada hora en una calle entera o en un tramo, y qué cae dentro del horario del negocio.
     function horario(tipo, loc, dia = "wd", desde = tipo.horario[0], hasta = tipo.horario[1]) {
-      const vals = new Array(24).fill(0), col = FLUJO[dia];
+      const vals = new Array(24).fill(0), col = FLUJO[dia], real = correccion(loc.street);
       const suma = (s, w) => {
         const perfil = D.profiles[s[8]];
-        for (let h = 0; h < 24; h++) vals[h] += w * s[col] * (perfil ? perfil[h] : 1 / 24);
+        for (let h = 0; h < 24; h++) vals[h] += real * w * s[col] * (perfil ? perfil[h] : 1 / 24);
       };
       if (loc.seg != null) suma(SEG[loc.seg], 1);
       else {
@@ -289,6 +294,46 @@
       return {vals, abierto, total, dentro, mejor, punta: vals.indexOf(Math.max(...vals)), desde, hasta};
     }
 
+    // ------------------------------------------------------------ conteos de peatones
+    // Un conteo es {calle, cuando: "2027-01-08T11:30", min, n}. Cuántos esperaba el simulador en ese rato, y
+    // cuántos serían en un día laborable entero si el rato fue como todos.
+    function conteo(q) {
+      const guarda = aforo;
+      aforo = new Map();        // se compara con el modelo sin corregir
+      const loc = lugarDeCalle(q.calle), [fecha, hora] = q.cuando.split("T"), [h, m] = hora.split(":").map(Number);
+      const semana = new Date(fecha + "T12:00:00").getDay(), dia = semana === 0 ? "su" : semana === 6 ? "we" : "wd";
+      const vals = loc && horario({horario: [0, 24]}, loc, dia).vals;
+      aforo = guarda;
+      if (!loc) return null;
+      let espera = 0;
+      for (let t = 0; t < q.min; t++) espera += vals[Math.floor(h + (m + t) / 60) % 24] / 60;
+      return {dia, espera, laborable: espera ? loc.flow.wd * q.n / espera : null};
+    }
+
+    // Con tres calles o más se separan dos errores: si el simulador pone gente de más o de menos en toda la
+    // ciudad (``nivel``, que no cambia qué calle es mejor) y si se equivoca en una calle (``factores``).
+    // Un conteo corto o suelto corrige menos: pesa según las personas contadas y las veces.
+    function calibra(conteos) {
+      const calles = new Map();
+      for (const q of conteos) {
+        const r = conteo(q);
+        if (!r || !(r.espera > 0) || !(q.min > 0)) continue;
+        const c = calles.get(q.calle) || {calle: q.calle, n: 0, espera: 0, veces: 0};
+        c.n += q.n; c.espera += r.espera; c.veces++;
+        calles.set(q.calle, c);
+      }
+      const filas = [...calles.values()], ln = filas.map(c => Math.log(Math.max(c.n, 0.5) / c.espera)).sort((a, b) => a - b);
+      const medio = ln.length ? (ln[(ln.length - 1) >> 1] + ln[ln.length >> 1]) / 2 : 0, factores = new Map();
+      for (const c of filas) {
+        const error = 1 / Math.max(c.n, 1) + 0.09 / c.veces, peso = 0.36 / (0.36 + error);
+        c.laborable = lugarDeCalle(c.calle).flow.wd / correccion(c.calle) * c.n / c.espera;
+        c.factor = Math.min(4, Math.max(0.25, Math.exp(peso * (Math.log(Math.max(c.n, 0.5) / c.espera) - medio))));
+        factores.set(c.calle, c.factor);
+      }
+      return {calles: filas, nivel: Math.exp(medio), factores, vale: filas.length >= 3};
+    }
+    const ponAforo = factores => { aforo = factores || new Map(); };
+
     // Abrir una hora más: como mucho, ventas en proporción a la gente que pasa en ella; y lo que cuesta
     // tener a una persona esa hora todos los días que se abre.
     function horaExtra(tipo, p, c, h, hora) {
@@ -303,12 +348,7 @@
       if (!b.k) return 0;
       const exacto = tipo.compite[b.k + ":" + b.t], peso = exacto !== undefined ? exacto : tipo.compite[b.k];
       if (!peso) return 0;
-      if (!empleoMedio) {
-        const suma = {};
-        for (const x of BIZ) if (x.k) { const s = suma[x.k] = suma[x.k] || [0, 0]; s[0] += x.e; s[1]++; }
-        empleoMedio = Object.fromEntries(Object.entries(suma).map(([k, s]) => [k, s[0] / s[1]]));
-      }
-      return peso * D.sectores[b.k].ventas * b.e / empleoMedio[b.k];
+      return peso * D.sectores[b.k].ventas * b.e / D.sectores[b.k].ocupados;
     }
 
     // Euros al año que pierde cada local si abres aquí. Lo que gana el nuevo es exactamente lo que
@@ -368,7 +408,7 @@
     }
 
     return {tipoDe, parametros, lugarDeCalle, lugarDeTramo, campo, ventasAno, cuenta, equilibrio, tironPara,
-            subidaPara, anual, caja, vivosA5, horario, horaExtra, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
+            conteo, calibra, ponAforo, subidaPara, anual, caja, vivosA5, horario, horaExtra, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
             topePorPersona, calles: [...captacion.keys()]};
   }
 

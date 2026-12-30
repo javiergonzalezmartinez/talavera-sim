@@ -3,3 +3,5 @@ __pycache__/
 docs/*.pkl
 raw/*.json
 raw/ine/
+raw/borme/
+raw/*.parquet

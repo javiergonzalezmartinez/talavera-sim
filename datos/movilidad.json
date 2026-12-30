@@ -1,0 +1,113 @@
+{
+ "dias": 28,
+ "ano": 2024,
+ "dentro": {
+  "laborable": 212219,
+  "sabado": 180676,
+  "domingo": 151585
+ },
+ "finde": {
+  "sabado": 0.851,
+  "domingo": 0.714
+ },
+ "horas": [
+  2.26,
+  1.14,
+  0.79,
+  0.7,
+  0.76,
+  1.19,
+  2.46,
+  4.06,
+  5.87,
+  5.31,
+  5.1,
+  5.38,
+  5.51,
+  6.2,
+  6.81,
+  5.49,
+  5.13,
+  5.3,
+  5.85,
+  6.4,
+  6.3,
+  5.2,
+  3.98,
+  2.78
+ ],
+ "vienen": {
+  "laborable": 18907,
+  "sabado": 16616,
+  "domingo": 9240
+ },
+ "peso_fuera": 0.231,
+ "origenes": [
+  {
+   "zona": "Pepino",
+   "agregada": true,
+   "vienen": 3245
+  },
+  {
+   "zona": "Calera y Chozas",
+   "agregada": false,
+   "vienen": 2221
+  },
+  {
+   "zona": "Pueblanueva, La",
+   "agregada": true,
+   "vienen": 1781
+  },
+  {
+   "zona": "Cazalegas",
+   "agregada": true,
+   "vienen": 1707
+  },
+  {
+   "zona": "Navalcán",
+   "agregada": true,
+   "vienen": 1677
+  },
+  {
+   "zona": "Velada",
+   "agregada": false,
+   "vienen": 1392
+  },
+  {
+   "zona": "Cebolla",
+   "agregada": true,
+   "vienen": 726
+  },
+  {
+   "zona": "Lagartera",
+   "agregada": true,
+   "vienen": 660
+  },
+  {
+   "zona": "Casar de Escalona, El",
+   "agregada": true,
+   "vienen": 570
+  },
+  {
+   "zona": "Belvís de la Jara",
+   "agregada": true,
+   "vienen": 433
+  },
+  {
+   "zona": "Navalmorales, Los",
+   "agregada": true,
+   "vienen": 344
+  },
+  {
+   "zona": "Carpio de Tajo, El",
+   "agregada": true,
+   "vienen": 309
+  }
+ ],
+ "distritos": {
+  "01": 0.112,
+  "02": 0.449,
+  "03": 0.241,
+  "04": 0.199
+ }
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import glob
 import json
+import math
 import re
 import statistics
 import unicodedata
@@ -122,8 +123,44 @@ def resumen(items: list[dict]) -> dict:
     }
 
 
+def ajusta(items: list[dict]) -> dict:
+    """€/m² = base · (m²/120)^metros · (peatones/2.000)^paso, por mínimos cuadrados en logaritmos."""
+    with open("docs/data.json", encoding="utf-8") as fh:
+        data = json.load(fh)
+    paso = {s["name"]: s["footfall"] for s in data["streets"]}
+    filas = [((1.0, math.log(i["m2"] / 120), math.log(max(100, paso[i["calle_modelo"]]) / 2000)), math.log(i["eur_m2"]))
+             for i in items if i["dentro"] and i["calle_modelo"] in paso]
+    # ecuaciones normales, resueltas por Gauss
+    a = [[sum(x[i] * x[j] for x, _ in filas) for j in range(3)] + [sum(x[i] * y for x, y in filas)] for i in range(3)]
+    for i in range(3):
+        a[i] = [v / a[i][i] for v in a[i]]
+        for j in range(3):
+            if j != i:
+                a[j] = [v - a[j][i] * w for v, w in zip(a[j], a[i])]
+    c = [f[3] for f in a]
+    media = statistics.mean(y for _, y in filas)
+    r2 = 1 - (sum((y - sum(p * q for p, q in zip(c, x))) ** 2 for x, y in filas) / sum((y - media) ** 2 for _, y in filas))
+    ajuste = {"base": round(math.exp(c[0]), 2), "metros": round(c[1], 3), "paso": round(c[2], 3), "r2": round(r2, 2),
+              "anuncios": len(filas)}
+    with open("datos/alquiler.json", "w", encoding="utf-8") as fh:
+        json.dump(ajuste, fh)
+    # la app lee estos números del dataset, que se escribió antes de conocer el paso nuevo de cada calle
+    data["costes"]["alquiler"].update({k: ajuste[k] for k in ("base", "metros", "paso")})
+    guarda(data)
+    return ajuste
+
+
+def guarda(data: dict) -> None:
+    texto = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    with open("docs/data.json", "w", encoding="utf-8") as fh:
+        fh.write(texto)
+    with open("docs/data.js", "w", encoding="utf-8") as fh:
+        fh.write(f"window.DATA={texto};\n")
+
+
 def main() -> None:
     items = geolocalizar(parsear())
+    print("alquiler", ajusta(items))
     datos = {"locales": items, "resumen": resumen(items), "fuente": FUENTE,
              "fecha": "2026-12-30"}
     with open("docs/alquiler.js", "w", encoding="utf-8") as fh:

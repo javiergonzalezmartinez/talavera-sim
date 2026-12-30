@@ -1,0 +1,10640 @@
+{
+"edicion":"2026-12-16.0",
+"cuenta":{
+"cerrados":5,
+"en el catálogo":4684,
+"mal situado":85,
+"movidos a su calle":74,
+"nuevos":1057,
+"otra cosa":1817,
+"poca confianza":233,
+"repetido":76,
+"solo registro de empresas":1128,
+"ya en el mapa":283
+},
+"nuevos":[
+{
+"id":"v004512db-1ba",
+"n":"Introsport",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":387.5,
+"y":-62.1,
+"d":"Avenida Toledo, 31"
+},
+{
+"id":"v012ad61d-647",
+"n":"Thunderbox",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-1540.5,
+"y":-503.0,
+"d":"C. Luis Braille, 9"
+},
+{
+"id":"v0159dc51-1e8",
+"n":"Mesón Casa Amador",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1346.9,
+"y":386.1,
+"d":"Av del Príncipe Felipe, 43"
+},
+{
+"id":"v023086de-5fe",
+"n":"Kiosco Puente Romano",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":92.3,
+"y":-1189.1,
+"d":"C. Mira al Río, 20"
+},
+{
+"id":"v0266c25b-e5a",
+"n":"Jeans Talavera",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-91.2,
+"y":-343.3,
+"d":"Calle de Corredera del Cristo, 15"
+},
+{
+"id":"v027d8809-c2d",
+"n":"Lidl",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-609.5,
+"y":221.9,
+"d":"Av. Francisco Aguirre, 274"
+},
+{
+"id":"v02d911b5-23a",
+"n":"Talleres Cristalbox",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":395.7,
+"y":-435.5,
+"d":"Ronda Del Canillo"
+},
+{
+"id":"v0326562e-5d8",
+"n":"SQRUPS +X-",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-39.0,
+"y":7.3,
+"d":"C. Alfares, 32"
+},
+{
+"id":"v032bfa4d-d31",
+"n":"Hermanos Arriero Garcia",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-365.8,
+"y":178.2,
+"d":"Medellín, 3"
+},
+{
+"id":"v036d6695-405",
+"n":"Bar la Feria",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":513.7,
+"y":557.4,
+"d":"Calle Alberche, 26"
+},
+{
+"id":"v03c8eaee-d88",
+"n":"Peyna-T",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1443.8,
+"y":151.5,
+"d":"Av. de la Constitución, 20"
+},
+{
+"id":"v03dccc6e-7a3",
+"n":"Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":273.3,
+"y":-300.5,
+"d":"Calle SOL, 31, 1;B"
+},
+{
+"id":"v040a164a-330",
+"n":"Taller CGA",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-462.7,
+"y":163.6,
+"d":"C. Comuneros de Castilla, 8"
+},
+{
+"id":"v043fec0a-bea",
+"n":"Rey Kebab",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":29.0,
+"y":530.5,
+"d":"Av. Francisco Aguirre, 211"
+},
+{
+"id":"v0594ed3a-aad",
+"n":"Cerveceria La Presiosa",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-221.6,
+"y":-420.1,
+"d":"Calle de Valencia, 5"
+},
+{
+"id":"v0597fda2-71d",
+"n":"Local",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":1342.3,
+"y":-2.7,
+"d":"Calle Velázquez, 6"
+},
+{
+"id":"v05a01449-952",
+"n":"Reina Box",
+"o":"shop",
+"t":"pet_grooming",
+"c":"otros_comercio",
+"x":-39.6,
+"y":495.7,
+"d":"Calle Cervera, 39 Local"
+},
+{
+"id":"v05b09983-031",
+"n":"Bershka",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2893.3,
+"y":-57.6,
+"d":"DE MADRID NACIONAL V KM 114"
+},
+{
+"id":"v05e435c2-a26",
+"n":"Instituto Dental Bravo Corpas",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1612.1,
+"y":55.9,
+"d":"C. Pablo Picasso, 5"
+},
+{
+"id":"v06016d6e-dd4",
+"n":"Abogados Lobo & Iglesias",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-103.9,
+"y":-265.2,
+"d":"Calle BAÑO, 2, 2° PLANTA"
+},
+{
+"id":"v062139c4-14b",
+"n":"Restaurante Ruiz de Luna",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1286.0,
+"y":65.0,
+"d":"Avenida de la Constitución, 7"
+},
+{
+"id":"v063c971d-bf3",
+"n":"Cervecería Tennessee",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":217.9,
+"y":459.9,
+"d":"C. Isaac Gabaldón, 32"
+},
+{
+"id":"v0663fe16-a8a",
+"n":"Infri",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":-519.7,
+"y":-657.2,
+"d":"San Esteban, 3 Bajo"
+},
+{
+"id":"v06af17a3-780",
+"n":"Peluquería",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-725.5,
+"y":111.0,
+"d":"Avenida Francisco Aguirre, 288"
+},
+{
+"id":"v06d09c40-04e",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-605.7,
+"y":-620.9,
+"d":"C/ Olivares nº 15, Local."
+},
+{
+"id":"v06e97964-26d",
+"n":"Foster's Hollywood",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2725.8,
+"y":-20.7,
+"d":"C.C. Los Alfares. Carretera antigua NV, km 114"
+},
+{
+"id":"v07444d5c-3d6",
+"n":"100 Montaditos",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":416.2,
+"y":-75.0,
+"d":"Avenida Toledo, 1"
+},
+{
+"id":"v074af423-524",
+"n":"Lavado Arecar",
+"o":"amenity",
+"t":"car_wash",
+"c":"automocion",
+"x":1466.0,
+"y":360.0,
+"d":"C. Jacinto Benavente"
+},
+{
+"id":"v076065c8-3a3",
+"n":"Techcon",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-84.7,
+"y":458.2,
+"d":"C. Antonio Soria, 5-1"
+},
+{
+"id":"v077de77d-664",
+"n":"Peluquería",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-222.1,
+"y":-52.7,
+"d":"Junto a, Calle Puente Nuevo, Pl. Tinajones, 5"
+},
+{
+"id":"v07b871fd-f33",
+"n":"Elisabet escobar lopez",
+"o":"shop",
+"t":"gift",
+"c":"otros_comercio",
+"x":51.3,
+"y":600.3,
+"d":"Carretera Cervera, 50 4° C"
+},
+{
+"id":"v08e9ea7e-44d",
+"n":"Pasquali-Antonio Carraro-Talleres Mendez",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1609.9,
+"y":-1184.0,
+"d":"Calle San Ignacio, 1"
+},
+{
+"id":"v096d8797-ef9",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-268.1,
+"y":-684.1,
+"d":"C. San Clemente, 12"
+},
+{
+"id":"v0a0eac47-539",
+"n":"MOON - Talavera",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1416.1,
+"y":156.5,
+"d":"Avenida Constitución"
+},
+{
+"id":"v0aaa4882-c87",
+"n":"Estación de Servicio Repsol",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":1040.5,
+"y":-155.2,
+"d":"Av. Extremadura, 25"
+},
+{
+"id":"v0ac2936d-e32",
+"n":"Monturas Lucas",
+"o":"shop",
+"t":"fashion_accessories",
+"c":"otros_comercio",
+"x":57.5,
+"y":848.5,
+"d":"Ctra. Cervera, Km. 1"
+},
+{
+"id":"v0acb6591-bee",
+"n":"Jysk Dbl Iberia",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera N-v, Km 114"
+},
+{
+"id":"v0bdceb8f-425",
+"n":"Alma De Siria",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":127.2,
+"y":139.8,
+"d":"Av. Pío XII, N° 59"
+},
+{
+"id":"v0c0b8292-417",
+"n":"Café Mirasol",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-176.6,
+"y":-37.7,
+"d":"C. Marqués de Mirasol"
+},
+{
+"id":"v0c3fec73-53f",
+"n":"Toner1.es",
+"o":"shop",
+"t":"stationery",
+"c":"otros_comercio",
+"x":269.2,
+"y":441.2,
+"d":"C/ Santa Teresa de Jesus, 78"
+},
+{
+"id":"v0c6faf57-d04",
+"n":"Carrefour Express CEPSA",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1541.5,
+"y":-577.0,
+"d":"Av. de Portugal"
+},
+{
+"id":"v0c8f80d9-51a",
+"n":"Margarita García García",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":779.4,
+"y":447.2,
+"d":"Plaza Poeta Pedro Jiménez de Castro, 1"
+},
+{
+"id":"v0ca780a0-704",
+"n":"Peluquería",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-464.7,
+"y":-303.0,
+"d":"C. Portiña de San Miguel, 33"
+},
+{
+"id":"v0ccbcf5a-3ea",
+"n":"Whales - Bar Argentino",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1368.6,
+"y":-1.4,
+"d":"Calle Murillo, 4"
+},
+{
+"id":"v0dbacfe3-385",
+"n":"Talleres Jerónimo",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1251.3,
+"y":-142.4,
+"d":"C. Alfonso XI, 19, Bajo"
+},
+{
+"id":"v0dce744c-b9c",
+"n":"Victorio Otter",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-69.3,
+"y":-297.7,
+"d":"Calle de la Cerería, 8"
+},
+{
+"id":"v0e79468e-13d",
+"n":"Autoescuela Virgen del Pilar",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":522.3,
+"y":576.7,
+"d":"Av. Juan Carlos I, 21"
+},
+{
+"id":"v0f23c2f9-70c",
+"n":"Bar Estación",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":443.6,
+"y":509.9,
+"d":"Paseo de la Estación, 62"
+},
+{
+"id":"v0f372e5a-159",
+"n":"El Horno de Talavera",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":1131.4,
+"y":164.9,
+"d":"Av. del Príncipe Felipe, 10"
+},
+{
+"id":"v0fbc300a-6d2",
+"n":"Hunternature",
+"o":"shop",
+"t":"sports",
+"c":"moda",
+"x":182.2,
+"y":-134.0,
+"d":"C. del Prado, 2, Entreplanta"
+},
+{
+"id":"v0fd808f4-6af",
+"n":"Cerveceria La Mancha",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":7.3,
+"y":-11.2,
+"d":"C. Alfares, 24"
+},
+{
+"id":"v1015704c-8fb",
+"n":"Primark",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2759.0,
+"y":-30.7,
+"d":"Centro Comercial Los Alfares, Carretera de Madrid Nacional V"
+},
+{
+"id":"v105aa82d-531",
+"n":"Farmacia Llano Blanco",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":729.3,
+"y":-30.7,
+"d":"Calle Joaquina Santander, 27"
+},
+{
+"id":"v10b979d5-1a1",
+"n":"Tecon Soluciones Informáticas",
+"o":"shop",
+"t":"computer",
+"c":"hogar",
+"x":-56.0,
+"y":-572.1,
+"d":"Calle de Gabriel Alonso de Herrera, 10"
+},
+{
+"id":"v10f9519f-408",
+"n":"Grupo San Peter",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-46.0,
+"y":-412.6,
+"d":"Calle Arco San Pedro, 12"
+},
+{
+"id":"v112e864f-bee",
+"n":"Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":743.3,
+"y":499.3,
+"d":"Calle Eusebio Rubalcaba, 6"
+},
+{
+"id":"v116f3b83-3f5",
+"n":"Master Cadena Talavera",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":280.0,
+"y":-310.6,
+"d":"C. Sol, 34"
+},
+{
+"id":"v11cac337-18e",
+"n":"AEtheling Talavera",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":1461.2,
+"y":456.9,
+"d":"Avenida Príncipe Felipe 51"
+},
+{
+"id":"v11fc1fcc-789",
+"n":"Peccatum Salud",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":-53.0,
+"y":-324.6,
+"d":"Calle de la Cerería, 6"
+},
+{
+"id":"v1206fbf2-085",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":588.9,
+"y":104.6,
+"d":"Avenida Pio XII, 6 Bajo"
+},
+{
+"id":"v12280591-b87",
+"n":"Blockbuster",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1778.3,
+"y":475.4,
+"d":"Calle Bruselas, 3"
+},
+{
+"id":"v1253add7-4a5",
+"n":"Carnicería Otero",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-3071.7,
+"y":-829.4,
+"d":"Polígono Industrial Tafasa, Cam. Viejo de Oropesa, 8"
+},
+{
+"id":"v131450fb-856",
+"n":"Clinica Dental Lara Ruiz",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-60.2,
+"y":-192.7,
+"d":"C. Mesones, 17"
+},
+{
+"id":"v137857b6-55a",
+"n":"Bar Vergara",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-1236.0,
+"y":-930.6,
+"d":"Calle Panaderos, 2"
+},
+{
+"id":"v13991904-d2f",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-245.6,
+"y":294.7,
+"d":"Calle Ildefonso Fernández Sánchez, Número 10,1C"
+},
+{
+"id":"v139e1d46-b62",
+"n":"Peluquerías Low Cost",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-53.3,
+"y":9.4,
+"d":"C/ Alfares, 34"
+},
+{
+"id":"v13c427b8-ef5",
+"n":"City Wok Asador",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera N.V, Km 114"
+},
+{
+"id":"v13dfc920-3b7",
+"n":"Bershka",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":3.9,
+"y":-311.9,
+"d":"Calle San Francisco"
+},
+{
+"id":"v13e5fe3c-dd1",
+"n":"Clickandhunt",
+"o":"shop",
+"t":"sports",
+"c":"moda",
+"x":-391.6,
+"y":325.4,
+"d":"Av. Francisco Aguirre, 250"
+},
+{
+"id":"v13e7d65f-7fc",
+"n":"Carniceria otero",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":87.4,
+"y":548.3,
+"d":"Avenida Francisco Aguirre, 207"
+},
+{
+"id":"v1421c03a-c86",
+"n":"LA PEPITA DE ORO || Compro Oro",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":323.5,
+"y":-127.0,
+"d":"C. San Isidro, 1"
+},
+{
+"id":"v143b4962-449",
+"n":"Hnos. Molero",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2681.6,
+"y":2433.4,
+"d":"Carretera San Román"
+},
+{
+"id":"v1490b8aa-add",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":-337.9,
+"y":39.3,
+"d":"C. la Victoria, 1"
+},
+{
+"id":"v15880afa-165",
+"n":"Arreglos y co",
+"o":"shop",
+"t":"tailor",
+"c":"moda",
+"x":1508.3,
+"y":254.6,
+"d":"Avenida Constitución, 23"
+},
+{
+"id":"v1596d6d1-e87",
+"n":"Arco Fincas",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-15.6,
+"y":-375.7,
+"d":"Calle Arco de San Pedro, 11 Bajo"
+},
+{
+"id":"v15e79e7c-331",
+"n":"Bautista Valero Colilla",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":977.6,
+"y":-91.5,
+"d":"Calle Banderas de Castilla, 47"
+},
+{
+"id":"v164b203f-a48",
+"n":"Bokatines Talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1461.6,
+"y":217.7,
+"d":"Av. de la Constitución, 19 CC. EboraCentro (Nuevo Centro"
+},
+{
+"id":"v165430c5-1a3",
+"n":"Exposito Tattoo & Gallery",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":-485.2,
+"y":-631.4,
+"d":"Calle Olivares, 9"
+},
+{
+"id":"v165d067c-d54",
+"n":"Kidstore Toys",
+"o":"shop",
+"t":"gift",
+"c":"otros_comercio",
+"x":361.3,
+"y":90.2,
+"d":"Av. Pío XII, 41"
+},
+{
+"id":"v1676cb16-9a9",
+"n":"Orange",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":1083.8,
+"y":42.3,
+"d":"Av. Juan Carlos I, 6"
+},
+{
+"id":"v167a5a9c-4af",
+"n":"MERKOCASH TALAVERA II",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":1752.4,
+"y":-278.8,
+"d":"CALLE AGUADORES 12"
+},
+{
+"id":"v169353a1-c16",
+"n":"Kaizen Training Club",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1248.2,
+"y":-625.6,
+"d":"C. Carlos Barral"
+},
+{
+"id":"v16c58220-fb9",
+"n":"Cervecería Santa Teresa",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":190.6,
+"y":55.9,
+"d":"C. Sta. Teresa de Jesús, 21"
+},
+{
+"id":"v16c5b027-502",
+"n":"Taller de Joyería Jiménez",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":269.3,
+"y":-90.3,
+"d":"Calle Greco, 2"
+},
+{
+"id":"v172b2501-46e",
+"n":"Artesiete Alfares",
+"o":"amenity",
+"t":"cinema",
+"c":"ocio_cultura",
+"x":2692.3,
+"y":-42.8,
+"d":"N-Va"
+},
+{
+"id":"v1778e2a9-702",
+"n":"Ana Sierra Estilistas",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1251.1,
+"y":191.4,
+"d":"Calle Miguel Hernández, 7"
+},
+{
+"id":"v17df6256-d65",
+"n":"Clínica del pie",
+"o":"healthcare",
+"t":"podiatrist",
+"c":"salud",
+"x":916.7,
+"y":729.2,
+"d":"Calle Santa Isabel, 8, 3, Centro"
+},
+{
+"id":"v181291b9-9ad",
+"n":"Restaurante Asador la Carroza",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-936.7,
+"y":-530.8,
+"d":"Av. de Portugal, 16"
+},
+{
+"id":"v183fd5d1-3e0",
+"n":"Mujer Siempre 10",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":1458.2,
+"y":197.7,
+"d":"Avenida de la Constitución, 23"
+},
+{
+"id":"v18495d36-3d4",
+"n":"Hides Castilla la Mancha",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-1109.6,
+"y":-824.9,
+"d":"Calle Calera, 48"
+},
+{
+"id":"v1876295e-c73",
+"n":"Viviendas coviresa S.coop",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":1275.1,
+"y":154.3,
+"d":"Miguel Hernández, 5 Bajo"
+},
+{
+"id":"v189ff46b-606",
+"n":"Opticalia Talavera",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":1391.7,
+"y":108.0,
+"d":"Av. de la Constitución, 16"
+},
+{
+"id":"v18c9ae79-c0f",
+"n":"Repuestos Romero S.L.",
+"o":"shop",
+"t":"car_parts",
+"c":"automocion",
+"x":-1151.0,
+"y":-555.6,
+"d":"Av. de Portugal, 36"
+},
+{
+"id":"v18fdee93-149",
+"n":"Albayzin Talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":260.0,
+"y":-78.8,
+"d":"Greco, Calle de la Trinidad, 4"
+},
+{
+"id":"v194915ea-c5a",
+"n":"Agricola Rusevilla Sl",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1929.6,
+"y":-1469.7,
+"d":"Ctra. Calera y Chozas, KM 1.5"
+},
+{
+"id":"v196c04e2-68c",
+"n":"Ahorraprix",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":137.0,
+"y":519.5,
+"d":"Calle Alférez Provisional, 48"
+},
+{
+"id":"v199eaa27-717",
+"n":"Banco de Castilla",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":1272.5,
+"y":60.9,
+"d":"Avenida Constitucion, 7"
+},
+{
+"id":"v19a5285d-74c",
+"n":"San Vicente",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":84.8,
+"y":244.6,
+"d":"Calle Alférez Provisional, 13"
+},
+{
+"id":"v1a4c1c63-75c",
+"n":"La Flor de la Jara",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1569.5,
+"y":54.8,
+"d":"C/ Rubens, 30"
+},
+{
+"id":"v1adf5d1f-c7d",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":602.8,
+"y":108.0,
+"d":"Avenida Pío XII, 4 1°-b"
+},
+{
+"id":"v1aec12c7-9d2",
+"n":"Adrian Romo",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":-698.9,
+"y":-351.4,
+"d":"Calle Cañada de la Sierra, 11"
+},
+{
+"id":"v1b2a76e6-111",
+"n":"Heladería La Jijonenca",
+"o":"amenity",
+"t":"ice_cream",
+"c":"hosteleria",
+"x":312.0,
+"y":-68.9,
+"d":"C. San Isidro, 5"
+},
+{
+"id":"v1b2c8ff5-2a2",
+"n":"Mrpavimentos",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":1944.9,
+"y":1599.6,
+"d":"Carretera CM-5001, Km 4,2"
+},
+{
+"id":"v1b366d36-f6b",
+"n":"Asador la Rubia",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":-373.3,
+"y":85.8,
+"d":"Calle de Segurilla, 32"
+},
+{
+"id":"v1bb7cc4f-347",
+"n":"Pescados y mariscos escamas",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":872.7,
+"y":471.3,
+"d":"Calle del Capitán Cortés, 31"
+},
+{
+"id":"v1c1ef1a7-a1e",
+"n":"Elycota",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":-345.4,
+"y":307.6,
+"d":"Avenida Francisco Aguirre, 253"
+},
+{
+"id":"v1c42104d-efa",
+"n":"Maragato",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1243.6,
+"y":30.8,
+"d":"Av. de la Constitución, 5"
+},
+{
+"id":"v1c95819e-614",
+"n":"Perfumería Ambar",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1036.8,
+"y":-27.1,
+"d":"Calle Lepanto, 5"
+},
+{
+"id":"v1d00fcb4-92f",
+"n":"Estética Avanzada Patricia Esteban",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":681.9,
+"y":567.4,
+"d":"Calle Pilar, 52, LOCAL"
+},
+{
+"id":"v1d2f0957-eea",
+"n":"Teixe cafe",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":432.1,
+"y":-345.4,
+"d":"Calle Cristo de la Guía, 16"
+},
+{
+"id":"v1dc21cc2-8d1",
+"n":"Cristaleria Artesana",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":-629.3,
+"y":-653.4,
+"d":"San Esteban, 26 Bajo"
+},
+{
+"id":"v1ddd7add-244",
+"n":"Carlen Peluqueros",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-234.9,
+"y":-51.5,
+"d":"Calle Puente Nuevo, 5"
+},
+{
+"id":"v1e01ebdf-ee0",
+"n":"Cuscús comida marroquí",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":8.5,
+"y":-451.2,
+"d":"Calle Arco San Pedro, 5"
+},
+{
+"id":"v1ebc88dd-e4b",
+"n":"Ziana peluqueria y estetica",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-213.8,
+"y":-1480.7,
+"d":"Calle de los Robles"
+},
+{
+"id":"v1ed6746e-60e",
+"n":"Talleres Le Mans",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":1142.5,
+"y":-275.2,
+"d":"Calle de las Industrias, 6"
+},
+{
+"id":"v1ed71982-853",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":493.2,
+"y":-99.2,
+"d":"Banderas Castilla, 2"
+},
+{
+"id":"v1f782543-aa9",
+"n":"El Tres",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1284.7,
+"y":142.6,
+"d":"Calle Miguel Hernández"
+},
+{
+"id":"v2076b295-12d",
+"n":"Santa Rita Rita B&B",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":-36.0,
+"y":-285.4,
+"d":"C. Mesones, 3"
+},
+{
+"id":"v20e39245-d91",
+"n":"Cocinas.com Talavera de la Reina",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":369.3,
+"y":659.0,
+"d":"Avenida Francisco Aguirre 179"
+},
+{
+"id":"v2113496d-f34",
+"n":"Innoventa Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-466.3,
+"y":-251.7,
+"d":"Calle Portiña de San Miguel, 27, Bajo"
+},
+{
+"id":"v21185c85-187",
+"n":"ABC Servicios Inmobiliarios",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":353.9,
+"y":29.8,
+"d":"C. Trinidad, 41"
+},
+{
+"id":"v2133f59b-df9",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":287.5,
+"y":-280.3,
+"d":"Sombrerería, 3"
+},
+{
+"id":"v215ad5a2-222",
+"n":"Apolo XI",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":427.3,
+"y":300.6,
+"d":"Paseo de la Estación, 16"
+},
+{
+"id":"v21d66589-e11",
+"n":"Montajes eléctricos Heras",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1687.5,
+"y":-1485.6,
+"d":"C. Puerto de San Vicente, 43"
+},
+{
+"id":"v21e61f53-8fe",
+"n":"Good Bobby Mascotas",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":191.7,
+"y":-157.9,
+"d":"C/ Prado, 2 - Entreplanta"
+},
+{
+"id":"v222196ec-387",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":-40.1,
+"y":-220.1,
+"d":"Calle Ramón y Cajal, 2"
+},
+{
+"id":"v223a7f1d-442",
+"n":"Comercial de Peluquería La Pepa",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":5.9,
+"y":-196.5,
+"d":"Calle Ramón y Cajal, 11"
+},
+{
+"id":"v22752491-292",
+"n":"Multifap Global S.L",
+"o":"shop",
+"t":"stationery",
+"c":"otros_comercio",
+"x":-1212.8,
+"y":-759.2,
+"d":"Av. Ciudad de Plasencia, 23"
+},
+{
+"id":"v227a4d80-6fb",
+"n":"R´SPIRO CAFÉ",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-1538.9,
+"y":-580.8,
+"d":"Avda. De Portugal, 66"
+},
+{
+"id":"v229be2c4-0c2",
+"n":"Cafeteria \"EL VAR\"",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1021.0,
+"y":-478.0,
+"d":"Calle Gregorio de los Ríos, 5"
+},
+{
+"id":"v22e0dadb-4b7",
+"n":"El Desvan de Blanca",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-839.4,
+"y":-5.2,
+"d":"Avenida Francisco Aguirre, 435"
+},
+{
+"id":"v22f80819-18c",
+"n":"Grupo Laseda",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-15.4,
+"y":-1701.5,
+"d":"Crta Alcaudete km 68.300"
+},
+{
+"id":"v23468bf7-763",
+"n":"University House Talavera",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":512.7,
+"y":-36.7,
+"d":"Calle Tercios de Alcázar, 9"
+},
+{
+"id":"v23b3fcfd-dce",
+"n":"llaollao",
+"o":"shop",
+"t":"fashion_accessories",
+"c":"otros_comercio",
+"x":2840.9,
+"y":1.4,
+"d":"Centro Comercial Los Alfares, Carretera De Madrid, Nacional "
+},
+{
+"id":"v23ba1d0e-261",
+"n":"Cervecería Vinateria Selecta",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1385.8,
+"y":-13.5,
+"d":"Plaza Leonardo da Vinci, 4"
+},
+{
+"id":"v23f8d7e0-c02",
+"n":"100 Montaditos",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":2745.9,
+"y":-13.7,
+"d":"Carretera Nacional V, Km 114"
+},
+{
+"id":"v240bdb95-3db",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":119.8,
+"y":-136.7,
+"d":"Entrada Barrio Nuevo, 2, 2ºC"
+},
+{
+"id":"v24251e8e-462",
+"n":"Alimentacion Bucovina",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":95.6,
+"y":148.3,
+"d":"Av. Pío XII, 63"
+},
+{
+"id":"v244c57ff-0af",
+"n":"Magazin Transilnavia",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":11.9,
+"y":166.6,
+"d":"Avenida de Pío XII, 69"
+},
+{
+"id":"v247cfcc2-692",
+"n":"Centro de Estética y Bienestar Juliana Gossler",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":627.5,
+"y":425.7,
+"d":"C. Juventino Nieto Blanco, 14"
+},
+{
+"id":"v2520f6b4-7f2",
+"n":"Loterías 13 del once. Receptor 78220.",
+"o":"shop",
+"t":"lottery",
+"c":"otros_comercio",
+"x":572.9,
+"y":340.1,
+"d":"C. José Bárcena Fernández, 5"
+},
+{
+"id":"v2575be41-3f3",
+"n":"Talleres Samuel Rosado",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1692.3,
+"y":-1135.9,
+"d":"C. San Luis, 11, 13"
+},
+{
+"id":"v25b66f7b-5ea",
+"n":"Felix y Gonzalo",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":1658.3,
+"y":318.8,
+"d":"Avenida Constitucion. s/n"
+},
+{
+"id":"v262af7b9-e12",
+"n":"Pasteleria Nuria",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":844.8,
+"y":316.4,
+"d":"Avenida Juan Carlos I, 9"
+},
+{
+"id":"v265477db-5c7",
+"n":"Panaderias Robledo",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":-863.3,
+"y":22.8,
+"d":"Avenida Francisco Aguirre, 316"
+},
+{
+"id":"v266fe525-ffa",
+"n":"Taco Bell",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera NV km114"
+},
+{
+"id":"v269e9b40-adf",
+"n":"Pulido Gourmet",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":44.3,
+"y":-36.8,
+"d":"Calle Cañada de Alfares, 45600 Talavera de la Reina (Toledo)"
+},
+{
+"id":"v26deee27-1b1",
+"n":"Dia",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":986.9,
+"y":77.7,
+"d":"Avda Pio XII, 1 Bis"
+},
+{
+"id":"v275b0f6f-359",
+"n":"Green Coffee",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1410.0,
+"y":215.6,
+"d":"Av. de la Constitución, 19, Loc 30"
+},
+{
+"id":"v27647799-962",
+"n":"Be Smart Talavera",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":448.7,
+"y":-62.7,
+"d":"Avenida de Toledo, 1"
+},
+{
+"id":"v281ae1e7-80f",
+"n":"Bar Transportista",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":4.7,
+"y":-1443.6,
+"d":"C. Alcaudete, 50"
+},
+{
+"id":"v284375c8-8a3",
+"n":"Restaurante KOI Talavera de la reina",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":727.1,
+"y":-353.3,
+"d":"Av. Castilla la Mancha, 10"
+},
+{
+"id":"v28502e72-a3f",
+"n":"Pasteleria Duende",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":-351.7,
+"y":32.1,
+"d":"Calle Victoria, 3"
+},
+{
+"id":"v28a43d2b-34d",
+"n":"Clínica Dental Antonio Vara Hernández",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1069.8,
+"y":58.8,
+"d":"Av. Juan Carlos I, 8"
+},
+{
+"id":"v2903ffcb-d69",
+"n":"Body Fit",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1103.3,
+"y":182.0,
+"d":"Av. del Príncipe Felipe, 21"
+},
+{
+"id":"v2966cf37-12c",
+"n":"Ferretería La Zamorana",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-1481.7,
+"y":-805.2,
+"d":"Poligono industrial Marifé, C. Panaderos, 33"
+},
+{
+"id":"v29684362-3a8",
+"n":"Centro Dental Ocampo",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1266.9,
+"y":14.3,
+"d":"Av. de la Constitución, 4"
+},
+{
+"id":"v2a455a6b-ed1",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":445.3,
+"y":-359.8,
+"d":"Calle Cristo de la Guía, 16 1-e"
+},
+{
+"id":"v2a4806fb-a7d",
+"n":"Restaurante Zinco Zentido",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":348.4,
+"y":-489.6,
+"d":"Rda. del Cañillo, 30"
+},
+{
+"id":"v2abb5350-046",
+"n":"Clínica Dental Dra. Noelia Acevedo",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":482.1,
+"y":-20.1,
+"d":"Av. Toledo, 31"
+},
+{
+"id":"v2ac091b4-144",
+"n":"Eboracasa Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":228.4,
+"y":143.2,
+"d":"Av. Pío XII, 24"
+},
+{
+"id":"v2b2dc9d5-ae7",
+"n":"Cheffs retos",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-360.6,
+"y":121.4,
+"d":"Calle Ntra. Sra. de la Piedad, 3"
+},
+{
+"id":"v2b738a78-04f",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":441.3,
+"y":-22.8,
+"d":"Calle Capitán Velarde, 9, BAJO"
+},
+{
+"id":"v2ba8b893-077",
+"n":"Taberna lizarran talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":2883.0,
+"y":-65.0,
+"d":"carretera nacional 5 k 104 centro comercial los alfares"
+},
+{
+"id":"v2c729e4a-9aa",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":-1730.8,
+"y":-1309.6,
+"d":"Carretera Calera,, s/n "
+},
+{
+"id":"v2cb70771-678",
+"n":"Tienda Yoigo",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2975.9,
+"y":-39.4,
+"d":"Carretera Antigua N-V 104. Carrefour Talavera. Local 54"
+},
+{
+"id":"v2cc4e100-990",
+"n":"Yoigo",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":283.8,
+"y":1546.4,
+"d":"Carretera Talavera-Casas Viejas, 49"
+},
+{
+"id":"v2d19b27c-c53",
+"n":"Cortinas Santa Teresa",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":234.4,
+"y":237.0,
+"d":"C. Sta. Teresa de Jesús, 45"
+},
+{
+"id":"v2d75761f-97e",
+"n":"Cañizares Piñero",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-435.3,
+"y":-468.4,
+"d":"Calle Portiña del Salvador, 10"
+},
+{
+"id":"v2d79b7cf-996",
+"n":"Keittio Restaurante Talavera",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1528.2,
+"y":127.5,
+"d":"C. Rubens, 30"
+},
+{
+"id":"v2da0d11a-2dc",
+"n":"Farmacia Picasso 19",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":1499.9,
+"y":199.2,
+"d":"C. Pablo Picasso, 19"
+},
+{
+"id":"v2da8e4d5-e5f",
+"n":"Valeria Meats Gourmet",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":1405.8,
+"y":407.3,
+"d":"Av. del Príncipe Felipe, 45"
+},
+{
+"id":"v2dec92d5-ae6",
+"n":"Lizarran",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2716.2,
+"y":-10.3,
+"d":"Ctr Antigua N-V Km 104 C.Cial Y Ocio Los Alfares.     15"
+},
+{
+"id":"v2ede49a6-fde",
+"n":"Mangurrián Cocktail Bar",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":-203.1,
+"y":-349.7,
+"d":"C. Corre. del Cristo, 32"
+},
+{
+"id":"v2f71a866-3d7",
+"n":"Café: La Tetera",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1569.9,
+"y":54.8,
+"d":"C/ Rubens nº34"
+},
+{
+"id":"v2f87b497-ba9",
+"n":"TEDi Comercio S.L.U.",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":2883.0,
+"y":-65.0,
+"d":"Km 114 N-V"
+},
+{
+"id":"v2fd5af28-628",
+"n":"Bebitos",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-749.0,
+"y":-29.6,
+"d":"C. Cañada de la Sierra, 71"
+},
+{
+"id":"v30cde3ab-273",
+"n":"Clínica Odontológica Gil y Gil",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":314.4,
+"y":-82.6,
+"d":"Calle San Isidro, 6"
+},
+{
+"id":"v31292830-596",
+"n":"Masquechollos Talavera",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-695.4,
+"y":-586.1,
+"d":"Calle Olivares, 37"
+},
+{
+"id":"v31574d0a-64f",
+"n":"Carniceria Lorenzo",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":695.5,
+"y":555.3,
+"d":"Calle Eusebio Rubalcaba, 12"
+},
+{
+"id":"v31ebab37-a9e",
+"n":"Grosse Textil",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-1266.4,
+"y":-152.2,
+"d":"Calle Navalcán, 62"
+},
+{
+"id":"v3233a34c-995",
+"n":"3-l",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":30.9,
+"y":154.5,
+"d":"Avenida Pío XII, 69 Bajo"
+},
+{
+"id":"v32524bd4-a73",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-492.7,
+"y":-823.5,
+"d":"Calle de Entretorres, 30"
+},
+{
+"id":"v33097c23-052",
+"n":"Revendoo",
+"o":"shop",
+"t":"second_hand",
+"c":"otros_comercio",
+"x":-1488.3,
+"y":-581.7,
+"d":"Av. Francisco Aguirre, 448"
+},
+{
+"id":"v33261644-b00",
+"n":"Academia Orion",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":1299.6,
+"y":376.1,
+"d":"C. Nicaragua, 12, entreplanta"
+},
+{
+"id":"v332ec836-acf",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":387.5,
+"y":-62.1,
+"d":"Dr. Muñoz Urra, 14"
+},
+{
+"id":"v3355eb96-092",
+"n":"Joyería Villarreal",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":318.8,
+"y":-220.7,
+"d":"Avenida Gregorio Ruiz, 2"
+},
+{
+"id":"v34000afe-857",
+"n":"Banco Santander",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-1120.5,
+"y":-869.3,
+"d":"Ctra. Calera y Chozas, 48"
+},
+{
+"id":"v3457987f-6d8",
+"n":"Centro Avanza Talavera",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1529.5,
+"y":56.5,
+"d":"C. de Miguel Ángel, 6"
+},
+{
+"id":"v34681b66-ba2",
+"n":"Transilvania",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-244.7,
+"y":85.1,
+"d":"c/ madera esq c/ gredos"
+},
+{
+"id":"v346f0071-ba2",
+"n":"Recreativos del Pilar",
+"o":"shop",
+"t":"pastry",
+"c":"panaderia",
+"x":635.0,
+"y":338.6,
+"d":"Plaza de Mora, 2"
+},
+{
+"id":"v348fc7ee-8f8",
+"n":"Restaurante bar los extremeños",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1210.4,
+"y":284.4,
+"d":"Calle Mariano Ortega, 26"
+},
+{
+"id":"v34b215bd-c4d",
+"n":"Autoescuela Nuestra Señora Del Prado",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":1080.7,
+"y":-11.4,
+"d":"Calle Joaquina Santander, 55, ENTPL-B"
+},
+{
+"id":"v34ed04d7-900",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":591.3,
+"y":-35.3,
+"d":"C. Joaquina Santander, 11"
+},
+{
+"id":"v3501b161-082",
+"n":"Emme",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":271.0,
+"y":-157.1,
+"d":"Calle del Prado, 7"
+},
+{
+"id":"v35123f49-0bb",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":516.2,
+"y":-66.5,
+"d":"Calle Tercios del Alcázar, 9"
+},
+{
+"id":"v3524a662-6c2",
+"n":"Clínica del pie",
+"o":"healthcare",
+"t":"podiatrist",
+"c":"salud",
+"x":255.7,
+"y":-55.5,
+"d":"C. Trinidad, 19, 1º B"
+},
+{
+"id":"v353ec86c-3ac",
+"n":"Cash-Cars CASA De Empeños",
+"o":"shop",
+"t":"pawnbroker",
+"c":"otros_comercio",
+"x":738.9,
+"y":800.5,
+"d":"Avenida Francisco Aguirre, 140"
+},
+{
+"id":"v35be4b97-846",
+"n":"Resonancia Abierta Talavera",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":265.6,
+"y":-279.2,
+"d":"Calle de la Sombrerería, 3"
+},
+{
+"id":"v35d402cc-f1b",
+"n":"La Alternativa Gastrobar",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1295.7,
+"y":-25.2,
+"d":"Pl. de Goya, 2, Loc 1"
+},
+{
+"id":"v35e0e52f-730",
+"n":"Amaranto Restaurante",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1056.5,
+"y":-303.6,
+"d":"Calle Zuloaga, 5"
+},
+{
+"id":"v35e35951-cfd",
+"n":"UCOTA Talavera",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":55.4,
+"y":-1409.0,
+"d":"Calle Belvís de la Jara, 15"
+},
+{
+"id":"v35e75910-63a",
+"n":"Ginos",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2751.9,
+"y":18.7,
+"d":"Carretera de Madrid Nacional V, Km 114, L-13"
+},
+{
+"id":"v35f39ae0-c95",
+"n":"Vidal y Vidal",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":364.9,
+"y":-160.7,
+"d":"Av. Toledo, 1"
+},
+{
+"id":"v35fc6e69-392",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":89.2,
+"y":-268.4,
+"d":"Cjón. San Francisco, 4"
+},
+{
+"id":"v3616b90b-57a",
+"n":"Asesoría",
+"o":"office",
+"t":"tax_advisor",
+"c":"oficinas",
+"x":466.2,
+"y":16.4,
+"d":"C/ Dos de Mayo, 6"
+},
+{
+"id":"v363815e3-62e",
+"n":"Gotham_City",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":-17.1,
+"y":-360.5,
+"d":"Callejón San Pedro, 2"
+},
+{
+"id":"v36600fa4-26e",
+"n":"Robytel",
+"o":"shop",
+"t":"computer",
+"c":"hogar",
+"x":-281.0,
+"y":-667.1,
+"d":"C. San Clemente, 14"
+},
+{
+"id":"v36e9b38d-d70",
+"n":"Pica Pica 24h Arco de San Pedro",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":-8.5,
+"y":-441.7,
+"d":"Calle Arco San Pedro, 4"
+},
+{
+"id":"v36f5f1c2-392",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":418.8,
+"y":-148.8,
+"d":"Av. Toledo, 1, 5ª Planta"
+},
+{
+"id":"v3708c484-ee5",
+"n":"Aceitunas corralejo",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":-278.3,
+"y":-508.9,
+"d":"El Cedro Urbanización el Ramplón, 2"
+},
+{
+"id":"v373737b3-d14",
+"n":"Automóviles CLM",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1793.0,
+"y":-680.5,
+"d":"Avenida de Portugal, 99"
+},
+{
+"id":"v37848941-138",
+"n":"Medias Amara",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":48.7,
+"y":-335.7,
+"d":"Calle del Sol, 4"
+},
+{
+"id":"v378589ff-1a9",
+"n":"Churreria Puerta De Cuartos",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-838.7,
+"y":-801.1,
+"d":"Calle Nieves, 1"
+},
+{
+"id":"v37c341cc-1e1",
+"n":"Crissports",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-247.5,
+"y":367.0,
+"d":"Av. Francisco Aguirre, 249"
+},
+{
+"id":"v37d8a204-400",
+"n":"Centro Optico Raul Montero Cecop",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":360.6,
+"y":11.1,
+"d":"C. Trinidad, 12"
+},
+{
+"id":"v38924f7d-3a2",
+"n":"Cerrajeria Sotero",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":-939.8,
+"y":-730.6,
+"d":"Carretera Calera, 32"
+},
+{
+"id":"v38b1d579-9a6",
+"n":"Sala Cachet",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":-1711.8,
+"y":-755.8,
+"d":"C. Jaime I"
+},
+{
+"id":"v38f2e844-8d3",
+"n":"Springfield",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2856.2,
+"y":-21.1,
+"d":"Centro Comercial Los Alfares. Carretera de Madrid  N-V s/n"
+},
+{
+"id":"v3a629fcf-4c2",
+"n":"Cafe bar churreria AYG,Puertorey",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":728.0,
+"y":-153.3,
+"d":"Carretera Extremadura, 1X"
+},
+{
+"id":"v3a879617-6fe",
+"n":"Viajes Turísticos Toledo",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":302.5,
+"y":124.6,
+"d":"Av. Pío XII, 18"
+},
+{
+"id":"v3a9a70cc-481",
+"n":"Castellana",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1397.0,
+"y":115.2,
+"d":"Av. de la Constitución, 16"
+},
+{
+"id":"v3aabc109-f8f",
+"n":"A. Embarba",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-66.1,
+"y":536.4,
+"d":"Avenida Francisco Aguirre, 218 Bajo"
+},
+{
+"id":"v3ac2c9c0-14b",
+"n":"Asesoría",
+"o":"office",
+"t":"tax_advisor",
+"c":"oficinas",
+"x":1579.1,
+"y":315.2,
+"d":"Avenida Constitucion, 27"
+},
+{
+"id":"v3ae7c605-33f",
+"n":"Mucho Más que Pizza",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":-722.7,
+"y":-416.7,
+"d":"C. Cañada de la Sierra, 12"
+},
+{
+"id":"v3b0e598c-6fc",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":98.8,
+"y":-131.8,
+"d":"Entrada Barrio Nuevo, 2D"
+},
+{
+"id":"v3b598b77-478",
+"n":"Tapizautos",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-542.7,
+"y":-459.7,
+"d":"Pl. San Andrés, 18, Comercial, nave 1"
+},
+{
+"id":"v3b7d3e7e-09b",
+"n":"Farmacia Teresa Duran Regidor",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":-1887.8,
+"y":-1291.1,
+"d":"C. San Marcos, 52"
+},
+{
+"id":"v3bb6d759-bb6",
+"n":"Centro de Bronceado Tecni Sol",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":799.8,
+"y":-55.7,
+"d":"Calle Joaquina Santander, 34"
+},
+{
+"id":"v3bbd11b8-db3",
+"n":"Sachin Dojo IOGKF Karate Goju Ryu",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":791.3,
+"y":536.4,
+"d":"C. Alvarado, 18"
+},
+{
+"id":"v3bec7568-da4",
+"n":"Curves",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1616.4,
+"y":46.3,
+"d":"Calle Pablo Picasso 5C"
+},
+{
+"id":"v3c416dd6-bf0",
+"n":"Josfrapa Cerrajeros",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":-801.5,
+"y":-3141.2,
+"d":"N 502 122"
+},
+{
+"id":"v3c8dd011-474",
+"n":"Kalos Medicina Estética",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":351.6,
+"y":-91.8,
+"d":"Calle Dr. Muñoz Urra, 3, 3ºB"
+},
+{
+"id":"v3d10d4d3-7fe",
+"n":"Amadeus Soluciones Tecnologicas",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":-142.2,
+"y":185.0,
+"d":"Capitán Luque, 24"
+},
+{
+"id":"v3d4c2f1a-0c3",
+"n":"Floristería Nardo's",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":223.3,
+"y":-491.8,
+"d":"Calle Carnicerías, 21"
+},
+{
+"id":"v3d6178c1-3cd",
+"n":"Chollo Rueda",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1302.9,
+"y":-827.5,
+"d":"C. Carpinteros, 6"
+},
+{
+"id":"v3de22ffd-d1b",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":263.3,
+"y":123.7,
+"d":"Avda Pío XII 20A"
+},
+{
+"id":"v3e2b3d22-bb3",
+"n":"impala restaurante",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-210.5,
+"y":-756.4,
+"d":"Avenida Real Fábrica de Sedas, 1"
+},
+{
+"id":"v3e7a02dc-9da",
+"n":"OKEYS center",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":265.7,
+"y":428.5,
+"d":"C/ SANTA TERESA"
+},
+{
+"id":"v3f21f2b8-369",
+"n":"Esebiante",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":309.2,
+"y":-104.1,
+"d":"San Isidro, 1 1 F"
+},
+{
+"id":"v3f48841c-57a",
+"n":"SCR láser diodo y estética  en Talavera",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1297.1,
+"y":342.2,
+"d":"Calle Justiniano López Brea, 19"
+},
+{
+"id":"v3fa326f5-f7f",
+"n":"Autoescuela la comarca",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":-356.1,
+"y":-84.3,
+"d":"C. San Juan de Dios, 5"
+},
+{
+"id":"v3fea7b1a-491",
+"n":"Epifanio Rodriguez Martin",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-57.9,
+"y":373.8,
+"d":"Julio Verne. s/n 323"
+},
+{
+"id":"v4028c113-8d1",
+"n":"DIA España",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":1323.5,
+"y":299.3,
+"d":"Avenida Príncipe Felipe, 48"
+},
+{
+"id":"v402c177f-145",
+"n":"Health Center Algodonera",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":-1025.9,
+"y":-277.3,
+"d":"C. Don Rosendo Bravo García, s/n"
+},
+{
+"id":"v402de2de-286",
+"n":"La Sartencita",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1258.6,
+"y":424.5,
+"d":"Calle Río de la Plata, 1"
+},
+{
+"id":"v402e6816-ef7",
+"n":"Tienda Movistar",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2831.2,
+"y":6.4,
+"d":"N-Va, Km 114 Av. de Madrid, s/n C.C.Los Alfares, Local G13"
+},
+{
+"id":"v406fc5eb-30e",
+"n":"Sucesores de Muebles Moreno",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-395.0,
+"y":-627.7,
+"d":"C. San Clemente, 11"
+},
+{
+"id":"v40717243-4c9",
+"n":"Tintorerias Sanchez",
+"o":"shop",
+"t":"fabric",
+"c":"moda",
+"x":-1135.6,
+"y":-310.2,
+"d":"Calle Navalcan, 30"
+},
+{
+"id":"v40aa76be-677",
+"n":"Todo Presión",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":-1386.9,
+"y":-316.1,
+"d":"Calle Victoria Kent, 18"
+},
+{
+"id":"v40bcfd99-b77",
+"n":"MC MUTUAL",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":489.3,
+"y":-88.4,
+"d":"Calle Banderas de Castilla 2"
+},
+{
+"id":"v411e75af-2ec",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":1378.0,
+"y":-21.3,
+"d":"C. de Murillo, 3, 5"
+},
+{
+"id":"v41ecaf5f-3df",
+"n":"Grupo Mundo Talavera",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":-1750.6,
+"y":-610.3,
+"d":"Avenida de Portugal, 78"
+},
+{
+"id":"v4226d126-e85",
+"n":"Scalpers",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":411.5,
+"y":-114.9,
+"d":"El Corte Inglés. Av. Toledo, 1"
+},
+{
+"id":"v42389603-73f",
+"n":"Los3ositos. Vestidos y Trajes de Comunión, Arras y Bautizos",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-152.5,
+"y":-5.4,
+"d":"Calle Marqués Mirasol, 11"
+},
+{
+"id":"v4252f742-d6c",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":287.4,
+"y":-265.5,
+"d":"Avenida Gregorio Ruiz, 12"
+},
+{
+"id":"v42b63d39-be7",
+"n":"Comercial Romo Veterinaria",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-1189.4,
+"y":-153.5,
+"d":"C. Alfonso XI, 7"
+},
+{
+"id":"v42bb9d45-2f0",
+"n":"Café El Birrete",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-307.2,
+"y":-645.5,
+"d":"C. San Clemente, 14"
+},
+{
+"id":"v42c07b3a-3c6",
+"n":"Zapateria Malu",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":370.7,
+"y":-40.2,
+"d":"Avenida del Doctor Muñoz Urra, 9"
+},
+{
+"id":"v42cb1abf-193",
+"n":"Centro Scout Ciconidas",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-324.7,
+"y":222.1,
+"d":"Calle Isaac Peral, 5"
+},
+{
+"id":"v43171cb6-b10",
+"n":"Hijos de Isidoro Diaz Sll",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":516.7,
+"y":419.8,
+"d":"Calle Pilar, 6 Bajo"
+},
+{
+"id":"v4361b618-419",
+"n":"Cash Papeleria Su y Alma",
+"o":"shop",
+"t":"stationery",
+"c":"otros_comercio",
+"x":211.8,
+"y":508.0,
+"d":"Santa Teresa de Jesús, 75 Bajo"
+},
+{
+"id":"v436ea6a0-e15",
+"n":"Pasteleria Rodriguez La Artesana",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":-245.1,
+"y":-559.8,
+"d":"C. San Benito, 9"
+},
+{
+"id":"v43783f12-376",
+"n":"Sala Aire Vip",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":-46.0,
+"y":-412.6,
+"d":"Calle Arco San Pedro, 12"
+},
+{
+"id":"v439b4d8a-325",
+"n":"BBVA",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-452.8,
+"y":-419.2,
+"d":"Portiña Del Salvador, 1"
+},
+{
+"id":"v43d8c337-14e",
+"n":"Hotel Perales",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":941.7,
+"y":73.7,
+"d":"Av. Pío XII, 3"
+},
+{
+"id":"v44b0a905-88a",
+"n":"C&A",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2883.0,
+"y":-65.0,
+"d":"Antigua Carretera N-V, Km 104"
+},
+{
+"id":"v44f7abbd-091",
+"n":"Autasa Concesionario Mercedes Benz - Talavera de la Reina",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-929.7,
+"y":330.1,
+"d":"Calle Doctor Fleming, 399 y 400"
+},
+{
+"id":"v45273698-9d0",
+"n":"Muebles el Hogar 2",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-303.2,
+"y":-124.8,
+"d":"Marqués de Mirasol, 17"
+},
+{
+"id":"v45411b73-bc2",
+"n":"Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":129.1,
+"y":135.6,
+"d":"Avenida Pío XII, 57 Bajo"
+},
+{
+"id":"v45ae4f0d-4a0",
+"n":"La Casa de las Carcasas",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2889.3,
+"y":-47.6,
+"d":"Centro Comercial Los Alfares Antigua, Carretera Nacional V, "
+},
+{
+"id":"v45c92ca1-144",
+"n":"Maruja Limón",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":722.3,
+"y":410.7,
+"d":"Avenida Juan Carlos I, 11"
+},
+{
+"id":"v460c132e-756",
+"n":"Peleteria Maria Victoria",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":468.8,
+"y":-156.9,
+"d":"Avenida de Extremadura, 4"
+},
+{
+"id":"v46b15943-aa8",
+"n":"Muebles Vimaga",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-494.1,
+"y":-688.4,
+"d":"C. Templarios, 4"
+},
+{
+"id":"v46c48fc9-7a7",
+"n":"La Cafetería de Luis",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":149.5,
+"y":576.1,
+"d":"Av. Francisco Aguirre, 207"
+},
+{
+"id":"v46c93c32-05f",
+"n":"Difenove",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":655.0,
+"y":-39.8,
+"d":"Calle Joaquina Santander, 17"
+},
+{
+"id":"v47647ce8-a49",
+"n":"Mercadona",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":343.4,
+"y":265.2,
+"d":"PP DEL MUELLE, 13"
+},
+{
+"id":"v4788858a-910",
+"n":"Empireo",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":270.9,
+"y":-86.2,
+"d":"C. Greco, 1"
+},
+{
+"id":"v47aed8b1-06e",
+"n":"Organic Care and Shop",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-109.5,
+"y":467.9,
+"d":"Avenida Francisco Aguirre, 199"
+},
+{
+"id":"v47b57d3b-8ca",
+"n":"Basic-Fit",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":90.2,
+"y":-239.6,
+"d":"Calle San Francisco 26"
+},
+{
+"id":"v47fdf2b1-238",
+"n":"Paintball Talavera",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":-2683.5,
+"y":-1543.7,
+"d":"Oficina: Avda. Pío XII 42 (Vial Masters), Instalaciones: C/ "
+},
+{
+"id":"v47fec84f-8cb",
+"n":"Burger McQueen's",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1431.9,
+"y":185.4,
+"d":"Av. de la Constitución, 19"
+},
+{
+"id":"v4899ea6a-c6c",
+"n":"Puntapie Zapateria NIÑOS",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":985.8,
+"y":-54.4,
+"d":"Calle Joaquina Santander, 56"
+},
+{
+"id":"v48ae046b-5c3",
+"n":"Farmacia Los Alfares",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":2883.0,
+"y":-65.0,
+"d":"Centro Comercial Los Alfares local 61"
+},
+{
+"id":"v48bd575f-b4f",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":301.5,
+"y":-296.0,
+"d":"Plaza de la Alameda, 2, Local Comercial"
+},
+{
+"id":"v48f40951-2e1",
+"n":"Dulces Detalles",
+"o":"shop",
+"t":"pastry",
+"c":"panaderia",
+"x":949.7,
+"y":30.6,
+"d":"C. Cervantes, 7, Loc 2"
+},
+{
+"id":"v494683f9-2fc",
+"n":"Wok&Grill",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-1963.6,
+"y":-1380.8,
+"d":"Calle San Pablo, 10"
+},
+{
+"id":"v4948828a-7c4",
+"n":"OcasionPlus Talavera de la Reina",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1472.0,
+"y":-552.6,
+"d":"C. Luis Braille, 7"
+},
+{
+"id":"v497f51ba-fb7",
+"n":"Halcón Viajes",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":1039.0,
+"y":-0.1,
+"d":"C. Ángel del Alcázar, 72"
+},
+{
+"id":"v498eee3d-aee",
+"n":"Pisciebora",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-1547.7,
+"y":-489.4,
+"d":"Calle Luis Braille, 11"
+},
+{
+"id":"v499db1cb-edc",
+"n":"Comerco",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":2883.0,
+"y":-65.0,
+"d":"Pol. Ind. Ingertillo Carretera. N V Km 118, 5"
+},
+{
+"id":"v49aae7fa-136",
+"n":"InnovaT",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-213.9,
+"y":-763.4,
+"d":"Avenida Real Fábrica de Sedas, 28"
+},
+{
+"id":"v4ad1aab5-94a",
+"n":"Clínica Dental Marta Escribano",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1534.0,
+"y":268.6,
+"d":"Av. de la Constitución, 23, A bajo"
+},
+{
+"id":"v4b1bfafe-924",
+"n":"Hotel Los Mercaderes",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":-47.7,
+"y":-339.3,
+"d":"Calle de Corredera del Cristo, 10"
+},
+{
+"id":"v4b578f5f-fab",
+"n":"Academia de Moda Rosi",
+"o":"shop",
+"t":"tailor",
+"c":"moda",
+"x":-476.5,
+"y":-792.3,
+"d":"Calle de Entretorres, 7"
+},
+{
+"id":"v4b5d98d3-f17",
+"n":"CaixaBank",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":431.9,
+"y":611.7,
+"d":"Paseo De La Estacion, 82"
+},
+{
+"id":"v4bef0dcf-b6b",
+"n":"Iberica de Drogueria y Perfumeria",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":995.0,
+"y":70.3,
+"d":"Avenida Pio XII, 1"
+},
+{
+"id":"v4c615a75-733",
+"n":"Taller de Música y Cantó Vivace",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":1613.0,
+"y":45.5,
+"d":"Pablo Picasso, 5"
+},
+{
+"id":"v4c771cee-75c",
+"n":"Clínica Dental Ráez",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1079.7,
+"y":50.3,
+"d":"Av. Juan Carlos I, 6, 1ºD"
+},
+{
+"id":"v4c8f735f-31c",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":284.4,
+"y":-247.6,
+"d":"Avenida Gregorio Ruiz, 10 2 B"
+},
+{
+"id":"v4d70a6b9-064",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":447.5,
+"y":-12.9,
+"d":"Calle Capitán Daoiz, 2"
+},
+{
+"id":"v4dc46d97-d58",
+"n":"El Esturion",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1236.6,
+"y":194.1,
+"d":"Calle Miguel Hernández, 7"
+},
+{
+"id":"v4dd9f32d-282",
+"n":"Sala de Yoga Surya-namaskar",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":313.7,
+"y":-503.6,
+"d":"Rda. del Cañillo, 28, 7B"
+},
+{
+"id":"v4deb7cc4-75d",
+"n":"Autoescuela Vial Masters",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":1052.0,
+"y":96.4,
+"d":"Av. Juan Carlos I, 9"
+},
+{
+"id":"v4e319e94-811",
+"n":"Restaurante Parrilla La Ribera",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera, N-Va, Km. 113"
+},
+{
+"id":"v4ebb7c2e-970",
+"n":"Guillermo De La Puerta Zato",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":325.6,
+"y":488.3,
+"d":"Paseo del Muelle, 42"
+},
+{
+"id":"v4edee58d-376",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-267.9,
+"y":-683.5,
+"d":"C. San Clemente, 12"
+},
+{
+"id":"v4f91d6ed-72d",
+"n":"Deichmann",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":2927.5,
+"y":-104.9,
+"d":"Centro Comercial Los Alfares, Carretera De Madrid Nacional V"
+},
+{
+"id":"v4f969694-846",
+"n":"Su Rincon Latino",
+"o":"shop",
+"t":"health_food",
+"c":"alimentacion_otros",
+"x":965.1,
+"y":-66.9,
+"d":"C. Cervantes, 6"
+},
+{
+"id":"v50348bc4-1ac",
+"n":"Banco Vitalicio de España",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":479.7,
+"y":-16.7,
+"d":"Avenida Toledo, 31"
+},
+{
+"id":"v508d3c59-554",
+"n":"Blessed Barber Studio",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":579.5,
+"y":-1.0,
+"d":"C. Ángel del Alcázar, 10"
+},
+{
+"id":"v50a17f65-66e",
+"n":"Corto & Cambio",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":117.9,
+"y":516.5,
+"d":"C. Alférez Provisional, 49"
+},
+{
+"id":"v50cbc322-902",
+"n":"Alain Afflelou Optico",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":2883.0,
+"y":-65.0,
+"d":"C.C. Los Alfares, Carretera Madrid, Km 113, Local 37"
+},
+{
+"id":"v511f2d46-794",
+"n":"Nueva Fruta S.L.",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-1660.5,
+"y":-1448.7,
+"d":"Polígono Peri 10, 9"
+},
+{
+"id":"v5189f008-77a",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":1447.4,
+"y":455.2,
+"d":"Av. del Príncipe Felipe, 51"
+},
+{
+"id":"v5197d21a-f52",
+"n":"Joyeria la Exposicion",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":113.1,
+"y":-190.6,
+"d":"Calle San Francisco, 36"
+},
+{
+"id":"v5199b001-779",
+"n":"Bar Cafetería Nuevo Ribercaña",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-723.7,
+"y":-384.4,
+"d":"C. Reyes Católicos"
+},
+{
+"id":"v51e33d54-04b",
+"n":"Pro Svrecambios S.L",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":725.3,
+"y":1687.7,
+"d":"CALLE PUEBLA DE MEJICO 53"
+},
+{
+"id":"v51e42b48-f56",
+"n":"Moka Café",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-168.5,
+"y":193.7,
+"d":"Calle Capitán Luque, 17"
+},
+{
+"id":"v51e435bc-572",
+"n":"Carglass España",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":2577.2,
+"y":144.7,
+"d":"Avenida de Madrid, 7"
+},
+{
+"id":"v51fb88cd-a4a",
+"n":"El Taller del Pan",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":146.6,
+"y":569.5,
+"d":"Avenida Francisco Aguirre, 207"
+},
+{
+"id":"v52136241-a5b",
+"n":"omnia talavera",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1627.6,
+"y":306.3,
+"d":"Avenida de la Constitución, 31"
+},
+{
+"id":"v526496f5-5fd",
+"n":"Mercadona",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":1452.8,
+"y":185.2,
+"d":"Av. de la Constitución, 19"
+},
+{
+"id":"v52bfc49d-5bf",
+"n":"Castro",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":76.1,
+"y":111.0,
+"d":"Calle Matadero, 34"
+},
+{
+"id":"v52dae246-651",
+"n":"Peluqueria Cristina Peño",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-901.1,
+"y":-127.8,
+"d":"C. Doña María de Pimentel, 4"
+},
+{
+"id":"v5310e7ab-0f7",
+"n":"Juguettos",
+"o":"shop",
+"t":"toys",
+"c":"otros_comercio",
+"x":2878.8,
+"y":8.8,
+"d":"C.C. Los Alfares"
+},
+{
+"id":"v53597322-5be",
+"n":"Restaurante Jardín de bambú",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1433.8,
+"y":144.9,
+"d":"Av. de la Constitución, 18"
+},
+{
+"id":"v537f1f4d-3fb",
+"n":"Sanchez Vazquez Hermanos",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-1559.2,
+"y":-647.6,
+"d":"Avenida Portugal, 81"
+},
+{
+"id":"v53c2b0c6-817",
+"n":"Peluqueria de Caballeros Pérez",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":812.0,
+"y":447.6,
+"d":"Plaza Poeta Jiménez de Castro, 2 Local"
+},
+{
+"id":"v53d73b6e-6de",
+"n":"Volanta",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":102.1,
+"y":-1225.4,
+"d":"C. Belvís de la Jara, 1"
+},
+{
+"id":"v53ec51d5-7e7",
+"n":"Well School of English",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":552.2,
+"y":100.6,
+"d":"Av. Pío XII, 10"
+},
+{
+"id":"v541639a3-e41",
+"n":"Talabriga Home States",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":313.4,
+"y":-267.2,
+"d":"trabajamos online"
+},
+{
+"id":"v542b902f-891",
+"n":"Estación de Servicio Repsol",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":-1061.1,
+"y":-3595.0,
+"d":"N-502, Km. 120,2"
+},
+{
+"id":"v54981339-ee5",
+"n":"Aldi Supermercados",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-780.4,
+"y":70.1,
+"d":"Av. Francisco Aguirre"
+},
+{
+"id":"v550ad85c-fc3",
+"n":"Local",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":-715.8,
+"y":107.0,
+"d":"Av. Francisco Aguirre, 288"
+},
+{
+"id":"v5552cdce-520",
+"n":"Cervecería Rincón de Lorca",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1225.3,
+"y":68.5,
+"d":"Pl. Federico García Lorca, 10"
+},
+{
+"id":"v555c3cc5-32c",
+"n":"Clínica veterinaria Zarpas",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-516.4,
+"y":-250.0,
+"d":"Calle Santo Domingo, 10"
+},
+{
+"id":"v5568c7d2-f72",
+"n":"Parquets Velada",
+"o":"shop",
+"t":"curtain",
+"c":"hogar",
+"x":-144.8,
+"y":197.7,
+"d":"Calle Capitan Luque, 34"
+},
+{
+"id":"v5572c9dc-682",
+"n":"Chimeneas RDI",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-992.1,
+"y":-161.5,
+"d":"Calle Comuneros de Castilla, 94 Local"
+},
+{
+"id":"v55780dbb-648",
+"n":"Calzedonia",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2883.0,
+"y":-65.0,
+"d":"ANTIGUA CARRETERA N-V KM 104 LOCAL L28"
+},
+{
+"id":"v561b4720-11d",
+"n":"Fuensanta Perez Explotaciones Hoteleras y Turismo",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":1105.9,
+"y":-98.5,
+"d":"Calle Banderas de Castilla, 42"
+},
+{
+"id":"v56c863fa-fe0",
+"n":"Tecnocasa agencia inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-173.5,
+"y":-766.1,
+"d":"avenida Real Fábrica De Sedas 26 local"
+},
+{
+"id":"v56dc1a96-b7f",
+"n":"Shanyi Steel",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":-156.6,
+"y":-536.5,
+"d":"Vía de Servicio, N-502 Km 122"
+},
+{
+"id":"v5726ec03-08a",
+"n":"Cepsa",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":-1594.2,
+"y":-644.5,
+"d":"Avenida de Portugal, 66"
+},
+{
+"id":"v5727e60f-441",
+"n":"Sephora El Corte Inglés Talavera",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":427.4,
+"y":-124.0,
+"d":"Avenida Toledo 1 ECI Talavera de la Reina MALL"
+},
+{
+"id":"v577cf097-4c6",
+"n":"VIPS Smart",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2728.1,
+"y":22.3,
+"d":"C.C. Los Alfares, Carretera Antigua N-V, km 104"
+},
+{
+"id":"v57aa14d7-44b",
+"n":"La Jungla",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":167.4,
+"y":447.6,
+"d":"C. Alférez Provisional, 46"
+},
+{
+"id":"v57ecac0b-848",
+"n":"Panadería Rocío",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":1413.7,
+"y":128.6,
+"d":"Av. de la Constitución, 18"
+},
+{
+"id":"v58391108-fcc",
+"n":"Bigmat Talavera",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-1372.5,
+"y":-619.4,
+"d":"Av. de Portugal, 75"
+},
+{
+"id":"v58e2d6ae-980",
+"n":"Dacarmotor",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":1996.0,
+"y":1724.8,
+"d":"Calle A-1"
+},
+{
+"id":"v58f13ffc-884",
+"n":"Academia Native",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":-227.7,
+"y":-779.1,
+"d":"Av. Real Fábrica de Sedas 2, Av. Principe Felipe, 39"
+},
+{
+"id":"v59058177-d39",
+"n":"Clínica Veterinaria Terra",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-254.1,
+"y":-779.8,
+"d":"Av. Real Fábrica de Sedas, 4"
+},
+{
+"id":"v5989a419-cb4",
+"n":"Bar Mi Casa",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":915.3,
+"y":-86.9,
+"d":"Calle Joaquina Santander, 46"
+},
+{
+"id":"v5a0f4f81-205",
+"n":"Pollos Asados Vitin",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":-708.9,
+"y":-389.1,
+"d":"C. Cañada de la Sierra, 16"
+},
+{
+"id":"v5a3eab68-f54",
+"n":"Dacoma calzados",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":225.0,
+"y":147.1,
+"d":"Avd/ Pio XII 24"
+},
+{
+"id":"v5a6fe4de-7dd",
+"n":"Fernanda González - estética facial",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-90.3,
+"y":192.2,
+"d":"Avenida de Pío XII, 85"
+},
+{
+"id":"v5ad12a4e-33c",
+"n":"DIA España",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":1989.6,
+"y":72.2,
+"d":"Avenida de Madrid,"
+},
+{
+"id":"v5b00fe6a-b54",
+"n":"Academia Native",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":1294.3,
+"y":342.2,
+"d":"Avenida Príncipe Felipe, 39"
+},
+{
+"id":"v5b357d37-d25",
+"n":"Burger King Talavera",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1142.4,
+"y":-371.3,
+"d":"parque comercial el golf"
+},
+{
+"id":"v5b548069-e8c",
+"n":"El Arca de Manuel",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":184.9,
+"y":67.9,
+"d":"Calle Santa Teresa de Jesús, 23"
+},
+{
+"id":"v5b5f30d3-e36",
+"n":"El Huerto",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":1984.9,
+"y":1233.4,
+"d":"Camino de Turiel, s/n"
+},
+{
+"id":"v5b613142-712",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-48.7,
+"y":-250.8,
+"d":"Mesones, 9"
+},
+{
+"id":"v5b644fd6-a9d",
+"n":"Psicologiapedro",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":444.6,
+"y":566.4,
+"d":"Paseo de la Estación, 72"
+},
+{
+"id":"v5ba0e31f-443",
+"n":"Peluquería",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":189.8,
+"y":184.8,
+"d":"C. Carretas, 10"
+},
+{
+"id":"v5bb617eb-6d2",
+"n":"CARBON - Taller Mecánico Bucheli",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1197.7,
+"y":-282.6,
+"d":"Av. Francisco Aguirre, 407"
+},
+{
+"id":"v5be0ec40-f8b",
+"n":"Herederos de Cipri",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":297.9,
+"y":-14.1,
+"d":"Calle Trinidad, 33"
+},
+{
+"id":"v5c3a02d0-11f",
+"n":"\"\"ventura's house\"\"",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":118.3,
+"y":547.3,
+"d":"Calle Alférez Provisional, 55"
+},
+{
+"id":"v5d1c047b-978",
+"n":"Viajes Gredos",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":367.0,
+"y":109.1,
+"d":"Av. Pío XII, 14"
+},
+{
+"id":"v5d3dc848-8eb",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":1255.0,
+"y":239.3,
+"d":"C. Antonio Machado, 1"
+},
+{
+"id":"v5d5246e8-330",
+"n":"Mercadona",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1131.7,
+"y":-615.0,
+"d":"AV PORTUGAL"
+},
+{
+"id":"v5dc06703-08f",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":494.9,
+"y":-72.5,
+"d":"Avenida Toledo, 12"
+},
+{
+"id":"v5de34c6d-220",
+"n":"Diverxa Cult",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":814.2,
+"y":-86.2,
+"d":"Calle Banderas de Castilla, 53"
+},
+{
+"id":"v5dfc7104-a6d",
+"n":"Sushi-do",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-15.5,
+"y":-370.7,
+"d":"Calle Arco San Pedro, 11"
+},
+{
+"id":"v5e36772a-3dd",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":1338.4,
+"y":60.9,
+"d":"Av. de la Constitución, 14, 1º A"
+},
+{
+"id":"v5e6d8c0d-44f",
+"n":"Viajes El Corte Inglés Talavera de La Reina",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":782.5,
+"y":-156.0,
+"d":"Av. Extremadura, 22"
+},
+{
+"id":"v5e932f15-7f5",
+"n":"Tecnocasa Agencia Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-505.4,
+"y":-803.7,
+"d":"Avenida Real Fábrica de Sedas, 26"
+},
+{
+"id":"v5eaeeaf1-0ae",
+"n":"Autoservicio Aurelia Resino",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-2023.0,
+"y":-1327.8,
+"d":"C. San Marcos, 74"
+},
+{
+"id":"v5ef189c1-dd6",
+"n":"Cafetería La Cremme",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-1948.3,
+"y":-1424.3,
+"d":"Calle San Pablo, 1"
+},
+{
+"id":"v5f049590-e17",
+"n":"TRAMAS",
+"o":"shop",
+"t":"household_linen",
+"c":"otros_comercio",
+"x":2883.0,
+"y":-65.0,
+"d":"N-Va"
+},
+{
+"id":"v5f5838a6-54d",
+"n":"Muebles Beymi",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-461.3,
+"y":-578.9,
+"d":"Pl. Puente Moris, 3"
+},
+{
+"id":"v5f86d40f-151",
+"n":"Euro Casa",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":423.2,
+"y":116.7,
+"d":"P.º Estación, 2 1-a"
+},
+{
+"id":"v6032bc9b-e28",
+"n":"Bar El Poligono",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-1265.7,
+"y":-850.8,
+"d":"C. Cerrajeria, 9"
+},
+{
+"id":"v60406c98-8a7",
+"n":"Ferreteria EBORA SL",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-1194.9,
+"y":-816.0,
+"d":"Avenida Ciudad de Plasencia, 28"
+},
+{
+"id":"v607669d6-4b1",
+"n":"El Bucanero",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-555.7,
+"y":112.5,
+"d":"Calle de la Zona, 1"
+},
+{
+"id":"v60866556-476",
+"n":"Estación de servicio Cepsa",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":2909.6,
+"y":266.9,
+"d":"PARQUE COMERCIAL EL GOLF, PARCELA 6A"
+},
+{
+"id":"v60edb946-b18",
+"n":"Peluquería Victoria",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":295.7,
+"y":-21.6,
+"d":"Calle de la Trinidad, 31"
+},
+{
+"id":"v60f11b8e-18d",
+"n":"Libros El Trovador",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":46.9,
+"y":-360.5,
+"d":"Calle Carnicerías, 10"
+},
+{
+"id":"v610652d4-6c3",
+"n":"Cualtis",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-32.3,
+"y":-730.6,
+"d":"Calle Ronda del Canillo 17"
+},
+{
+"id":"v618fd009-016",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":417.9,
+"y":-250.8,
+"d":"Avenida Salvador Allende, 9"
+},
+{
+"id":"v6190fb06-4ee",
+"n":"Julian Arriaga Montealegre",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":1456.5,
+"y":382.3,
+"d":"Emilio Borrajo, 29"
+},
+{
+"id":"v61a14402-76c",
+"n":"Peluquería Amicizia",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":545.9,
+"y":585.2,
+"d":"Av. Juan Carlos I, 58"
+},
+{
+"id":"v61e73789-b34",
+"n":"Jiel",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-1915.8,
+"y":-853.4,
+"d":"Alfonso XII, 2-4"
+},
+{
+"id":"v628881b7-588",
+"n":"Kiwoko. Mundo Animal",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera Nacional V, Salida 19, P.C.El Golf"
+},
+{
+"id":"v62f257f2-399",
+"n":"Bricomanitas Talavera",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":3.4,
+"y":-1465.2,
+"d":"Calle Alcaudete, 56"
+},
+{
+"id":"v63b9658b-6c4",
+"n":"La Pelu de Antonio Trevejo",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":340.0,
+"y":-45.5,
+"d":"C. San Isidro, 10"
+},
+{
+"id":"v63cdbd4a-f33",
+"n":"Taller",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1047.5,
+"y":-383.2,
+"d":"C/ Vicente de Leiva, 12"
+},
+{
+"id":"v642d3c41-794",
+"n":"Green’s Back",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1964.5,
+"y":41.4,
+"d":"Avenida de Madrid, 3"
+},
+{
+"id":"v64b684dc-900",
+"n":"Cervecería Código Café",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1369.2,
+"y":-57.4,
+"d":"C. Velázquez, 2"
+},
+{
+"id":"v64c9da2a-f2f",
+"n":"Parfois",
+"o":"shop",
+"t":"fashion_accessories",
+"c":"otros_comercio",
+"x":2835.1,
+"y":-55.1,
+"d":"CC Los Alfares, Crta Nacional V, Km 114"
+},
+{
+"id":"v64f617fd-7c6",
+"n":"Bar 1 de Enero",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":226.2,
+"y":205.8,
+"d":"C. Sta. Teresa de Jesús, 41"
+},
+{
+"id":"v65326632-65c",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":431.5,
+"y":-243.4,
+"d":"Av. Salvador Allende, n 9, Piso 3"
+},
+{
+"id":"v655a0036-d68",
+"n":"Cafeteria Estic Tip",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":173.1,
+"y":-376.0,
+"d":"Calle Santa Leocadia, 6"
+},
+{
+"id":"v65a44feb-1f6",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":481.9,
+"y":-9.3,
+"d":"Avenida Toledo, 31 1-19"
+},
+{
+"id":"v65e130eb-7c4",
+"n":"Bar “El legionario” - antiguo extremeño",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1072.1,
+"y":255.6,
+"d":"Calle Mariano Ortega "
+},
+{
+"id":"v65f2cc67-a22",
+"n":"Yelatec",
+"o":"amenity",
+"t":"ice_cream",
+"c":"hosteleria",
+"x":949.0,
+"y":47.2,
+"d":"Calle Cervantes, 7 1-g"
+},
+{
+"id":"v6623ab44-7d5",
+"n":"Vodafone",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2839.7,
+"y":19.4,
+"d":"Centro Comercial Los Alfares Local 44 - Carretera De Madrid "
+},
+{
+"id":"v663ffec2-b66",
+"n":"Tapería Gredo",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":128.7,
+"y":471.1,
+"d":"Calle Alférez Provisional, 45"
+},
+{
+"id":"v6646a81d-b07",
+"n":"Caja Castilla la Mancha",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":107.0,
+"y":189.9,
+"d":"Avenida Pío XII, 40"
+},
+{
+"id":"v674a5565-c8a",
+"n":"La CUBA",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1194.9,
+"y":264.8,
+"d":"Avenida Príncipe Felipe, 27"
+},
+{
+"id":"v6785cc7a-bd2",
+"n":"Clínica Oftalmológica Navarro sl",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":-157.6,
+"y":-418.4,
+"d":"Calle Gaspar Duque, 13"
+},
+{
+"id":"v6793a285-c1e",
+"n":"Local",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":1424.8,
+"y":131.8,
+"d":"Avenida Constitución, 18"
+},
+{
+"id":"v67adde52-f80",
+"n":"MUEBLES BOOM ® Talavera de la Reina",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":1010.5,
+"y":-168.5,
+"d":"Avenida Extremadura, 23, (junto Jardines del Prado)"
+},
+{
+"id":"v698ab8ed-de1",
+"n":"Portiña San Miguel",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-308.4,
+"y":-143.2,
+"d":"Portiña San Miguel"
+},
+{
+"id":"v698e8a20-f4e",
+"n":"DIA",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":870.6,
+"y":472.8,
+"d":"C/ Capitán Cortés, 31"
+},
+{
+"id":"v6997f6f8-13a",
+"n":"Unicaja Banco",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":1023.3,
+"y":147.5,
+"d":"Av. Juan Carlos I, 12"
+},
+{
+"id":"v69be764d-356",
+"n":"Floristeria Victoria",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":1603.5,
+"y":57.1,
+"d":"Pablo Picasso, 7 Bajo"
+},
+{
+"id":"v69c13650-872",
+"n":"Clínica Bio-Sual",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":-213.3,
+"y":-731.8,
+"d":"Calle San Clemente, 1"
+},
+{
+"id":"v6a36c750-fac",
+"n":"McCafé",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-1402.5,
+"y":-534.8,
+"d":"Av. Francisco Aguirre, 439"
+},
+{
+"id":"v6a456123-fae",
+"n":"Jorges Talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1512.7,
+"y":39.7,
+"d":"Calle Miguel Ángel, 7"
+},
+{
+"id":"v6b44ddc7-e38",
+"n":"Dra. Beatriz Lara",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":422.8,
+"y":-241.1,
+"d":"Avenida Salvador Allende, 9"
+},
+{
+"id":"v6b579862-58f",
+"n":"Paredes Ledesma Eloy",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":561.7,
+"y":0.9,
+"d":"Calle Ángel del Alcázar, 8"
+},
+{
+"id":"v6c48deee-6ba",
+"n":"Urban",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-196.2,
+"y":308.0,
+"d":"C. Capitán Luque, 23"
+},
+{
+"id":"v6c89a9a5-459",
+"n":"Frutos Secos y Alimentacion el Lago",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":1068.9,
+"y":-323.6,
+"d":"Gregorio de los Ríos, 2"
+},
+{
+"id":"v6ce21dc2-eb2",
+"n":"Castellana de Carrocerias",
+"o":"shop",
+"t":"car_parts",
+"c":"automocion",
+"x":-1283.0,
+"y":-736.1,
+"d":"C. Cerrajeria, 26"
+},
+{
+"id":"v6daca55d-76e",
+"n":"Restaurante Helena",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":110.9,
+"y":435.1,
+"d":"Calle de la Atalaya, 9, 45600 Talavera de la Reina"
+},
+{
+"id":"v6dcd478a-3d8",
+"n":"Bar la perla del sur",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":110.0,
+"y":526.3,
+"d":"Calle Alférez Provisional, 53"
+},
+{
+"id":"v6ddd892e-866",
+"n":"Chuladas",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-234.0,
+"y":435.9,
+"d":"Calle Capitán Luque, 13"
+},
+{
+"id":"v6e00694e-135",
+"n":"el atelier de alina",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":337.9,
+"y":-47.2,
+"d":"C. San Isidro, numero 10, entreplanta local 3"
+},
+{
+"id":"v6e47728b-5de",
+"n":"Restaurante Antonio",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-875.0,
+"y":-515.1,
+"d":"Avenida de Portugal, 6"
+},
+{
+"id":"v6e6040c8-e7a",
+"n":"Ceres Coffee",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":348.2,
+"y":87.9,
+"d":"Av. Pío XII, 41"
+},
+{
+"id":"v6e76cbf8-0cc",
+"n":"Camino Real de Guadalupe",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":729.5,
+"y":72.0,
+"d":"Avenida de Pío XII, 17"
+},
+{
+"id":"v6f3c6bd4-4c8",
+"n":"Herbolario Natybya",
+"o":"shop",
+"t":"health_food",
+"c":"alimentacion_otros",
+"x":-316.9,
+"y":277.3,
+"d":"Av. Pío XII, 116"
+},
+{
+"id":"v6f6abfd2-743",
+"n":"Manuel Casaseca Casaseca",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":263.6,
+"y":-41.1,
+"d":"Calle Trinidad, 21"
+},
+{
+"id":"v6f8c5255-b5a",
+"n":"Admón. de Loterías Nº4 Talavera",
+"o":"shop",
+"t":"lottery",
+"c":"otros_comercio",
+"x":-0.2,
+"y":-302.4,
+"d":"Calle San Francisco, 7"
+},
+{
+"id":"v6f8c9112-cc4",
+"n":"Exposito Tattoo & Gallery",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":2883.0,
+"y":-65.0,
+"d":"N-Va, 45600"
+},
+{
+"id":"v6ff8cb5f-93b",
+"n":"Eugenio con jota",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":46.0,
+"y":-271.6,
+"d":"san francisco"
+},
+{
+"id":"v70d4f5a3-33c",
+"n":"Mía",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":965.6,
+"y":-69.9,
+"d":"Calle Cervantes, 6"
+},
+{
+"id":"v712faa64-009",
+"n":"Iberica de Drogueria y Perfumeria",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":93.5,
+"y":-43.2,
+"d":"Calle Alfares, 14"
+},
+{
+"id":"v7149ffe2-182",
+"n":"La Fakultad Avenida Constitución",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1349.4,
+"y":99.5,
+"d":"Calle Murillo, 4"
+},
+{
+"id":"v71a04249-1f9",
+"n":"Dr. José Francisco Fernández Mena",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":364.8,
+"y":-106.2,
+"d":"Calle Dr. Muñoz Urra, 8, 5-A"
+},
+{
+"id":"v71d74b67-ee5",
+"n":"Worten - Talavera de la Reina",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":2883.0,
+"y":-65.0,
+"d":"Av. de Madrid, N-Va, km. 114, 5"
+},
+{
+"id":"v71d78f46-d9f",
+"n":"Box Talavera: Weightlifting, Health & Fitness",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-1135.2,
+"y":-398.2,
+"d":"Calle Navalcán, 15"
+},
+{
+"id":"v71f60534-250",
+"n":"Ponte Bonita Peluqueria Low Cost",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1329.7,
+"y":-33.2,
+"d":"C. Velázquez, 5"
+},
+{
+"id":"v72164e5a-15d",
+"n":"Talleres Electromecanicos el Puente",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-213.2,
+"y":335.2,
+"d":"Cruzados de la Eucaristía, 22"
+},
+{
+"id":"v72f1483a-23a",
+"n":"La Sixtina Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":727.0,
+"y":627.4,
+"d":"C. Alvarado, 22"
+},
+{
+"id":"v73054c63-fc6",
+"n":"De Sal y Canela",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":-346.9,
+"y":390.5,
+"d":"Calle Pirámide, local A"
+},
+{
+"id":"v73316e4a-e00",
+"n":"CEEI Talavera de la Reina",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-112.8,
+"y":-566.0,
+"d":"Pl. del Pan, 11"
+},
+{
+"id":"v7346fd2b-7e6",
+"n":"Dosku Modas",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-161.3,
+"y":87.7,
+"d":"Calle Almanzor,10"
+},
+{
+"id":"v73f70801-3dc",
+"n":"El Bicho del Pantano Shop",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1510.0,
+"y":144.3,
+"d":"C. Rubens, 36"
+},
+{
+"id":"v754a81bd-629",
+"n":"Bar Hnos. Garcia",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":269.2,
+"y":19.0,
+"d":"Barrio San Juan"
+},
+{
+"id":"v7551ab19-e63",
+"n":"Talleres Carmovil C.B.",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1286.4,
+"y":-267.2,
+"d":"C. Emilio Niveiro Romo, 39"
+},
+{
+"id":"v758ba761-1c2",
+"n":"Chelo Marugan",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1408.5,
+"y":337.5,
+"d":"C. Justiniano López Brea, 3"
+},
+{
+"id":"v7593b5a3-30e",
+"n":"Bar Junior",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-411.7,
+"y":-207.8,
+"d":"Calle Portiña de San Miguel, 42"
+},
+{
+"id":"v75a57f65-004",
+"n":"Bar Amistad",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-487.0,
+"y":-674.1,
+"d":"C. Templarios, 13"
+},
+{
+"id":"v75b6f857-808",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":1513.2,
+"y":38.7,
+"d":"C. de Miguel Ángel, 7"
+},
+{
+"id":"v75cb01cd-7e3",
+"n":"Jesus Timon Peralta",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":361.9,
+"y":45.3,
+"d":"Calle Trinidad, 47"
+},
+{
+"id":"v760528d9-c59",
+"n":"Clínica dental Alonso Ávila",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-22.0,
+"y":-290.9,
+"d":"C. Mesones, 2, 1ºC"
+},
+{
+"id":"v7655faf3-1a5",
+"n":"Eurolavado jetwash",
+"o":"amenity",
+"t":"car_wash",
+"c":"automocion",
+"x":-1895.7,
+"y":-693.4,
+"d":"Avda Portugal "
+},
+{
+"id":"v766bffbc-b94",
+"n":"Nuevos Los Tres Olivos",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-341.8,
+"y":288.1,
+"d":"Avenida de Pío XII, 118"
+},
+{
+"id":"v76bf56d8-e12",
+"n":"Peluquería Kadok",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":442.5,
+"y":491.3,
+"d":"Paseo de la Estación, 56"
+},
+{
+"id":"v76c842ec-745",
+"n":"Escuela de Arte Evelayos",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":264.1,
+"y":-528.0,
+"d":"C. Carnicerías, 25"
+},
+{
+"id":"v76d9c32e-4b5",
+"n":"Restaurante Oliver",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1278.2,
+"y":151.1,
+"d":"Calle Miguel Hernández, 5"
+},
+{
+"id":"v76f9b1ce-a89",
+"n":"Clínica del pie",
+"o":"healthcare",
+"t":"podiatrist",
+"c":"salud",
+"x":-199.5,
+"y":180.4,
+"d":"Calle Medellín, 6"
+},
+{
+"id":"v76fd4c84-971",
+"n":"Matrix System",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-115.7,
+"y":-66.5,
+"d":"Calle Bernardo González, 20"
+},
+{
+"id":"v771441aa-a92",
+"n":"Ford Concesionario Oficial",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1553.4,
+"y":-604.2,
+"d":"Avenida de Portugal, 79"
+},
+{
+"id":"v77609ca0-d7e",
+"n":"Inmobiliaria CGS",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-191.1,
+"y":289.4,
+"d":"C. Capitán Luque, 23"
+},
+{
+"id":"v776eb834-8e5",
+"n":"Tienda de animales Ana",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":589.7,
+"y":-161.5,
+"d":"Avenida de Extremadura, 9"
+},
+{
+"id":"v779bfc64-e5e",
+"n":"OPTICA2000",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":424.1,
+"y":-124.6,
+"d":"Avenida de Toledo, 1"
+},
+{
+"id":"v784023d2-9a5",
+"n":"Dacal Cocinas",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-1385.9,
+"y":-448.7,
+"d":"Av. Francisco Aguirre, 432"
+},
+{
+"id":"v785b3f41-15f",
+"n":"Bar-Cafeteria   B & C",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":265.9,
+"y":694.7,
+"d":"Paseo del Muelle, 41"
+},
+{
+"id":"v78738125-f96",
+"n":"Clínica del pie",
+"o":"healthcare",
+"t":"podiatrist",
+"c":"salud",
+"x":-66.3,
+"y":514.4,
+"d":"Av. Francisco Aguirre, 218"
+},
+{
+"id":"v78d64be5-ef5",
+"n":"Electrotodo Talavera",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":-1412.1,
+"y":-295.1,
+"d":"Calle Victoria Kent, 11"
+},
+{
+"id":"v7927e700-86f",
+"n":"Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-750.7,
+"y":92.5,
+"d":"Avenida Francisco Aguirre, 292"
+},
+{
+"id":"v795da002-afe",
+"n":"La Ribera",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2565.8,
+"y":110.5,
+"d":"Avenida de Madrid, 71"
+},
+{
+"id":"v79de847d-196",
+"n":"Talavera Ink estudio tattoo",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":774.6,
+"y":512.9,
+"d":"Calle Eusebio Rubalcaba, 4"
+},
+{
+"id":"v7a517520-d54",
+"n":"Calzedonia",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":114.5,
+"y":-63.1,
+"d":"Calle Santa Teresa de Jesús, 28"
+},
+{
+"id":"v7a59720f-070",
+"n":"Caja Rural de Extremadura",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-161.4,
+"y":-425.6,
+"d":"Duque, 18 Bajo"
+},
+{
+"id":"v7a711f85-be7",
+"n":"Compás",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":333.6,
+"y":164.0,
+"d":"Santa Águeda, 4 Bajo"
+},
+{
+"id":"v7a8cbcbf-d34",
+"n":"Nina peluqueros",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1318.8,
+"y":-4.2,
+"d":"C. Velázquez, 15"
+},
+{
+"id":"v7ae80a1d-2f7",
+"n":"Electromóvil",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":359.3,
+"y":20.4,
+"d":"C. Trinidad, 12"
+},
+{
+"id":"v7b520169-dea",
+"n":"Panadería Pastelería Mary",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":-742.3,
+"y":-5.4,
+"d":"Calle Comuneros de Castilla, 66"
+},
+{
+"id":"v7b5c839b-b8b",
+"n":"Taller",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-400.9,
+"y":-547.1,
+"d":"Calle Portiña del Salvador, 21 Bajo"
+},
+{
+"id":"v7c674acc-92b",
+"n":"Factory Outlet - Outlet Talavera",
+"o":"shop",
+"t":"electronics",
+"c":"hogar",
+"x":-251.1,
+"y":-44.7,
+"d":"Calle Puente Nuevo, 7"
+},
+{
+"id":"v7c6d73c5-0fd",
+"n":"Love Talavera Studios",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":1606.8,
+"y":86.2,
+"d":"Calle Pablo Picasso 9"
+},
+{
+"id":"v7ca71f39-769",
+"n":"Osbuident",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":201.0,
+"y":-159.4,
+"d":"Calle de Prado, del, 6"
+},
+{
+"id":"v7cad62a6-df4",
+"n":"Centro Dental Creta",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-1135.3,
+"y":-914.0,
+"d":"Av. Talavera de Perú, 2"
+},
+{
+"id":"v7cebb5cc-cb6",
+"n":"EuroNeumáticos Manolo",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":91.6,
+"y":-1347.7,
+"d":"C. Belvís de la Jara, 11"
+},
+{
+"id":"v7d0f3cd7-1a5",
+"n":"Multiopticas Iri",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":-23.5,
+"y":-337.4,
+"d":"Plaza Reloj, s/n"
+},
+{
+"id":"v7d18b0ee-ea4",
+"n":"Fiat Talavera - JM Motor",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1636.0,
+"y":-599.3,
+"d":"Avenida de Portugal, 68"
+},
+{
+"id":"v7d23ec0a-169",
+"n":"Autoescuela Tajo",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":541.0,
+"y":102.9,
+"d":"Av. Pío XII, 10"
+},
+{
+"id":"v7d902eea-074",
+"n":"Spinworld Talavera Gym",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-141.7,
+"y":97.2,
+"d":"Calle Santos Mártires, 1"
+},
+{
+"id":"v7ea7ae4b-b69",
+"n":"Farmacia Alférez 34",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":128.1,
+"y":341.5,
+"d":"C. Alférez Provisional, 34"
+},
+{
+"id":"v7fab7c65-d22",
+"n":"Frutería Marian",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":508.3,
+"y":551.7,
+"d":"C. Alberche"
+},
+{
+"id":"v806071ea-c6d",
+"n":"RentalPlus Talavera de la Reina",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":-1490.5,
+"y":-544.8,
+"d":"C. Luis Braille, 7"
+},
+{
+"id":"v80cea1b7-7ee",
+"n":"CeresAlquiler alquiler de furgonetas Talavera de la Reina.",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":1613.6,
+"y":556.8,
+"d":"Avenida del Principe Felipe 72"
+},
+{
+"id":"v8108a5e4-d25",
+"n":"Rótulos Ébora",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":934.6,
+"y":64.3,
+"d":"Calle Pio XII, 3"
+},
+{
+"id":"v812ad731-77a",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":-301.5,
+"y":44.6,
+"d":"C. Tamujar, 1"
+},
+{
+"id":"v81326da0-3b4",
+"n":"Farmacia Pio XII",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":169.2,
+"y":159.8,
+"d":"Av. Pío XII, 32"
+},
+{
+"id":"v8152c2d4-afc",
+"n":"Death Tattoo Studio",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":308.5,
+"y":172.7,
+"d":"Calle Santa Águeda, 7"
+},
+{
+"id":"v81867a11-df0",
+"n":"Soto Del Espinosillo",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":1114.9,
+"y":940.7,
+"d":"Calle De Santiago Ramón Y Cajal"
+},
+{
+"id":"v81b0bffd-7a3",
+"n":"ABANCA",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":4.3,
+"y":177.6,
+"d":"Avenida Pío XII, 73"
+},
+{
+"id":"v81b14b60-ca0",
+"n":"Cristalauto wash",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-249.7,
+"y":231.0,
+"d":"Avenida de Pío XII, 111"
+},
+{
+"id":"v81cc4500-370",
+"n":"Tienda de ropa",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":89.2,
+"y":-162.6,
+"d":"Ramón y Cajal, 19"
+},
+{
+"id":"v81d00099-6fd",
+"n":"Super 8 Pastelería",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":66.5,
+"y":-221.6,
+"d":"Calle S. Fco, 25"
+},
+{
+"id":"v81d32ecb-70b",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":-1782.4,
+"y":-1367.0,
+"d":"Carretera Calera y Chozas, 1b"
+},
+{
+"id":"v81e02bc9-2f2",
+"n":"Sidemovel",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-404.5,
+"y":-179.1,
+"d":"Portiña de San Miguel, 14"
+},
+{
+"id":"v81f51289-b6d",
+"n":"Muebles",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":902.0,
+"y":64.1,
+"d":"Avenida Pio XII, 5 4°-e"
+},
+{
+"id":"v82154145-8e5",
+"n":"Cristalauto WASH",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1184.7,
+"y":-838.5,
+"d":"Avenida Ciudad de Plasencia, 30"
+},
+{
+"id":"v828874ec-834",
+"n":"Tripas Bartolome",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":1146.4,
+"y":-346.7,
+"d":"Tilos Urbanización Montecarlo, 23"
+},
+{
+"id":"v828b61f7-c1e",
+"n":"Churrería San Isidro",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1054.4,
+"y":-389.3,
+"d":"C. Gregorio de los Ríos, 3"
+},
+{
+"id":"v8295a275-1d4",
+"n":"Chloé Salón",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1333.7,
+"y":331.4,
+"d":"Av. del Príncipe Felipe, 52"
+},
+{
+"id":"v82ed6c59-7b5",
+"n":"AUTOS VALLEMAR,S.L . .",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":222.9,
+"y":621.7,
+"d":"Avda Francisco Aguirre, 196, 1º A"
+},
+{
+"id":"v82f6f36d-4d7",
+"n":"Gestmar Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":965.0,
+"y":-0.3,
+"d":"C. Cervantes, 8"
+},
+{
+"id":"v83734d16-560",
+"n":"Talleres la Cañada",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-687.6,
+"y":-336.3,
+"d":"Cñda. la Sierra, 15"
+},
+{
+"id":"v83fb47f1-317",
+"n":"Cafetería y Bar Salento",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1332.1,
+"y":4.1,
+"d":"Calle Velázquez, 6"
+},
+{
+"id":"v840b77d0-a46",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":-1180.3,
+"y":-932.7,
+"d":"Calle Caronte"
+},
+{
+"id":"v8489ee32-132",
+"n":"Atelier Victoria",
+"o":"shop",
+"t":"tailor",
+"c":"moda",
+"x":432.2,
+"y":-232.2,
+"d":"Av. Salvador Allende, 10"
+},
+{
+"id":"v84bc3d64-877",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":196.9,
+"y":-108.7,
+"d":"Calle Trinidad, 1, 1"
+},
+{
+"id":"v8520d8ee-2fa",
+"n":"Peluqueria KIKA",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-675.8,
+"y":146.4,
+"d":"Av. Francisco Aguirre, 282"
+},
+{
+"id":"v8525500c-4e6",
+"n":"Academia Pencils School",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":179.2,
+"y":506.8,
+"d":"Calle San Juan Bautista de la Salle, 20"
+},
+{
+"id":"v8578f7ac-97d",
+"n":"Mango",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2883.0,
+"y":-65.0,
+"d":"Cr Extremadura Km. 114"
+},
+{
+"id":"v85a2b001-700",
+"n":"Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":787.4,
+"y":81.9,
+"d":"Avenida de Pío XII, 85"
+},
+{
+"id":"v85adc992-7b3",
+"n":"Local",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-372.1,
+"y":194.8,
+"d":"C. Medellín, 3"
+},
+{
+"id":"v85ced538-ee3",
+"n":"Local",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":580.5,
+"y":773.6,
+"d":"C. Alvarado, 45"
+},
+{
+"id":"v85f610f9-771",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-694.5,
+"y":-358.8,
+"d":"C. Cañada de la Sierra, 15"
+},
+{
+"id":"v861a1845-899",
+"n":"Almaran",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":-226.6,
+"y":67.7,
+"d":"Calle Gredos, 1"
+},
+{
+"id":"v862ec16a-59f",
+"n":"Frutas Ignacio",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":-43.5,
+"y":97.0,
+"d":"Calle Santos Mártires, 16"
+},
+{
+"id":"v86421fe9-a2d",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":83.9,
+"y":-137.4,
+"d":"Calle Entrada Barrio Nuevo, 7"
+},
+{
+"id":"v86ab7602-e39",
+"n":"Recoveco",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1265.3,
+"y":271.1,
+"d":"Avenida del Príncipe Felipe, 42"
+},
+{
+"id":"v86b6c647-680",
+"n":"Tienda de ropa",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":318.6,
+"y":-107.2,
+"d":"Tr.ª San Isidro, 3"
+},
+{
+"id":"v86cc9502-6f0",
+"n":"Zeeman",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":416.8,
+"y":107.6,
+"d":"Paseo de la Estacion 2"
+},
+{
+"id":"v87246d08-dd1",
+"n":"Norauto",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":2925.8,
+"y":291.5,
+"d":"Parque Comercial El Golf"
+},
+{
+"id":"v875be6d9-7da",
+"n":"LA PELU",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1360.8,
+"y":349.4,
+"d":"c/ manuel azaña, 14"
+},
+{
+"id":"v87f08ee8-5af",
+"n":"Inmobiliaria Reskasa Reformas",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":613.4,
+"y":-38.9,
+"d":"C. Joaquina Santander, 13, Loc 1"
+},
+{
+"id":"v87f945f9-251",
+"n":"El Mundo Magico",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-184.9,
+"y":-350.5,
+"d":"Calle de Corredera del Cristo, 28"
+},
+{
+"id":"v883561bf-b5f",
+"n":"Toldos Talasol",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":139.5,
+"y":328.0,
+"d":"C. Sta. Sabina, 9"
+},
+{
+"id":"v884d0191-625",
+"n":"Carnicería El Pastor",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-207.9,
+"y":429.3,
+"d":"Av. Francisco Aguirre, 230"
+},
+{
+"id":"v8960996b-4cb",
+"n":"Gasolineras ZOIL",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":422.4,
+"y":-2505.7,
+"d":"Calle Navalmorales, 3"
+},
+{
+"id":"v89753e9d-04b",
+"n":"Imaco Imprenta Serigrafia",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":-1211.1,
+"y":-768.7,
+"d":"Av. Ciudad de Plasencia, 24"
+},
+{
+"id":"v898e5b07-fec",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":940.3,
+"y":229.8,
+"d":"Avenida Juan Carlos I, 14"
+},
+{
+"id":"v8a8ee93d-85d",
+"n":"Taller Oficial Toyota - Centrocar y Sierra",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":29.5,
+"y":-45.9,
+"d":"Poligono Soto de Cazalegas, 17"
+},
+{
+"id":"v8a9c1881-c63",
+"n":"Lourdes Cuenca Regalos, Bisutería y Complementos",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":1592.0,
+"y":73.7,
+"d":"Calle Pablo Picasso, 9"
+},
+{
+"id":"v8accf2c6-f0d",
+"n":"Tapería La Buena Epoca",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-20.5,
+"y":-4.6,
+"d":"la feria "
+},
+{
+"id":"v8aea09cc-b36",
+"n":"Lidl",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":2998.1,
+"y":226.6,
+"d":"Av. de Madrid, s/n"
+},
+{
+"id":"v8af2a981-af2",
+"n":"Fruteria el Principe",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":1256.9,
+"y":242.7,
+"d":"Calle Antonio Machado, 1"
+},
+{
+"id":"v8b0f92cb-728",
+"n":"Cabina de Estetica Goyi",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-8.9,
+"y":-83.7,
+"d":"C. Alamillo, 14"
+},
+{
+"id":"v8b87bc1b-281",
+"n":"Pizzatelia",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1464.7,
+"y":-123.4,
+"d":"Av. de Madrid, 36"
+},
+{
+"id":"v8bd8c2ef-5a7",
+"n":"Ahorramás",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1296.8,
+"y":-560.0,
+"d":"Av. Portugal, 44 - 46"
+},
+{
+"id":"v8bea86fe-e72",
+"n":"Ro&che Peluqueria",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-967.1,
+"y":-698.8,
+"d":"Calle Calera"
+},
+{
+"id":"v8c0dbcda-ec2",
+"n":"Promociones de Talavera Proyecto 2000",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":858.1,
+"y":469.9,
+"d":"Capitán Cortés, 31"
+},
+{
+"id":"v8c37bf9d-aa3",
+"n":"Supermercados Dia",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1825.7,
+"y":-1325.3,
+"d":"Ctra Pza de la Juventud 134"
+},
+{
+"id":"v8c60af37-15a",
+"n":"Clínica Dental Dr. Iván García",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":-141.1,
+"y":234.6,
+"d":"Av. Pío XII, 92"
+},
+{
+"id":"v8c6f536a-fbd",
+"n":"MERKAL CALZADOS",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":2883.0,
+"y":-65.0,
+"d":"Parque Comercial El Golf Km 114 Nave 2"
+},
+{
+"id":"v8cf09b38-c7a",
+"n":"AUTOMOCION RUBIO RODRIGO - MAN",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":895.0,
+"y":-148.4,
+"d":"Ctra. Extremadura, km 126"
+},
+{
+"id":"v8d02e599-adc",
+"n":"Hipermadera Talavera SL",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-1432.4,
+"y":-680.3,
+"d":"C. Carpinteros, 17"
+},
+{
+"id":"v8d0da849-385",
+"n":"Oysho",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":13.1,
+"y":-303.4,
+"d":"San Francisco, 9"
+},
+{
+"id":"v8d77db1f-735",
+"n":"Imprenta Ricardo Recio",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":143.5,
+"y":13.4,
+"d":"Calle Santa Teresa de Jesus, 7 Bajo"
+},
+{
+"id":"v8d8d0b06-acf",
+"n":"Centro Dental Palacios del Río",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1001.4,
+"y":150.7,
+"d":"Av. Juan Carlos I, 12"
+},
+{
+"id":"v8dce2f61-cfb",
+"n":"Bar Rocamora",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":1181.3,
+"y":279.0,
+"d":"Av. del Príncipe Felipe, 27"
+},
+{
+"id":"v8dd0305b-3cb",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":18.4,
+"y":-10.3,
+"d":"Calle Alfares, 26, OFICINA 4"
+},
+{
+"id":"v8e205844-85d",
+"n":"Mayoral - Tienda de Ropa Infantil y para Bebés",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2850.1,
+"y":-103.0,
+"d":"Nacional V, Av. de Madrid, Km 114"
+},
+{
+"id":"v8e55b9c2-1ca",
+"n":"Viveros Peñitas",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":422.7,
+"y":558.1,
+"d":"Camino General III - s/n"
+},
+{
+"id":"v8e99941f-5d3",
+"n":"Estación de servicio Cepsa",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":687.8,
+"y":552.8,
+"d":"Calle Eusebio Rubalcaba, 12 Bajo"
+},
+{
+"id":"v8eb15f71-d93",
+"n":"Pcphone San Francisco",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":0.0,
+"y":-318.3,
+"d":"Calle San Francisco, 1"
+},
+{
+"id":"v8ee6b0bf-7fb",
+"n":"Charanga",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":80.9,
+"y":-210.9,
+"d":"San Francisco, 29"
+},
+{
+"id":"v8f4836e9-cd6",
+"n":"Catedritos Ibéricos",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2719.6,
+"y":5.6,
+"d":"N-Va"
+},
+{
+"id":"v8f58c2cf-65d",
+"n":"Unicaja Banco",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-510.7,
+"y":-307.9,
+"d":"Cl. Santo Domingo, 1"
+},
+{
+"id":"v8fae5c06-627",
+"n":"GAME Alfares",
+"o":"shop",
+"t":"toys",
+"c":"otros_comercio",
+"x":2738.2,
+"y":141.7,
+"d":"Avenida De Madrid"
+},
+{
+"id":"v90e03545-9b7",
+"n":"Centro de estética Cosmy",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":19.5,
+"y":-305.3,
+"d":"C. S. Fco., 16, Loc 1"
+},
+{
+"id":"v9128922a-c6b",
+"n":"Sweetlolitamoda",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-215.6,
+"y":-1479.0,
+"d":"Calle Diputación, 11"
+},
+{
+"id":"v91745c29-828",
+"n":"Center GYM",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1501.7,
+"y":63.1,
+"d":"C. de Miguel Ángel, 9"
+},
+{
+"id":"v91949086-a48",
+"n":"Terraza Alameda",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":692.1,
+"y":-360.3,
+"d":"AVD. CASTILLA LA MANCHA(PARQUE DE LA ALAMEDA)"
+},
+{
+"id":"v91b81b71-0eb",
+"n":"La Hacienda",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":2064.4,
+"y":1216.2,
+"d":"Talavera De La Reina"
+},
+{
+"id":"v922018d9-ba4",
+"n":"Banco de Castilla",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":289.2,
+"y":-42.3,
+"d":"Calle Trinidad, 2"
+},
+{
+"id":"v924228c4-f21",
+"n":"Taberna Mingote",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1225.3,
+"y":68.5,
+"d":"Pl. Federico García Lorca, 5"
+},
+{
+"id":"v9259542b-9af",
+"n":"Biciobiker",
+"o":"shop",
+"t":"bicycle",
+"c":"automocion",
+"x":-1350.8,
+"y":-406.1,
+"d":"Av. Francisco Aguirre, 426"
+},
+{
+"id":"v92681a61-704",
+"n":"Disco Obsecion",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":675.2,
+"y":9.6,
+"d":"Ebora Centro, Avenida de la Constitución, 19"
+},
+{
+"id":"v9270f55a-32b",
+"n":"McCafé",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1661.9,
+"y":33.2,
+"d":"Calle Pablo Picasso, s/n"
+},
+{
+"id":"v92d382a9-217",
+"n":"Jauja - Rest & Drinks",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-131.9,
+"y":-336.7,
+"d":"C. Corre. del Cristo, 16"
+},
+{
+"id":"v931b41e7-867",
+"n":"Cocicasas",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-843.6,
+"y":-602.3,
+"d":"C. Calera, 16, LOCAL"
+},
+{
+"id":"v93965da5-9f7",
+"n":"The North Pole",
+"o":"amenity",
+"t":"ice_cream",
+"c":"hosteleria",
+"x":411.0,
+"y":-333.3,
+"d":"Calle Cristo de la Guía, 11"
+},
+{
+"id":"v93a5ab9b-433",
+"n":"La Gominola",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":69.6,
+"y":-215.0,
+"d":"Calle San Francisco, 25"
+},
+{
+"id":"v93dfe9ac-5c8",
+"n":"Frupesa",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":292.3,
+"y":30.8,
+"d":"Carretera Toledo - Talavera, KM. 56"
+},
+{
+"id":"v941acb74-5a0",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":1298.7,
+"y":174.8,
+"d":"C. Miguel Hernández, 2"
+},
+{
+"id":"v947e2c13-d5e",
+"n":"Centro de Estética Belén Jerónimo",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1329.1,
+"y":440.6,
+"d":"C. Justiniano López Brea, 15, 2B"
+},
+{
+"id":"v94bde02d-834",
+"n":"La Quinta del Acebuche",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":200.0,
+"y":-103.6,
+"d":"C. Trinidad, 1"
+},
+{
+"id":"v955b3d82-1af",
+"n":"Suit Academy",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":572.4,
+"y":106.8,
+"d":"Av. Pío XII, 8, Entreplanta"
+},
+{
+"id":"v95911840-5a1",
+"n":"My Suite",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":490.0,
+"y":-98.8,
+"d":"Calle Banderas de Castilla, 2"
+},
+{
+"id":"v95a4f1d8-008",
+"n":"Clínica",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":370.0,
+"y":-142.4,
+"d":"Avenida de Extremadura, 2, 14-B - Edificio Junto a Corte Ing"
+},
+{
+"id":"v95eb1c86-2e0",
+"n":"Complejo La Hacienda",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":725.3,
+"y":1688.3,
+"d":"Camino de Turiel s/n"
+},
+{
+"id":"v95f065ad-560",
+"n":"Cocinas 97",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-31.3,
+"y":544.1,
+"d":"Avenida Francisco Aguirre, 208 Bajo"
+},
+{
+"id":"v95f95092-7b8",
+"n":"Montajes Eléctricos y Climatización Tecnel",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-222.5,
+"y":-436.4,
+"d":"Calle Valencia, 7"
+},
+{
+"id":"v9604aadc-278",
+"n":"Autoservicio la Paz",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":168.3,
+"y":367.2,
+"d":"Calle Santa Cristeta, 9"
+},
+{
+"id":"v96115a2c-6e6",
+"n":"Escuela de Danza María Isabel Heredero",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":-248.8,
+"y":367.4,
+"d":"Avenida Francisco Aguirre, 249"
+},
+{
+"id":"v963246e2-669",
+"n":"Evane Estilistas",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1107.9,
+"y":13.2,
+"d":"Av. Juan Carlos I, 2"
+},
+{
+"id":"v96742741-5a6",
+"n":"Expendeduria numero 12",
+"o":"shop",
+"t":"tobacco",
+"c":"alimentacion_otros",
+"x":-200.5,
+"y":239.3,
+"d":"Avenida Pío XII, 98"
+},
+{
+"id":"v967c80d3-6b1",
+"n":"Bar “La Cumbre”",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-550.2,
+"y":-45.5,
+"d":"C. San Juan de Dios, 38"
+},
+{
+"id":"v969c9060-975",
+"n":"Coquette",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":240.0,
+"y":600.1,
+"d":"Avenida Francisco Aguirre, 199"
+},
+{
+"id":"v96a184c4-be4",
+"n":"Fundación Carlos Maldonado",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-1948.3,
+"y":-1424.3,
+"d":"Calle San Pablo, 1"
+},
+{
+"id":"v96bd33b8-270",
+"n":"Carnicería Otero S L",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-702.4,
+"y":-82.8,
+"d":"C. Cañada de la Sierra, 54"
+},
+{
+"id":"v96df8f70-d19",
+"n":"Fuerteventura Cafe",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-1176.7,
+"y":-919.1,
+"d":"Calle Caronte, 3"
+},
+{
+"id":"v972d68c6-e44",
+"n":"Cerrajería Corrochano s.l.",
+"o":"shop",
+"t":"key_cutter",
+"c":"otros_comercio",
+"x":-668.3,
+"y":1514.0,
+"d":"Cam. Mejorada, km 1"
+},
+{
+"id":"v972eaddc-2e2",
+"n":"Disco Obsecion",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":63.1,
+"y":-96.6,
+"d":"Ebora Centro, Avenida de la Constitución, 19"
+},
+{
+"id":"v974d3aa3-6a1",
+"n":"El Emblema 2.0",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1421.1,
+"y":-4.8,
+"d":"Plaza Leonardo da Vinci, 4"
+},
+{
+"id":"v97533e3a-f1c",
+"n":"Acerbis TT",
+"o":"shop",
+"t":"sports",
+"c":"moda",
+"x":-997.1,
+"y":-726.3,
+"d":"Calle Calera, 35"
+},
+{
+"id":"v97dc7172-efe",
+"n":"Douglas Perfumería",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":90.6,
+"y":-47.9,
+"d":"Calle Alfares, 14"
+},
+{
+"id":"v97e34512-6fc",
+"n":"Cristalbox PIOXII Talavera",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-46.7,
+"y":185.2,
+"d":"Av. Pío XII, 81"
+},
+{
+"id":"v97f73062-7ff",
+"n":"Shambala Beauty Vero",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1185.4,
+"y":-364.3,
+"d":"C. del Parque, 9"
+},
+{
+"id":"v9875ccdd-8c2",
+"n":"Hyundai",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1790.6,
+"y":-679.7,
+"d":"Avda. de Portugal"
+},
+{
+"id":"v98868439-45c",
+"n":"Decathlon Talavera de la Reina",
+"o":"shop",
+"t":"sports",
+"c":"moda",
+"x":3004.5,
+"y":225.8,
+"d":"Av. de Madrid"
+},
+{
+"id":"v98bb12c6-382",
+"n":"Multiópticas",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":1376.3,
+"y":133.9,
+"d":"Av. de la Constitución, 17"
+},
+{
+"id":"v98fbd1cd-85a",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-14.5,
+"y":-374.3,
+"d":"Lugar Arco de San Pedro, 11"
+},
+{
+"id":"v9968cdbc-7ae",
+"n":"Mondas Talavera",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":-234.8,
+"y":-557.1,
+"d":"Plaza del Pan, 1"
+},
+{
+"id":"v9a651850-947",
+"n":"Cafe Healthy",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-732.7,
+"y":-873.1,
+"d":"P.º Padre Juan de Mariana, n 22"
+},
+{
+"id":"v9bea568e-c35",
+"n":"Administración de Loterías El Prado",
+"o":"shop",
+"t":"lottery",
+"c":"otros_comercio",
+"x":1051.2,
+"y":-59.9,
+"d":"C. Lepanto, 3"
+},
+{
+"id":"v9c6dff7c-135",
+"n":"Mesa Y Café",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1066.2,
+"y":164.9,
+"d":"Avenida Príncipe Felipe, 1"
+},
+{
+"id":"v9c80ba91-4df",
+"n":"Carrefour Talavera",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":2883.0,
+"y":-65.0,
+"d":"Antigua  Carretera  N-V,  km.  114"
+},
+{
+"id":"v9cb3c06d-771",
+"n":"Lavandería Eboramátic",
+"o":"shop",
+"t":"laundry",
+"c":"servicios_personales",
+"x":-126.5,
+"y":225.5,
+"d":"Av. Pío XII, 92"
+},
+{
+"id":"v9cd6e6db-b57",
+"n":"Peluquerías Paris",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":448.5,
+"y":-0.3,
+"d":"C. Capitán Daoiz, 2"
+},
+{
+"id":"v9cd8a1d8-4bb",
+"n":"BBVA",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-455.4,
+"y":225.5,
+"d":"Av. Francisco Aguirre, 257"
+},
+{
+"id":"v9d3f54ef-8cf",
+"n":"Castro Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":1158.0,
+"y":-46.0,
+"d":"Avenida de la Constitución, 1"
+},
+{
+"id":"v9d8e8f03-6ca",
+"n":"Autoescuela Race Movil",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":924.7,
+"y":-156.0,
+"d":"Av. Extremadura, 20"
+},
+{
+"id":"v9d95f0d1-4c1",
+"n":"Clinica Beauty Belle",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1116.4,
+"y":668.2,
+"d":"Calle del Capitán Cortés, 95"
+},
+{
+"id":"v9da921d2-9d0",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":125.9,
+"y":-104.9,
+"d":"C. Bo. Nuevo, 4"
+},
+{
+"id":"v9df9167a-54e",
+"n":"Bar La Cabaña",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-565.6,
+"y":-756.4,
+"d":"C. Templarios, 10"
+},
+{
+"id":"v9e0601a2-a02",
+"n":"La Parisienne Nail Salon",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":474.6,
+"y":-146.5,
+"d":"Av. Extremadura, 4"
+},
+{
+"id":"v9f3d239b-b87",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":1377.4,
+"y":-54.0,
+"d":"C. de Murillo, 3, y 5"
+},
+{
+"id":"v9fd01822-a22",
+"n":"Ahorramas",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":713.7,
+"y":652.5,
+"d":"Calle Juan Sebastián Elcano"
+},
+{
+"id":"va05095d4-bc7",
+"n":"Outlet Calzados Talavera",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":-997.1,
+"y":-493.4,
+"d":"C. Don Rosendo Bravo García"
+},
+{
+"id":"va068c458-b22",
+"n":"Maldita Club",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":1367.1,
+"y":55.9,
+"d":"Plaza Leonardo da Vinci, 4"
+},
+{
+"id":"va0875d89-b60",
+"n":"Café Bar Galán",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":179.8,
+"y":492.3,
+"d":"C. Isaac Gabaldón, 34"
+},
+{
+"id":"va0964a61-3fc",
+"n":"Bar Marife",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-1268.1,
+"y":-783.8,
+"d":"Calle Cerrajería, 5"
+},
+{
+"id":"va0b4e8b2-f93",
+"n":"Cepsa",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":718.5,
+"y":-366.0,
+"d":"PARQUE COMERCIAL EL GOLF, PARCELA 6A"
+},
+{
+"id":"va0ded7e7-3b7",
+"n":"Medent Talavera",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":257.0,
+"y":-155.2,
+"d":"Calle del Prado, 3"
+},
+{
+"id":"va155dc02-53f",
+"n":"libreria Atenea",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":1141.2,
+"y":199.9,
+"d":"Avenida Príncipe Felipe, 3"
+},
+{
+"id":"va1888855-35e",
+"n":"Carnicería Carbón y Leña",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":1513.1,
+"y":38.0,
+"d":"C. de Miguel Ángel, 7"
+},
+{
+"id":"va233366f-dea",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":543.7,
+"y":-48.1,
+"d":"Calle Joaquina Santander, 4"
+},
+{
+"id":"va245dafe-259",
+"n":"Farmacia Noelia Polo",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":1088.5,
+"y":241.4,
+"d":"C. Mariano Ortega, 20"
+},
+{
+"id":"va25f4cb2-159",
+"n":"La Casita de Chocolate",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-480.7,
+"y":14.7,
+"d":"Calle de la Zona, 14"
+},
+{
+"id":"va2abb883-ccc",
+"n":"ALDI",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-248.3,
+"y":376.7,
+"d":"Avenida Francisco Aguirre s/n"
+},
+{
+"id":"va31ac2bb-6e1",
+"n":"Casa Ángel Talavera la Nueva",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":290.5,
+"y":-299.0,
+"d":"Ronda del sol s/n"
+},
+{
+"id":"va34d4afd-ba4",
+"n":"Moreno Muebles",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":952.8,
+"y":-145.8,
+"d":"Calle Cervantes, 1"
+},
+{
+"id":"va35520a4-f6f",
+"n":"Hood Style",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":128.3,
+"y":438.5,
+"d":"Calle Alférez Provisional, 43"
+},
+{
+"id":"va3583a5e-eae",
+"n":"Purificacion Garcia",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":425.0,
+"y":-125.9,
+"d":"Av. Toledo, 1"
+},
+{
+"id":"va36e1c15-b6a",
+"n":"Espacio Equivalenza Talavera",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":2831.1,
+"y":13.7,
+"d":"C. C CARREFOUR- LOS ALFARES"
+},
+{
+"id":"va3a27e9a-04c",
+"n":"Alvettia Sanidad y control",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1295.9,
+"y":356.0,
+"d":"Avenida del Príncipe Felipe 39"
+},
+{
+"id":"va3a6e952-607",
+"n":"Rocío Moda mujer",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":400.5,
+"y":25.5,
+"d":"Calle Dr. Muñoz Urra, 15"
+},
+{
+"id":"va3d5ee05-bae",
+"n":"La casita del dulce",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":423.7,
+"y":390.1,
+"d":"Paseo de la Estación, 29"
+},
+{
+"id":"va3f95201-5e4",
+"n":"Pescados y Mariscos Tinin",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":288.1,
+"y":118.8,
+"d":"Avenida Pío XII, 66"
+},
+{
+"id":"va4fe1731-278",
+"n":"Yukatán X Godzilla",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-204.8,
+"y":-738.0,
+"d":"C. San Clemente, 1"
+},
+{
+"id":"va553af52-7de",
+"n":"CaixaBank",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-423.7,
+"y":-580.2,
+"d":"C. PORTIÑA DEL SALVADOR, 36"
+},
+{
+"id":"va5823429-25b",
+"n":"Don Baraton Talavera de la Reina",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":242.2,
+"y":142.6,
+"d":"Av. Pío XII, s/n"
+},
+{
+"id":"va5ca04a7-771",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":1496.6,
+"y":75.6,
+"d":"C. de Miguel Ángel, 6"
+},
+{
+"id":"va5d20dcb-a4b",
+"n":"Talleres Luma",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1065.4,
+"y":-379.8,
+"d":"C. Vicente de Leiva, 14"
+},
+{
+"id":"va5de795e-cc9",
+"n":"GRECOMOBEL S.L (Mobiliario Religioso)",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-1652.1,
+"y":-1038.7,
+"d":"C. San Ignacio, 25"
+},
+{
+"id":"va649c55c-01b",
+"n":"Diaz Fernandez, J",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":188.7,
+"y":-346.5,
+"d":"Calle Oro, 6"
+},
+{
+"id":"va64ead7c-a57",
+"n":"Nueva Vajilla",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":327.4,
+"y":-24.1,
+"d":"San Isidro 12, C. Trinidad, 10"
+},
+{
+"id":"va6d5e275-4fe",
+"n":"POLE DANCE FIT Talavera",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":826.7,
+"y":-1.0,
+"d":"C. Ángel del Alcázar, 42"
+},
+{
+"id":"va760f4b0-a91",
+"n":"Farandula",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-400.9,
+"y":-249.6,
+"d":"Corredera del Cristo, 28"
+},
+{
+"id":"va78908ac-96c",
+"n":"Fisioterapia",
+"o":"healthcare",
+"t":"physiotherapist",
+"c":"salud",
+"x":1149.2,
+"y":952.6,
+"d":"Avenida Francisco Aguirre, 10"
+},
+{
+"id":"va7a4392a-f24",
+"n":"Garden Center Los Madronos",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":87.7,
+"y":866.5,
+"d":"CARRETERA. Cervera km 0,8, CM-5100, Km 0, 8"
+},
+{
+"id":"va7c53f4d-10d",
+"n":"Udata",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-269.3,
+"y":448.9,
+"d":"Arias Maldonado. s/n"
+},
+{
+"id":"va7d8d8f7-768",
+"n":"Luminosos castilla la mancha",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-273.9,
+"y":-1654.8,
+"d":"Calle Robles, 46"
+},
+{
+"id":"va85560fb-115",
+"n":"Peluquería Amparo Fernández",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":481.9,
+"y":-9.3,
+"d":"Avenida Toledo, 31"
+},
+{
+"id":"va8d5b058-849",
+"n":"YOIGO SMOL Talavera",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":1347.3,
+"y":50.1,
+"d":"Avenida de la Constitución, 23"
+},
+{
+"id":"va922273d-d31",
+"n":"Administracion de Loterias No. 6 El Azar",
+"o":"shop",
+"t":"lottery",
+"c":"otros_comercio",
+"x":136.9,
+"y":141.1,
+"d":"Av. Pío XII, 57"
+},
+{
+"id":"va93d5c8b-018",
+"n":"Ferretería",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":465.3,
+"y":576.1,
+"d":"Progreso, 12"
+},
+{
+"id":"vaa728b0c-33f",
+"n":"Tiendas NEKSUS Talavera de la Reina",
+"o":"shop",
+"t":"electronics",
+"c":"hogar",
+"x":851.4,
+"y":12.4,
+"d":"Calle Ángel del Alcázar, 42"
+},
+{
+"id":"vaa7ec849-a4e",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":320.9,
+"y":124.1,
+"d":"Avenida de Pío XII, 16, 1º-B"
+},
+{
+"id":"vaa9accfe-91f",
+"n":"Lainar",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":382.7,
+"y":154.5,
+"d":"Paseo Muelle, 5 Bajo"
+},
+{
+"id":"vaac1304c-0e1",
+"n":"Hotel Residencia Geriatrica El Encinar Sl",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":1685.8,
+"y":-119.1,
+"d":"Calle Alfareros, 8"
+},
+{
+"id":"vab614916-09f",
+"n":"Cinebora",
+"o":"amenity",
+"t":"cinema",
+"c":"ocio_cultura",
+"x":1952.7,
+"y":491.5,
+"d":"Calle Bruselas, s/n"
+},
+{
+"id":"vabcef7ac-312",
+"n":"Redpiso Talavera",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":324.1,
+"y":119.9,
+"d":"Av. Pío XII, 16"
+},
+{
+"id":"vac0e0b1b-317",
+"n":"Carnicería Otero",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":4.3,
+"y":177.6,
+"d":"Av. Pío XII, 73"
+},
+{
+"id":"vac782f9d-dc6",
+"n":"Peluquería París",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1139.2,
+"y":209.8,
+"d":"Av. del Príncipe Felipe, 23"
+},
+{
+"id":"vacedbc47-3eb",
+"n":"Prink",
+"o":"shop",
+"t":"computer",
+"c":"hogar",
+"x":207.4,
+"y":152.6,
+"d":"Av Pío XII, 26"
+},
+{
+"id":"vad220297-a48",
+"n":"M & D CARS",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1188.9,
+"y":-269.5,
+"d":"Av. Francisco Aguirre, 405"
+},
+{
+"id":"vad5116c5-b13",
+"n":"Asociación Talaverana de Esclerosis Multiple",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":1301.4,
+"y":-132.1,
+"d":"Avenida de Madrid, 30"
+},
+{
+"id":"vad572b83-962",
+"n":"Tien21",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":396.8,
+"y":165.5,
+"d":"Paseo Muelle, 7"
+},
+{
+"id":"vad7957b9-bb2",
+"n":"Escuela de Danza Rosa Maria Loaisa",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":1343.8,
+"y":410.9,
+"d":"C. Nicaragua"
+},
+{
+"id":"vad8917f3-732",
+"n":"Electrotodo Reparacion",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":151.4,
+"y":-24.9,
+"d":"Calle Santa Teresa de Jesus, 4"
+},
+{
+"id":"vad8baa12-749",
+"n":"Redpiso Talavera NuevoCentro",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":1040.6,
+"y":52.0,
+"d":"Avenida Juan Carlos I, 9"
+},
+{
+"id":"vadb3b834-b6e",
+"n":"JYSK Talavera de la Reina",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":2737.9,
+"y":298.5,
+"d":"P.C. El Golf, frente a Carrefour"
+},
+{
+"id":"vadebd5f0-cbf",
+"n":"Baisalon",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":1443.9,
+"y":211.5,
+"d":"Centro Comercial EboraCentro, Avenida Constitución, 19"
+},
+{
+"id":"vae2f0c28-4d2",
+"n":"H&M",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2831.4,
+"y":-47.9,
+"d":"N-Va, 114"
+},
+{
+"id":"vae3424d8-451",
+"n":"El Corte Inglés Talavera de la Reina",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":454.7,
+"y":-84.1,
+"d":"Avda. de Toledo, 1, 45600 Talavera de la Reina, Toledo"
+},
+{
+"id":"vae34d135-ed2",
+"n":"Muebles Talavera",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":416.2,
+"y":9.8,
+"d":"C/ Muñoz Urra"
+},
+{
+"id":"vae3fdc2d-229",
+"n":"Monos de Trapo",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":1528.8,
+"y":441.0,
+"d":"C/ Emilio Borrajo 27, 5ºB"
+},
+{
+"id":"vae89ff36-3f2",
+"n":"Confortauto Mecánica - Neumáticos Soledad",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1440.3,
+"y":-488.4,
+"d":"Avda. Francisco Aguirre, 438"
+},
+{
+"id":"vae8cead4-7df",
+"n":"Talleres el Pilar",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1162.1,
+"y":-374.9,
+"d":"Calle Parrillas, 6"
+},
+{
+"id":"vaefdfd28-10c",
+"n":"Bicicletas Javi Sánchez",
+"o":"shop",
+"t":"bicycle",
+"c":"automocion",
+"x":-340.1,
+"y":255.9,
+"d":"Avenida de Pío XII, 118"
+},
+{
+"id":"vaf16a786-c52",
+"n":"Barauto Global Automoción",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1599.2,
+"y":-626.2,
+"d":"Av. de Portugal, 84"
+},
+{
+"id":"vaf25b1ea-38c",
+"n":"Automoción CRA",
+"o":"shop",
+"t":"car_parts",
+"c":"automocion",
+"x":-1188.9,
+"y":-777.4,
+"d":"Av. Ciudad de Plasencia, 48"
+},
+{
+"id":"vafffd370-013",
+"n":"EESS Talavera",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":2991.9,
+"y":102.7,
+"d":"Antigua Carretera Nacional V, km 104."
+},
+{
+"id":"vb0696963-7a2",
+"n":"Lúmenes&domótica",
+"o":"shop",
+"t":"lighting",
+"c":"hogar",
+"x":-40.0,
+"y":198.0,
+"d":"Avenida de Pío XII, 67"
+},
+{
+"id":"vb11b17b4-1a0",
+"n":"Local",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":269.3,
+"y":-90.3,
+"d":"Calle Greco, 2"
+},
+{
+"id":"vb13be90c-ffb",
+"n":"Banco Popular",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":474.9,
+"y":-116.1,
+"d":"Avenida Toledo, 6"
+},
+{
+"id":"vb1fd6dce-aee",
+"n":"Centro Supera Río Tajo",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":878.7,
+"y":-578.3,
+"d":"Fernando de los Ríos s/n"
+},
+{
+"id":"vb25c408d-d17",
+"n":"Comercial Boybor",
+"o":"shop",
+"t":"car_parts",
+"c":"automocion",
+"x":-1191.4,
+"y":-680.7,
+"d":"Calle Tomillo, 7, Pol. Ind. Creta"
+},
+{
+"id":"vb283a710-476",
+"n":"Alicia Floristería",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":-400.9,
+"y":-249.6,
+"d":"Corredera del Cristo, 40"
+},
+{
+"id":"vb2b30535-51d",
+"n":"Peluqueria Luppe",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":255.1,
+"y":20.7,
+"d":"Calle Barrio de San Juan, 8"
+},
+{
+"id":"vb2b9c7b1-54e",
+"n":"Pozo Airón",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-65.6,
+"y":-157.9,
+"d":"Talavera De La Reina"
+},
+{
+"id":"vb3163808-b05",
+"n":"Abastos Talavera",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-194.3,
+"y":-355.6,
+"d":"Calle Palenque esquina Calle Corredera"
+},
+{
+"id":"vb33aad89-b5f",
+"n":"Alys peluqueros",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":581.2,
+"y":-86.9,
+"d":"Calle Banderas de Castilla, 11"
+},
+{
+"id":"vb3bb3f2c-121",
+"n":"Alameda Clínica Dental",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":305.4,
+"y":-297.3,
+"d":"Plaza Alameda, 1, LOCAL"
+},
+{
+"id":"vb4b7b99c-7f1",
+"n":"frutossecoslabohemia",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-52.9,
+"y":490.6,
+"d":"Avenida Francisco Aguirre, 223"
+},
+{
+"id":"vb4f0714e-e2f",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":-136.1,
+"y":-512.1,
+"d":"Plaza Padre Juan de Mariana, 10"
+},
+{
+"id":"vb4fea0ff-df5",
+"n":"La cañada",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-792.6,
+"y":72.0,
+"d":"Calle Cañada de la Sierra, 54"
+},
+{
+"id":"vb54d09d6-6a1",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":256.6,
+"y":-148.0,
+"d":"Calle el Prado, 12 4;A"
+},
+{
+"id":"vb5554cc4-66d",
+"n":"Tienda Orange",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2960.6,
+"y":-41.5,
+"d":"CC Los Alfares. Carrefour. Avenida Madrid S/N Local 52"
+},
+{
+"id":"vb559d353-8e0",
+"n":"Farmacia",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":1221.7,
+"y":235.7,
+"d":"Av. del Príncipe Felipe, 18"
+},
+{
+"id":"vb561ecc3-22e",
+"n":"Reparebora",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":54.5,
+"y":850.8,
+"d":"Ctra. Cervera, km 1, s/n"
+},
+{
+"id":"vb56442c6-ef0",
+"n":"Escuela de Karate & Kobudo Sanchin Dojo",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":791.2,
+"y":548.3,
+"d":"Alvarado, 18"
+},
+{
+"id":"vb572e3b3-4b2",
+"n":"Stop Travel",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":310.5,
+"y":-269.1,
+"d":"Avenida Gregorio Ruiz, 5"
+},
+{
+"id":"vb58d009b-3b9",
+"n":"Pepco Talavera de la Reina, CC. “Los Alfares-Carrefour Talav",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2918.1,
+"y":-84.3,
+"d":"CC. “Los Alfares-Carrefour Talavera”. Carretera de Madrid Na"
+},
+{
+"id":"vb5d2c88e-feb",
+"n":"Importcar Jimesan",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-2360.2,
+"y":-1406.5,
+"d":"Calle Marconi, 413"
+},
+{
+"id":"vb5e29452-416",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":-142.2,
+"y":-25.8,
+"d":"Calle Marques de Mirasol, 7 Bajo"
+},
+{
+"id":"vb604ca36-a50",
+"n":"Delgadillo 7",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":24.5,
+"y":-280.1,
+"d":"Calle Delgadillo, 7"
+},
+{
+"id":"vb64f7043-056",
+"n":"Inversiones Herfrasa",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-118.8,
+"y":387.1,
+"d":"Emilio Planchuelo, 6 Bajo"
+},
+{
+"id":"vb668decd-a05",
+"n":"StatusCars",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1380.2,
+"y":-540.3,
+"d":"Av. Francisco Aguirre, 437"
+},
+{
+"id":"vb6b189b0-1b4",
+"n":"Carnicería Goro",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":249.7,
+"y":483.4,
+"d":"Calle Santa Teresa de Jesus, 82"
+},
+{
+"id":"vb6e0ce00-7c1",
+"n":"Isabel Amorin Avila Rusticas Talavera",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":434.9,
+"y":-309.1,
+"d":"Avenida Salvador Allende, 4"
+},
+{
+"id":"vb6f6300e-11a",
+"n":"Doonatel",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":-1090.5,
+"y":-918.7,
+"d":"Av. Talavera de Perú, 3"
+},
+{
+"id":"vb6fa30f0-eb2",
+"n":"Escuela Oficial de Idiomas \"Talavera de la Reina\"",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":699.3,
+"y":109.5,
+"d":"Avenida de Pío XII, 2"
+},
+{
+"id":"vb718c6a9-d90",
+"n":"Montajes Eléctricos y Climatización Tecnel",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":1203.9,
+"y":956.6,
+"d":"Calle Francisco Aguirre, 8"
+},
+{
+"id":"vb7209dff-a5c",
+"n":"Society Dance Studio",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":-1194.0,
+"y":-806.5,
+"d":"Av. Ciudad de Plasencia, 27"
+},
+{
+"id":"vb77375db-3fa",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":589.8,
+"y":-161.1,
+"d":"Avenida de Extremadura, 9"
+},
+{
+"id":"vb7b97b0a-6e8",
+"n":"Tagana Gestión",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1878.7,
+"y":41.2,
+"d":"Avenida Madrid, s/n"
+},
+{
+"id":"vb7bc86a4-bfa",
+"n":"Nany's Style",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":426.1,
+"y":419.8,
+"d":"Paseo de la Estación, 33, Loc 1"
+},
+{
+"id":"vb8639de1-073",
+"n":"El Conde Rumano",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-53.7,
+"y":-420.1,
+"d":"Plaza Villatoya"
+},
+{
+"id":"vb8b8a052-15e",
+"n":"CASH GODOY Talavera",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":493.4,
+"y":130.9,
+"d":"Calle del Capitán Cortés, 12"
+},
+{
+"id":"vb8c286b6-7dc",
+"n":"Siropecafe2021",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-315.4,
+"y":409.0,
+"d":"Avenida Francisco Aguirre, 244"
+},
+{
+"id":"vb9066a62-e1b",
+"n":"Idea Talavera",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":-1195.6,
+"y":-335.2,
+"d":"Calle Emilio Niveiro Romo, 24"
+},
+{
+"id":"vb914feb0-901",
+"n":"Ecotienda HappyVerde Talavera",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":525.4,
+"y":-13.3,
+"d":"Avenida de Toledo, 22"
+},
+{
+"id":"vb916fba9-74e",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":316.5,
+"y":-156.4,
+"d":"Calle del Prado, 11, 8º A"
+},
+{
+"id":"vb958db0b-1ab",
+"n":"La Mentira Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":775.6,
+"y":779.5,
+"d":"Av. Francisco Aguirre, 133"
+},
+{
+"id":"vb986d2e0-d60",
+"n":"Longina Sanchez Martin",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1353.9,
+"y":388.0,
+"d":"Avenida Principe Felipe, 43"
+},
+{
+"id":"vb99051f9-8c5",
+"n":"Neumaticos Soledad",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1208.3,
+"y":-292.2,
+"d":"Avenida Francisco Aguirre, 409"
+},
+{
+"id":"vb99c234e-fe6",
+"n":"El Paso Restaurante",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1717.5,
+"y":33.2,
+"d":"Avenida de Madrid, 478"
+},
+{
+"id":"vb9bc93b8-a6a",
+"n":"Marsamatic Puertas y Automatismos",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-290.8,
+"y":462.9,
+"d":"Calle Doctor Arias Maldonado, s/n"
+},
+{
+"id":"vb9d06f69-e12",
+"n":"Ortiz Flores Y Eventos",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":-260.8,
+"y":-365.1,
+"d":"Calle de Corredera del Cristo, 36"
+},
+{
+"id":"vb9f604da-2d8",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":649.3,
+"y":321.4,
+"d":"Calle Plaza de Mora, 3 4° D"
+},
+{
+"id":"vba1d4792-561",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-1011.7,
+"y":-119.3,
+"d":"Avenida Francisco Aguirre, 331"
+},
+{
+"id":"vba320bee-354",
+"n":"Clínica Dental Sevilleja",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":261.5,
+"y":-89.8,
+"d":"Calle Greco, 2, ENTREPLANTA 2"
+},
+{
+"id":"vba52ca75-752",
+"n":"Ferretería",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-210.0,
+"y":43.3,
+"d":"C. Gredos, 1"
+},
+{
+"id":"vba693281-6ec",
+"n":"Comercial Santo Domingo",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-538.9,
+"y":-107.5,
+"d":"Calle Santo Domingo, 28 Bajo"
+},
+{
+"id":"vba871045-36d",
+"n":"Bar Miguel",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1224.1,
+"y":-562.6,
+"d":"C. Pablo Neruda, 3A"
+},
+{
+"id":"vbae0a563-786",
+"n":"Excavaciones Sánchez Reina",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-59.1,
+"y":-1254.2,
+"d":"Carretera Alcaudete, 6"
+},
+{
+"id":"vbae36d9e-40d",
+"n":"Alimentación",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":458.0,
+"y":334.8,
+"d":"Piélago, 5 Bajo"
+},
+{
+"id":"vbb1e7d32-68b",
+"n":"Viajes Reina",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":132.1,
+"y":-80.7,
+"d":"C. Alfares, 3"
+},
+{
+"id":"vbb5751a9-3d9",
+"n":"F J Automotor",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1697.8,
+"y":-1118.3,
+"d":"Calle San Luis, 29 Bajo"
+},
+{
+"id":"vbb5deb1f-e08",
+"n":"Talleres Pedro Madroño",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1205.4,
+"y":-742.7,
+"d":"Av. Ciudad de Plasencia, 46"
+},
+{
+"id":"vbb9ea402-a00",
+"n":"Asador Puente Romano",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":115.5,
+"y":-1152.8,
+"d":"Calle Belvís de la Jara, 1"
+},
+{
+"id":"vbbc1082b-c93",
+"n":"Taller Mecánico Víctor Aranda",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-2297.7,
+"y":-1315.3,
+"d":"Calle San Alfonso, 5"
+},
+{
+"id":"vbbe14a10-5b3",
+"n":"Derocca.Com",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":-175.7,
+"y":-92.4,
+"d":"Calle Bernardo Gonzalez, 14"
+},
+{
+"id":"vbbefeb5b-050",
+"n":"Psicotécnico Talavera",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1451.0,
+"y":417.5,
+"d":"Av. del Príncipe Felipe, 58"
+},
+{
+"id":"vbc18c36f-75d",
+"n":"Alimentación",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-5.9,
+"y":114.8,
+"d":"Calle Santos Mártires, 24"
+},
+{
+"id":"vbc199269-ac4",
+"n":"Hostel Jiel",
+"o":"tourism",
+"t":"hostel",
+"c":"alojamiento",
+"x":268.8,
+"y":144.1,
+"d":"Avenida Pío XII, 20 Bajo"
+},
+{
+"id":"vbc21c370-4b9",
+"n":"Inmobiliaria  Pj  Comercial",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-407.6,
+"y":-200.6,
+"d":"Calle San Ginés, 2"
+},
+{
+"id":"vbc2cbded-96e",
+"n":"La Botica de los Perfumes",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":6.5,
+"y":-313.8,
+"d":"C. S. Fco., 5"
+},
+{
+"id":"vbcc32fa9-af7",
+"n":"Escuela de Conductores M & M El Faro",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":-468.7,
+"y":181.2,
+"d":"C. Calixto y Melibea, 1"
+},
+{
+"id":"vbce9f402-921",
+"n":"Z Showroom",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":55.4,
+"y":-1409.0,
+"d":"Calle Belvís de la Jara, 15"
+},
+{
+"id":"vbd75e22d-67f",
+"n":"Menorquina",
+"o":"amenity",
+"t":"ice_cream",
+"c":"hosteleria",
+"x":-1584.3,
+"y":-1193.6,
+"d":"Calle San Marcos, 20"
+},
+{
+"id":"vbd7fb2cc-71f",
+"n":"VIP Estilistas",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":1427.7,
+"y":434.9,
+"d":"Av. del Príncipe Felipe, 49"
+},
+{
+"id":"vbd993971-098",
+"n":"Carlunas Talavera",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-386.9,
+"y":314.8,
+"d":"Avenida Francisco Aguirre, 250"
+},
+{
+"id":"vbda7d52e-32b",
+"n":"Inmobiliaria Dallas",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-616.4,
+"y":-905.1,
+"d":"Av. Real Fábrica de Sedas, 28"
+},
+{
+"id":"vbdbeb313-041",
+"n":"Tierra Animal",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":-920.5,
+"y":-23.3,
+"d":"Av. Francisco Aguirre, 324"
+},
+{
+"id":"vbdda9733-4cb",
+"n":"Krolina Belleza y Estética Talavera",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1056.8,
+"y":80.2,
+"d":"Avenida Juan Carlos I, 10"
+},
+{
+"id":"vbdde11d1-c60",
+"n":"Ceramica Rosi-Talavera de la Reina",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":-759.5,
+"y":-204.4,
+"d":"Calle Oropesa, 13"
+},
+{
+"id":"vbe3f4038-960",
+"n":"Cerámica Artesanal de Talavera",
+"o":"shop",
+"t":"gift",
+"c":"otros_comercio",
+"x":-2356.7,
+"y":-934.4,
+"d":"CALLE OROPESA Nº13"
+},
+{
+"id":"vbe4c55d8-e4b",
+"n":"Tecnorete agencia inmobiliaria",
+"o":"shop",
+"t":"appliance",
+"c":"hogar",
+"x":1048.4,
+"y":-12.9,
+"d":"calle Lepanto 5 local"
+},
+{
+"id":"vbeaddc72-113",
+"n":"Novaclinic",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1425.0,
+"y":147.1,
+"d":"Avenida de la Constitución, 18"
+},
+{
+"id":"vc07c0e5b-3ec",
+"n":"Farmacia Ana I.Diaz Cenamor",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":312.0,
+"y":475.2,
+"d":"C. Isaac Gabaldón, 24"
+},
+{
+"id":"vc08dfe32-6df",
+"n":"El Parque",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":727.6,
+"y":364.0,
+"d":"Capitán Cortés, 15"
+},
+{
+"id":"vc0dc5796-472",
+"n":"Alfar el Carmen S. L.",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":-1684.7,
+"y":-655.5,
+"d":"Avenida de Portugal, 91"
+},
+{
+"id":"vc0fb3104-e61",
+"n":"Pio 109",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-240.3,
+"y":229.3,
+"d":"Avenida de Pío XII, 109"
+},
+{
+"id":"vc14a6d9b-553",
+"n":"La cazuelita",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":189.6,
+"y":389.9,
+"d":"C. Sta. Cristeta, 10"
+},
+{
+"id":"vc16e0c4a-f2e",
+"n":"Codacos",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":882.5,
+"y":738.6,
+"d":"Santa Isabel, 1 Bajo"
+},
+{
+"id":"vc1b79c7f-945",
+"n":"Sportium Sport Bar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-47.3,
+"y":461.2,
+"d":"Ctra. Cervera, 37"
+},
+{
+"id":"vc1dcdca4-a41",
+"n":"Dra. Leticia Bulnes - Doctores Dental © Talavera",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":332.9,
+"y":399.7,
+"d":"Paseo Muelle, 41, (frente al centro de salud)"
+},
+{
+"id":"vc1f8822e-b07",
+"n":"Bar La Tirada",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":158.2,
+"y":465.4,
+"d":"Calle Alférez Provisional, 44"
+},
+{
+"id":"vc244114c-1d1",
+"n":"Chema moda & denim",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":941.7,
+"y":-38.3,
+"d":"Calle Joaquina Santander, 45"
+},
+{
+"id":"vc297c7a0-afd",
+"n":"Bar los amigos",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-2064.9,
+"y":-1272.0,
+"d":"C. San Hilario, 12"
+},
+{
+"id":"vc2aaa524-180",
+"n":"Restaurante Portugues Don Sol",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-686.2,
+"y":-706.8,
+"d":"C. San Esteban, 42"
+},
+{
+"id":"vc2d3f496-8ac",
+"n":"ESTUDIO DE ARTE Gabriel Sosa",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":983.7,
+"y":-142.4,
+"d":"Av. Extremadura, 22"
+},
+{
+"id":"vc3090ef2-98a",
+"n":"Automova",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1697.8,
+"y":-1118.3,
+"d":"San Luis, 24"
+},
+{
+"id":"vc3264680-4c2",
+"n":"Librería Deboralibros",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":771.3,
+"y":491.3,
+"d":"Calle Eusebio Rubalcaba, 2"
+},
+{
+"id":"vc371b645-87c",
+"n":"MOON - Talavera",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":2548.2,
+"y":404.5,
+"d":"Avenida Constitución"
+},
+{
+"id":"vc38195c8-613",
+"n":"La Trastienda",
+"o":"shop",
+"t":"shoes",
+"c":"moda",
+"x":299.2,
+"y":-14.3,
+"d":"Calle de la Trinidad, 33"
+},
+{
+"id":"vc3c50577-d43",
+"n":"O2 Oxygen Sport Club",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":552.4,
+"y":598.0,
+"d":"Juan Sebastián Elcano, 2"
+},
+{
+"id":"vc422d269-984",
+"n":"Club Zona Kobe",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-2140.9,
+"y":-1432.4,
+"d":"km 3.5 vía San Gil - Valle de San José "
+},
+{
+"id":"vc455e0b4-9d0",
+"n":"Auto Cristal Ralarsa",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":519.4,
+"y":694.7,
+"d":"Avenida Francisco Aguirre, 171"
+},
+{
+"id":"vc46b5670-7c4",
+"n":"El As del Pollo",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1421.0,
+"y":268.2,
+"d":"C. Justiniano López Brea"
+},
+{
+"id":"vc477589e-859",
+"n":"Hiperlicores Hermanos Borrajo",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":911.1,
+"y":-33.2,
+"d":"Calle Joaquina Santander, 44"
+},
+{
+"id":"vc4e346a5-096",
+"n":"El Unico Ribeiro",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1334.6,
+"y":330.5,
+"d":"Av. del Príncipe Felipe, 52"
+},
+{
+"id":"vc4e97307-68e",
+"n":"Druni",
+"o":"shop",
+"t":"cosmetics",
+"c":"otros_comercio",
+"x":2904.8,
+"y":-62.9,
+"d":"CC Los Alfares, Ctra. Madrid, Nacional V, km 114"
+},
+{
+"id":"vc50dd402-ac4",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-236.1,
+"y":165.5,
+"d":"Calle Medellín, 12"
+},
+{
+"id":"vc53d03aa-836",
+"n":"La Farmacia de la Alegría",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":1259.3,
+"y":484.7,
+"d":"Calle Ecuador, 4"
+},
+{
+"id":"vc5517c49-ce7",
+"n":"Dehesa de Palomarejos",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera N-v, Km 112,9 Bajo"
+},
+{
+"id":"vc5a8895a-d79",
+"n":"Viajes Crisol",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":558.0,
+"y":-79.2,
+"d":"Calle Banderas de Castilla, 9"
+},
+{
+"id":"vc5c8f114-6d7",
+"n":"La Casa del Pintor",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":664.1,
+"y":-31.3,
+"d":"Calle Joaquina Santander, 17"
+},
+{
+"id":"vc5e11742-8a5",
+"n":"Academia de Música Mozart",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":1331.4,
+"y":61.6,
+"d":"Av. de la Constitución, 12"
+},
+{
+"id":"vc67d1096-08d",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":1938.8,
+"y":382.7,
+"d":"Berlin. s/n"
+},
+{
+"id":"vc6cdcd8e-c81",
+"n":"Nuganto",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-338.0,
+"y":289.4,
+"d":"Avenida Pío XII, 118"
+},
+{
+"id":"vc738588a-7d9",
+"n":"Ballenoil TALAVERA",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":199.2,
+"y":234.2,
+"d":"CALLE VICENTE LEIVA"
+},
+{
+"id":"vc7c652c2-e36",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":-345.4,
+"y":307.6,
+"d":"Avenida Francisco Aguirre, 253 1 G"
+},
+{
+"id":"vc882252a-081",
+"n":"Tecnocasa Agencia Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":541.2,
+"y":-36.8,
+"d":"calle Joaquina Santander 84 local 3"
+},
+{
+"id":"vc8ac7867-8c2",
+"n":"Tecnocasa Agencia Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":155.4,
+"y":599.0,
+"d":"Av. Francisco Aguirre, 200"
+},
+{
+"id":"vc8f39e90-bd8",
+"n":"La Taska Del Duende",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1304.1,
+"y":470.5,
+"d":"C. Justiniano López Brea, 19"
+},
+{
+"id":"vc9203264-a80",
+"n":"Asesoría",
+"o":"office",
+"t":"tax_advisor",
+"c":"oficinas",
+"x":524.9,
+"y":45.5,
+"d":"Avenida Toledo, 24"
+},
+{
+"id":"vc923b2e5-bec",
+"n":"Luxe Detailing",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1308.9,
+"y":-270.5,
+"d":"C. Emilio Niveiro Romo, 41"
+},
+{
+"id":"vc95e41a2-11a",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":193.2,
+"y":-103.2,
+"d":"C. Trinidad, 1, 4B"
+},
+{
+"id":"vc9ede8f5-380",
+"n":"Talleres Bafer",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-752.0,
+"y":55.4,
+"d":"Av. Francisco Aguirre, 297"
+},
+{
+"id":"vca061319-40c",
+"n":"Garbo Estilistas",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-162.5,
+"y":182.9,
+"d":"C. Capitán Luque, 15"
+},
+{
+"id":"vca070cc6-607",
+"n":"Fruteria Alimentación Jesan - Udata",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":-680.1,
+"y":9.8,
+"d":"Talavera De La Reina"
+},
+{
+"id":"vca1c59c8-f08",
+"n":"rmbelleza14",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":123.6,
+"y":-318.3,
+"d":"Calle del Sol, 14"
+},
+{
+"id":"vcab66d32-4c2",
+"n":"Alimentación Transilnavia, Tala",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":11.9,
+"y":166.6,
+"d":"Avenida de Pío XII, 69"
+},
+{
+"id":"vcb438329-60c",
+"n":"Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-552.3,
+"y":-92.6,
+"d":"Calle de Santo Domingo, 32"
+},
+{
+"id":"vcb642c48-6ca",
+"n":"Temptation Tatto Art",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":1527.9,
+"y":28.9,
+"d":"C. de Miguel Ángel, 3"
+},
+{
+"id":"vcb791c37-d32",
+"n":"Farmacia Bañuelos García-Ramos",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":809.7,
+"y":-43.2,
+"d":"Calle Joaquina Santander, 76"
+},
+{
+"id":"vcba9b979-466",
+"n":"Barclays",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":491.0,
+"y":-106.6,
+"d":"Calle Banderas de Castilla, 2 Bajo"
+},
+{
+"id":"vcbbd14b8-0a3",
+"n":"TALAVERA DE LA REINA",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":2934.3,
+"y":54.4,
+"d":"Centro Comercial Los Alfares Antigua, Carretera Nacional V, "
+},
+{
+"id":"vcbd618ca-96a",
+"n":"Stradivarius",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2913.5,
+"y":-75.0,
+"d":"CARRETERA DE MADRID NACIONAL V, KM 114"
+},
+{
+"id":"vcbe2f99e-e57",
+"n":"Librería Salvalibros",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":-140.5,
+"y":0.9,
+"d":"Calle Marqués de Mirasol, 8"
+},
+{
+"id":"vccbfb068-242",
+"n":"Supermercados Dia",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":200.5,
+"y":-411.4,
+"d":"Plaza de Sta. Leocadia, 8"
+},
+{
+"id":"vcccaaeee-266",
+"n":"Local",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":9.5,
+"y":-146.1,
+"d":"Postiguillo, 3"
+},
+{
+"id":"vcceae35e-c2c",
+"n":"Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1365.2,
+"y":-11.4,
+"d":"Calle Murillo, 4"
+},
+{
+"id":"vcd067118-cb9",
+"n":"Orocash Orobank",
+"o":"shop",
+"t":"pawnbroker",
+"c":"otros_comercio",
+"x":93.3,
+"y":-58.0,
+"d":"C. Alfares, 9"
+},
+{
+"id":"vcd06f14f-cfb",
+"n":"Iglesia Templo Talavera",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":-173.9,
+"y":-558.6,
+"d":"Talavera De La Reina"
+},
+{
+"id":"vcd246bfe-5fc",
+"n":"Coctelería La Sastrería",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":1185.6,
+"y":-2.5,
+"d":"Av. de la Constitución, 1"
+},
+{
+"id":"vcd703c63-84a",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":310.5,
+"y":-269.1,
+"d":"Avenida Gregorio Ruiz, 5"
+},
+{
+"id":"vcd847735-11f",
+"n":"Cafetería UCLM Talavera",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-949.4,
+"y":-1176.6,
+"d":"Avenida Real Fábrica de Seda, S/N"
+},
+{
+"id":"vcd8f9549-095",
+"n":"VERSUS",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":364.0,
+"y":87.5,
+"d":"AVENIDA PIO XII 41"
+},
+{
+"id":"vcdcafe9d-5b1",
+"n":"Recambios Loeches",
+"o":"shop",
+"t":"car_parts",
+"c":"automocion",
+"x":255.4,
+"y":-250.2,
+"d":"C. Sombrerería, 7"
+},
+{
+"id":"vce34ac60-6a8",
+"n":"Inmoferr",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-953.0,
+"y":-35.1,
+"d":"Avenida Francisco Aguirre, 326"
+},
+{
+"id":"vce827459-ccf",
+"n":"El Huerto Talavera",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":420.2,
+"y":95.5,
+"d":"Camino del Turiel s/n"
+},
+{
+"id":"vce853855-019",
+"n":"Clinica Beauty Belle",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1489.7,
+"y":944.1,
+"d":"C. Capitán Cortés, 111"
+},
+{
+"id":"vcef2c3f6-2d2",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-136.1,
+"y":-723.1,
+"d":"Calle José Luis Gallo, 1"
+},
+{
+"id":"vcf4a4e34-0a8",
+"n":"Estilistas Natividad Guzmán",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":430.4,
+"y":-116.4,
+"d":"El Corte Inglés Talavera de la Reina, Av. Toledo, 1, planta "
+},
+{
+"id":"vcf837ae9-cdd",
+"n":"Muebles BOOM ® Talavera de la Reina",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":2878.8,
+"y":388.6,
+"d":"P.C. El Golf"
+},
+{
+"id":"vd0000f2c-986",
+"n":"Cafeteria AIXA",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":694.1,
+"y":297.6,
+"d":"calle capitán cortés"
+},
+{
+"id":"vd05361a4-e40",
+"n":"Mobelandia",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":13.1,
+"y":-31.3,
+"d":"C. Alfares, 17"
+},
+{
+"id":"vd061e1b3-b09",
+"n":"Zocco Talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1465.0,
+"y":163.8,
+"d":"Avenida de la Constitución, 22"
+},
+{
+"id":"vd08ea021-85a",
+"n":"Herbolario Talavera Ecotienda",
+"o":"shop",
+"t":"health_food",
+"c":"alimentacion_otros",
+"x":-77.9,
+"y":-296.8,
+"d":"Calle Cerería, 6, Local 2"
+},
+{
+"id":"vd0f199e1-b23",
+"n":"The Phone House España",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":1880.2,
+"y":71.6,
+"d":"Calle Praga, 11"
+},
+{
+"id":"vd1146c24-0c8",
+"n":"Restaurante Al Bosco",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2031.5,
+"y":1235.5,
+"d":"Complejo La Hacienda, Cam. de las Torres, 33"
+},
+{
+"id":"vd135fe57-128",
+"n":"Alimentación",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":616.2,
+"y":24.7,
+"d":"Calle Juan Ruiz de Luna, 19 Bajo"
+},
+{
+"id":"vd15ce344-3be",
+"n":"Namaste",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-329.2,
+"y":158.3,
+"d":"Calle Tamujar, 11"
+},
+{
+"id":"vd15fa8ac-48f",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":399.2,
+"y":122.0,
+"d":"Pl. España, 6, Bajo"
+},
+{
+"id":"vd20bdcca-325",
+"n":"Consulta de psicología",
+"o":"healthcare",
+"t":"psychotherapist",
+"c":"salud",
+"x":276.2,
+"y":20.9,
+"d":"San Juan, 9"
+},
+{
+"id":"vd278c1bd-cf3",
+"n":"Café-Bar NICOL",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-235.2,
+"y":-48.1,
+"d":"Calle Puente Nuevo, 5"
+},
+{
+"id":"vd28876b0-4b7",
+"n":"Doonatel - Take away",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1066.1,
+"y":-406.5,
+"d":"Calle Carlos Barral, 1"
+},
+{
+"id":"vd2cc383d-9d7",
+"n":"Taekwondo D&A",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1301.8,
+"y":382.5,
+"d":"C. Nicaragua, 12"
+},
+{
+"id":"vd387918e-c49",
+"n":"Diverxa 90",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":200.0,
+"y":593.7,
+"d":"Avenida Francisco Aguirre, 199"
+},
+{
+"id":"vd400bdeb-46a",
+"n":"FREMAP Talavera de la Reina",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":-777.3,
+"y":-570.6,
+"d":"Ctra. Calera y Chozas, 1"
+},
+{
+"id":"vd48d535c-80b",
+"n":"Tattoo Studio Modern Angels",
+"o":"shop",
+"t":"tattoo",
+"c":"servicios_personales",
+"x":159.9,
+"y":14.7,
+"d":"C. Sta. Teresa de Jesús, 9"
+},
+{
+"id":"vd48e9506-618",
+"n":"El Círculo - Carlos Maldonado",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1090.0,
+"y":-404.6,
+"d":"Calle Carlos Barral, 1"
+},
+{
+"id":"vd4bbce2d-0ee",
+"n":"OpenBlue Francisco Aguirre",
+"o":"shop",
+"t":"laundry",
+"c":"servicios_personales",
+"x":-559.4,
+"y":161.5,
+"d":"Av. Francisco Aguirre, 269"
+},
+{
+"id":"vd4c7d3bd-174",
+"n":"Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-23.5,
+"y":-337.4,
+"d":"Plaza del Reloj, 12, 4° B"
+},
+{
+"id":"vd4dacef3-3c1",
+"n":"La Comanda Gastrobar",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1728.5,
+"y":94.9,
+"d":"C. Lisboa, 3"
+},
+{
+"id":"vd4f72dc9-444",
+"n":"Gabinete Mons Veneris",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1477.1,
+"y":18.5,
+"d":"C. Joan Miró, 2"
+},
+{
+"id":"vd58fa9ba-605",
+"n":"Farmacia Santo Domingo",
+"o":"amenity",
+"t":"pharmacy",
+"c":"salud",
+"x":-507.5,
+"y":-288.6,
+"d":"C. Santo Domingo, 3"
+},
+{
+"id":"vd59bbbe8-0bb",
+"n":"Muebles de Cocina KOKO Estudio",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":1333.8,
+"y":380.1,
+"d":"Av. del Príncipe Felipe, 43"
+},
+{
+"id":"vd5aa8fa2-6bb",
+"n":"Goxua",
+"o":"shop",
+"t":"pastry",
+"c":"panaderia",
+"x":158.8,
+"y":-359.2,
+"d":"Santa Leocadia 5"
+},
+{
+"id":"vd5c900aa-dab",
+"n":"Aromma Café",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":2883.0,
+"y":-65.0,
+"d":"N-V, Km. 114"
+},
+{
+"id":"vd5fcedbf-0e8",
+"n":"Boxer Food - Genuine Street Food",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1342.2,
+"y":23.6,
+"d":"Calle de Murillo, 17"
+},
+{
+"id":"vd664d340-cb5",
+"n":"Pizzería Estadio Talavera",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1264.2,
+"y":442.1,
+"d":"C. Río de la Plata, 32"
+},
+{
+"id":"vd667c7a8-dd4",
+"n":"Murillo 17, Cervecería",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":1344.1,
+"y":27.0,
+"d":"C. de Murillo, 17"
+},
+{
+"id":"vd6b4ffd3-4ca",
+"n":"Alexis Díaz Cadena Peluquería y Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1268.2,
+"y":55.9,
+"d":"Avenida de la Constitución, 7"
+},
+{
+"id":"vd6d2f13b-997",
+"n":"Autoescuela Maestria",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":-126.9,
+"y":445.9,
+"d":"Av. Francisco Aguirre, 231"
+},
+{
+"id":"vd746a6b6-a34",
+"n":"Centro Geriátrico Talavera, S.L.",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":-847.1,
+"y":-44.2,
+"d":"Calle Cardenal Gil de Albornoz, 33"
+},
+{
+"id":"vd795f2a9-cff",
+"n":"Taller",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-760.3,
+"y":103.4,
+"d":"Francisco Pizarro, 20"
+},
+{
+"id":"vd7d2bbe3-d29",
+"n":"Alpadif Talavera",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":1187.9,
+"y":247.4,
+"d":"Av. del Príncipe Felipe, 27"
+},
+{
+"id":"vd7fcd454-64a",
+"n":"Santander",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":1196.9,
+"y":5.8,
+"d":"Avenida Constitucion, 1"
+},
+{
+"id":"vd80015e3-cfe",
+"n":"Bar Koyote Saloon",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":1405.3,
+"y":231.0,
+"d":"Avenida de la Constitución, 19 C.C. Eboracentro. Planta átic"
+},
+{
+"id":"vd803ac89-2ea",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":220.7,
+"y":-144.8,
+"d":"Calle del Prado, 6"
+},
+{
+"id":"vd8102608-ff1",
+"n":"Esencia Gastronómica",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1279.1,
+"y":155.5,
+"d":"C. Miguel Hernández, 5"
+},
+{
+"id":"vd877f443-29c",
+"n":"Masqmascotas",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":426.2,
+"y":428.5,
+"d":"Paseo de la Estación, 33"
+},
+{
+"id":"vd88876c2-6fa",
+"n":"Unicaja Banco",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-945.7,
+"y":-518.5,
+"d":"Av. Portugal, 18"
+},
+{
+"id":"vd88f0563-440",
+"n":"Bar Eloy",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":704.8,
+"y":461.6,
+"d":"Calle del Pilar, 31"
+},
+{
+"id":"vd8b52556-b94",
+"n":"CaixaBank",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-921.3,
+"y":-681.4,
+"d":"C. Calera, S-N"
+},
+{
+"id":"vd8d81f89-d12",
+"n":"Mario's Barber Talavera",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":323.0,
+"y":149.2,
+"d":"C. Sta. Águeda, 1"
+},
+{
+"id":"vd8faef84-05b",
+"n":"Hermanos Timoneda Talavera",
+"o":"shop",
+"t":"furniture",
+"c":"hogar",
+"x":-355.0,
+"y":-192.5,
+"d":"Calle Portiña de San Miguel, 8"
+},
+{
+"id":"vd92bdb7f-c60",
+"n":"Gatsby",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":327.5,
+"y":123.3,
+"d":"Avenida Pío XII, 16"
+},
+{
+"id":"vda265974-fe0",
+"n":"Hostal la Embajada",
+"o":"tourism",
+"t":"hotel",
+"c":"alojamiento",
+"x":311.1,
+"y":-339.3,
+"d":"Plaza Alameda, 7"
+},
+{
+"id":"vda5039ec-18a",
+"n":"Flavors of Antaño",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":462.7,
+"y":-73.3,
+"d":"Av. Toledo, 4"
+},
+{
+"id":"vda64c072-04e",
+"n":"Salon de Peluqueria Vidal",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":481.9,
+"y":-9.3,
+"d":"Avenida de Toledo, 31"
+},
+{
+"id":"vda74acd9-a6b",
+"n":"Talleres Jomi",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1249.5,
+"y":-847.2,
+"d":"Calle Carpinteros, 3"
+},
+{
+"id":"vdb2fbf87-1f5",
+"n":"CaixaBank",
+"o":"shop",
+"t":"second_hand",
+"c":"otros_comercio",
+"x":-1158.2,
+"y":-212.6,
+"d":"Avenida Francisco Aguirre, 401"
+},
+{
+"id":"vdb83e62a-f7f",
+"n":"Pizzería Roma",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":1460.0,
+"y":224.9,
+"d":"Avenida de la Constitución, 19"
+},
+{
+"id":"vdb95122e-7cd",
+"n":"Tienda MGI Talavera de la Reina",
+"o":"shop",
+"t":"houseware",
+"c":"hogar",
+"x":2883.0,
+"y":-65.0,
+"d":"Crta. N-V, km 113, Parque Comercial El Golf"
+},
+{
+"id":"vdbaaae86-11f",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":191.8,
+"y":-378.7,
+"d":"Plaza Santa Leocadia, 5 Local"
+},
+{
+"id":"vdbcb1040-339",
+"n":"Zona PC Talavera",
+"o":"shop",
+"t":"computer",
+"c":"hogar",
+"x":1204.2,
+"y":227.6,
+"d":"Avenida Príncipe Felipe, 18"
+},
+{
+"id":"vdbfa31f7-2ec",
+"n":"La Posada",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1378.6,
+"y":51.2,
+"d":"Calle Juan Antonio Castro, 13"
+},
+{
+"id":"vdc849a19-8d8",
+"n":"Jardin De 1900ypico",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-825.9,
+"y":186.5,
+"d":"Urbanización Matahombres, 1"
+},
+{
+"id":"vdc90ead3-b60",
+"n":"Armeria El Cazador",
+"o":"shop",
+"t":"sports",
+"c":"moda",
+"x":148.3,
+"y":-141.6,
+"d":"Callejón San Francisco, 3"
+},
+{
+"id":"vdcc1ba1a-e98",
+"n":"Mariano Jimenez Flores",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":409.7,
+"y":94.0,
+"d":"Plaza España, s/n Bajo"
+},
+{
+"id":"vdccd35cd-750",
+"n":"Sala Disco Club Metro",
+"o":"amenity",
+"t":"nightclub",
+"c":"ocio_cultura",
+"x":1059.7,
+"y":224.3,
+"d":"C. Florida, 23"
+},
+{
+"id":"vdcff80b7-28a",
+"n":"MISAKO",
+"o":"shop",
+"t":"fashion_accessories",
+"c":"otros_comercio",
+"x":2725.2,
+"y":-83.9,
+"d":"N-V km 114"
+},
+{
+"id":"vdd170b3a-e42",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":56.7,
+"y":-335.4,
+"d":"C. Sol, 4"
+},
+{
+"id":"vdd24c7a8-42f",
+"n":"Programa de Inversiones",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":30.0,
+"y":193.7,
+"d":"Avenida Pio XII, 52"
+},
+{
+"id":"vdd3efbd9-f29",
+"n":"Azul Oil",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":-1167.9,
+"y":-609.2,
+"d":"Av. de Portugal, 63"
+},
+{
+"id":"vde37d62d-fbc",
+"n":"Microcasa",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-152.7,
+"y":-340.7,
+"d":"C. Corre. del Cristo, 28"
+},
+{
+"id":"vde3f4f27-c7f",
+"n":"Autoescuela Vial Masters",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":82.4,
+"y":184.2,
+"d":"Av. Pío XII, 42"
+},
+{
+"id":"vde62b36f-86d",
+"n":"Joyería Mabel",
+"o":"shop",
+"t":"jewelry",
+"c":"moda",
+"x":1468.3,
+"y":230.8,
+"d":"Av. de la Constitución, 19"
+},
+{
+"id":"vdea66dc1-690",
+"n":"La Casa de la Birra",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":596.3,
+"y":438.0,
+"d":"calle Alberche"
+},
+{
+"id":"vdeea0a8e-f33",
+"n":"Autoescuela Super8",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":1096.1,
+"y":198.0,
+"d":"Avenida Príncipe Felipe, 23"
+},
+{
+"id":"vdef8ceb8-786",
+"n":"Boxtalavera",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":-1476.3,
+"y":-394.2,
+"d":"Federica Montseny 14"
+},
+{
+"id":"vdf305a04-c32",
+"n":"Rafael Centellas Bodas",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-103.9,
+"y":-70.5,
+"d":"Calle Mesones, 25"
+},
+{
+"id":"vdf40156e-bd3",
+"n":"Azumar",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-317.9,
+"y":-405.0,
+"d":"Carretera de San Román, Kilómetro, 4"
+},
+{
+"id":"vdf960902-a64",
+"n":"Local",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":187.0,
+"y":-373.2,
+"d":"Calle Santa Leocadia, 6"
+},
+{
+"id":"vdfad41b9-ae0",
+"n":"Autoservicio Tani",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-774.6,
+"y":-617.5,
+"d":"Calle Nieves, 2"
+},
+{
+"id":"vdfdd6d8e-2c7",
+"n":"Oficina Globalcaja",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":1071.7,
+"y":63.9,
+"d":"Avda. Juan Carlos I, 8"
+},
+{
+"id":"ve0046412-338",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":382.7,
+"y":154.5,
+"d":"Paseo del Muelle, 3"
+},
+{
+"id":"ve05f4712-1a3",
+"n":"Centro Cinco Secretos",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":-692.2,
+"y":63.1,
+"d":"C. Francisco Pizarro, 7"
+},
+{
+"id":"ve0723dba-703",
+"n":"milenio",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1216.9,
+"y":49.5,
+"d":"Plaza Federico García Lorca, 18"
+},
+{
+"id":"ve07dc0f1-519",
+"n":"Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1582.6,
+"y":537.9,
+"d":"Av. del Príncipe Felipe, 70"
+},
+{
+"id":"ve086aaf5-fd5",
+"n":"Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":287.1,
+"y":-155.2,
+"d":"Calle del Prado, 7 5°. A"
+},
+{
+"id":"ve1783f87-c6c",
+"n":"Tu Colada de Antaño",
+"o":"shop",
+"t":"laundry",
+"c":"servicios_personales",
+"x":1468.8,
+"y":163.2,
+"d":"Av. de la Constitución, 22"
+},
+{
+"id":"ve18aa1d3-8aa",
+"n":"Cercados Metalicos la Valla",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-39.6,
+"y":495.7,
+"d":"Carretera Cervera, 39"
+},
+{
+"id":"ve1dd7843-7a0",
+"n":"Clinica Veterinaria Hosclivet",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-138.6,
+"y":164.2,
+"d":"C. Capitán Luque, 18"
+},
+{
+"id":"ve1f49189-ef7",
+"n":"Tartas Cuca's",
+"o":"shop",
+"t":"pastry",
+"c":"panaderia",
+"x":108.3,
+"y":-169.2,
+"d":"Calle Ramón y Cajal, 19"
+},
+{
+"id":"ve22027bb-794",
+"n":"Óptica Buena Vista",
+"o":"shop",
+"t":"optician",
+"c":"salud",
+"x":1664.5,
+"y":311.6,
+"d":"CC Ebora Centro, Avenida de la Constitución, 19"
+},
+{
+"id":"ve2624e02-0bd",
+"n":"bp",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":349.0,
+"y":-151.1,
+"d":"Av. Extremadura, 1"
+},
+{
+"id":"ve28efea3-9f8",
+"n":"Restaurante Antiquario",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-168.4,
+"y":-547.3,
+"d":"Talavera De La Reina"
+},
+{
+"id":"ve2b6e72b-6b8",
+"n":"Autoescuela Pío XII",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":365.4,
+"y":125.6,
+"d":"C. Bo. San Juan, 30"
+},
+{
+"id":"ve32227cc-dfc",
+"n":"iberCaja",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":527.6,
+"y":-86.9,
+"d":"Calle Banderas de Castilla, 5"
+},
+{
+"id":"ve36b3a84-944",
+"n":"Heladería Rikii",
+"o":"amenity",
+"t":"ice_cream",
+"c":"hosteleria",
+"x":128.0,
+"y":-155.4,
+"d":"Ent. Bo. Nuevo"
+},
+{
+"id":"ve37f8c47-891",
+"n":"Oficina de seguros",
+"o":"office",
+"t":"insurance",
+"c":"oficinas",
+"x":527.6,
+"y":33.2,
+"d":"Avenida Toledo, 24 4° B"
+},
+{
+"id":"ve3831479-368",
+"n":"Eurocaja Rural",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-141.8,
+"y":-10.1,
+"d":"MARQUES DE MIRASOL, 38"
+},
+{
+"id":"ve3841e5b-b91",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":-366.4,
+"y":-222.2,
+"d":"C/ Olivares nº 15, Local."
+},
+{
+"id":"ve39c7be3-518",
+"n":"Brooklyn Fitboxing Talavera de la reina",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":1664.5,
+"y":311.6,
+"d":"Avenida de la Constitución, 19"
+},
+{
+"id":"ve3fcfbe6-7fa",
+"n":"J.Renado Peluqueria",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":22.8,
+"y":165.1,
+"d":"Av. Pío XII, 69"
+},
+{
+"id":"ve51743a2-cbf",
+"n":"Buda Club",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":900.4,
+"y":-51.7,
+"d":"C. Joaquina Santander, 46"
+},
+{
+"id":"ve543eb28-7cd",
+"n":"Villa perfum",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":389.5,
+"y":642.5,
+"d":"Avenida Francisco Aguirre, 183"
+},
+{
+"id":"ve55d8478-d65",
+"n":"El Gran Erizo",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1536.4,
+"y":112.7,
+"d":"Calle J, 8"
+},
+{
+"id":"ve566773a-70f",
+"n":"Godoy-droju",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":2883.0,
+"y":-65.0,
+"d":"Carretera N-v, Km 119,4"
+},
+{
+"id":"ve596057b-3d2",
+"n":"Administracion de Comunidades Talavera",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":512.7,
+"y":-36.7,
+"d":"Calle Tercios del Alcazar, 11"
+},
+{
+"id":"ve5b4a1bb-0ab",
+"n":"Suministros Eléctricos Jimenez",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-1468.1,
+"y":-890.9,
+"d":"Calle Panaderos, 23"
+},
+{
+"id":"ve5bfb50b-aa0",
+"n":"Pastelería Diamante",
+"o":"shop",
+"t":"pastry",
+"c":"panaderia",
+"x":-31.8,
+"y":352.4,
+"d":"ramón corrochano 15"
+},
+{
+"id":"ve61a257a-1c2",
+"n":"Café Bar Cheers",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-902.6,
+"y":-12.6,
+"d":"Av. Francisco Aguirre, 320"
+},
+{
+"id":"ve61a537f-287",
+"n":"Sani-lidia",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":1489.6,
+"y":573.6,
+"d":"Portiña Polígono Industrial Valdefuentes, 6"
+},
+{
+"id":"ve6545ea4-2ca",
+"n":"Frutas Selecta Isabel",
+"o":"shop",
+"t":"greengrocer",
+"c":"supermercado",
+"x":1042.3,
+"y":233.4,
+"d":"Calle Mariano Ortega, 4"
+},
+{
+"id":"ve6beb206-410",
+"n":"Escuela de Danza",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":430.4,
+"y":-404.6,
+"d":"Ronda del Cañillo, 35"
+},
+{
+"id":"ve6c88978-be2",
+"n":"Tourist Office of Talavera de la Reina",
+"o":"shop",
+"t":"travel_agency",
+"c":"otros_comercio",
+"x":316.2,
+"y":-560.0,
+"d":"Esquina con, Ronda del Cañillo, C. Carnicerías"
+},
+{
+"id":"ve6d17416-97d",
+"n":"Lacigarrabarbershop",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":382.3,
+"y":50.1,
+"d":"C. Trinidad, 20"
+},
+{
+"id":"ve7114178-fcf",
+"n":"Nuevo Picasso Talavera",
+"o":"amenity",
+"t":"pub",
+"c":"hosteleria",
+"x":1215.5,
+"y":16.6,
+"d":"Av. de la Constitución, 3"
+},
+{
+"id":"ve72f0191-d6f",
+"n":"Valeria Pompones",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":363.6,
+"y":14.5,
+"d":"Calle Trinidad 14"
+},
+{
+"id":"ve7889e1e-3e4",
+"n":"Tienda de Animales Sankir",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":-564.2,
+"y":-754.1,
+"d":"Calle Templarios, 10"
+},
+{
+"id":"ve79f6a1a-82a",
+"n":"Dia",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":2761.8,
+"y":168.5,
+"d":"Avda de Madrid, s/n"
+},
+{
+"id":"ve8671350-1b5",
+"n":"Promociones Almudaina",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":1623.1,
+"y":330.9,
+"d":"Roma, 5"
+},
+{
+"id":"ve8910b74-8d7",
+"n":"Código con Sentido",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-129.5,
+"y":276.9,
+"d":"Calle Cervera, 4"
+},
+{
+"id":"ve8d59630-e1c",
+"n":"ManiBoom",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-3164.4,
+"y":-834.1,
+"d":"Cam. Viejo de Oropesa, 8X"
+},
+{
+"id":"ve9c19242-203",
+"n":"Cortefiel",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2861.4,
+"y":163.8,
+"d":"Avenida Madrid, s/n"
+},
+{
+"id":"ve9c85ec4-d19",
+"n":"Pizza Winy",
+"o":"amenity",
+"t":"fast_food",
+"c":"hosteleria",
+"x":567.1,
+"y":101.0,
+"d":"Av. Pío XII, 8"
+},
+{
+"id":"ve9cb1953-6e4",
+"n":"Benetton",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":2738.2,
+"y":141.7,
+"d":"Avenida Madrid, s/n"
+},
+{
+"id":"ve9f93333-083",
+"n":"Grupo Unione - Concesionario Mitsubishi - Talavera de la Rei",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-996.5,
+"y":-555.0,
+"d":"Calle Doctor Fleming 399"
+},
+{
+"id":"vea03c751-80f",
+"n":"Pinturas JUNO",
+"o":"shop",
+"t":"paint",
+"c":"hogar",
+"x":-881.8,
+"y":-553.3,
+"d":"Avenida de Portugal, 23"
+},
+{
+"id":"vea1e466d-169",
+"n":"Matices Novias Talavera",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":281.7,
+"y":-119.8,
+"d":"Tr.ª San Isidro, 4"
+},
+{
+"id":"vea2a15f6-9c7",
+"n":"Coco Estilistas",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":505.4,
+"y":556.2,
+"d":"Bar La Feria, Calle Alberche, 26"
+},
+{
+"id":"vea917646-f87",
+"n":"Autoescuela Sánchez",
+"o":"amenity",
+"t":"driving_school",
+"c":"automocion",
+"x":4.9,
+"y":192.2,
+"d":"Av. Pío XII, 60"
+},
+{
+"id":"veb2e55a3-19d",
+"n":"MERKOCASH TALAVERA",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1238.9,
+"y":-609.7,
+"d":"Avenida Portugal 65"
+},
+{
+"id":"veb636e9f-df1",
+"n":"Café Bar La Bodeguilla",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":210.1,
+"y":380.1,
+"d":"C. los Claveles, 2"
+},
+{
+"id":"veb69bda1-ac3",
+"n":"CaixaBank",
+"o":"shop",
+"t":"second_hand",
+"c":"otros_comercio",
+"x":618.6,
+"y":101.0,
+"d":"Avenida Pio Xii, 4"
+},
+{
+"id":"veb7f9ce5-47e",
+"n":"Comidas Caseras Tubilla",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1073.9,
+"y":-57.0,
+"d":"Calle Joaquina Santander, 62"
+},
+{
+"id":"veba3d385-9a7",
+"n":"Taco GoS",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1426.8,
+"y":194.1,
+"d":"Avenida de la Constitución, 19"
+},
+{
+"id":"vebad0dd0-2d5",
+"n":"Joriluc Obras y Reformas",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":367.1,
+"y":785.6,
+"d":"Paseo de la Estación, 17 Local 2"
+},
+{
+"id":"vebe7fc5f-b57",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":-207.1,
+"y":165.1,
+"d":"Medellín, 6"
+},
+{
+"id":"vebe81db6-c47",
+"n":"Cine Calderón de Talavera",
+"o":"amenity",
+"t":"cinema",
+"c":"ocio_cultura",
+"x":-92.5,
+"y":-117.4,
+"d":"Plaza de los Descalzos"
+},
+{
+"id":"vec375b8e-e51",
+"n":"PJ Gestoría Inmobiliaria",
+"o":"office",
+"t":"estate_agent",
+"c":"oficinas",
+"x":-71.8,
+"y":214.1,
+"d":"Av. Pío XII, 76"
+},
+{
+"id":"vecaeca6b-535",
+"n":"Multifap Talavera",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":-920.8,
+"y":-15.4,
+"d":"Avenida Francisco Aguirre, 322"
+},
+{
+"id":"vece796f7-375",
+"n":"Moda,Calzado Y Complementos Zoe",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":151.7,
+"y":602.8,
+"d":"Avenida Francisco Aguirre, 200"
+},
+{
+"id":"vecf77725-ee1",
+"n":"Consultoría",
+"o":"office",
+"t":"consulting",
+"c":"oficinas",
+"x":-300.1,
+"y":-684.3,
+"d":"Calle San Clemente, 7 Bajo"
+},
+{
+"id":"ved3d417a-372",
+"n":"Bar Trujillo",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1187.2,
+"y":-553.9,
+"d":"Calle Carlos Barral"
+},
+{
+"id":"vedbd197e-199",
+"n":"Jeans Talavera",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":1001.4,
+"y":-40.2,
+"d":"Calle Joaquina Santander, 56"
+},
+{
+"id":"vedc4923f-d29",
+"n":"Talgres",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":0.4,
+"y":583.1,
+"d":"Carretera Cervera, Km 4"
+},
+{
+"id":"vee02ea41-7d7",
+"n":"CaixaBank",
+"o":"shop",
+"t":"second_hand",
+"c":"otros_comercio",
+"x":-1889.0,
+"y":-1303.4,
+"d":"C. San Marcos, 25"
+},
+{
+"id":"vee05783a-aec",
+"n":"Panificadora Hermanos Sanchez",
+"o":"shop",
+"t":"bakery",
+"c":"panaderia",
+"x":-1515.8,
+"y":-776.0,
+"d":"C. Panaderos, 31"
+},
+{
+"id":"vee7c8141-23e",
+"n":"Station ZOIL",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":52.9,
+"y":851.8,
+"d":"Ctra. Cervera, km 1"
+},
+{
+"id":"vee8db541-6a3",
+"n":"Escuela de Arte Talavera",
+"o":"amenity",
+"t":"music_school",
+"c":"educacion",
+"x":-372.3,
+"y":-2.7,
+"d":"C. Segurilla, 1"
+},
+{
+"id":"vee90c31e-e4d",
+"n":"Editorial Edelvives",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":394.0,
+"y":-146.3,
+"d":"Prado, 2"
+},
+{
+"id":"vee9df267-b50",
+"n":"Desguaces La Rueda",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1608.0,
+"y":-447.2,
+"d":"C. de Luis Braille, 23"
+},
+{
+"id":"vef065cbc-eb1",
+"n":"La Caixa",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":-1859.1,
+"y":-1303.0,
+"d":"Calle San Marcos, 25"
+},
+{
+"id":"vef4dc1b3-ff5",
+"n":"Asador La Carroza",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-1101.7,
+"y":-570.1,
+"d":"Av. Portugal"
+},
+{
+"id":"veff06ec5-d5b",
+"n":"Madi Flores y Eventos",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":297.2,
+"y":-97.1,
+"d":"C. San Isidro, 1"
+},
+{
+"id":"veff3c110-777",
+"n":"Mamá Oca",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":381.0,
+"y":-51.9,
+"d":"Avenida del Doctor Muñoz Urra, 16"
+},
+{
+"id":"vf00e601d-2ab",
+"n":"Construcciones y Obras Grupo B",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":310.5,
+"y":-269.1,
+"d":"Avenida Gregorio Ruiz, 14"
+},
+{
+"id":"vf00f16bf-09a",
+"n":"Talavera Higiene",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":-1512.4,
+"y":-501.7,
+"d":"C. Luis Braille, 4"
+},
+{
+"id":"vf05fab90-f2b",
+"n":"E.S. Davidiga Sl",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":-1431.9,
+"y":-1106.2,
+"d":"Calle Calera, 100"
+},
+{
+"id":"vf0824c71-c75",
+"n":"Estética",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":89.2,
+"y":-591.9,
+"d":"C. San Agustín el Viejo, 25"
+},
+{
+"id":"vf09a9f91-068",
+"n":"Supermercados Dia",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":37.4,
+"y":182.0,
+"d":"Av Pio XII, 52"
+},
+{
+"id":"vf0c009dd-fca",
+"n":"Dentix Talavera de la Reina",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":95.1,
+"y":-200.1,
+"d":"Calle San Francisco, 29"
+},
+{
+"id":"vf1078045-fdc",
+"n":"Churrería Asensio",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":305.8,
+"y":-263.3,
+"d":"Av. Gregorio Ruiz, 10"
+},
+{
+"id":"vf208226a-de8",
+"n":"Bosch Car Service Centro de Reparaciones",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1522.8,
+"y":-708.9,
+"d":"Pol. Ind. Los Alamos, C. Sancho IV, 2"
+},
+{
+"id":"vf2422b03-50b",
+"n":"Gecesa Gestion de Centros Culturales",
+"o":"amenity",
+"t":"language_school",
+"c":"educacion",
+"x":92.6,
+"y":-215.0,
+"d":"Calle de San Francisco, 29"
+},
+{
+"id":"vf2c499ee-1cc",
+"n":"Top croquet",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-221.6,
+"y":-420.1,
+"d":"Calle de Valencia, 5"
+},
+{
+"id":"vf2ebdf49-281",
+"n":"Artes Graficas Novagrafic",
+"o":"shop",
+"t":"copyshop",
+"c":"servicios_personales",
+"x":295.9,
+"y":-283.1,
+"d":"Avenida Gregorio Ruiz, 12"
+},
+{
+"id":"vf2f9034e-fea",
+"n":"El Bohio Talavera",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":1227.4,
+"y":14.5,
+"d":"Av. de la Constitución, 3"
+},
+{
+"id":"vf3020027-60d",
+"n":"Estudio de arquitectura",
+"o":"office",
+"t":"architect",
+"c":"oficinas",
+"x":413.4,
+"y":30.2,
+"d":"Calle Doctor Muñoz Urra, 17, 5º A"
+},
+{
+"id":"vf33dd6a2-d68",
+"n":"Restaurante Claustro",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":-63.6,
+"y":-604.8,
+"d":"Pl. Arzobispo Don Pedro Tenorio, 2"
+},
+{
+"id":"vf34d1623-653",
+"n":"Libreria Aquis",
+"o":"shop",
+"t":"books",
+"c":"otros_comercio",
+"x":1361.0,
+"y":435.7,
+"d":"Calle Justiniano López Brea, 10"
+},
+{
+"id":"vf3767de8-57e",
+"n":"Pronovias Talavera de la Reina - Vestidos de Novia",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":339.5,
+"y":19.8,
+"d":"Calle Trinidad 39"
+},
+{
+"id":"vf3c5d03f-f12",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":855.0,
+"y":44.6,
+"d":"C. Gral. Moscardó, 18, 1ºD"
+},
+{
+"id":"vf3e22441-17f",
+"n":"Supermercados Más Descuento",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-261.4,
+"y":234.2,
+"d":"Av. Pío XII, 113"
+},
+{
+"id":"vf3e759ed-b28",
+"n":"Escapes 2000",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":94.4,
+"y":549.8,
+"d":"Avenida Francisco Aguirre, 207"
+},
+{
+"id":"vf42c495f-4c2",
+"n":"DENTALAVERA| Clínica Dental en Talavera de la Reina",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":403.0,
+"y":-149.7,
+"d":"Avenida Extremadura, 2, 12C"
+},
+{
+"id":"vf43b6a6b-acf",
+"n":"Bonilac",
+"o":"shop",
+"t":"deli",
+"c":"supermercado",
+"x":-3155.0,
+"y":-791.0,
+"d":"Poligono Tafasa, 3, BAº"
+},
+{
+"id":"vf489374e-34e",
+"n":"Ngân Lương Toàn Quốc 79",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":1102.8,
+"y":192.2,
+"d":"Avenida Príncipe Felipe, 21"
+},
+{
+"id":"vf4ac24de-d5d",
+"n":"Toldos Talavera",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":-794.5,
+"y":-58.0,
+"d":"C. Comuneros de Castilla, 25"
+},
+{
+"id":"vf4d2433e-98e",
+"n":"MediaMarkt",
+"o":"shop",
+"t":"electronics",
+"c":"hogar",
+"x":2883.0,
+"y":-65.0,
+"d":"N-Va, 114"
+},
+{
+"id":"vf4e509ff-6f6",
+"n":"Sheila & Yanira.",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":1056.8,
+"y":80.2,
+"d":"Avenida Juan Carlos I, 10"
+},
+{
+"id":"vf517b79c-14d",
+"n":"Cervecería El Paraíso",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":41.1,
+"y":563.8,
+"d":"Av. Francisco Aguirre, 206"
+},
+{
+"id":"vf5834489-6e6",
+"n":"O'Pazo",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":729.3,
+"y":-347.5,
+"d":"Avenida Castilla-la Mancha, s/n"
+},
+{
+"id":"vf584303e-87e",
+"n":"Cerveceria Casa Teo",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":559.1,
+"y":805.6,
+"d":"Calle Progreso, 12"
+},
+{
+"id":"vf5cb8bec-727",
+"n":"Banco Popular",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":1155.5,
+"y":188.8,
+"d":"Avenida del Principe Felipe, 12 Bajo"
+},
+{
+"id":"vf63dea74-d76",
+"n":"Inser Comunicaciones",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":-74.2,
+"y":462.4,
+"d":"Calle Antonio Soria, 4"
+},
+{
+"id":"vf6657e10-6ca",
+"n":"Comarket",
+"o":"shop",
+"t":"convenience",
+"c":"supermercado",
+"x":-1701.6,
+"y":-681.6,
+"d":"Avenida Portugal, 93"
+},
+{
+"id":"vf6761bbc-f99",
+"n":"KRMujer",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":298.4,
+"y":-50.0,
+"d":"C. San Isidro, 5"
+},
+{
+"id":"vf68af2d1-312",
+"n":"Láserum Talavera de la Reina",
+"o":"shop",
+"t":"beauty",
+"c":"servicios_personales",
+"x":431.0,
+"y":-413.7,
+"d":"Ronda del Cañillo 35"
+},
+{
+"id":"vf68ea5af-55f",
+"n":"Persianas Pavón B",
+"o":"shop",
+"t":"fabric",
+"c":"moda",
+"x":-637.9,
+"y":-369.2,
+"d":"Calle Padre Salmerón, 30"
+},
+{
+"id":"vf6cc5a5b-48a",
+"n":"Neksus: Telefonía y móviles",
+"o":"shop",
+"t":"mobile_phone",
+"c":"hogar",
+"x":2924.0,
+"y":-33.9,
+"d":"Ctra. Antigua N-V 104. Carrefour Talavera. Local 54"
+},
+{
+"id":"vf6d0c873-a0c",
+"n":"Caredent",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":272.7,
+"y":138.1,
+"d":"Avenida de Pío XII, 20"
+},
+{
+"id":"vf7230dab-392",
+"n":"Carnicería-Jamonería Farraces",
+"o":"shop",
+"t":"butcher",
+"c":"supermercado",
+"x":-51.9,
+"y":217.0,
+"d":"Av. Pio XII n⁰74"
+},
+{
+"id":"vf77d356c-619",
+"n":"Herbolario Talavera BBT",
+"o":"shop",
+"t":"health_food",
+"c":"alimentacion_otros",
+"x":444.2,
+"y":561.3,
+"d":"Paseo de la Estación, 72"
+},
+{
+"id":"vf785e2c1-60b",
+"n":"La Dolce Vita Bar Café",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":118.5,
+"y":-28.8,
+"d":"Plaza de Villatoya nº 1, local"
+},
+{
+"id":"vf7d2bd82-08f",
+"n":"Yoga Talavera - Centro Anamaya",
+"o":"leisure",
+"t":"fitness_centre",
+"c":"ocio_cultura",
+"x":490.2,
+"y":9.4,
+"d":"Av. Toledo, 31, 3º Local 3"
+},
+{
+"id":"vf7d83ab7-7ea",
+"n":"Jamega Motor",
+"o":"shop",
+"t":"car",
+"c":"automocion",
+"x":-1503.9,
+"y":-650.8,
+"d":"Avenida de Portugal, 79"
+},
+{
+"id":"vf8048789-03e",
+"n":"La Alameda",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":419.1,
+"y":-71.2,
+"d":"Avenida de Toledo, 1"
+},
+{
+"id":"vf86469c3-1b3",
+"n":"La Terraza del Jarama",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":1030.5,
+"y":3682.6,
+"d":"Avenidad de Talavera de la Reina s/n, (carretera M-100)"
+},
+{
+"id":"vf8cb3dd3-c42",
+"n":"Banco Santander - Smart Red",
+"o":"amenity",
+"t":"bank",
+"c":"banca",
+"x":489.0,
+"y":-9.5,
+"d":"AVENIDA DE TOLEDO, 33"
+},
+{
+"id":"vf8d5ca78-df2",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":307.8,
+"y":-292.2,
+"d":"Pl. Alameda, 2"
+},
+{
+"id":"vf908d83e-7bd",
+"n":"Clínica unidental talavera",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":387.5,
+"y":-62.1,
+"d":"Calle del Doctor Muñoz Urra, 14"
+},
+{
+"id":"vf93f450a-9e5",
+"n":"Carrefour Express EESS Talvar - Talavera de la Reina - Toled",
+"o":"shop",
+"t":"supermarket",
+"c":"supermercado",
+"x":351.5,
+"y":-152.8,
+"d":"Avenida Extremadura con calle Doctor Muñoz Urra, 1, Junto a "
+},
+{
+"id":"vf948ab34-a28",
+"n":"Moeve",
+"o":"amenity",
+"t":"fuel",
+"c":"automocion",
+"x":2883.0,
+"y":-65.0,
+"d":"AVDA. DE PORTUGAL, 66, N-VA"
+},
+{
+"id":"vf95451d1-ac3",
+"n":"Streetmagic",
+"o":"shop",
+"t":"clothes",
+"c":"moda",
+"x":239.5,
+"y":-157.9,
+"d":"Calle Del Prado"
+},
+{
+"id":"vf97bf800-318",
+"n":"Bar El Rubio",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":86.5,
+"y":577.0,
+"d":"Av. Francisco Aguirre, 204"
+},
+{
+"id":"vf99539d8-0d9",
+"n":"Despacho de abogados",
+"o":"office",
+"t":"lawyer",
+"c":"oficinas",
+"x":215.8,
+"y":-167.7,
+"d":"Calle Prado, 8, ENTREPLANTA"
+},
+{
+"id":"vfa144a77-a1b",
+"n":"Escuela Tempo Danza Fitness",
+"o":"leisure",
+"t":"dance",
+"c":"ocio_cultura",
+"x":-507.9,
+"y":131.8,
+"d":"C. Comuneros de Castilla, 10"
+},
+{
+"id":"vfa2306b2-080",
+"n":"Terapias",
+"o":"healthcare",
+"t":"alternative",
+"c":"salud",
+"x":1487.3,
+"y":3.0,
+"d":"C. Zuloaga, 3, Loc 7"
+},
+{
+"id":"vfa4e26f9-2c4",
+"n":"Consulta médica",
+"o":"healthcare",
+"t":"doctors",
+"c":"salud",
+"x":727.1,
+"y":885.3,
+"d":"Calle Jardines, 2"
+},
+{
+"id":"vfa656cbf-11f",
+"n":"restaurante carlos",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1503.0,
+"y":-36.6,
+"d":"Calle Zuloaga"
+},
+{
+"id":"vfa7d3394-f9d",
+"n":"SABOREA CAFÉ Talavera",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":358.8,
+"y":561.7,
+"d":"Calle General Cuesta, 11"
+},
+{
+"id":"vfacb31a6-b11",
+"n":"cervecerialaplaza",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1593.5,
+"y":18.7,
+"d":"Calle Rubens 28"
+},
+{
+"id":"vfaf98ee6-e88",
+"n":"Semillas Batlle",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":-317.9,
+"y":-405.0,
+"d":"Fca. la Capacha, s/n"
+},
+{
+"id":"vfc1f9bf7-8a1",
+"n":"Clinica Veterinaria NG",
+"o":"amenity",
+"t":"veterinary",
+"c":"salud",
+"x":-1005.5,
+"y":-100.0,
+"d":"Av. Francisco Aguirre, 331"
+},
+{
+"id":"vfc7faba7-e99",
+"n":"Flores Virquel",
+"o":"shop",
+"t":"florist",
+"c":"hogar",
+"x":15.3,
+"y":-307.0,
+"d":"Calle San Francisco, 5"
+},
+{
+"id":"vfd39a095-e71",
+"n":"FH - Dos Mares",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":2723.1,
+"y":-50.0,
+"d":"Calle del Cister, 1"
+},
+{
+"id":"vfd61edc8-4db",
+"n":"Kiwoko",
+"o":"shop",
+"t":"pet",
+"c":"otros_comercio",
+"x":1461.6,
+"y":-454.6,
+"d":"Carretera Nacional 610 a Palencia, 19"
+},
+{
+"id":"vfd976145-e7a",
+"n":"Doce al Cubo Restaurante",
+"o":"amenity",
+"t":"restaurant",
+"c":"hosteleria",
+"x":669.9,
+"y":72.0,
+"d":"Avenida de Pío XII, 21"
+},
+{
+"id":"vfdd88ed0-945",
+"n":"Edén Estilistas",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":237.8,
+"y":600.3,
+"d":"Avenida Francisco Aguirre, 199"
+},
+{
+"id":"vfde1c3e0-9d6",
+"n":"Bar La Montaña",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":-583.8,
+"y":-498.3,
+"d":"Plaza de San Andrés, 10"
+},
+{
+"id":"vff2fbe1b-3da",
+"n":"Fuerteventura Cafe",
+"o":"amenity",
+"t":"cafe",
+"c":"hosteleria",
+"x":-2223.9,
+"y":-1664.6,
+"d":"Carretera de Calera sn"
+},
+{
+"id":"vff38ff19-115",
+"n":"Asesoría",
+"o":"office",
+"t":"tax_advisor",
+"c":"oficinas",
+"x":-861.7,
+"y":-809.2,
+"d":"C. Ciudad de Faenza, 2"
+},
+{
+"id":"vff608af4-17a",
+"n":"Instalacion de Aparatos Elevadores",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":712.8,
+"y":400.5,
+"d":"Calle José Bárcena, 0"
+},
+{
+"id":"vff75d4b7-7ac",
+"n":"Dentista",
+"o":"amenity",
+"t":"dentist",
+"c":"salud",
+"x":207.3,
+"y":-155.0,
+"d":"C. del Prado, 6"
+},
+{
+"id":"vffc16000-e45",
+"n":"Fernandez Corrochano Maximiana",
+"o":"shop",
+"t":"hairdresser",
+"c":"servicios_personales",
+"x":-445.4,
+"y":-437.5,
+"d":"Calle Portiña del Salvador, 4"
+},
+{
+"id":"vfff86f90-090",
+"n":"Asevan",
+"o":"healthcare",
+"t":"clinic",
+"c":"salud",
+"x":526.6,
+"y":54.2,
+"d":"Avenida de Toledo, 26, 1"
+}
+],
+"cerrados":[
+{
+"id":"v5277aa14-485",
+"n":"Guti Automocion",
+"o":"shop",
+"t":"car_repair",
+"c":"automocion",
+"x":-1376.3,
+"y":-464.0,
+"d":"Avenida Francisco Aguirre, 434"
+},
+{
+"id":"v779731fc-6b7",
+"n":"Bar Taburete - Talavera",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":1019.5,
+"y":144.3,
+"d":"Avenida Príncipe Felipe, 1"
+},
+{
+"id":"vba5e471b-5a1",
+"n":"La bolita mercería",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":956.0,
+"y":35.9,
+"d":"Calle Cervantes, 7"
+},
+{
+"id":"vdd989274-f2d",
+"n":"Restaurante El Fogón del Gato",
+"o":"amenity",
+"t":"bar",
+"c":"hosteleria",
+"x":784.0,
+"y":554.7,
+"d":"Calle Alvarado, 18"
+},
+{
+"id":"vf8b7d405-cb1",
+"n":"Ferretería Morales",
+"o":"shop",
+"t":"hardware",
+"c":"hogar",
+"x":1287.2,
+"y":295.1,
+"d":"Av. del Príncipe Felipe, 46"
+}
+],
+"osm_cerrados":[]
+}

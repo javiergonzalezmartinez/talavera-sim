@@ -37,6 +37,11 @@ def secciones() -> list[dict]:
     return out
 
 
+def distrito(x: float, y: float) -> str | None:
+    """Distrito censal (01 a 04) de un punto; None si cae fuera del municipio."""
+    return next((s["seccion"][:2] for s in datos.SECCIONES["secciones"] if dentro(x, y, s["anillos"])), None)
+
+
 def poblacion_urbana(secs: list[dict], total: float) -> dict[str, float]:
     """Vecinos de cada sección dentro de la ciudad, para que la suma dé el total de la ciudad."""
     ajuste = datos.POB_MUNICIPIO / sum(s["poblacion"] for s in datos.SECCIONES["secciones"])
