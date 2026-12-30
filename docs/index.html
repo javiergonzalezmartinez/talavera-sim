@@ -1055,6 +1055,21 @@ function renderAnalisis(){
     </div>
 
     <div class="card">
+      <h2>${A.horarios.titulo}</h2>
+      <div class="muted">${A.horarios.resumen}</div>
+      ${barras(A.horarios.tabla.map(f=>f.peatones))}
+      ${tablaSimple(["Hora","Peatones/h","Locales abiertos","Peatones por local"],
+        A.horarios.tabla.filter(f=>f.hora>=8 && f.hora<=23).map(f=>[f.hora+":00", fmt(f.peatones), f.locales_abiertos, f.peatones_por_local==null?"–":fmt(f.peatones_por_local)]))}
+    </div>
+
+    <div class="card">
+      <h2>${A.vacantes.titulo}</h2>
+      <div class="muted">${A.vacantes.resumen}</div>
+      ${A.vacantes.tabla.length? tablaSimple(["Calle","Anuncios","Locales abiertos","Vacancia","Peatones/día"],
+        A.vacantes.tabla.map(f=>[f.calle, f.anuncios, f.locales_abiertos, f.vacancia_pct==null?"–":fmt(f.vacancia_pct,1)+" %", fmt(f.peatones)])) : '<div class="muted">Sin anuncios.</div>'}
+    </div>
+
+    <div class="card">
       <h2>${A.validacion.titulo}</h2>
       <div class="muted">${A.validacion.resumen}</div>
       ${tablaSimple(["Control","Valor","Referencia","Fuente"],

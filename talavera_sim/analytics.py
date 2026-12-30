@@ -663,6 +663,74 @@ def analisis_validacion_alquiler(city: City) -> dict:
             "tabla": filas}
 
 
+#: Horario comercial típico por categoría (hora de apertura, hora de cierre; >24 pasa de medianoche).
+HORARIOS = {
+    "hosteleria": (8, 24), "panaderia": (7, 20), "supermercado": (9, 21),
+    "moda": (10, 21), "hogar": (10, 21), "otros_comercio": (10, 20),
+    "servicios_personales": (9, 20), "salud": (9, 21), "banca": (8.5, 14),
+    "oficinas": (8, 19), "educacion": (8, 17), "automocion": (9, 19),
+    "ocio_cultura": (17, 24), "alimentacion_otros": (9, 21), "administracion": (8, 15),
+    "alojamiento": (0, 24),
+}
+
+
+def analisis_horarios(city: City) -> dict:
+    """A qué hora hay gente y a qué hora hay comercio abierto."""
+    hourly = city.hourly()
+    gente = [sum(hourly[h]) for h in range(24)]
+    abiertos = [0] * 24
+    for b in city.businesses:
+        apertura, cierre = HORARIOS.get(b.category, (9, 20))
+        for h in range(24):
+            if apertura <= h < cierre or (cierre > 24 and h < cierre - 24):
+                abiertos[h] += 1
+    filas = []
+    for h in range(24):
+        filas.append({
+            "hora": h,
+            "peatones": round(gente[h]),
+            "locales_abiertos": abiertos[h],
+            "peatones_por_local": round(gente[h] / abiertos[h]) if abiertos[h] else None,
+        })
+    candidatas = [h for h in range(8, 23) if filas[h]["locales_abiertos"] >= 40] or list(range(8, 23))
+    mejor = max(candidatas, key=lambda h: (filas[h]["peatones_por_local"] or 0))
+    return {
+        "id": "horarios", "titulo": "A qué hora hay gente y a qué hora hay tiendas",
+        "resumen": (f"A las {mejor}:00 hay {filas[mejor]['peatones']:,} peatones por hora y solo "
+                    f"{filas[mejor]['locales_abiertos']} locales abiertos: es la hora con más gente por "
+                    f"local de la ciudad.").replace(",", "."),
+        "tabla": filas,
+    }
+
+
+def analisis_vacantes(city: City) -> dict:
+    """Locales anunciados en alquiler frente a locales abiertos, calle a calle."""
+    import json as _json
+    try:
+        with open("docs/alquiler.js", encoding="utf-8") as fh:
+            crudo = fh.read()
+        datos = _json.loads(crudo.split("window.ALQUILER=", 1)[1].rstrip(";\n"))
+    except (OSError, ValueError, IndexError):
+        return {"id": "vacantes", "titulo": "Locales vacíos", "resumen": "Sin anuncios.", "tabla": []}
+    anuncios = Counter(l["calle_modelo"] for l in datos["locales"] if l.get("calle_modelo"))
+    abiertos = Counter(b.street for b in city.businesses if b.street)
+    flujos = {r["name"]: r["footfall"] for r in city.street_table()}
+    filas = []
+    for calle, n in anuncios.items():
+        total = n + abiertos.get(calle, 0)
+        filas.append({
+            "calle": calle, "anuncios": n, "locales_abiertos": abiertos.get(calle, 0),
+            "vacancia_pct": round(n / total * 100, 1) if total else None,
+            "peatones": round(flujos.get(calle, 0)),
+        })
+    filas.sort(key=lambda f: (-(f["vacancia_pct"] or 0), -f["anuncios"]))
+    return {"id": "vacantes", "titulo": "Dónde hay locales vacíos",
+            "resumen": (f"{sum(anuncios.values())} anuncios repartidos en {len(anuncios)} calles. "
+                        f"La vacancia se calcula sobre los locales que el modelo conoce en esa calle, "
+                        f"así que es una señal, no un censo."),
+            "tabla": filas}
+
+
 def build_all(city: City) -> dict:
     """Ejecuta los análisis que no requieren reejecutar el modelo."""
     return {
@@ -680,6 +748,8 @@ def build_all(city: City) -> dict:
         "diversidad": analisis_diversidad(city),
         "capacidad": analisis_capacidad(city),
         "alquiler": analisis_validacion_alquiler(city),
+        "horarios": analisis_horarios(city),
+        "vacantes": analisis_vacantes(city),
         "matriz": matriz_oportunidades(city),
         "validacion": analisis_validacion(city),
     }
