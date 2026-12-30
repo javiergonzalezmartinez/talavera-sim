@@ -65,7 +65,7 @@ python3 build_analisis.py merge              # escribe web/analysis.js
 python3 -m unittest discover -s tests
 ```
 
-104 pruebas sobre geometría, clasificación de locales, economía del local, red peatonal, reparto de
+108 pruebas sobre geometría, clasificación de locales, economía del local, red peatonal, reparto de
 población, coherencia del modelo (sin flujos negativos, la lluvia baja el paso, las visitas no
 superan la demanda, los perfiles horarios suman 1) y el contrato del dataset que consume la app.
 
@@ -84,7 +84,7 @@ talavera_sim/
 build.py          construye la ciudad y exporta la app
 build_analisis.py análisis y escenarios
 docs/index.html    la app (una página, sin dependencias)
-tests/            104 pruebas
+tests/            108 pruebas
 docs/MODELO.md    el modelo explicado y sus límites
 ```
 

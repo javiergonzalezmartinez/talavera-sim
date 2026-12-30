@@ -53,6 +53,10 @@
   tr.click{cursor:pointer}
   tr.click:hover td{background:var(--panel2)}
   .scroll{max-height:52vh;overflow:auto;border-radius:10px}
+  @media (max-width:520px){
+    #streetTable th:nth-child(5), #streetTable td:nth-child(5){display:none}
+    #oportTable th:nth-child(3), #oportTable td:nth-child(3){display:none}
+  }
   .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px}
   .row:last-child{border-bottom:0}
   .row b{font-variant-numeric:tabular-nums}
@@ -211,6 +215,9 @@
     <div class="card">
       <h2>Demanda que no tiene comercio cerca</h2>
       <div class="muted" style="margin-bottom:8px">Viajes que atrae cada zona frente a los negocios de esa categoría que hay en ella. Cuanto más alto el índice, más gente tiene que salir de la zona para comprarlo.</div>
+      <div class="muted" style="margin-bottom:8px"><b>Ojo:</b> esto mide demanda sin comercio cerca, no viabilidad. Que falte
+      panadería en el Suroeste no significa que una panadería nueva salga rentable: para eso está
+      <b>Qué abrir y dónde</b>, que resta alquiler, personal y competencia.</div>
       <div class="scroll"><table id="oportTable"><thead><tr>
         <th>Zona</th><th>Categoría</th><th class="num">Demanda</th>
         <th class="num">Locales</th><th class="num">Índice</th></tr></thead><tbody></tbody></table></div>
@@ -301,14 +308,14 @@ function fit(){
   const r = cv.getBoundingClientRect();
   const xs = [], ys = [];
   for(const s of SEG){
-    if(s[6] < 900) continue;
+    if(s[6] < 900 || s[4] < 0) continue;   // solo calles con nombre: el núcleo urbano
     xs.push(s[0], s[2]); ys.push(s[1], s[3]);
   }
   if(!xs.length){ xs.push(-2000,2000); ys.push(-2000,2000); }
   xs.sort((a,b)=>a-b); ys.sort((a,b)=>a-b);
   const q = p => xs[Math.floor(xs.length*p)];
   const qy = p => ys[Math.floor(ys.length*p)];
-  const minx = q(0.002)-150, maxx = q(0.998)+150, miny = qy(0.002)-150, maxy = qy(0.998)+150;
+  const minx = q(0.01)-150, maxx = q(0.99)+150, miny = qy(0.01)-150, maxy = qy(0.99)+150;
   const w = maxx-minx, h = maxy-miny;
   const s = Math.min(r.width/w, r.height/h)*1.02;
   view.s = s;
@@ -1518,8 +1525,9 @@ function renderModelo(){
       cuenta la comarca (25.000 personas más que compran aquí), baja al 98% y cuadra.</p>
       <p>· <b>Anuncios de alquiler reales</b> (45 locales de idealista, 27 geolocalizados): el modelo
       supone 4,5-13 €/m² según la calle y los anuncios dan 6,33 €/m² de mediana.</p>
-      <p>Con esa calibración, solo 5 de los 20 tipos de negocio salen viables en alguna calle. Es
-      incómodo y es el resultado que hay.</p>
+      <p>Con esa calibración, solo 5 de los 20 tipos de negocio salen viables en alguna calle con
+      todos los empleados en nómina; con el dueño trabajando dentro, 11. Las dos cifras son el
+      resultado que hay, y la diferencia es la que separa un plan de negocio de un deseo.</p>
     </div>
 
     <h3>Lo que el modelo dice y lo que la ciudad ya tiene</h3>
@@ -1575,7 +1583,7 @@ function showTab(name){
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
   if(name==="resumen") renderResumen();
-  if(name==="mapa") { resize(); }
+  if(name==="mapa") { resize(); if(!(view.s>0)) fit(); draw(); }
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
