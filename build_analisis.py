@@ -19,6 +19,7 @@ ESCENARIOS = {
     "noblejas": an.consum_noblejas,
     "mercado": an.mercado_ambulante,
     "bus": lambda: an.linea_bus(-2100.0, 900.0),
+    "comarca": an.mas_comarca,
 }
 
 

@@ -166,6 +166,18 @@ def sin_turismo() -> dict:
     return scenario(_fresh(), "Sin visitantes de fuera (solo residentes)", visitor_share=0.0)
 
 
+def mas_comarca(habitantes: int = 25000, proporcion: float = 0.15) -> dict:
+    """La comarca compra en Talavera: los pueblos de alrededor como visitantes diarios.
+
+    25.000 personas viven en el entorno; se supone que un 15% pasa por la ciudad un día
+    cualquiera (trabajo, médico, compras, trámites). Eso suma unos 3.750 visitantes al día
+    sobre los 2.377 que ya trae el escenario base.
+    """
+    extra = habitantes * proporcion / eco.POP_CITY_2025
+    return scenario(_fresh(), f"La comarca compra aquí ({habitantes:,} personas alrededor)".replace(",", "."),
+                    visitor_share=eco.ASSUMPTIONS["visitor_share"] + extra)
+
+
 def _parque_grande(city: City) -> tuple[float, float]:
     """Centro del parque urbano más grande: sitio natural para un mercadillo."""
     import json as _json

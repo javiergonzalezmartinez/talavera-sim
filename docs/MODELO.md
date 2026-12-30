@@ -286,6 +286,15 @@ Traducido: con números calibrados, la calle concreta depende más del supuesto 
 simulador sirve para descartar zonas, comparar clusters y poner orden de magnitud a la inversión; no
 para elegir un portal sin pisar la calle.
 
+## 18 bis. El efecto comarca como escenario
+
+La comarca no es una nota a pie de página: es demanda. El escenario «La comarca compra aquí» mete
+25.000 personas de alrededor con una tasa de visita del 15% diario (unos 3.750 visitantes al día
+frente a los 2.377 del escenario base). El resultado: **+18% de paso peatonal, +20% de visitas a
+locales y +16,8% de facturación** en la ciudad. Las calles del borde de la ciudad y las de acceso son
+las que más notan, que es justo lo que cabría esperar y lo que no se ve en un modelo que solo cuenta
+residentes.
+
 ## 19. El contraste con los locales que ya existen (y la cuenta del local familiar)
 
 Un modelo de demanda puede ser coherente y aun así estar ciego. La prueba más dura no es un control
