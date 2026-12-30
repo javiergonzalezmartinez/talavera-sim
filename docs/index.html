@@ -102,7 +102,8 @@
   <h1>Simulador de negocios · Talavera de la Reina</h1>
   <div class="sub" id="subtitle">Cargando el modelo…</div>
   <nav id="tabs">
-    <button data-tab="mapa" class="on">Mapa</button>
+    <button data-tab="resumen" class="on">Resumen</button>
+    <button data-tab="mapa">Mapa</button>
     <button data-tab="negocio">Probar un negocio</button>
     <button data-tab="calles">Calles</button>
     <button data-tab="oport">Dónde falta qué</button>
@@ -112,7 +113,11 @@
   </nav>
 </header>
 <main>
-  <section id="tab-mapa">
+  <section id="tab-resumen">
+    <div id="resumenWrap"></div>
+  </section>
+
+  <section id="tab-mapa" class="hidden">
     <div class="card" id="portada">
       <h2>Qué puedes hacer aquí</h2>
       <div class="muted" style="margin-bottom:8px">Talavera simulada calle a calle con datos abiertos. Elige por dónde empezar:</div>
@@ -997,6 +1002,64 @@ function renderOport(){
     <td class="num">${fmt(o.ratio)}</td></tr>`).join("");
 }
 
+// ---------------------------------------------------------------- resumen
+function renderResumen(){
+  const A = window.ANALISIS, R = window.AVANZADO, S = window.SENS, AL = window.ALQUILER;
+  const wrap = document.getElementById("resumenWrap");
+  if(!A || !R){ wrap.innerHTML = '<div class="card muted">Cargando…</div>'; return; }
+  const topCalles = A.calles.tabla.slice(0,5);
+  const topNeg = (R.recomendador||[]).slice(0,5);
+  const tipos = (R.por_tipo||[]).filter(t=>t.p10>0).length;
+  wrap.innerHTML = `
+    <div class="card">
+      <h2>Lo que dice el simulador, en una pantalla</h2>
+      <div class="muted">Talavera de la Reina simulada con datos abiertos: ${fmt(D.meta.poblacion)} habitantes,
+      ${fmt(D.meta.negocios)} negocios mapeados y ${fmt(D.meta.calles)} calles. Todo lo que sigue sale del modelo,
+      no de una opinión.</div>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><b>${fmt(D.meta.viajes_peatones_dia)}</b><span>pases peatonales/día</span></div>
+        <div class="kpi"><b>${fmt(A.calles.tabla[0].peatones)}</b><span>peatones/día en ${A.calles.tabla[0].calle}</span></div>
+        <div class="kpi"><b>${fmt(A.fuga.facturacion_comercial/1e6,0)} M€</b><span>facturación anual del comercio</span></div>
+        <div class="kpi"><b>${tipos} de 20</b><span>tipos de negocio viables en alguna calle</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Las cinco calles con más paso</h2>
+      <table><thead><tr><th>Calle</th><th class="num">Peatones/día</th><th class="num">Locales</th></tr></thead>
+      <tbody>${topCalles.map(c=>`<tr class="click" data-calle="${c.calle}"><td>${c.calle}</td>
+        <td class="num">${fmt(c.peatones)}</td><td class="num">${c.negocios}</td></tr>`).join("")}</tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Las cinco mejores oportunidades</h2>
+      <div class="muted">Ordenadas por el beneficio del peor escenario (P10), ya descontada la generosidad del modelo.</div>
+      <table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th><th class="num">P50</th>
+      <th class="num">Inversión</th><th class="num">Retorno</th></tr></thead>
+      <tbody>${topNeg.map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
+        <td>${x.tipo}</td><td>${x.calle}</td><td class="num">${eur(x.p10)}</td>
+        <td class="num">${eur(x.p50)}</td><td class="num">${eur(x.inversion)}</td>
+        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td></tr>`).join("")}</tbody></table>
+    </div>
+
+    <div class="card">
+      <h2>Lo que hay que saber antes de fiarse</h2>
+      <div class="muted">
+        <p>· <b>El ranking no es estable.</b> Moviendo los viajes a pie un 20%, ${(window.ROBUSTEZ&&window.ROBUSTEZ.resumen&&window.ROBUSTEZ.resumen.estables_en_todas===0)?"ninguna":((window.ROBUSTEZ&&window.ROBUSTEZ.resumen)?window.ROBUSTEZ.resumen.estables_en_todas:"ninguna")} de las 20 mejores combinaciones sigue arriba. Sirve para descartar zonas, no para elegir portal.</p>
+        <p>· <b>Faltan locales.</b> Los ${fmt(D.meta.negocios)} mapeados son los de OpenStreetMap; el comercio real es algo mayor.</p>
+        <p>· <b>El comercio simulado factura el ${fmt(A.fuga.cobertura_comercial_pct,0)}% del gasto de los residentes.</b> Con la comarca (25.000 personas) baja al ${fmt(A.fuga.comarca.cobertura_con_comarca_pct,0)}%: cuadra.</p>
+        <p>· <b>Los alquileres reales</b> (${AL?AL.resumen.total:0} anuncios) dan ${AL?fmt(AL.resumen.eur_m2_mediana,2):"–"} €/m² de mediana; el modelo supone 4,5-13 según la calle.</p>
+      </div>
+    </div>`;
+  wrap.querySelectorAll("tr[data-calle]").forEach(tr=>tr.onclick=()=>{
+    const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===tr.dataset.calle);
+    if(idx<0) return;
+    if(tr.dataset.tipo){ state.bizType = tr.dataset.tipo;
+      document.getElementById("bizSel").value = state.bizType; resetParams(); setLocation(idx); }
+    else { state.sel={kind:"seg", i:idx}; showTab("mapa"); renderSelection(); draw(); }
+  });
+}
+
 // ---------------------------------------------------------------- análisis
 function barras(serie, alto=90){
   const max = Math.max(...serie, 1);
@@ -1432,9 +1495,10 @@ function renderModelo(){
 function showTab(name){
   state.tab = name;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
-  ["mapa","negocio","calles","oport","analisis","reco","modelo"].forEach(t=>{
+  ["resumen","mapa","negocio","calles","oport","analisis","reco","modelo"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
+  if(name==="resumen") renderResumen();
   if(name==="mapa") { resize(); }
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
@@ -1524,6 +1588,7 @@ function applyHash(){
   });
   initBizForm();
   resize(); fit(); draw();
+  renderResumen();
   applyHash();
   renderSelection();
 })();
