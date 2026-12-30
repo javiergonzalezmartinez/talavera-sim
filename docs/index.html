@@ -1238,9 +1238,10 @@ function renderCubre(){
     se abren (sucursales, oficinas públicas) o de las que OSM tiene dos ejemplos.
     ${otros?`<br><br><b>El aviso que importa</b>: el comercio suelto («otro comercio», ${fmt(cuenta.otros_comercio||0)}
     locales reales) factura en el modelo ${fmt(otros.cobertura_pct,0)}% de lo que los vecinos pueden gastar en
-    esa categoría. Abrir ahí no es un hueco, es meterse en un mercado ya saturado. Automoción, en cambio,
-    está al ${auto?fmt(auto.cobertura_pct,0):"–"}%: por eso el taller mecánico sí se podía añadir con
-    fundamento.` : ""}`;
+    esa categoría. Abrir ahí no es un hueco, es meterse en un mercado ya saturado. Automoción está al
+    ${auto?fmt(auto.cobertura_pct,0):"–"}%: la facturación modelada de la categoría cabe en el gasto
+    estimado de los vecinos. Eso es condición necesaria para que quepa un local más, no prueba de que lo
+    haya: no mide locales libres, ni competencia real, ni si ese gasto se queda en Talavera.` : ""}`;
 }
 
 // ---------------------------------------------------------------- resumen
@@ -1620,6 +1621,18 @@ function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
     <div class="muted">La columna «tú dentro» supone que trabajas en el negocio sin sueldo y que alquilas
     al precio del cuarto más barato de los anuncios reales. Es como aguantan muchos locales de la ciudad;
     si pones a alguien al frente, manda la primera columna.</div>
+    <h2>Si te pagas un sueldo</h2>
+    <table>
+      <tr><td>Con el dueño dentro, sin sueldo</td><td class="num">${eur(dd.familiarProfit)}</td></tr>
+      <tr><td>Si te pagas 1.200 €/mes</td><td class="num">${eur(dd.familiarProfit-1200)}</td></tr>
+      <tr><td>Si te pagas 1.650 €/mes (lo que cuesta un empleado en el modelo)</td><td class="num">${eur(dd.familiarProfit-1650)}</td></tr>
+      <tr><td>Si te pagas 2.200 €/mes</td><td class="num">${eur(dd.familiarProfit-2200)}</td></tr>
+      <tr><td>Alquiler un 20% más caro (${fmt(Math.min(dd.baseRentM2,4.5)*1.2,1)} €/m²)</td><td class="num">${eur(dd.familiarProfit-0.2*Math.min(dd.baseRentM2,4.5)*p.m2)}</td></tr>
+      <tr><td>Alquiler un 20% más barato (${fmt(Math.min(dd.baseRentM2,4.5)*0.8,1)} €/m²)</td><td class="num">${eur(dd.familiarProfit+0.2*Math.min(dd.baseRentM2,4.5)*p.m2)}</td></tr>
+    </table>
+    <div class="muted">La columna «tú dentro» no paga tu sueldo: cuenta que trabajas gratis. Estas filas lo
+    ponen a la vista, para comparar con lo que ganarías por cuenta ajena. Si el local es de los anuncios,
+    el alquiler de partida ya es el del anuncio, no la media de la calle.</div>
     <h2>Cuenta mensual</h2>
     <table>
       <tr><td>Ingresos</td><td class="num">${eur(ev.monthlyRevenue)}</td></tr>
@@ -1926,6 +1939,7 @@ function renderComparar(){
     filaCmp("Beneficio P50 · con empleados", ea.p50, eb.p50, v=>eur(v)),
     filaCmp("Beneficio P10 · si trabajas tú", fa.p10, fb.p10, v=>eur(v)),
     filaCmp("Beneficio P50 · si trabajas tú", fa.p50, fb.p50, v=>eur(v)),
+    filaCmp("Te queda P50 si te pagas 1.650 €/mes", fa.p50-1650, fb.p50-1650, v=>eur(v)),
     filaCmp("Probabilidad de perder dinero · con empleados", ea.prob, eb.prob, v=>pct(v), false),
     filaCmp("Probabilidad de perder dinero · si trabajas tú", fa.prob, fb.prob, v=>pct(v), false),
     filaCmp("Retorno · con empleados", retA, retB, retTxt, false),
@@ -1947,6 +1961,9 @@ function renderComparar(){
       gasto real de los hogares (×${fmt(ea.fac,2)} en este tipo) y el alquiler medio del tipo de calle
       (${fmt(D.alquiler[ea.cap.tipo]||D.alquiler.barrio,1)} €/m²); si trabajas tú, el alquiler baja al
       cuarto más barato de los anuncios reales (4,5 €/m²) y se descuenta tu nómina.</div>
+      <div class="muted" style="margin-top:8px">La fila del sueldo es la que de verdad compara: el escenario
+      «si trabajas tú» cuenta que trabajas gratis. Si te pagas los 1.650 €/mes que el modelo paga a
+      cualquier empleado, eso es lo que te queda.</div>
       <div class="muted" style="margin-top:8px">La calle se mide por su centro y su paso peatonal medio,
       no por un portal concreto. Dos locales de la misma calle pueden diferir más que estas dos calles:
       para eso, toca la calle en el mapa y mira la ficha del tramo.</div>
@@ -2024,10 +2041,14 @@ function renderModelo(){
       escenario pesimista. Si la ciudad sostiene negocios que el modelo no ve, el que se queda corto es
       el modelo, y conviene saber por qué.</p>
       <p>Con las cuentas de una sociedad normal (alquiler de la calle y todos los empleados en nómina),
-      el modelo no ve viable ninguno de los 19 tipos en el 49% de los locales reales. Con la cuenta del
-      local familiar (el dueño trabaja dentro, alquiler del cuarto más barato de los anuncios) esa
-      cifra baja al 14% y los tipos viables pasan de 6 a 12 de 21. Las dos columnas están abajo: la
-      diferencia entre ellas es lo que cuesta el local de toda la vida.</p>
+      el modelo no ve viable ninguno de los 19 tipos en el 49% de los locales reales. Si se cambian a la
+      vez dos supuestos (el dueño trabaja dentro sin sueldo y el alquiler baja al cuarto más barato de
+      los anuncios), esa cifra baja al 14% y los tipos viables pasan de 6 a 12 de 21.</p>
+      <p><b>Cómo leerlo, y cómo no.</b> Esto mide cuánto pesan esos dos supuestos en la cuenta, no
+      demuestra que la mayoría de los locales mapeados sean familiares: la titularidad y los alquileres
+      reales no están medidos, y los dos cambios van juntos (quitar una nómina y suponer alquiler
+      barato). Lo que sí se puede decir es que con estructura de sociedad el modelo no explica cuatro de
+      cada diez locales, y que el local familiar es una explicación posible, no la única.</p>
     </div>
     <div class="tabla-wrap"><table id="tContraste"><thead><tr>
       <th>Categoría</th><th>Locales reales</th><th>Con empleados</th><th>Con el dueño dentro</th>

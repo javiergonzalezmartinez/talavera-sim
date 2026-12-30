@@ -308,7 +308,7 @@ beneficio positivo en el escenario pesimista (P10).
   modelo no ve viable ningún tipo en el **49%** de los 1.121 locales reales: moda, ocio, hogar,
   supermercado de proximidad, panadería, educación, otro comercio. Y sin embargo ahí están.
 - Con la cuenta del **local familiar** (el dueño trabaja dentro y no cobra nómina, alquiler del cuarto
-  más barato de los anuncios reales: 4,5 €/m²), la cifra sin explicar baja al **14%** y los tipos
+  más barato de los anuncios reales: 4,5 €/m²) —los dos supuestos a la vez—, la cifra sin explicar baja al **14%** y los tipos
   viables pasan de 6 a 12 de 21 (la consultoría y el coworking entran por el canal de empresas). Aparecen moda, cerámica, floristería, gimnasio, gourmet, heladería,
   clínica dental en casi cualquier calle.
 
@@ -404,10 +404,12 @@ bueno. Significa que las cuentas del modelo aguantan ahí con los supuestos a la
 Contando los 1.121 negocios reales de OpenStreetMap por categoría y cruzándolos con el catálogo, salió
 el hueco más grande: **automoción, 51 locales reales**, sin ningún tipo que los representara. Se añadió
 el taller mecánico con el mismo criterio que la consultoría, y con un dato que lo respalda: el contraste
-de gasto de los hogares (INE, EPF 2024) deja la categoría de automoción al **84,5%** de cobertura, es
-decir, con sitio; mientras que «otro comercio» está al **298,6%** (el comercio simulado factura tres
-veces lo que los vecinos pueden gastar) y salud al 293,4%. Abrir en una categoría al 85% es entrar en
-un mercado con hueco; abrir en una al 300% es meterse donde ya no cabe nadie.
+de gasto de los hogares (INE, EPF 2024) deja la categoría de automoción al **84,5%** de cobertura: la
+facturación modelada de la categoría cabe en el gasto estimado de los vecinos. «Otro comercio» está al
+**298,6%** (el comercio simulado factura tres veces lo que los vecinos pueden gastar) y salud al 293,4%.
+Un 85% es condición necesaria para que quepa un local más; un 300% dice que la categoría ya no cabe.
+Ninguno de los dos números prueba que haya hueco: no miden locales libres, ni competencia real, ni si
+ese gasto se queda en Talavera.
 
 Con el taller dentro, el catálogo cubre **1.076 de los 1.121 negocios mapeados**. Los 45 que faltan son
 banca (26), administración (17) y alojamiento (2): los dos primeros no son negocios que se abran (una
@@ -460,3 +462,18 @@ ya salía en positivo con 129. Ahora el punto muerto resta primero lo que aporta
 Detalle de impresión: en `@media print` se fuerza fondo blanco en `html`, `body` y `main`, y se ocultan
 todas las pestañas. Antes la segunda página salía con un bloque negro enorme, que es lo que veía
 cualquiera que guardara el informe en PDF.
+
+## 26. Coherencia del escenario «dueño dentro» (revisión externa)
+
+Una revisión independiente del repositorio encontró que el escenario familiar estaba escrito de dos
+formas distintas: `build_avanzado.py` usaba siempre 4,50 €/m² y el navegador usaba
+`min(alquiler de la calle, 4,50)`. Con las clases de calle actuales (centro 13, eje 9,5, barrio 6,5,
+periferia 4,5) las dos fórmulas dan lo mismo, pero no lo darían en una calle de polígono (3,5 €/m²),
+donde el modelo habría cobrado al dueño un alquiler más caro que el de su propia calle. Ahora las dos
+usan `min(alquiler de la calle, 4,50)` y hay un test de paridad que recorre las cuatro clases y
+comprueba también el caso por debajo de 4,50.
+
+La misma revisión pidió sacar a la vista el sueldo del dueño. El escenario familiar no paga nómina del
+dueño, y eso se leía como beneficio limpio cuando en realidad es «lo que te queda si trabajas gratis».
+Ahora el comparador y el informe enseñan tres filas: con el dueño dentro sin sueldo, y lo que queda si
+te pagas 1.200, 1.650 o 2.200 €/mes, más el efecto de un alquiler un 20% más caro o más barato.

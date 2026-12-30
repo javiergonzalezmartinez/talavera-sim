@@ -61,7 +61,9 @@ del paso del día; un bar de copas en esa misma calle, el 14%.
 
 Contando los 1.121 negocios reales de OpenStreetMap salió el hueco: **automoción, 51 locales**, sin
 tipo equivalente. Ya está en el catálogo como taller mecánico, con un dato que lo respalda (la categoría
-está al 84,5% de cobertura de gasto de los hogares, o sea con sitio, frente al 298,6% de «otro comercio»).
+está al 84,5% de cobertura: la facturación modelada de la categoría cabe en el gasto estimado de los
+vecinos, frente al 298,6% de «otro comercio». Es condición necesaria para que quepa un local más, no
+prueba de que haya hueco: no mide locales libres, competencia real ni si ese gasto se queda en la ciudad).
 Con eso el simulador cubre 1.076 de los 1.121 negocios mapeados; los 45 que faltan son bancos, oficinas
 públicas y dos alojamientos. El taller, además, enseña lo contrario que el resto: sale mejor en la
 periferia barata que en el centro, porque no vive del peatón.
@@ -177,12 +179,15 @@ Comparando los locales que ya existen en Talavera con lo que el modelo considera
 
 - Con la cuenta de una sociedad normal (alquiler de la calle, todos los empleados en nómina), el
   modelo no ve viable ningún tipo de negocio en el **49%** de los 1.121 locales reales.
-- Con la cuenta del **local familiar** (el dueño trabaja dentro, alquiler del cuarto más barato de
-  los anuncios reales), la cifra sin explicar baja al **14%** y los tipos viables pasan de 6 a 12
-  de 21.
+- Cambiando **a la vez dos supuestos** (el dueño trabaja dentro sin sueldo y el alquiler baja al
+  cuarto más barato de los anuncios reales), la cifra sin explicar baja al **14%** y los tipos
+  viables pasan de 6 a 12 de 21.
 
-No es un fallo del modelo que se pueda parchear con un número: es la diferencia entre montar un
-negocio con estructura y montarlo con las manos. Está en la pestaña **El modelo**, en
+Qué mide y qué no: mide cuánto pesan esos dos supuestos en la cuenta. **No** demuestra que la
+mayoría de los locales mapeados sean familiares; la titularidad y los alquileres reales no están
+medidos, y los dos cambios van juntos (quitar una nómina y suponer alquiler barato). Lo que sí se
+puede decir es que con estructura de sociedad el modelo no explica cuatro de cada diez locales, y que
+el local familiar es una explicación posible, no la única. Está en la pestaña **El modelo**, en
 `analytics.analisis_contraste` y en `build_avanzado.recomendador(..., familiar=True)`.
 
 ## Lo que este simulador no sabe

@@ -754,3 +754,25 @@ class TestInforme(unittest.TestCase):
     def test_impresion_en_blanco(self):
         self.assertIn("html,body,main{background:#fff !important", self.html)
         self.assertIn("#tab-comparar", self.html.split("@media print")[1][:400])
+
+
+class TestParidadEscenarioFamiliar(unittest.TestCase):
+    """El escenario «dueño dentro» usa min(alquiler de la calle, 4,50) en Python y en el navegador."""
+
+    def test_misma_formula(self):
+        import pathlib
+        raiz = pathlib.Path(__file__).resolve().parents[1]
+        py = (raiz / "build_avanzado.py").read_text(encoding="utf-8")
+        html = (raiz / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(py.count("min(rent_clase, eco.RENT_FAMILIAR)"), 1)
+        self.assertEqual(py.count("min(eco.RENT.get(c[\"tipo\"], eco.RENT[\"barrio\"]), eco.RENT_FAMILIAR)"), 1)
+        self.assertIn("const rentFam = Math.min(rentBase, 4.5);", html)
+        self.assertIn("Math.min(D.alquiler[cap.tipo] || D.alquiler.barrio, 4.5)", html)
+
+    def test_por_debajo_de_450(self):
+        from talavera_sim import economics as eco
+        # una calle de polígono (3,50 €/m²) no puede salir más cara que su propio alquiler
+        for clase in ("centro", "eje", "barrio", "periferia", "poligono"):
+            rent = min(eco.RENT.get(clase, eco.RENT["barrio"]), eco.RENT_FAMILIAR)
+            self.assertLessEqual(rent, eco.RENT.get(clase, eco.RENT["barrio"]))
+        self.assertEqual(min(eco.RENT["poligono"], eco.RENT_FAMILIAR), 3.5)

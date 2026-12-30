@@ -111,7 +111,8 @@ def recomendador(city: City, max_calles: int = 140, familiar: bool = False) -> l
                     # ancla real: cifra de negocios por persona ocupada en «Actividades profesionales,
                     # científicas y técnicas» (INE, Estadística Estructural de Empresas 2024): 115.880 €
                     ingresos = t["personal"] * eco.INGRESOS_POR_OCUPADO_PROF * factor_ubi * factor_comp / 12.0
-                rent = t["m2"] * (eco.RENT_FAMILIAR if familiar else eco.RENT.get(c["tipo"], eco.RENT["barrio"]))
+                rent_clase = eco.RENT.get(c["tipo"], eco.RENT["barrio"])
+                rent = t["m2"] * (min(rent_clase, eco.RENT_FAMILIAR) if familiar else rent_clase)
                 gente = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"]))
                 staff = max(0, gente - 1) * cat_mod.COSTS["personal_mes"] if familiar else gente * cat_mod.COSTS["personal_mes"]
                 otros = t["m2"] * cat_mod.COSTS["otros_m2_mes"] + cat_mod.COSTS["otros_fijo_mes"]
@@ -153,7 +154,7 @@ def recomendador(city: City, max_calles: int = 140, familiar: bool = False) -> l
             margen = cat_mod.MARGEN.get(t["id"], 0.45)
             bruto = ingresos * margen
             if familiar:
-                rent = t["m2"] * eco.RENT_FAMILIAR
+                rent = t["m2"] * min(eco.RENT.get(c["tipo"], eco.RENT["barrio"]), eco.RENT_FAMILIAR)
                 gente = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"]))
                 staff = max(0, gente - 1) * cat_mod.COSTS["personal_mes"]
             else:
