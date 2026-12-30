@@ -540,6 +540,129 @@ def analisis_aglomeracion(city: City, radio: float = 300.0) -> dict:
             "tabla": filas}
 
 
+#: Estacionalidad: índice de cada mes sobre la media anual, por categoría.
+#: Supuestos de trabajo (comercio español de ciudad media), no datos de Talavera.
+ESTACIONALIDAD = {
+    "base": [0.90, 0.90, 1.00, 1.00, 1.05, 1.00, 0.85, 0.60, 1.00, 1.00, 1.05, 1.30],
+    "moda": [0.80, 0.85, 1.00, 1.05, 1.05, 1.00, 0.80, 0.55, 1.05, 1.00, 1.10, 1.45],
+    "hosteleria": [0.95, 0.95, 1.00, 1.05, 1.10, 1.10, 0.95, 0.70, 0.95, 1.00, 1.05, 1.20],
+    "supermercado": [0.95, 0.95, 1.00, 1.00, 1.00, 1.00, 0.95, 0.85, 1.00, 1.00, 1.05, 1.25],
+    "ocio_cultura": [0.90, 0.90, 1.00, 1.05, 1.10, 1.15, 1.10, 0.80, 0.95, 1.00, 1.05, 1.25],
+    "hogar": [0.90, 0.90, 1.00, 1.05, 1.05, 1.00, 0.90, 0.65, 1.00, 1.05, 1.20, 1.30],
+}
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+
+
+def analisis_estacionalidad(city: City) -> dict:
+    por_cat = defaultdict(float)
+    for b in city.businesses:
+        por_cat[b.category] += b.revenue
+    filas = []
+    for cat, ingreso in sorted(por_cat.items(), key=lambda kv: -kv[1]):
+        serie = ESTACIONALIDAD.get(cat, ESTACIONALIDAD["base"])
+        filas.append({
+            "categoria": eco.CATEGORY_LABEL.get(cat, cat),
+            "ingreso_dia": round(ingreso),
+            "meses": {MESES[i]: round(serie[i], 2) for i in range(12)},
+            "mejor_mes": MESES[max(range(12), key=lambda i: serie[i])],
+            "peor_mes": MESES[min(range(12), key=lambda i: serie[i])],
+            "caida_agosto": round(serie[7], 2),
+        })
+    return {"id": "estacionalidad", "titulo": "El año no es plano",
+            "resumen": ("Agosto se lleva por delante el comercio de la ciudad (−40% en moda y hogar) y "
+                        "diciembre lo compensa (+45% en moda). Índices por categoría sobre la media anual."),
+            "tabla": filas, "meses": MESES}
+
+
+def analisis_diversidad(city: City, minimo: int = 4) -> dict:
+    """Mezcla de usos por calle: cuántas categorías y cómo de repartidas."""
+    por_calle = defaultdict(list)
+    for b in city.businesses:
+        if b.street:
+            por_calle[b.street].append(b)
+    flujos = {r["name"]: r["footfall"] for r in city.street_table()}
+    filas = []
+    for calle, items in por_calle.items():
+        if len(items) < minimo:
+            continue
+        cuenta = Counter(b.category for b in items)
+        total = sum(cuenta.values())
+        hhi = sum((v / total) ** 2 for v in cuenta.values())
+        diversidad = round(1 - hhi, 3)
+        flujo = flujos.get(calle, 0)
+        filas.append({
+            "calle": calle, "locales": len(items), "categorias": len(cuenta),
+            "diversidad": diversidad, "peatones": round(flujo),
+            "vitalidad": round(flujo * (0.5 + diversidad)),
+            "dominante": eco.CATEGORY_LABEL.get(cuenta.most_common(1)[0][0], cuenta.most_common(1)[0][0]),
+        })
+    filas.sort(key=lambda f: -f["vitalidad"])
+    return {"id": "diversidad", "titulo": "Calles vivas: mezcla de usos",
+            "resumen": ("Vitalidad = paso peatonal × mezcla de categorías. Una calle con veinte tiendas "
+                        "iguales es más frágil que una con diez usos distintos."),
+            "tabla": filas[:25]}
+
+
+def analisis_capacidad(city: City) -> dict:
+    """¿Cabe la demanda que le toca a cada local? m² por cliente y día."""
+    filas = []
+    for b in city.businesses:
+        m2 = cat_mod.COSTES.get("m2_defecto", 90) if False else eco.ECONOMICS.get(b.category, (2, 0, 0, 90))[3]
+        if m2 <= 0 or b.visits <= 0 or b.category in ("salud", "administracion", "educacion"):
+            continue
+        # clientes/día que la superficie aguanta sin colas: 2,5 por m² en comercio,
+        # 4 por m² en hostelería (rotación de mesas) y 1,5 en usos con cita
+        factor = (4.0 if b.category == "hosteleria"
+                  else 1.5 if b.category in ("salud", "banca", "oficinas", "administracion", "educacion")
+                  else 2.5)
+        capacidad = m2 * factor
+        ocupacion = b.visits / capacidad if capacidad else 0
+        if ocupacion > 0.9:
+            filas.append({"local": b.name, "categoria": eco.CATEGORY_LABEL.get(b.category, b.category),
+                          "visitas": round(b.visits), "m2_estimados": m2,
+                          "capacidad": round(capacidad), "ocupacion": round(ocupacion, 2)})
+    filas.sort(key=lambda f: -f["ocupacion"])
+    return {"id": "capacidad", "titulo": "Locales por encima de su aforo",
+            "resumen": (f"{len(filas)} locales reciben más clientes de los que su superficie razonable "
+                        f"aguanta: o el local es más grande de lo que dice el modelo, o hay cola."),
+            "tabla": filas[:20]}
+
+
+def analisis_validacion_alquiler(city: City) -> dict:
+    """Compara el alquiler que supone el modelo con los anuncios reales leídos."""
+    import json as _json
+    try:
+        with open("docs/alquiler.js", encoding="utf-8") as fh:
+            crudo = fh.read()
+        datos = _json.loads(crudo.split("window.ALQUILER=", 1)[1].rstrip(";\n"))
+    except (OSError, ValueError, IndexError):
+        return {"id": "alquiler", "titulo": "Alquiler: modelo contra anuncios",
+                "resumen": "No hay anuncios cargados.", "tabla": []}
+    por_calle = defaultdict(list)
+    for loc in datos["locales"]:
+        if loc.get("calle_modelo") and loc.get("eur_m2"):
+            por_calle[loc["calle_modelo"]].append(loc["eur_m2"])
+    flujos = {r["name"]: r for r in city.street_table()}
+    filas = []
+    for calle, valores in por_calle.items():
+        info = flujos.get(calle)
+        if not info:
+            continue
+        modelo = eco.RENT.get(info["class"], eco.RENT["barrio"])
+        real = sum(valores) / len(valores)
+        filas.append({"calle": calle, "tipo": info["class"],
+                      "modelo_eur_m2": modelo, "anuncios_eur_m2": round(real, 2),
+                      "desvio_pct": round((real - modelo) / modelo * 100, 1),
+                      "anuncios": len(valores)})
+    filas.sort(key=lambda f: -f["anuncios"])
+    media = (sum(f["anuncios_eur_m2"] for f in filas) / len(filas)) if filas else None
+    return {"id": "alquiler", "titulo": "Alquiler: lo que supone el modelo y lo que piden",
+            "resumen": (f"{len(filas)} calles con anuncio real. El modelo supone entre 4,5 y 13 €/m²; "
+                        f"los anuncios de esas calles dan de media "
+                        f"{round(media,2) if media else '–'} €/m²."),
+            "tabla": filas}
+
+
 def build_all(city: City) -> dict:
     """Ejecuta los análisis que no requieren reejecutar el modelo."""
     return {
@@ -553,6 +676,10 @@ def build_all(city: City) -> dict:
         "canibalizacion": analisis_canibalizacion(city),
         "anclas": analisis_anclas(city),
         "aglomeracion": analisis_aglomeracion(city),
+        "estacionalidad": analisis_estacionalidad(city),
+        "diversidad": analisis_diversidad(city),
+        "capacidad": analisis_capacidad(city),
+        "alquiler": analisis_validacion_alquiler(city),
         "matriz": matriz_oportunidades(city),
         "validacion": analisis_validacion(city),
     }

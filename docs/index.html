@@ -894,6 +894,34 @@ function renderAnalisis(){
     </div>
 
     <div class="card">
+      <h2>${A.estacionalidad.titulo}</h2>
+      <div class="muted">${A.estacionalidad.resumen}</div>
+      ${tablaSimple(["Categoría","Ingreso/día","Mejor mes","Peor mes","Agosto"],
+        A.estacionalidad.tabla.map(r=>[r.categoria, eur(r.ingreso_dia), r.mejor_mes, r.peor_mes, fmt(r.caida_agosto,2)]))}
+    </div>
+
+    <div class="card">
+      <h2>${A.diversidad.titulo}</h2>
+      <div class="muted">${A.diversidad.resumen}</div>
+      ${tablaSimple(["Calle","Locales","Categorías","Diversidad","Peatones/día","Vitalidad"],
+        A.diversidad.tabla.slice(0,15).map(r=>[r.calle, r.locales, r.categorias, fmt(r.diversidad,2), fmt(r.peatones), fmt(r.vitalidad)]))}
+    </div>
+
+    <div class="card">
+      <h2>${A.capacidad.titulo}</h2>
+      <div class="muted">${A.capacidad.resumen}</div>
+      ${A.capacidad.tabla.length? tablaSimple(["Local","Categoría","Clientes/día","Capacidad","Ocupación"],
+        A.capacidad.tabla.map(r=>[r.local, r.categoria, fmt(r.visitas), fmt(r.capacidad), fmt(r.ocupacion,2)])) : '<div class="muted">Ninguno.</div>'}
+    </div>
+
+    <div class="card">
+      <h2>${A.alquiler.titulo}</h2>
+      <div class="muted">${A.alquiler.resumen}</div>
+      ${tablaSimple(["Calle","Tipo","Modelo €/m²","Anuncios €/m²","Desvío","Anuncios"],
+        A.alquiler.tabla.map(r=>[r.calle, r.tipo, fmt(r.modelo_eur_m2,1), fmt(r.anuncios_eur_m2,2), (r.desvio_pct>0?"+":"")+fmt(r.desvio_pct,1)+" %", r.anuncios]))}
+    </div>
+
+    <div class="card">
       <h2>${M.titulo}</h2>
       <div class="muted">${M.resumen}</div>
       ${tablaSimple(["Negocio","Mejor calle","Beneficio/mes","Calles viables"],
