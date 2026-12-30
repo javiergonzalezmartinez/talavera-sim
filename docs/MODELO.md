@@ -437,3 +437,26 @@ Los clientes se reparten en proporción al paso dentro del horario, así que la 
 total diario que ya enseña la ficha. Dos límites dichos en la app: el reparto por horas es el perfil de
 la ciudad (PMUS de Talavera), no un aforo medido en esa calle; y en los negocios de destino o de empresa
 el modelo no premia alargar horas, porque su clientela no viene del paso.
+
+## 25. El informe que se lleva al banco
+
+El informe para imprimir (botón «Ver informe para imprimir o guardar en PDF») ya no es solo texto:
+lleva dos gráficos en SVG, no en canvas, para que salgan nítidos en papel y escalen al ancho de la hoja.
+
+- **El año, mes a mes**: barras del beneficio de cada mes con la estacionalidad de la categoría, con la
+  línea del cero a la vista (los meses malos se hunden, los buenos suben) y el total del año debajo.
+- **A qué hora pasa la gente**: barras del paso por hora, en verde las horas de apertura del negocio y en
+  gris las de cierre, con el porcentaje del paso que cae dentro del horario.
+
+Además, para que el papel se lea solo: la cabecera con negocio, calle y fecha; una línea con las dos
+formas de montarlo (con todo el personal en nómina y con el dueño dentro); una tabla de supuestos
+(ticket, conversión, atracción, metros, personal, margen, alquiler €/m², inversión de partida); y un pie
+con las fuentes (INE padrón y EPF, OpenStreetMap, PMUS de Talavera) y el aviso de que es una estimación.
+
+Un fallo de coherencia que salió al montar el papel: el punto muerto en clientes/día no descontaba los
+ingresos de eventos y degustaciones, así que el informe podía pedir 133 clientes/día cuando el negocio
+ya salía en positivo con 129. Ahora el punto muerto resta primero lo que aportan los eventos: 122.
+
+Detalle de impresión: en `@media print` se fuerza fondo blanco en `html`, `body` y `main`, y se ocultan
+todas las pestañas. Antes la segunda página salía con un bloque negro enorme, que es lo que veía
+cualquiera que guardara el informe en PDF.

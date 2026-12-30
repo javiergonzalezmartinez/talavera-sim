@@ -43,6 +43,13 @@ probabilidad de perder dinero y años de retorno, con una frase que dice cuál a
 cuántos euros. Se calcula con las mismas fórmulas que el ranking, así que las cifras cuadran con él
 al euro. Enlace directo con el estado dentro: `#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
 
+## El informe que se lleva al banco
+
+El botón del informe genera un papel que se lee solo: veredicto, demanda, las dos formas de montarlo
+(con empleados y con el dueño dentro), cuenta mensual, supuestos a la vista, y dos gráficos en SVG que
+imprimen nítidos: el beneficio mes a mes con la estacionalidad y el paso peatonal hora a hora con el
+horario del negocio marcado. Al final, las fuentes y el aviso de que es una estimación.
+
 ## A qué hora pasa la gente
 
 La ficha de cada negocio enseña el paso peatonal hora a hora de la calle, con las horas de apertura en

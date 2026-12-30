@@ -89,9 +89,13 @@
   #informe.previsualizar .num{text-align:right}
   #informe.previsualizar .muted{color:#555}
   @media print{
-    body{background:#fff;color:#111;padding:0}
-    header,nav,footer,#tab-mapa,#tab-negocio,#tab-calles,#tab-oport,#tab-analisis,#tab-reco,#tab-modelo{display:none !important}
-    #informe{display:block !important;color:#111;font-size:11.5px}
+    html,body,main{background:#fff !important;color:#111;padding:0}
+    main{max-width:none}
+    header,nav,footer,#tab-mapa,#tab-negocio,#tab-comparar,#tab-calles,#tab-oport,#tab-analisis,#tab-reco,#tab-modelo{display:none !important}
+    #informe{display:block !important;color:#111;font-size:11.5px;background:#fff !important;
+      padding:0 !important;border:0 !important;box-shadow:none !important}
+    #informe svg{background:#fff !important}
+    #informe .card{background:#fff !important;border:0 !important}
     #informe h1{font-size:16px;margin:0 0 2px}
     #informe h2{font-size:12px;margin:12px 0 4px;color:#111;border-bottom:1px solid #ccc}
     #informe table{width:100%;border-collapse:collapse;font-size:10.5px}
@@ -897,7 +901,9 @@ function renderBizResult(){
   const costs = costsOf(p, state.loc, ev.monthlyRevenue);
   const gross = ev.monthlyRevenue * p.margin;
   const profit = gross - costs.total;
-  const beVisits = (costs.total / Math.max(0.01, p.margin*p.conv*p.ticket)) / COSTES.dias_mes;
+  // punto muerto en clientes/día, descontando la parte que ya ponen los eventos
+  const beVisits = Math.max(0, (costs.total/Math.max(0.01,p.margin) - (ev.eventos||0))
+                    / Math.max(0.01, p.conv*p.ticket)) / COSTES.dias_mes;
   const marginPct = ev.monthlyRevenue>0 ? profit/ev.monthlyRevenue : 0;
   const verdict = profit<=0 ? ["no","No saldría"] : marginPct<0.10 ? ["mid","Justo"] : ["ok","Salen las cuentas"];
   const comp = BIZ.filter(b=>type.cats.includes(b.c) && Math.hypot(b.x-state.loc.x,b.y-state.loc.y)<450)
@@ -1521,6 +1527,56 @@ function cuentasDobles(p, loc, ev, costs){
   };
 }
 
+// Barras en SVG: se imprimen nítidas y escalan al ancho del papel.
+function svgBarras(valores, etiquetas, opts){
+  const o = opts || {};
+  const w = 520, h = o.alto || 130, pad = 16, pieEtiqueta = 14;
+  const vmax = Math.max(0, ...valores), vmin = Math.min(0, ...valores);
+  const rango = (vmax - vmin) || 1;
+  const alto = h - pad*2;
+  const y0 = pad + alto * (vmax/rango);            // línea del cero
+  const bw = (w - pad*2) / Math.max(1, valores.length);
+  const barras = valores.map((v,i)=>{
+    const altoBarra = Math.abs(v)/rango*alto;
+    const y = v >= 0 ? y0 - altoBarra : y0;
+    const color = v >= 0 ? (o.color || "#2f7d5a") : "#b23a48";
+    return `<rect x="${(pad + i*bw + bw*0.15).toFixed(1)}" y="${y.toFixed(1)}"
+      width="${(bw*0.7).toFixed(1)}" height="${Math.max(0.6, altoBarra).toFixed(1)}"
+      fill="${(o.colores && o.colores[i]) || color}"></rect>`;
+  }).join("");
+  const salto = etiquetas.length > 14 ? 4 : 1;
+  const ets = etiquetas.map((e,i)=> i % salto === 0
+    ? `<text x="${(pad + i*bw + bw/2).toFixed(1)}" y="${h + pieEtiqueta - 2}"
+        font-size="9" fill="#666" text-anchor="middle">${e}</text>` : "").join("");
+  return `<svg viewBox="0 0 ${w} ${h + pieEtiqueta}" style="width:100%;height:auto;max-height:${h+pieEtiqueta}px"
+    role="img" aria-label="${o.titulo || "gráfico de barras"}">
+    <line x1="${pad}" y1="${y0.toFixed(1)}" x2="${w-pad}" y2="${y0.toFixed(1)}" stroke="#999" stroke-width="0.6"></line>
+    ${barras}${ets}
+  </svg>`;
+}
+
+function horaPuntaDentro(vals, open){
+  let best = 0, bv = -1;
+  for(let h=0; h<24; h++) if(open[h] && vals[h] > bv){ bv = vals[h]; best = h; }
+  return best;
+}
+
+function horarioInforme(type, loc, ev, p){
+  if(!loc || loc.seg==null || !SEG[loc.seg]) return "";
+  const open = horasAbiertas(type);
+  const vals = [];
+  for(let h=0; h<24; h++) vals.push(flowOf(SEG[loc.seg], state.day, h));
+  const total = vals.reduce((a,b)=>a+b,0) || 1;
+  const dentro = vals.reduce((a,v,h)=>a + (open[h] ? v : 0), 0);
+  const etiquetas = Array.from({length:24}, (_,h)=> h%2===0 ? String(h) : "");
+  const colores = vals.map((v,h)=> open[h] ? "#2f7d5a" : "#a9bccd");
+  return `<h2>A qué hora pasa la gente</h2>
+    ${svgBarras(vals, etiquetas, {alto:110, colores, titulo:"Peatones por hora"})}
+    <div class="muted">Peatones por hora en ${loc.street}. En verde, las horas de apertura
+    (${fmt(type.horario[0])}:00–${fmt(type.horario[1]%24)}:00): dentro cae el <b>${pct(dentro/total)}</b>
+    del paso del día. La mejor hora del negocio es las ${fmt(horaPuntaDentro(vals, open))}:00.</div>`;
+}
+
 function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
   const est = estacionalidadDe(type);
   const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
@@ -1535,6 +1591,8 @@ function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
     <h2>Veredicto</h2>
     <div>${verdict[1]} · beneficio estimado ${eur(base)} al mes (${eur(anual)} al año).
     Probabilidad de perder dinero: ${type.canal==="b2b"?"–":pct(probPerdida(type,p,loc))}.</div>
+    <div style="margin-top:4px"><b>Las dos formas:</b> con todo el personal en nómina
+    ${eur(dd.baseProfit)}/mes · con el dueño trabajando dentro ${eur(dd.familiarProfit)}/mes.</div>
     <h2>Demanda</h2>
     <table>
       <tr><td>Peatones que pasan por delante</td><td class="num">${fmt(ev.passing)}/día</td></tr>
@@ -1572,13 +1630,32 @@ function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
       <tr><td>Variables</td><td class="num">−${eur(costs.variable)}</td></tr>
       <tr><td><b>Beneficio</b></td><td class="num"><b>${eur(base)}</b></td></tr>
     </table>
-    ${serie.length?`<h2>Estacionalidad</h2><div style="overflow-x:auto"><table style="min-width:520px"><tr>${meses.map(m=>`<td class="num">${m}</td>`).join("")}</tr>
+    <h2>Supuestos con los que está calculado</h2>
+    <table>
+      <tr><td>Ticket medio</td><td class="num">${fmt(p.ticket,2)} €</td>
+          <td>Conversión</td><td class="num">${pct(p.conv)}</td></tr>
+      <tr><td>Atracción</td><td class="num">${fmt(p.attr,1)}</td>
+          <td>Metros cuadrados</td><td class="num">${fmt(p.m2)} m²</td></tr>
+      <tr><td>Personas contratadas</td><td class="num">${fmt(p.staff)}</td>
+          <td>Margen bruto</td><td class="num">${pct(p.margin)}</td></tr>
+      <tr><td>Alquiler</td><td class="num">${fmt(costs.rentM2,1)} €/m²</td>
+          <td>Inversión de partida</td><td class="num">${eur(p.m2*350 + costs.rent*3)}</td></tr>
+    </table>
+    ${serie.length?`<h2>El año, mes a mes</h2>
+      ${svgBarras(serie, meses, {alto:120, titulo:"Beneficio por meses"})}
+      <div class="muted">Beneficio estimado de cada mes con la estacionalidad de la categoría.
+      Total del año: <b>${eur(anual)}</b>; peor mes ${eur(Math.min(...serie))}; mejor mes ${eur(Math.max(...serie))}.</div>
+      <div style="overflow-x:auto"><table style="min-width:520px"><tr>${meses.map(m=>`<td class="num">${m}</td>`).join("")}</tr>
       <tr>${serie.map(v=>`<td class="num">${eur(v)}</td>`).join("")}</tr></table></div>`:""}
+    ${horarioInforme(type, loc, ev, p)}
     <h2>Con qué está hecho</h2>
     <div class="muted">Población: INE padrón 2026 (84.757 en el municipio; 79.246 en la ciudad).
     Callejero, edificios y locales: OpenStreetMap, 30-12-2026. Demanda: modelo de viajes peatonales
     y elección de destino tipo Huff. Costes, tickets y márgenes: supuestos de trabajo del simulador.
-    Los alquileres marcados como «anuncio real» vienen de anuncios publicados ese día.
+    Gasto de los hogares: Encuesta de Presupuestos Familiares del INE (2024), que es lo que corrige
+    a la baja las categorías donde el modelo se pasaba. Reparto del paso por horas: Plan de Movilidad
+    Urbana Sostenible de Talavera. Los alquileres marcados como «anuncio real» vienen de anuncios
+    publicados ese día.
     Esto es una estimación para descartar y priorizar, no un estudio de mercado ni una contabilidad.</div>`;
   return el.innerHTML;
 }
@@ -2060,7 +2137,8 @@ function applyHash(){
       const costs = costsOf(p, state.loc, ev.monthlyRevenue);
       const comp = BIZ.filter(b=>type.cats.includes(b.c) &&
         Math.hypot(b.x-state.loc.x,b.y-state.loc.y)<450);
-      const be = (costs.total / Math.max(0.01, p.margin*p.conv*p.ticket)) / COSTES.dias_mes;
+      const be = Math.max(0, (costs.total/Math.max(0.01,p.margin) - (ev.eventos||0))
+                 / Math.max(0.01, p.conv*p.ticket)) / COSTES.dias_mes;
       construirInforme(type, p, state.loc, ev, costs, comp, be, ["mid","Informe"]);
       const inf = document.getElementById("informe");
       inf.classList.add("previsualizar");

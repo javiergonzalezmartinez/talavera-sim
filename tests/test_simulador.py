@@ -732,3 +732,25 @@ class TestHorarioFicha(unittest.TestCase):
         self.assertIn("ev.visits * (vals[h]/dentro)", self.html)
         # horarios que pasan de medianoche (copas 20-26) se dan la vuelta
         self.assertIn('open[((h%24)+24)%24] = true;', self.html)
+
+
+class TestInforme(unittest.TestCase):
+    """El informe imprime gráficos en SVG y cuadra el punto muerto con los eventos."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_graficos_svg(self):
+        for trozo in ("function svgBarras(", "function horarioInforme(", "function horaPuntaDentro(",
+                      "${svgBarras(serie, meses", "return `<svg viewBox="):
+            self.assertIn(trozo, self.html)
+
+    def test_punto_muerto_descuenta_eventos(self):
+        self.assertIn("(costs.total/Math.max(0.01,p.margin) - (ev.eventos||0))", self.html)
+        self.assertNotIn("(costs.total / Math.max(0.01, p.margin*p.conv*p.ticket)) / COSTES.dias_mes", self.html)
+
+    def test_impresion_en_blanco(self):
+        self.assertIn("html,body,main{background:#fff !important", self.html)
+        self.assertIn("#tab-comparar", self.html.split("@media print")[1][:400])
