@@ -1281,10 +1281,24 @@ document.getElementById("tabs").addEventListener("click", e=>{
   if(b && b.dataset.tab==="analisis") renderAnalisis();
 });
 
+function cuentasDobles(p, loc, ev, costs){
+  const rentBase = p.rentOverride || D.alquiler[loc.cls] || D.alquiler.barrio;
+  const rentFam = Math.min(rentBase, 4.5);
+  const needed = costs.needed;
+  const bruto = ev.monthlyRevenue*p.margin;
+  return {
+    baseRentM2: rentBase,
+    baseProfit: bruto - (rentBase*p.m2 + needed*COSTES.personal_mes + costs.other + costs.variable),
+    familiarProfit: bruto - (rentFam*p.m2 + Math.max(0,needed-1)*COSTES.personal_mes + costs.other + costs.variable),
+    needed,
+  };
+}
+
 function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
   const est = estacionalidadDe(type);
   const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
   const base = ev.monthlyRevenue*p.margin - costs.total;
+  const dd = cuentasDobles(p, loc, ev, costs);
   const serie = est ? meses.map(m=>base*est.meses[m]) : [];
   const anual = serie.length ? serie.reduce((a,b)=>a+b,0) : base*12;
   const el = document.getElementById("informe");
@@ -1302,6 +1316,25 @@ function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
       <tr><td>Clientes necesarios para no perder dinero</td><td class="num">${fmt(beVisits)}/día</td></tr>
       <tr><td>Competencia a 450 m</td><td class="num">${comp.length} locales</td></tr>
     </table>
+    <h2>Las dos formas de montarlo</h2>
+    <table>
+      <tr><td></td><td class="num">Con empleados</td><td class="num">Tú dentro</td></tr>
+      <tr><td>Beneficio al mes</td>
+        <td class="num">${eur(dd.baseProfit)}</td>
+        <td class="num">${eur(dd.familiarProfit)}</td></tr>
+      <tr><td>Al año</td>
+        <td class="num">${eur(dd.baseProfit*12)}</td>
+        <td class="num">${eur(dd.familiarProfit*12)}</td></tr>
+      <tr><td>Alquiler al mes</td>
+        <td class="num">${fmt(dd.baseRentM2,1)} €/m²</td>
+        <td class="num">${fmt(Math.min(dd.baseRentM2,4.5),1)} €/m²</td></tr>
+      <tr><td>Personas en nómina</td>
+        <td class="num">${dd.needed}</td>
+        <td class="num">${Math.max(0,dd.needed-1)} + tú</td></tr>
+    </table>
+    <div class="muted">La columna «tú dentro» supone que trabajas en el negocio sin sueldo y que alquilas
+    al precio del cuarto más barato de los anuncios reales. Es como aguantan muchos locales de la ciudad;
+    si pones a alguien al frente, manda la primera columna.</div>
     <h2>Cuenta mensual</h2>
     <table>
       <tr><td>Ingresos</td><td class="num">${eur(ev.monthlyRevenue)}</td></tr>
@@ -1312,8 +1345,8 @@ function construirInforme(type, p, loc, ev, costs, comp, beVisits, verdict){
       <tr><td>Variables</td><td class="num">−${eur(costs.variable)}</td></tr>
       <tr><td><b>Beneficio</b></td><td class="num"><b>${eur(base)}</b></td></tr>
     </table>
-    ${serie.length?`<h2>Estacionalidad</h2><table><tr>${meses.map(m=>`<td class="num">${m}</td>`).join("")}</tr>
-      <tr>${serie.map(v=>`<td class="num">${eur(v)}</td>`).join("")}</tr></table>`:""}
+    ${serie.length?`<h2>Estacionalidad</h2><div style="overflow-x:auto"><table style="min-width:520px"><tr>${meses.map(m=>`<td class="num">${m}</td>`).join("")}</tr>
+      <tr>${serie.map(v=>`<td class="num">${eur(v)}</td>`).join("")}</tr></table></div>`:""}
     <h2>Con qué está hecho</h2>
     <div class="muted">Población: INE padrón 2026 (84.757 en el municipio; 79.246 en la ciudad).
     Callejero, edificios y locales: OpenStreetMap, 30-12-2026. Demanda: modelo de viajes peatonales
@@ -1599,7 +1632,8 @@ function applyHash(){
       const costs = costsOf(p, state.loc, ev.monthlyRevenue);
       const comp = BIZ.filter(b=>type.cats.includes(b.c) &&
         Math.hypot(b.x-state.loc.x,b.y-state.loc.y)<450);
-      construirInforme(type, p, state.loc, ev, costs, comp, 0, ["mid","Informe"]);
+      const be = (costs.total / Math.max(0.01, p.margin*p.conv*p.ticket)) / COSTES.dias_mes;
+      construirInforme(type, p, state.loc, ev, costs, comp, be, ["mid","Informe"]);
       const inf = document.getElementById("informe");
       inf.classList.add("previsualizar");
       inf.scrollIntoView();
