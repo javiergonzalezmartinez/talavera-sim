@@ -7,7 +7,7 @@ import sys
 import time
 
 from talavera_sim import analytics as an
-from talavera_sim.model import City
+from talavera_sim.dataset import cargar
 
 ESCENARIOS = {
     "peatonal": lambda: an.pedestrianizar(["Calle Sol", "Calle Trinidad"]),
@@ -27,7 +27,7 @@ def main(part: str = "todo") -> None:
     os.makedirs("docs", exist_ok=True)
     if part in ("todo", "base"):
         t0 = time.time()
-        city = City("raw/osm_urban.json")
+        city = cargar()
         city.run()
         snap = an.base_snapshot(city)
         import pickle
@@ -44,20 +44,17 @@ def main(part: str = "todo") -> None:
         with open("docs/base_snapshot.pkl", "rb") as fh:
             an._BASE_CACHE = pickle.load(fh)
         keys = part.split(":")[1].split(",") if ":" in part else list(ESCENARIOS)
-        out = {}
         for k in keys:
             t = time.time()
-            out[k] = ESCENARIOS[k]()
+            with open(f"docs/esc_{k}.json", "w", encoding="utf-8") as fh:
+                json.dump(ESCENARIOS[k](), fh, ensure_ascii=False)
             print(f"  escenario {k} en {time.time()-t:.0f}s")
-        with open(f"docs/esc_{'_'.join(keys)}.json", "w", encoding="utf-8") as fh:
-            json.dump(out, fh, ensure_ascii=False)
 
     if part == "merge":
         base = json.load(open("docs/analysis_base.json", encoding="utf-8"))
-        esc = {}
-        for fn in os.listdir("docs"):
-            if fn.startswith("esc_") and fn.endswith(".json"):
-                esc.update(json.load(open(os.path.join("docs", fn), encoding="utf-8")))
+        # un fichero por escenario: si hubiera dos con el mismo, mandaría el orden del disco
+        esc = {k: json.load(open(f"docs/esc_{k}.json", encoding="utf-8"))
+               for k in ESCENARIOS if os.path.exists(f"docs/esc_{k}.json")}
         base["escenarios"] = esc
         with open("docs/analysis_base.json", "w", encoding="utf-8") as fh:
             json.dump(base, fh, ensure_ascii=False)

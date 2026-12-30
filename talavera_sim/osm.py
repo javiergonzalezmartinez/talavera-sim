@@ -6,9 +6,8 @@ import math
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from typing import Any
 
-from .geo import Projection, centroid, polygon_area, polyline_length
+from .geo import Projection, centroid, polygon_area
 
 # --- street classes -------------------------------------------------------
 
@@ -187,7 +186,8 @@ def load(path: str, proj: Projection) -> tuple[list[RoadWay], list[Building], li
                 highway=highway,
                 name=tags.get("name"),
                 geometry=[(p["lat"], p["lon"]) for p in geom],
-                oneway=tags.get("oneway") in ("yes", "true", "1"),
+                # el sentido único es para los coches: a pie solo cuenta si la vía lo dice
+                oneway=tags.get("oneway:foot") in ("yes", "true", "1"),
                 tags=tags,
             ))
             continue

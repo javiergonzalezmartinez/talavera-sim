@@ -1,56 +1,89 @@
 """¿Aguanta el ranking si cambian los supuestos?
 
-Reejecuta el modelo con los viajes a pie un 20% por debajo y por encima y
-comprueba cuántas de las mejores combinaciones siguen estándolo.
+Los datos del INE no se tocan. Se mueven los supuestos que no tienen fuente (hasta dónde camina el
+cliente, cuánto ayuda el paso, cuánta gente va en coche) y se mira si las mejores calles de cada
+negocio siguen siéndolo y si los que daban un sueldo lo siguen dando.
 """
 from __future__ import annotations
 
 import json
-import sys
+import statistics
 
-from talavera_sim import economics as eco
-from talavera_sim.model import City
-import build_avanzado as av
+from talavera_sim import catalog as cat_mod
+from talavera_sim import datos
+from talavera_sim import mercado as mer
+from talavera_sim.dataset import cargar
+from talavera_sim.recomendador import recomendador
 
 SALIDA = "docs/robustez.json"
-VARIANTES = {"baja": 0.8, "base": 1.0, "alta": 1.2}
+TOP = 10
+VARIANTES = {
+    "base": {}, "caminan_menos": {"beta": 0.7}, "caminan_mas": {"beta": 1.3},
+    "paso_mitad": {"paso": 0.5}, "paso_doble": {"paso": 2.0},
+    "mas_coche": {"a_pie": 0.30}, "menos_coche": {"a_pie": 0.65},
+}
 
 
-def corre(escala: float) -> list[dict]:
-    city = City(av.RAW)
-    rates = {k: v * escala for k, v in eco.TRIP_RATES.items()}
-    city.run(rates=rates)
-    return av.recomendador(city, max_calles=133)
-
-
-def main(nombres: list[str] | None = None) -> None:
+def corre(city, cambios: dict) -> list[dict]:
+    """Ranking completo (dueño dentro) con esos supuestos cambiados."""
+    betas = {t["id"]: t.get("beta") for t in cat_mod.CATALOG}
+    paso, pie = dict(cat_mod.EFECTO_PASO), datos.A_PIE
     try:
-        datos = json.load(open(SALIDA, encoding="utf-8"))
-    except (OSError, ValueError):
-        datos = {}
-    for nombre in (nombres or VARIANTES):
-        rec = corre(VARIANTES[nombre])
-        datos[nombre] = [{"tipo": r["tipo"], "calle": r["calle"], "p10": r["p10"],
-                          "p50": r["p50"], "inversion": r["inversion"]} for r in rec[:40]]
-        print(f"  {nombre}: {len(datos[nombre])} combinaciones, mejor P10 {datos[nombre][0]['p10']}")
+        for t in cat_mod.CATALOG:
+            if t.get("beta"):
+                t["beta"] *= cambios.get("beta", 1.0)
+        for k in paso:
+            cat_mod.EFECTO_PASO[k] = paso[k] * cambios.get("paso", 1.0)
+        datos.A_PIE = cambios.get("a_pie", pie)
+        return recomendador(city, dentro=True, mercado=mer.Mercado(city))
+    finally:
+        for t in cat_mod.CATALOG:
+            if t.get("beta"):
+                t["beta"] = betas[t["id"]]
+        cat_mod.EFECTO_PASO.update(paso)
+        datos.A_PIE = pie
 
-    if "base" in datos:
-        base = datos["base"][:20]
-        claves = [f"{r['tipo']} · {r['calle']}" for r in base]
-        estables = []
-        for clave in claves:
-            apariciones = sum(
-                1 for k, v in datos.items()
-                if k != "resumen" and any(f"{r['tipo']} · {r['calle']}" == clave for r in v[:20]))
-            estables.append({"combinacion": clave, "variantes_top20": apariciones})
-        datos["resumen"] = {
-            "variantes": [k for k in datos if k != "resumen"],
-            "estables_en_todas": sum(1 for e in estables if e["variantes_top20"] == len([k for k in datos if k != "resumen"])),
-            "detalle": estables,
-        }
-        print(f"  {datos['resumen']['estables_en_todas']} de 20 siguen en el top-20 en todas las variantes")
-    json.dump(datos, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False)
+
+def resume(rankings: dict[str, list[dict]]) -> dict:
+    sueldo = {k: {(r["id"], r["calle"]) for r in rec if r["p50"] >= datos.SMI_MES} for k, rec in rankings.items()}
+    todas = set.intersection(*sueldo.values())
+    tipos = []
+    for t in cat_mod.CATALOG:
+        filas = {k: sorted((r for r in rec if r["id"] == t["id"]), key=lambda r: -r["p50"])
+                 for k, rec in rankings.items()}
+        if not filas["base"] or filas["base"][0].get("b2b"):
+            continue
+        tops = {k: {r["calle"] for r in f[:TOP]} for k, f in filas.items()}
+        fijas = set.intersection(*tops.values())
+        primera = filas["base"][0]["calle"]
+        tipos.append({
+            "id": t["id"], "tipo": t["nombre"], "fijas": len(fijas), "primera": primera,
+            "primera_siempre": sum(f[0]["calle"] == primera for f in filas.values()),
+            "sueldo_base": sum(1 for i, _ in sueldo["base"] if i == t["id"]),
+            "sueldo_todas": sum(1 for i, _ in todas if i == t["id"]),
+            "p50": [min(f[0]["p50"] for f in filas.values()), max(f[0]["p50"] for f in filas.values())],
+            # lo más que se deja de ganar al mes por haberse quedado con la mejor calle de la base
+            "coste": max(f[0]["p50"] - next(r["p50"] for r in f if r["calle"] == primera) for f in filas.values()),
+        })
+    tipos.sort(key=lambda f: -f["fijas"])
+    return {"variantes": list(rankings), "top": TOP, "tipos": tipos,
+            "sueldo": {k: len(v) for k, v in sueldo.items()}, "sueldo_todas": len(todas),
+            "coste_mediano": round(statistics.median(f["coste"] for f in tipos)),
+            "fijas_media": round(sum(f["fijas"] for f in tipos) / len(tipos), 1)}
+
+
+def main() -> None:
+    city = cargar()
+    city.run()
+    r = resume({k: corre(city, v) for k, v in VARIANTES.items()})
+    with open(SALIDA, "w", encoding="utf-8") as fh:
+        json.dump(r, fh, ensure_ascii=False)
+    with open(SALIDA.replace(".json", ".js"), "w", encoding="utf-8") as fh:
+        fh.write("window.ROBUSTEZ=" + json.dumps(r, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print(f"  de las {TOP} mejores calles de cada negocio, {r['fijas_media']} lo son siempre; quedarse con la "
+          f"primera cuesta como mucho {r['coste_mediano']} €/mes (mediana); dan un sueldo en todas las "
+          f"variantes {r['sueldo_todas']} de {r['sueldo']['base']}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+    main()

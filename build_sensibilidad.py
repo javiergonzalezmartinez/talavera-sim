@@ -11,9 +11,8 @@ import sys
 import time
 
 from talavera_sim import economics as eco
-from talavera_sim.model import City
+from talavera_sim.dataset import cargar
 
-BASE = "raw/osm_urban.json"
 SALIDA = "docs/sensibilidad.json"
 
 
@@ -30,13 +29,13 @@ def corre(cambios: dict) -> dict:
         if "ocupacion" in cambios:
             eco.ASSUMPTIONS["employment_rate"] = cambios["ocupacion"]
             rates["trabajo"] = rates["trabajo"] * cambios["ocupacion"] / ocupacion_original
-        city = City(BASE)
+        city = cargar()
         city.run(rates=rates)
         calles = {r["name"]: r["footfall"] for r in city.street_table()[:40]}
         return {
             "pases": sum(city.seg_daily.values()),
             "visitas": sum(b.visits for b in city.businesses),
-            "facturacion": sum(b.revenue for b in city.businesses),
+            "facturacion": sum(city.ventas_ano(b) for b in city.businesses),
             "calles": calles,
         }
     finally:
@@ -51,8 +50,8 @@ VARIANTES = {
     "beta_alta": {"beta": 1.3},
     "tasa_baja": {"tasa": 0.8},
     "tasa_alta": {"tasa": 1.2},
-    "ocupacion_baja": {"ocupacion": 0.35},
-    "ocupacion_alta": {"ocupacion": 0.50},
+    "ocupacion_baja": {"ocupacion": 0.33},
+    "ocupacion_alta": {"ocupacion": 0.43},
 }
 
 
@@ -65,6 +64,8 @@ def main(pedidas: list[str] | None = None) -> None:
         datos[nombre] = corre(VARIANTES[nombre])
         print(f"  {nombre} en {time.time()-t:.0f}s")
     json.dump(datos, open(SALIDA, "w", encoding="utf-8"), ensure_ascii=False)
+    with open(SALIDA.replace(".json", ".js"), "w", encoding="utf-8") as fh:
+        fh.write("window.SENS=" + json.dumps(datos, ensure_ascii=False, separators=(",", ":")) + ";\n")
     if "base" in datos:
         base = datos["base"]
         filas = []

@@ -1,2 +1,2 @@
-# Solo biblioteca estándar para el motor; pytest para los tests.
+# El motor y los tests usan solo la biblioteca estándar; pytest es opcional.
 pytest>=8.0
