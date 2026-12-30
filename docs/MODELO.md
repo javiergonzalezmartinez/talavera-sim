@@ -309,7 +309,7 @@ beneficio positivo en el escenario pesimista (P10).
   supermercado de proximidad, panadería, educación, otro comercio. Y sin embargo ahí están.
 - Con la cuenta del **local familiar** (el dueño trabaja dentro y no cobra nómina, alquiler del cuarto
   más barato de los anuncios reales: 4,5 €/m²), la cifra sin explicar baja al **14%** y los tipos
-  viables pasan de 5 a 11 de 19. Aparecen moda, cerámica, floristería, gimnasio, gourmet, heladería,
+  viables pasan de 6 a 12 de 21 (la consultoría y el coworking entran por el canal de empresas). Aparecen moda, cerámica, floristería, gimnasio, gourmet, heladería,
   clínica dental en casi cualquier calle.
 
 Lo que sigue sin explicar ni así: supermercado de proximidad (71 locales), educación (59) y panadería

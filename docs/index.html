@@ -1053,7 +1053,7 @@ function renderResumen(){
         <div class="kpi"><b>${fmt(D.meta.viajes_peatones_dia)}</b><span>pases peatonales/día</span></div>
         <div class="kpi"><b>${fmt(A.calles.tabla[0].peatones)}</b><span>peatones/día en ${A.calles.tabla[0].calle}</span></div>
         <div class="kpi"><b>${fmt(A.fuga.facturacion_comercial/1e6,0)} M€</b><span>facturación anual del comercio</span></div>
-        <div class="kpi"><b>${tipos} de 20</b><span>tipos de negocio viables en alguna calle</span></div>
+        <div class="kpi"><b>${tipos} de ${(R.por_tipo||[]).length}</b><span>tipos de negocio viables en alguna calle</span></div>
       </div>
     </div>
 
@@ -1081,7 +1081,7 @@ function renderResumen(){
         <p>· <b>El ranking no es estable.</b> Moviendo los viajes a pie un 20%, ${(window.ROBUSTEZ&&window.ROBUSTEZ.resumen&&window.ROBUSTEZ.resumen.estables_en_todas===0)?"ninguna":((window.ROBUSTEZ&&window.ROBUSTEZ.resumen)?window.ROBUSTEZ.resumen.estables_en_todas:"ninguna")} de las 20 mejores combinaciones sigue arriba. Sirve para descartar zonas, no para elegir portal.</p>
         <p>· <b>Faltan locales.</b> Los ${fmt(D.meta.negocios)} mapeados son los de OpenStreetMap; el comercio real es algo mayor.</p>
         <p>· <b>El comercio simulado factura el ${fmt(A.fuga.cobertura_comercial_pct,0)}% del gasto de los residentes.</b> Con la comarca (25.000 personas) baja al ${fmt(A.fuga.comarca.cobertura_con_comarca_pct,0)}%: cuadra.</p>
-        <p>· <b>Esa lista es para una sociedad con todos los empleados en nómina.</b> Si el dueño trabaja dentro y el alquiler es el de los anuncios más baratos, los tipos viables pasan de 5 a 11: moda, floristería, gimnasio, gourmet. Está en <b>El modelo</b>.</p>
+        <p>· <b>Esa lista es para una sociedad con todos los empleados en nómina.</b> Si el dueño trabaja dentro y el alquiler es el de los anuncios más baratos, los tipos viables pasan de 6 a 12 (de 21): moda, floristería, gimnasio, gourmet, cerámica. Está en <b>El modelo</b>.</p>
         <p>· <b>Los alquileres reales</b> (${AL?AL.resumen.total:0} anuncios) dan ${AL?fmt(AL.resumen.eur_m2_mediana,2):"–"} €/m² de mediana; el modelo supone 4,5-13 según la calle.</p>
       </div>
     </div>`;
@@ -1546,8 +1546,8 @@ function renderModelo(){
       consultoría y el resto del canal de empresas, que no vive del peatón.</p>
       <p>· <b>Anuncios de alquiler reales</b> (45 locales de idealista, 27 geolocalizados): el modelo
       supone 4,5-13 €/m² según la calle y los anuncios dan 6,33 €/m² de mediana.</p>
-      <p>Con esa calibración, solo 5 de los 20 tipos de negocio salen viables en alguna calle con
-      todos los empleados en nómina; con el dueño trabajando dentro, 11. Las dos cifras son el
+      <p>Con esa calibración, solo 6 de los 21 tipos de negocio salen viables en alguna calle con
+      todos los empleados en nómina; con el dueño trabajando dentro, 12. Las dos cifras son el
       resultado que hay, y la diferencia es la que separa un plan de negocio de un deseo.</p>
     </div>
 
@@ -1560,7 +1560,7 @@ function renderModelo(){
       <p>Con las cuentas de una sociedad normal (alquiler de la calle y todos los empleados en nómina),
       el modelo no ve viable ninguno de los 19 tipos en el 49% de los locales reales. Con la cuenta del
       local familiar (el dueño trabaja dentro, alquiler del cuarto más barato de los anuncios) esa
-      cifra baja al 14% y los tipos viables pasan de 5 a 11. Las dos columnas están abajo: la
+      cifra baja al 14% y los tipos viables pasan de 6 a 12 de 21. Las dos columnas están abajo: la
       diferencia entre ellas es lo que cuesta el local de toda la vida.</p>
     </div>
     <div class="tabla-wrap"><table id="tContraste"><thead><tr>

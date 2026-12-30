@@ -139,8 +139,8 @@ Comparando los locales que ya existen en Talavera con lo que el modelo considera
 - Con la cuenta de una sociedad normal (alquiler de la calle, todos los empleados en nómina), el
   modelo no ve viable ningún tipo de negocio en el **49%** de los 1.121 locales reales.
 - Con la cuenta del **local familiar** (el dueño trabaja dentro, alquiler del cuarto más barato de
-  los anuncios reales), la cifra sin explicar baja al **14%** y los tipos viables pasan de 5 a 11
-  de 19.
+  los anuncios reales), la cifra sin explicar baja al **14%** y los tipos viables pasan de 6 a 12
+  de 21.
 
 No es un fallo del modelo que se pueda parchear con un número: es la diferencia entre montar un
 negocio con estructura y montarlo con las manos. Está en la pestaña **El modelo**, en
