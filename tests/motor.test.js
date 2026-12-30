@@ -175,6 +175,61 @@ test("las horas suman el paso del día y el horario puede pasar de medianoche", 
   assert.ok(h.dentro > 0 && h.dentro < h.total && h.abierto[h.mejor]);
 });
 
+const DE_CALLE = D.catalogo.filter(t => t.canal !== "b2b");
+
+test("poner el horario de siempre no cambia nada", () => {
+  for (const t of D.catalogo) {
+    const p = motor.parametros(t, true), a = motor.cuenta(t, p, TRINIDAD());
+    const b = motor.cuenta(t, {...p, abre: t.horario[0], cierra: t.horario[1], partido: t.partido || 0}, TRINIDAD());
+    const c = motor.cuenta(t, {...p, abre: undefined, cierra: undefined, partido: undefined}, TRINIDAD());
+    assert.equal(a.p50, b.p50, t.id); assert.equal(a.p50, c.p50, t.id); assert.equal(a.horario, 1); assert.equal(a.costeHoras, 0);
+  }
+});
+
+test("cambiar la hora de abrir o de cerrar cambia siempre los números, y hacia donde toca", () => {
+  for (const calle of ["Calle Trinidad", "Calle Mesones", "Calle del Prado"]) for (const t of DE_CALLE) {
+    const loc = motor.lugarDeCalle(calle), p = motor.parametros(t, true), [a, c] = t.horario, que = `${t.id} en ${calle}`;
+    for (const mas of [{abre: a - 1}, {cierra: c + 1}]) {
+      const x = motor.siAbres(t, p, loc, mas);
+      assert.ok(x.ventas > 0 && x.sueldo > 0, `${que}: ${JSON.stringify([mas, x])}`);
+    }
+    for (const menos of [{abre: a + 1}, {cierra: c - 1}]) {
+      const x = motor.siAbres(t, p, loc, menos);
+      assert.ok(x.ventas < 0 && x.sueldo <= 0, `${que}: ${JSON.stringify([menos, x])}`);
+      assert.notEqual(Math.round(x.queda), 0, que);
+    }
+  }
+});
+
+test("cerrar a mediodía quita ventas, y a quien ya cierra, abrir se las da", () => {
+  for (const t of DE_CALLE) {
+    if (t.horario[0] >= 14 || t.horario[1] <= 17) continue;
+    const x = motor.siAbres(t, motor.parametros(t, true), TRINIDAD(), {partido: t.partido ? 0 : 1});
+    assert.ok(t.partido ? x.ventas > 0 && x.sueldo > 0 : x.ventas < 0 && x.sueldo <= 0, `${t.id}: ${JSON.stringify(x)}`);
+  }
+  const h = motor.horario(motor.tipoDe("ferreteria"), TRINIDAD());
+  assert.ok(h.abierto[13] && !h.abierto[14] && !h.abierto[16] && h.abierto[17]);
+});
+
+test("con otro horario, vender lo que pide el equilibrio deja la cuenta a cero", () => {
+  for (const id of ["cafeteria", "panaderia", "moda", "heladeria"]) for (const cambio of [{cierra: 19}, {cierra: 25}]) {
+    const t = motor.tipoDe(id), p = {...motor.parametros(t, true), ...cambio}, loc = TRINIDAD();
+    const k = motor.tironPara(t, p, loc, 0), eq = motor.equilibrio(t, p, loc), c = motor.cuenta(t, {...p, tiron: k}, loc);
+    assert.ok(Math.abs(c.p50) < 5 && Math.abs(c.ingresos / eq.ingresos - 1) < 0.06, `${id} ${JSON.stringify(cambio)}: ${c.ingresos} y ${eq.ingresos}`);
+  }
+});
+
+test("las visitas de cada local suman las del día y solo caen con la puerta abierta", () => {
+  for (const b of D.biz) for (const [dia, k] of [["wd", "v"], ["we", "vw"], ["su", "vs"]]) {
+    const h = motor.localPorHoras(b, dia), suma = h.visitas.reduce((a, v) => a + v, 0);
+    assert.ok(Math.abs(suma - (h.abreDia ? b[k] : 0)) < 1e-6, `${b.n} ${dia}: ${suma}`);
+    assert.ok(h.visitas.every((v, i) => v >= 0 && (h.abierto[i] || v === 0)), b.n);
+    assert.ok([...h.pasan, ...h.ventas].every(Number.isFinite), b.n);
+  }
+  const bar = D.biz.find(b => b.k === "bar" && b.v > 20), banco = D.biz.find(b => b.c === "banca");
+  assert.ok(motor.localPorHoras(bar, "su").abreDia && !motor.localPorHoras(banco, "su").abreDia);
+});
+
 test("en cada local de alquiler se usan sus metros y su precio", () => {
   const AL = carga("alquiler.js").locales.filter(l => l.calle_modelo);
   assert.ok(AL.length > 20);

@@ -554,6 +554,19 @@ class TestCatalogoCompleto(unittest.TestCase):
                 for clave in ("por_mes", "personas", "ticket"):
                     self.assertIn(clave, t["eventos"], t["id"])
 
+    def test_el_horario_de_cada_local_es_el_de_su_tipo(self):
+        self.assertEqual(catalog.horario_de("hosteleria", "bar", "bar", 2), (8, 23, False))
+        self.assertEqual(catalog.horario_de("hosteleria", "bar", "pub", 2), (20, 26, False))
+        self.assertEqual(catalog.horario_de("automocion", "gasolinera", "fuel", 2), (6, 23, False))
+        self.assertEqual(catalog.horario_de("moda", "ropa", "clothes", 2), (10, 21, True))
+        self.assertEqual(catalog.horario_de("moda", "ropa", "clothes", 20), (10, 21, False))   # las cadenas abren seguido
+        self.assertEqual(catalog.horario_de("banca"), (8.5, 14, False))
+
+    def test_se_dice_cuantos_vuelven_a_otra_hora(self):
+        for t in catalog.CATALOG:
+            if t["canal"] != "b2b":
+                self.assertTrue(0 < catalog.COSTS["vuelven"][t["canal"]] < 1, t["id"])
+
     def test_todos_los_margenes_del_catalogo_existen(self):
         for t in catalog.CATALOG:
             self.assertIn(t["id"], catalog.MARGEN, t["id"])
@@ -721,7 +734,18 @@ class TestPiezasParaDecidir(unittest.TestCase):
 
     def test_la_ficha_lleva_horario_caja_y_objetivo(self):
         for trozo in ("${objetivoHTML(type, p, loc, c, campo)}", "${horarioHTML(type, p, loc, c)}",
-                      "${cajaHTML(type, p, c)}", "A qué hora pasa la gente", "Los tres primeros años"):
+                      "${cajaHTML(type, p, c)}", "Tu horario y la gente que pasa", "Los tres primeros años"):
+            self.assertIn(trozo, self.html)
+
+    def test_mover_la_hora_del_mapa_rehace_la_ficha(self):
+        # antes solo repintaba el mapa y las cifras de la calle y del negocio se quedaban quietas
+        self.assertIn('document.getElementById("hourRange").oninput = e=>ponHora(+e.target.value);', self.html)
+        cambia = self.html[self.html.index("function cambiaCuando("):][:300]
+        self.assertIn("renderSelection()", cambia)
+        self.assertIn("draw()", cambia)
+
+    def test_el_horario_se_puede_cambiar_y_viaja_en_el_enlace(self):
+        for trozo in ('id="pAbre"', 'id="pCierra"', 'id="pPartido"', '"abre","cierra","partido"]', "conectaHorario(el)"):
             self.assertIn(trozo, self.html)
 
     def test_el_informe_lleva_graficos_y_el_sueldo_del_dueno(self):

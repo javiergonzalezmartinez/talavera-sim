@@ -230,6 +230,10 @@ def fuentes() -> list[dict]:
 SUPUESTOS = [
     ("Hasta dónde camina el cliente", "de 450 a 1.200 m según el negocio; 2.500 m en coche"),
     ("Cuánto ayuda el paso por delante", "el doble de peatones suma entre un 4% y un 19% de ventas"),
+    ("Qué pasa con quien va y te encuentra cerrado", "vuelve a otra hora el 30% si compra al pasar, la mitad si es una tienda y el 70% si "
+     "va a propósito"),
+    ("A qué hora abre cada local del mapa", "el horario típico de su tipo de negocio, no el suyo; el comercio de "
+     "menos de seis personas cierra de 14 a 17 y los domingos solo abren bares, panaderías, ocio, hoteles y gasolineras"),
     ("Cuánto puede variar un año malo", "un 30% del margen bruto arriba o abajo"),
     ("Cuánto aguanta una persona", "un 25% más de ventas que la media de su sector antes de contratar"),
     ("Cuántos de los que vienen de fuera andan por la calle", "el 47%, como los vecinos; el resto va en coche hasta la puerta"),

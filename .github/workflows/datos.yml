@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 jobs:
   datos:
@@ -27,20 +28,29 @@ jobs:
           node-version: "22"
       - run: python -m pip install duckdb
       - name: Locales y empresas nuevas
+        id: datos
         run: |
           python scripts/locales_overture.py | tee -a "$GITHUB_STEP_SUMMARY"
           python scripts/borme.py | tee -a "$GITHUB_STEP_SUMMARY"
+          # Sin datos nuevos no se rehace nada: los decimales bailan de una versión de Python a otra
+          if git diff --quiet -- datos; then
+            echo "Sin datos nuevos este mes." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "nuevos=si" >> "$GITHUB_OUTPUT"
+          fi
       - name: Rehacer los cálculos
+        if: steps.datos.outputs.nuevos == 'si'
         run: python build_todo.py
       - name: Tests
+        if: steps.datos.outputs.nuevos == 'si'
         run: |
           python -m unittest discover -s tests
           node --test tests/motor.test.js
       - name: Pull request
+        if: steps.datos.outputs.nuevos == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet -- datos docs && { echo "Sin cambios este mes."; exit 0; }
           rama="datos-$(date +%Y-%m)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,4 +60,5 @@ jobs:
           git push --force origin "$rama"
           gh pr create --head "$rama" --title "Datos de $(date +%m/%Y)" \
             --body "Locales de Overture Maps, empresas nuevas del BORME y todos los cálculos rehechos. Los tests han pasado." \
-            || echo "::warning::No se ha podido abrir el pull request; la rama $rama ya está subida."
+            || gh issue create --title "Datos de $(date +%m/%Y) listos para revisar" \
+              --body "GitHub no deja que esta tarea abra pull requests (Settings, Actions, General, «Allow GitHub Actions to create and approve pull requests»). Los cambios están en la rama $rama: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$rama?expand=1"

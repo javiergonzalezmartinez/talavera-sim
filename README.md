@@ -24,8 +24,10 @@ de planta farmacéutica: mismo espíritu, otra escala.
 - **Ayudas**: si vienes del paro, suma las de la Junta y el Ayuntamiento (hasta 6.920 €) en el mes en que llegarían y dice
   qué pide cada una.
 - **Contar gente**: un contador para el móvil. Con tres calles contadas, el simulador corrige su paso y lo usa en las cuentas.
-- **A qué hora pasa la gente**: qué parte del paso pilla tu horario y si compensa abrir una hora más, contando el sueldo
-  de esa hora.
+- **Tu horario**: pon a qué hora abres y cierras, y si cierras a mediodía, y cambian las ventas, los sueldos y lo que te
+  queda. Dice también qué pasaría con una hora más o una menos.
+- **El mapa, hora a hora**: al mover la hora cambian la calle, cada negocio (visitas, gente por delante y ventas de esa
+  hora) y cuáles suelen estar abiertos.
 - **Qué abrir y dónde**: 3.080 combinaciones de negocio y calle, trabajando tú dentro y con todo el personal en nómina.
 - **Locales que se alquilan**: 45 anuncios de idealista; en los 27 que se han podido situar dice qué negocio dejaría más
   con sus metros y su precio.
@@ -131,8 +133,9 @@ python3 scripts/movilidad.py                       # viajes medidos con móviles
 ```
 
 Los locales y las empresas nuevas se ponen al día solos: `.github/workflows/datos.yml` corre el día 22 de cada mes, rehace los
-cálculos, pasa los tests y deja el cambio en un pull request. Si GitHub no le deja abrirlo, sube la rama; el permiso está en
-*Settings → Actions → General → Allow GitHub Actions to create pull requests*.
+cálculos, pasa los tests y deja el cambio en un pull request. Si ese mes no hay datos nuevos, no hace nada. Si GitHub no le
+deja abrir el pull request, sube la rama y deja un aviso en *Issues*; el permiso está en *Settings → Actions → General →
+Allow GitHub Actions to create and approve pull requests*.
 
 **Tus conteos de peatones** sirven para todos si se pegan en `datos/aforos.csv` tal como los copia la app y se corre `build.py`.
 
