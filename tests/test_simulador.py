@@ -986,3 +986,25 @@ class TestCuenta(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAguanteDelSitio(unittest.TestCase):
+    """El comparador dice cuánto tiene que vender cada sitio y qué pasa si el alquiler se mueve."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1]
+                    / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_el_bloque_usa_el_motor_y_el_alquiler_del_sitio(self):
+        self.assertIn("function bloqueAguante(sitio, con, tu, typeId, params, nom)", self.html)
+        self.assertIn("MOT.equilibrio(type, {...p, dentro:false}, loc)", self.html)
+        self.assertIn("MOT.equilibrio(type, {...p, dentro:true}, loc)", self.html)
+        self.assertIn("bloqueAguante(sa, ea, fa, typeId, params, nA)", self.html)
+        self.assertIn("bloqueAguante(sb, eb, fb, typeId, params, nB)", self.html)
+
+    def test_la_sensibilidad_mueve_el_alquiler_del_sitio(self):
+        self.assertIn("if(factor && factor !== 1) c = MOT.cuenta(type, {...p, rentOverride: c.rentM2*factor}, loc);", self.html)
+        self.assertIn("alq(-0.2)", self.html)
+        self.assertIn("alq(0.2)", self.html)
