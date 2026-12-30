@@ -123,8 +123,8 @@ ECONOMICS = {
 }
 
 #: €/m² y mes de un local, ajustado a los 27 anuncios que se pudieron situar en su calle (idealista,
-#: dic-2026; R² = 0,43): base para 120 m² en una calle de 2.000 peatones al día.
-ALQUILER = {"base": 6.61, "metros": -0.404, "paso": 0.119, "min": 2.5, "max": 20.0}
+#: dic-2026; R² = 0,48): base para 120 m² en una calle de 2.000 peatones al día.
+ALQUILER = {"base": 6.50, "metros": -0.436, "paso": 0.131, "min": 2.5, "max": 20.0}
 
 CATEGORY_LABEL = {
     "supermercado": "Supermercado / alimentación",

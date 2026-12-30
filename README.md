@@ -43,21 +43,22 @@ Al mes, en una calle corriente de las 140 con más vecinos cerca y trabajando t�
 
 | Negocio | Año normal | Calles donde da el salario mínimo (1.500 €) |
 | --- | --- | --- |
-| Restaurante | 4.422 € | 121 de 140 |
-| Tienda de ropa | 4.120 € | 117 |
-| Taller mecánico | 2.446 € | 117 |
-| Panadería | 2.230 € | 92 |
-| Cafetería | 1.261 € | 43 |
-| Librería | 1.114 € | 3 |
-| Peluquería | 424 € | 0 |
+| Restaurante | 4.447 € | 121 de 140 |
+| Tienda de ropa | 4.136 € | 117 |
+| Taller mecánico | 2.482 € | 117 |
+| Panadería | 2.232 € | 92 |
+| Cafetería | 1.264 € | 44 |
+| Librería | 1.122 € | 3 |
+| Peluquería | 422 € | 0 |
 
 Con todo el personal en nómina, solo la farmacia aguanta un mal año, y su cuenta no incluye la licencia.
 
 ## Comparar
 
-La pestaña **Comparar dos calles** pone la misma cuenta en dos sitios y dice cuál deja más y por qué. Si has tocado los
-ajustes en «Probar un negocio», compara con ellos. Enlace directo:
-`#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
+La pestaña **Comparar** pone la misma cuenta en dos sitios y dice cuál deja más y por qué. Un sitio es una calle o uno de
+los 27 locales anunciados que se han podido situar, que va con su precio y sus metros. Si has tocado los ajustes en «Probar
+un negocio», compara con ellos. Enlace directo: `#tab=comparar&biz=gourmet&a=local:38&b=calle:Calle%20del%20Prado`; también
+vale la forma corta `localA=38&localB=3`.
 
 La capa **Dónde sale bien** del mapa pinta las 663 calles según lo que dejaría el negocio elegido: verde si da un
 sueldo, rojo si no.
@@ -71,10 +72,10 @@ supuestos en todas: 120 m² y 1,5 personas a jornada completa.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Corredera del Cristo | 8.298 | ×1,47 | 29.487 € | 940 € | 2.900 € | 81 € | 1.093 € |
 | Calle del Prado | 7.720 | ×1,47 | 29.375 € | 931 € | 2.883 € | 75 € | 1.076 € |
-| Puente Nuevo | 5.610 | ×1,42 | 28.506 € | 896 € | 2.721 € | −5 € | 917 € |
-| Plaza de Aravaca | 2.381 | ×1,23 | 23.390 € | 810 € | 2.661 € | 424 € | 863 € |
+| Puente Nuevo | 5.610 | ×1,42 | 28.506 € | 893 € | 2.724 € | −2 € | 920 € |
+| Plaza de Aravaca | 2.381 | ×1,23 | 23.390 € | 798 € | 2.673 € | 436 € | 875 € |
 
-**Vender más no es ganar más.** Corredera vende 6.097 € más al mes que Aravaca y deja solo 239 € más, porque para
+**Vender más no es ganar más.** Corredera vende 6.097 € más al mes que Aravaca y deja solo 227 € más, porque para
 atender esas ventas hay que contratar. Y en un año malo Aravaca aguanta mejor.
 
 Cómo se hace en la app, en dos minutos:
@@ -181,9 +182,9 @@ Comparaciones con datos que el modelo no usa para calcular el resultado:
 
 | Qué | Simulador | Real |
 | --- | --- | --- |
-| Riesgo de un año en pérdidas de una cafetería, y cierres anuales en hostelería | 20% | 18% |
+| Riesgo de un año en pérdidas de una cafetería, y cierres anuales en hostelería | 19% | 18% |
 | Lo mismo en una librería, y cierres anuales en comercio | 9% | 18% |
-| Lo que deja al año una cafetería corriente, y excedente de un bar pequeño | 15.132 € | 11.650 € |
+| Lo que deja al año una cafetería corriente, y excedente de un bar pequeño | 15.168 € | 11.650 € |
 | Lo que venden los bares y restaurantes, y lo que dicen gastar los vecinos | 88 M€ | 80 M€ |
 
 En hostelería cuadra. En tiendas el simulador ve menos riesgo del que hay.
@@ -192,7 +193,7 @@ En hostelería cuadra. En tiendas el simulador ve menos riesgo del que hay.
 
 - **El paso de las calles no está contrastado.** No hay aforos públicos de peatones en Talavera.
 - **Es más firme el negocio que la calle.** Al cambiar los supuestos sin fuente (hasta dónde camina la gente, cuánto
-  ayuda el paso, cuántos van en coche), de las diez mejores calles de cada negocio se mantienen 3,4.
+  ayuda el paso, cuántos van en coche), de las diez mejores calles de cada negocio se mantienen 3,1.
 - **La media no eres tú.** El INE dice lo que vende un negocio corriente. Lo que tú vendas de más o de menos es el
   «tirón», y lo pones a mano.
 - **Faltan locales en el mapa.** Hay 860 de las actividades con datos y a la ciudad le tocan unos 2.280. Los que faltan

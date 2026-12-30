@@ -57,8 +57,12 @@ def parsear() -> list[dict]:
                 "calle": calle, "numero": numero,
                 "barrio": barrio,
                 "precio": precio_v, "m2": m2,
-                "eur_m2": (float(eurm2.group(1).replace(",", ".")) if eurm2
-                           else round(precio_v / m2, 2)),
+                # el €/m² que manda es precio/m²: el de la ficha del portal a veces
+                # no cuadra con las dos cifras del propio anuncio (se guarda aparte)
+                "eur_m2": round(precio_v / m2, 2),
+                **({"eur_m2_anuncio": float(eurm2.group(1).replace(",", "."))}
+                   if eurm2 and abs(float(eurm2.group(1).replace(",", "."))
+                                    - round(precio_v / m2, 2)) > 0.02 else {}),
                 "pie_de_calle": "A pie de calle" in bloque,
                 "fuente": FUENTE,
             }

@@ -674,7 +674,7 @@ class TestWebComparador(unittest.TestCase):
     def test_pestana_conectada(self):
         for trozo in ('data-tab="comparar"', 'id="tab-comparar"', 'id="cmpA"', 'id="cmpB"',
                       'id="cmpBiz"', 'id="cmpOut"', 'function renderComparar(',
-                      'function cuentaCalle(', 'if(name==="comparar"){ renderCandidatos(); renderComparar(); }'):
+                      'function cuentaSitio(', 'function sitioDe(', 'if(name==="comparar"){ renderCandidatos(); renderComparar(); }'):
             self.assertIn(trozo, self.html)
 
     def test_todos_los_elementos_que_busca_la_app_existen(self):
@@ -736,6 +736,26 @@ class TestPiezasParaDecidir(unittest.TestCase):
         for linea in self.html.splitlines():
             if "localStorage." in linea:
                 self.assertIn("try{", linea)
+
+
+class TestAnuncios(unittest.TestCase):
+    """Los locales anunciados se calculan con su precio y sus metros tal cual."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        docs = pathlib.Path(__file__).resolve().parents[1] / "docs"
+        js = (docs / "alquiler.js").read_text(encoding="utf-8")
+        cls.locales = json.loads(js[js.index("{"):js.rindex("}") + 1])["locales"]
+        cls.html = (docs / "index.html").read_text(encoding="utf-8")
+
+    def test_el_eur_m2_del_anuncio_cuadra_con_precio_y_metros(self):
+        for l in self.locales:
+            self.assertAlmostEqual(l["eur_m2"], l["precio"] / l["m2"], delta=0.02)
+
+    def test_el_comparador_admite_anuncios(self):
+        self.assertGreaterEqual(sum(bool(l["calle_modelo"]) for l in self.locales), 20)
+        self.assertIn("Object.assign(p, {m2:l.m2, rentOverride:l.precio/l.m2})", self.html)
 
 
 class TestTaller(unittest.TestCase):
