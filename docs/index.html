@@ -155,6 +155,12 @@
             <option value="viable">Dónde sale bien el negocio elegido</option>
           </select>
         </label>
+        <label id="mapCuentaWrap" style="display:none">Cuenta
+          <select id="mapCuenta">
+            <option value="0">Con empleados</option>
+            <option value="1">Si trabajas tú</option>
+          </select>
+        </label>
       </div>
     </div>
     <div class="legend" id="legend">
@@ -239,6 +245,15 @@
         <th>Zona</th><th>Categoría</th><th class="num">Demanda</th>
         <th class="num">Locales</th><th class="num">Índice</th></tr></thead><tbody></tbody></table></div>
     </div>
+    <div class="card">
+      <h2>Lo que la ciudad tiene y el simulador no sabe probar</h2>
+      <div class="muted">Recuento de los negocios reales que OpenStreetMap tiene mapeados en Talavera y
+      si cada categoría se puede probar en el simulador. Es la lista de lo que falta, dicha sin adornos.</div>
+      <div class="scroll" style="margin-top:8px"><table id="cubreTable"><thead><tr>
+        <th>Categoría real</th><th class="num">Locales</th><th>¿Se puede probar?</th></tr></thead>
+        <tbody></tbody></table></div>
+      <div class="muted" style="margin-top:10px" id="cubreNota"></div>
+    </div>
   </section>
 
   <section id="tab-analisis" class="hidden">
@@ -308,7 +323,7 @@ const ramp = t => {
 const cv = document.getElementById("map"), ctx = cv.getContext("2d");
 let view = {s:0.25, ox:0, oy:0}, dpr = Math.min(2, window.devicePixelRatio||1);
 let state = {tab:"mapa", day:"wd", hour:-1, layer:"flow", sel:null, pick:false,
-             bizType:CATALOGO[0].id, params:{}, loc:null};
+             bizType:CATALOGO[0].id, params:{}, loc:null, mapDentro:false};
 let bounds = {minx:1e9,maxx:-1e9,miny:1e9,maxy:-1e9};
 for(const s of SEG){bounds.minx=Math.min(bounds.minx,s[0],s[2]);bounds.maxx=Math.max(bounds.maxx,s[0],s[2]);
   bounds.miny=Math.min(bounds.miny,s[1],s[3]);bounds.maxy=Math.max(bounds.maxy,s[1],s[3]);}
@@ -344,13 +359,13 @@ const toWorld = (px,py) => [(px-view.ox)/view.s, -(py-view.oy)/view.s];
 
 // --- dónde sale bien cada negocio: P10 por calle, con caché por tipo y día
 const p10cache = {};
-function p10PorCalle(typeId, day){
-  const k = typeId + "|" + (day||"wd");
+function p10PorCalle(typeId, day, dentro){
+  const k = typeId + "|" + (day||"wd") + "|" + (dentro?1:0);
   if(p10cache[k]) return p10cache[k];
   const cap = (window.AVANZADO && window.AVANZADO.captacion) || [];
   const out = {};
   for(const c of cap){
-    const r = cuentaCalle(typeId, c.calle, false, day);
+    const r = cuentaCalle(typeId, c.calle, !!dentro, day);
     if(r) out[c.calle] = r.p10;
   }
   p10cache[k] = out;
@@ -368,8 +383,10 @@ const LEGEND_FLOW = document.getElementById("legend").innerHTML;
 function actualizaLeyenda(){
   const el = document.getElementById("legend");
   if(!el) return;
+  const cw = document.getElementById("mapCuentaWrap");
+  if(cw) cw.style.display = state.layer === "viable" ? "" : "none";
   if(state.layer !== "viable"){ el.innerHTML = LEGEND_FLOW; return; }
-  const vals = p10PorCalle(state.bizType, state.day);
+  const vals = p10PorCalle(state.bizType, state.day, state.mapDentro);
   const total = Object.keys(vals).length;
   const bien = Object.values(vals).filter(v=>v>0).length;
   const t = currentType();
@@ -377,8 +394,8 @@ function actualizaLeyenda(){
     <span><i style="background:#ff6b6b"></i>pierde dinero</span>
     <span><i style="background:#2a3644"></i>en tablas</span>
     <span><i style="background:#5ad1a0"></i>sale bien</span>
-    <span style="width:100%;margin-top:4px">${t.nombre}: con todo el personal en nómina salen las
-    cuentas en <b style="color:var(--txt)">${fmt(bien)}</b> de ${fmt(total)} calles, en el peor caso (P10).
+    <span style="width:100%;margin-top:4px">${t.nombre}: ${state.mapDentro?"con el dueño trabajando dentro":"con todo el personal en nómina"}
+    salen las cuentas en <b style="color:var(--txt)">${fmt(bien)}</b> de ${fmt(total)} calles, en el peor caso (P10).
     Gris: calle sin datos de captación.</span>
     <span style="width:100%;color:var(--dim)">Aquí están las 663 calles con nombre; el ranking de
     «Qué abrir y dónde» solo ordena las 140 con más población a 10 minutos, que son las que compiten
@@ -428,7 +445,7 @@ function draw(){
   const maxFlow = 18000;
   let p10calle = null, p10max = 1;
   if(state.layer==="viable"){
-    p10calle = p10PorCalle(state.bizType, state.day);
+    p10calle = p10PorCalle(state.bizType, state.day, state.mapDentro);
     const abs = Object.values(p10calle).map(Math.abs).sort((a,b)=>a-b);
     p10max = Math.max(1, abs[Math.floor(abs.length*0.9)] || 1);   // escala robusta: el 10% extremo se satura
   }
@@ -1117,6 +1134,49 @@ function renderOport(){
   tb.innerHTML = D.opp.map(o=>`<tr><td>${o.zona}</td><td>${CATNOM[o.cat]||o.cat}</td>
     <td class="num">${fmt(o.demanda)}</td><td class="num">${o.negocios}</td>
     <td class="num">${fmt(o.ratio)}</td></tr>`).join("");
+  renderCubre();
+}
+
+// Qué categorías reales se pueden probar y cuáles no, con el recuento de OSM
+function renderCubre(){
+  const tb = document.querySelector("#cubreTable tbody");
+  if(!tb) return;
+  const cuenta = {};
+  BIZ.forEach(b=>{ cuenta[b.c] = (cuenta[b.c]||0)+1; });
+  const tiposPorCat = {};
+  CATALOGO.forEach(t=>(t.cats||[]).forEach(c=>{ (tiposPorCat[c]=tiposPorCat[c]||[]).push(t.nombre); }));
+  const fuga = {};
+  ((window.ANALISIS && window.ANALISIS.fuga && window.ANALISIS.fuga.categorias) || [])
+    .forEach(f=>{ fuga[f.clave] = f; });
+  // categorías que la ciudad tiene y ningún tipo del catálogo cubre
+  const sinTipo = {
+    banca: "No: una sucursal no es un negocio que se abre, la decide el banco.",
+    administracion: "No: son oficinas públicas, no un negocio.",
+    alojamiento: "No: OSM solo mapea 2 y no hay datos de demanda turística por calle.",
+  };
+  const filas = Object.entries(cuenta).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{
+    const tipos = tiposPorCat[c];
+    let txt;
+    if(sinTipo[c]) txt = sinTipo[c];
+    else if(c==="automocion") txt = "Sí: taller mecánico (añadido con este análisis).";
+    else if(tipos) txt = "Sí: " + tipos.slice(0,2).join(", ") + (tipos.length>2 ? "…" : "");
+    else txt = "Sí, como negocio a medida.";
+    return `<tr><td>${CATNOM[c]||c}</td><td class="num">${fmt(n)}</td>
+      <td style="${sinTipo[c]?"color:var(--bad)":""}">${txt}</td></tr>`;
+  });
+  tb.innerHTML = filas.join("");
+  const otros = fuga.otros_comercio, auto = fuga.automocion;
+  const nota = document.getElementById("cubreNota");
+  if(nota) nota.innerHTML = `
+    Se puede probar <b>${fmt(Object.entries(cuenta).filter(([c])=>tiposPorCat[c]).reduce((a,[,n])=>a+n,0))}</b>
+    de los ${fmt(BIZ.length)} negocios mapeados. Los <b>${fmt(Object.entries(cuenta)
+      .filter(([c])=>!tiposPorCat[c]).reduce((a,[,n])=>a+n,0))}</b> que faltan son casi todos cosas que no
+    se abren (sucursales, oficinas públicas) o de las que OSM tiene dos ejemplos.
+    ${otros?`<br><br><b>El aviso que importa</b>: el comercio suelto («otro comercio», ${fmt(cuenta.otros_comercio||0)}
+    locales reales) factura en el modelo ${fmt(otros.cobertura_pct,0)}% de lo que los vecinos pueden gastar en
+    esa categoría. Abrir ahí no es un hueco, es meterse en un mercado ya saturado. Automoción, en cambio,
+    está al ${auto?fmt(auto.cobertura_pct,0):"–"}%: por eso el taller mecánico sí se podía añadir con
+    fundamento.` : ""}`;
 }
 
 // ---------------------------------------------------------------- resumen
@@ -1898,6 +1958,10 @@ document.getElementById("hourRange").oninput = e=>{
   draw();
 };
 document.getElementById("layerSel").onchange = e=>{ state.layer = e.target.value; actualizaLeyenda(); draw(); };
+document.getElementById("mapCuenta").onchange = e=>{
+  state.mapDentro = e.target.value === "1";
+  actualizaLeyenda(); draw();
+};
 document.getElementById("btnPick").onclick = ()=>{
   state.pick = true; showTab("mapa");
   document.getElementById("pickHint").textContent = "Toca la calle donde quieres poner el negocio.";
@@ -1924,6 +1988,8 @@ function applyHash(){
   if(h.get("a")) state.cmpA = h.get("a");
   if(h.get("b")) state.cmpB = h.get("b");
   if(h.get("tab")) showTab(h.get("tab"));
+  if(h.get("dentroMapa")){ state.mapDentro = h.get("dentroMapa")==="1";
+    const mc = document.getElementById("mapCuenta"); if(mc) mc.value = state.mapDentro?"1":"0"; }
   if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer;
     actualizaLeyenda(); }
   if(h.get("seg")) setLocation(+h.get("seg"));

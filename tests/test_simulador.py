@@ -705,7 +705,7 @@ class TestMapaViable(unittest.TestCase):
             self.assertIn(trozo, self.html)
 
     def test_cache_por_tipo_y_dia(self):
-        self.assertIn('const k = typeId + "|" + (day||"wd");', self.html)
+        self.assertIn('const k = typeId + "|" + (day||"wd") + "|" + (dentro?1:0);', self.html)
         self.assertIn("if(p10cache[k]) return p10cache[k];", self.html)
 
     def test_escala_robusta(self):

@@ -43,6 +43,15 @@ probabilidad de perder dinero y años de retorno, con una frase que dice cuál a
 cuántos euros. Se calcula con las mismas fórmulas que el ranking, así que las cifras cuadran con él
 al euro. Enlace directo con el estado dentro: `#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
 
+## Lo que la ciudad tiene y el simulador no sabía probar
+
+Contando los 1.121 negocios reales de OpenStreetMap salió el hueco: **automoción, 51 locales**, sin
+tipo equivalente. Ya está en el catálogo como taller mecánico, con un dato que lo respalda (la categoría
+está al 84,5% de cobertura de gasto de los hogares, o sea con sitio, frente al 298,6% de «otro comercio»).
+Con eso el simulador cubre 1.076 de los 1.121 negocios mapeados; los 45 que faltan son bancos, oficinas
+públicas y dos alojamientos. El taller, además, enseña lo contrario que el resto: sale mejor en la
+periferia barata que en el centro, porque no vive del peatón.
+
 ## Dónde sale bien cada negocio, en el mapa
 
 La capa **Dónde sale bien** del mapa pinta las 663 calles según el beneficio pesimista del negocio

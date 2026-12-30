@@ -144,6 +144,13 @@ CATALOG = [
         "nota": "La noche se concentra en muy pocas calles: el modelo lo muestra en el mapa de las 23 h.",
     },
     {
+        "id": "taller", "nombre": "Taller mecánico / automoción", "canal": "destino",
+        "cats": ["automocion"], "atraccion": 1.1, "ticket": 145.0, "conversion": 0.9,
+        "m2": 180, "personal": 2, "captura": 0.002, "horario": [8, 19],
+        "nota": "No vive del escaparate sino de la avería: manda el acceso en coche y que se pueda aparcar. "
+                "Es la categoría con más locales reales de Talavera (51) que el simulador no sabía probar.",
+    },
+    {
         "id": "custom", "nombre": "Negocio a medida (tú pones los números)", "canal": "destino",
         "cats": ["otros_comercio"], "atraccion": 2.0, "ticket": 20.0, "conversion": 0.5,
         "m2": 90, "personal": 2, "captura": 0.01, "horario": [9, 20],
@@ -167,5 +174,6 @@ MARGEN = {
     "moda": 0.50, "floristeria": 0.45, "libreria": 0.32, "gimnasio": 0.70,
     "coworking": 0.65, "ceramica": 0.50, "heladeria": 0.65, "ferreteria": 0.32,
     "dental": 0.65, "academia": 0.55, "optica": 0.60, "mascotas": 0.38, "copas": 0.70,
+    "taller": 0.45,
     "custom": 0.45,
 }

@@ -398,3 +398,23 @@ verde en casi todos los tipos: es donde el alquiler alto se compensa con el paso
 
 Aviso de lectura: que una calle salga verde no significa que haya un local libre, ni que el local sea
 bueno. Significa que las cuentas del modelo aguantan ahí con los supuestos a la vista.
+
+## 23. Lo que la ciudad tiene y el simulador no sabía probar
+
+Contando los 1.121 negocios reales de OpenStreetMap por categoría y cruzándolos con el catálogo, salió
+el hueco más grande: **automoción, 51 locales reales**, sin ningún tipo que los representara. Se añadió
+el taller mecánico con el mismo criterio que la consultoría, y con un dato que lo respalda: el contraste
+de gasto de los hogares (INE, EPF 2024) deja la categoría de automoción al **84,5%** de cobertura, es
+decir, con sitio; mientras que «otro comercio» está al **298,6%** (el comercio simulado factura tres
+veces lo que los vecinos pueden gastar) y salud al 293,4%. Abrir en una categoría al 85% es entrar en
+un mercado con hueco; abrir en una al 300% es meterse donde ya no cabe nadie.
+
+Con el taller dentro, el catálogo cubre **1.076 de los 1.121 negocios mapeados**. Los 45 que faltan son
+banca (26), administración (17) y alojamiento (2): los dos primeros no son negocios que se abran (una
+sucursal la decide el banco, una oficina pública la decide la administración) y del tercero OSM solo
+tiene dos ejemplos, así que no hay con qué calibrar la demanda turística por calle.
+
+El taller enseña algo que ningún otro tipo del catálogo enseñaba: **sale mejor en la periferia barata
+que en el centro**. No vive del peatón, vive de la avería, así que 810 €/mes de alquiler en una calle
+de periferia sin paso ganan a 2.340 € en el centro. Con dos sueldos pagados no sale en ninguna de las
+140 calles del ranking; con el dueño dentro, en 145 de las 663 calles de la ciudad.
