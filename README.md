@@ -43,6 +43,13 @@ probabilidad de perder dinero y años de retorno, con una frase que dice cuál a
 cuántos euros. Se calcula con las mismas fórmulas que el ranking, así que las cifras cuadran con él
 al euro. Enlace directo con el estado dentro: `#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
 
+## A qué hora pasa la gente
+
+La ficha de cada negocio enseña el paso peatonal hora a hora de la calle, con las horas de apertura en
+verde, y tres cifras: qué parte del paso cae dentro del horario, cuál es tu mejor hora y cuánto suma
+abrir una hora antes o cerrar una hora más tarde. Una panadería en la Corredera del Cristo pilla el 85%
+del paso del día; un bar de copas en esa misma calle, el 14%.
+
 ## Lo que la ciudad tiene y el simulador no sabía probar
 
 Contando los 1.121 negocios reales de OpenStreetMap salió el hueco: **automoción, 51 locales**, sin

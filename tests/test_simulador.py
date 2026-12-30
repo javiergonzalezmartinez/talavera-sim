@@ -711,3 +711,24 @@ class TestMapaViable(unittest.TestCase):
     def test_escala_robusta(self):
         # el color se satura en el percentil 90, no en el máximo
         self.assertIn("abs[Math.floor(abs.length*0.9)]", self.html)
+
+
+class TestHorarioFicha(unittest.TestCase):
+    """La sección de horarios reparte los clientes dentro del horario, nunca más que el total."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_seccion_conectada(self):
+        for trozo in ("function horarioHTML(", "function horasAbiertas(", "A qué hora pasa la gente",
+                      "${horarioHTML(type, p, state.loc, ev, costs)}"):
+            self.assertIn(trozo, self.html)
+
+    def test_reparto_proporcional_al_paso(self):
+        # los clientes de cada hora salen del peso de esa hora dentro del horario
+        self.assertIn("ev.visits * (vals[punta]/dentro)", self.html)
+        self.assertIn("ev.visits * (vals[h]/dentro)", self.html)
+        # horarios que pasan de medianoche (copas 20-26) se dan la vuelta
+        self.assertIn('open[((h%24)+24)%24] = true;', self.html)

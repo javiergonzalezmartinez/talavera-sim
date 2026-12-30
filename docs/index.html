@@ -946,6 +946,7 @@ function renderBizResult(){
       border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;margin-left:6px">
       Comparar esta calle con otra</button></div>
     ${anualHTML(type, p, state.loc, ev, costs)}
+    ${horarioHTML(type, p, state.loc, ev, costs)}
     ${sensibilidadHTML(type, p, state.loc, ev, costs)}
     <div class="muted" style="margin-top:10px">Estimación con los supuestos del modelo, no una cuenta auditada.
     Cambia ticket, conversión, metros o personal arriba y se recalcula al momento.</div>
@@ -1061,6 +1062,63 @@ function sensibilidadHTML(type, p, loc, ev, costs){
       <div class="kpi"><b>${eur(q(0.90))}</b><span>optimista (P90)</span></div>
       <div class="kpi"><b style="color:${perdida>0.35?"var(--bad)":perdida>0.15?"var(--warn)":"var(--accent)"}">${pct(perdida)}</b><span>probabilidad de perder dinero</span></div>
     </div>`;
+}
+
+function horasAbiertas(t){
+  const [a,c] = t.horario || [9,20];
+  const open = new Array(24).fill(false);
+  for(let h=a; h<c; h++) open[((h%24)+24)%24] = true;
+  return open;
+}
+
+function horarioHTML(type, p, loc, ev, costs){
+  if(!loc || loc.seg==null || !SEG[loc.seg]) return "";
+  const open = horasAbiertas(type);
+  const vals = [];
+  for(let h=0; h<24; h++) vals.push(flowOf(SEG[loc.seg], state.day, h));
+  const total = vals.reduce((a,b)=>a+b,0) || 1;
+  let dentro = 0;
+  for(let h=0; h<24; h++) if(open[h]) dentro += vals[h];
+  const pctDentro = dentro/total;
+  const max = Math.max(...vals, 1);
+  const horas = Array.from({length:24}, (_,h)=>h);
+  const orden = horas.slice().sort((a,b)=>vals[b]-vals[a]);
+  const puntaCalle = orden[0];
+  const ordenDentro = horas.filter(h=>open[h]).sort((a,b)=>vals[b]-vals[a]);
+  const punta = ordenDentro.length ? ordenDentro[0] : puntaCalle;
+  const mandanPaso = type.canal==="flujo" || type.canal==="mixto";
+  const clientesPunta = dentro>0 ? ev.visits * (vals[punta]/dentro) : 0;
+
+  // abrir una hora antes y cerrar una hora más tarde, con el paso de esa hora
+  const [ap, ci] = type.horario || [9,20];
+  const hAntes = ((ap-1)%24+24)%24, hDespues = ((ci)%24+24)%24;
+  const extra = h => dentro>0 ? ev.visits * (vals[h]/dentro) : 0;
+  const euros = cli => cli * p.conv * p.ticket * COSTES.dias_mes;
+  const eAntes = euros(extra(hAntes)), eDespues = euros(extra(hDespues));
+
+  const barras = horas.map(h=>{
+    const alto = Math.max(1, vals[h]/max*58);
+    const color = open[h] ? "#5ad1a0" : "#2f6f8f";
+    const borde = h===punta ? "outline:1px solid #ffd166;outline-offset:-1px;" : "";
+    return `<div title="${h}:00 · ${fmt(vals[h])} peatones" style="flex:1;height:${alto}px;background:${color};${borde}border-radius:2px"></div>`;
+  }).join("");
+
+  return `<h3>A qué hora pasa la gente</h3>
+    <div class="muted">Paso peatonal hora a hora en ${loc.street} (${state.day==="wd"?"laborable":state.day==="we"?"sábado":"domingo"}).
+    En verde, las horas que abriría ${type.nombre.toLowerCase()}; en azul, las que estaría cerrado. El punto amarillo es tu mejor hora dentro del horario.</div>
+    <div style="display:flex;align-items:flex-end;gap:2px;height:62px;margin:8px 0">${barras}</div>
+    <div class="muted" style="display:flex;justify-content:space-between"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>23h</span></div>
+    <div class="kpis" style="margin-top:8px">
+      <div class="kpi"><b>${pct(pctDentro)}</b><span>del paso cae dentro de tu horario (${fmt(ap)}:00–${fmt(ci%24)}:00)</span></div>
+      <div class="kpi"><b>${fmt(puntaCalle)}:00</b><span>hora punta de la calle</span></div>
+      <div class="kpi"><b>${fmt(clientesPunta,1)}</b><span>clientes a las ${fmt(punta)}:00, tu mejor hora</span></div>
+      <div class="kpi"><b>${mandanPaso?eur(eAntes+eDespues):"–"}</b><span>${mandanPaso?"más al mes si abre 1 h antes y cierra 1 h después":"no aplica: este negocio no vive del paso"}</span></div>
+    </div>
+    ${mandanPaso?`<div class="row"><span>Abrir a las ${fmt(hAntes)}:00 (${fmt(vals[hAntes])} peatones/h)</span><b>${eAntes>=0?"+":""}${eur(eAntes)}/mes</b></div>
+      <div class="row"><span>Cerrar a las ${fmt((ci+1)%24)}:00 (${fmt(vals[hDespues])} peatones/h)</span><b>${eDespues>=0?"+":""}${eur(eDespues)}/mes</b></div>`:
+      `<div class="muted">En el modelo este negocio capta por destino: el paso no le suma clientes, así que alargar horas no cambia la facturación estimada. El horario sirve aquí para saber cuándo hace falta personal y cuándo está la calle llena, no para sumar ventas.</div>`}
+    <div class="muted" style="margin-top:8px">El reparto por horas es el perfil de la ciudad (PMUS de Talavera), no un aforo medido en esa calle.
+    Los clientes se reparten en proporción al paso dentro del horario: es una aproximación, no una caja registradora.</div>`;
 }
 
 function renderBest(){

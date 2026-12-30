@@ -418,3 +418,22 @@ El taller enseña algo que ningún otro tipo del catálogo enseñaba: **sale mej
 que en el centro**. No vive del peatón, vive de la avería, así que 810 €/mes de alquiler en una calle
 de periferia sin paso ganan a 2.340 € en el centro. Con dos sueldos pagados no sale en ninguna de las
 140 calles del ranking; con el dueño dentro, en 145 de las 663 calles de la ciudad.
+
+## 24. A qué hora pasa la gente
+
+La ficha del negocio enseña ahora el paso peatonal hora a hora de esa calle, con las horas de apertura
+del negocio en verde y el resto en azul, y tres cifras que sirven para decidir horario:
+
+- **Qué parte del paso cae dentro de tu horario.** Una panadería en la Corredera del Cristo (7:00-20:00)
+  pilla el 85% del paso del día; un bar de copas en la misma calle (20:00-2:00), solo el 14%. El mismo
+  local, dos negocios, dos ciudades distintas.
+- **Tu mejor hora.** No la hora punta de la calle, sino la mejor dentro de tu horario: para el bar de
+  copas la calle está llena a las 11:00, pero su mejor hora es las 20:00, con 47,8 clientes estimados.
+- **Cuánto suma abrir una hora antes y cerrar una hora más tarde**, valorado con el paso real de esa
+  hora concreta. En la panadería, cerrar a las 21:00 en vez de las 20:00 vale 1.548 €/mes más; abrir a
+  las 6:00, 359 €.
+
+Los clientes se reparten en proporción al paso dentro del horario, así que la suma nunca puede pasar del
+total diario que ya enseña la ficha. Dos límites dichos en la app: el reparto por horas es el perfil de
+la ciudad (PMUS de Talavera), no un aforo medido en esa calle; y en los negocios de destino o de empresa
+el modelo no premia alargar horas, porque su clientela no viene del paso.
