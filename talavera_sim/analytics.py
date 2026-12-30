@@ -826,6 +826,10 @@ def gasto_por_persona(categoria: str) -> float:
 
 #: Categorías que compiten por el gasto de los hogares. El resto (sanidad pública,
 #: administración, educación, oficinas, banca, alojamiento) no se compara igual.
+#: Población del área de influencia que compra en Talavera (supuesto de trabajo:
+#: la ciudad es capital de comarca y su comercio atiende a los pueblos del entorno).
+POBLACION_COMARCA = 25_000
+
 CATEGORIAS_COMERCIALES = ("alimentacion", "hosteleria",
                           "moda", "hogar", "otros_comercio", "ocio_cultura", "automocion",
                           "servicios_personales")
@@ -928,7 +932,11 @@ def analisis_fuga(city: City) -> dict:
     cats.sort(key=lambda c: -(c["cobertura_pct"] or 0))
     pot_com = sum(c["gasto_vecinos"] for c in cats if c["comercial"])
     of_com = sum(c["facturacion"] for c in cats if c["comercial"])
+    # Talavera ejerce de capital de comarca: parte de su comercio vive de gente de fuera.
+    extra = POBLACION_COMARCA
+    cobertura_comarca = round(of_com / (pot_com * (1 + extra / max(1, habitantes))) * 100, 1)
     return {
+        "comarca": {"poblacion_extra": extra, "cobertura_con_comarca_pct": cobertura_comarca},
         "id": "fuga", "titulo": "¿Se queda el dinero en el barrio?",
         "resumen": (f"Los vecinos pueden gastar {round(pot_com/1e6)} M€ al año en comercio y "
                     f"hostelería; lo que hay mapeado factura {round(of_com/1e6)} M€, el "

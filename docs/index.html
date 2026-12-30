@@ -1172,6 +1172,18 @@ function renderAnalisis(){
     </div>
 
     <div class="card">
+      <h2>${A.fuga.titulo}</h2>
+      <div class="muted">${A.fuga.resumen}</div>
+      ${A.fuga.comarca?`<div class="muted" style="margin-top:6px">Si se cuenta la comarca
+        (${fmt(A.fuga.comarca.poblacion_extra)} habitantes más que compran aquí), la cobertura baja al
+        <b>${fmt(A.fuga.comarca.cobertura_con_comarca_pct,1)} %</b>: el comercio mapeado cuadraría con el
+        gasto disponible.</div>`:""}
+      ${tablaSimple(["Categoría","Gasto de los vecinos","Facturación","Cobertura"],
+        A.fuga.categorias.map(c=>[c.categoria, eur(c.gasto_vecinos), eur(c.facturacion),
+          c.cobertura_pct==null?"–":fmt(c.cobertura_pct,1)+" %"]))}
+    </div>
+
+    <div class="card">
       <h2>${A.vacantes.titulo}</h2>
       <div class="muted">${A.vacantes.resumen}</div>
       ${A.vacantes.tabla.length? tablaSimple(["Calle","Anuncios","Locales abiertos","Vacancia","Peatones/día"],
@@ -1385,6 +1397,22 @@ function renderModelo(){
       <p>· Un resultado negativo no cierra nada: dice que, con estos números, ese negocio en esa calle no
       aguanta. Cambia los supuestos y mira cuánto tendría que mejorar para salir.</p>
     </div>
+    <h3>Calibración con datos de la propia ciudad</h3>
+    <div class="muted">
+      <p>El modelo no se queda en sus propias suposiciones: se contrasta con tres fuentes externas.</p>
+      <p>· <b>Plan de Movilidad Urbana Sostenible de Talavera (2024)</b>: dice que el 47,33% de los viajes
+      internos son a pie y que solo el 10,23% de los desplazamientos al trabajo se hacen andando. El
+      modelo da 48% y 11%. Los viajes al trabajo se recalibraron con ese dato.</p>
+      <p>· <b>Encuesta de Presupuestos Familiares del INE (2024)</b>: 34.044 € de gasto por hogar y año.
+      Con eso se calcula cuánto pueden gastar los vecinos de cada zona y se compara con lo que factura
+      el comercio simulado. El comercio mapeado factura un 129% del gasto de los residentes; si se
+      cuenta la comarca (25.000 personas más que compran aquí), baja al 98% y cuadra.</p>
+      <p>· <b>Anuncios de alquiler reales</b> (45 locales de idealista, 27 geolocalizados): el modelo
+      supone 4,5-13 €/m² según la calle y los anuncios dan 6,33 €/m² de mediana.</p>
+      <p>Con esa calibración, solo 5 de los 20 tipos de negocio salen viables en alguna calle. Es
+      incómodo y es el resultado que hay.</p>
+    </div>
+
     <h3>Datos</h3>
     <div class="muted">
       Población: INE, padrón 1-1-2026 (84.757 en el municipio) y estimación de la ciudad (79.246).
@@ -1410,6 +1438,9 @@ function showTab(name){
   if(name==="mapa") { resize(); }
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
+  if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
+  if(name==="oport") renderOport();
+  if(name==="modelo") renderModelo();
 }
 document.getElementById("tabs").addEventListener("click", e=>{
   const b = e.target.closest("button"); if(!b) return;
