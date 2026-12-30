@@ -1864,13 +1864,15 @@ function cuentaCalle(typeId, calle, dentro, day, opts){
 // anunciados de verdad (idealista). Un anuncio lleva su precio y sus metros,
 // así que la cuenta deja de ser «una calle parecida» y pasa a ser ese local.
 function opcionesCmp(calles){
-  const g = [`<optgroup label="Calles">${calles.map(c=>
-    `<option value="calle:${c.calle.replace(/"/g,"&quot;")}">${c.calle}</option>`).join("")}</optgroup>`];
   const locales = (((window.ALQUILER||{}).locales)||[]);
   const ops = locales.map((l,i)=>({l,i}))
     .filter(x=>x.l.calle_modelo && capDe(x.l.calle_modelo) && x.l.precio && x.l.m2);
+  const g = [];
+  // los anuncios van primero: es la decisión que se tiene delante
   if(ops.length) g.push(`<optgroup label="Locales en alquiler (idealista)">${ops.map(({l,i})=>
     `<option value="local:${i}">${l.calle}${l.numero?" "+l.numero:""} · ${fmt(l.m2)} m² · ${eur(l.precio)}/mes</option>`).join("")}</optgroup>`);
+  g.push(`<optgroup label="Calles">${calles.map(c=>
+    `<option value="calle:${c.calle.replace(/"/g,"&quot;")}">${c.calle}</option>`).join("")}</optgroup>`);
   return g.join("");
 }
 
@@ -1988,7 +1990,8 @@ function renderComparar(){
     filaCmp("Ingresos/mes", ea.ingresos, eb.ingresos, v=>eur(v)),
     filaCmp("Metros del local", ea.m2, eb.m2, v=>fmt(v)+" m²", "none"),
     filaCmp("Alquiler €/m²", ea.rentM2, eb.rentM2, v=>fmt(v,1)+" €", false),
-    filaCmp("Alquiler/mes", ea.rent, eb.rent, v=>eur(v), false),
+    filaCmp((selA.local||selB.local) ? "Alquiler/mes (el del anuncio)" : "Alquiler/mes",
+            ea.rent, eb.rent, v=>eur(v), false),
     filaCmp("Personal/mes", ea.staffCost, eb.staffCost, v=>eur(v), false),
     filaCmp("Inversión de partida", invA, invB, v=>eur(v), false),
     filaCmp("Beneficio P10 · con empleados", ea.p10, eb.p10, v=>eur(v)),
@@ -2209,6 +2212,9 @@ function applyHash(){
   if(h.get("dentro")) { state.params.dentro = h.get("dentro")==="1"; syncParams(); }
   if(h.get("a")) state.cmpA = h.get("a");
   if(h.get("b")) state.cmpB = h.get("b");
+  // variante corta: localA=3 abre el anuncio 3 en el lado A
+  if(h.get("localA")!=null) state.cmpA = "local:"+h.get("localA");
+  if(h.get("localB")!=null) state.cmpB = "local:"+h.get("localB");
   if(h.get("tab")) showTab(h.get("tab"));
   if(h.get("dentroMapa")){ state.mapDentro = h.get("dentroMapa")==="1";
     const mc = document.getElementById("mapCuenta"); if(mc) mc.value = state.mapDentro?"1":"0"; }

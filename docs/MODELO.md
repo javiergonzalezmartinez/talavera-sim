@@ -507,3 +507,10 @@ siempre `precio / m²`, el que se puede recalcular con los dos datos del anuncio
 otra cosa se guarda aparte en `eur_m2_anuncio`. Con eso la mediana de los anuncios colocados pasa de
 6,33 a 6,25 €/m² y el contraste de la calle Tercios del Alcázar de 7,54 a 6,93 €/m². Cambia poco, pero
 el número que se enseña ahora se puede comprobar a mano.
+
+### Enlaces para compartir
+
+El comparador guarda su estado en la dirección: `#tab=comparar&biz=gourmet&a=local:38&b=calle:Calle Corredera del Cristo`.
+Un sitio puede ser una calle (`calle:Nombre`) o un anuncio (`local:<índice>`, el mismo índice de
+`window.ALQUILER.locales`); también se acepta la forma corta `localA=38&localB=3`. Abrir ese enlace deja
+el comparador con los dos sitios ya elegidos, que es lo que se pega en un WhatsApp.
