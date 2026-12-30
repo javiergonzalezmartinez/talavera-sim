@@ -477,3 +477,33 @@ La misma revisión pidió sacar a la vista el sueldo del dueño. El escenario fa
 dueño, y eso se leía como beneficio limpio cuando en realidad es «lo que te queda si trabajas gratis».
 Ahora el comparador y el informe enseñan tres filas: con el dueño dentro sin sueldo, y lo que queda si
 te pagas 1.200, 1.650 o 2.200 €/mes, más el efecto de un alquiler un 20% más caro o más barato.
+
+## 27. Comparar dos locales que están anunciados, no dos calles parecidas
+
+Hasta ahora el comparador enfrentaba dos calles y aplicaba el alquiler medio de cada clase de calle
+(centro 13, eje 9,5, barrio 6,5, periferia 4,5 €/m²). Eso sirve para descartar zonas, pero la decisión
+real es entre dos locales concretos con su precio en el cartel. El comparador tiene ahora dos listas:
+las calles de la ciudad y los 45 locales de los anuncios de idealista que se han podido colocar en el
+callejero (27 de 45).
+
+Cuando se elige un anuncio se usan sus dos datos tal cual: el precio del mes y los metros. El alquiler
+del cálculo es `m² × €/m² del anuncio`, que es exactamente el precio anunciado, y no se le aplica la
+rebaja del escenario familiar: si el local cuesta 2.050 €/mes, cuesta eso tanto si trabajas dentro como
+si no. Los metros sí entran en los costes (alquiler, acondicionamiento a 350 €/m², suministros), pero no
+en la facturación: el modelo saca los ingresos de la demanda de la calle y de la conversión del negocio,
+así que un local más grande no vende más por sí solo. Si el anuncio tiene menos metros de los que el
+modelo da a ese tipo de negocio, la app lo dice: la facturación puede no caber.
+
+La ficha de cada anuncio lleva al mismo cálculo: «Probar un negocio en este local» carga el precio y los
+metros del anuncio en los controles, y «Comparar este local con otro sitio» abre el comparador con ese
+local ya puesto.
+
+### Un dato que no cuadraba
+
+Al añadir los anuncios al comparador, un test nuevo comprobó que el €/m² de cada fila fuera
+`precio / m²`. Dos de 45 no lo cumplían: la ficha del portal daba 6,36 €/m² para un local de 860 € y
+220 m² (que son 3,91) y 9,47 €/m² para uno de 900 € y 75 m² (que son 12,00). El €/m² que manda ahora es
+siempre `precio / m²`, el que se puede recalcular con los dos datos del anuncio; cuando el portal dice
+otra cosa se guarda aparte en `eur_m2_anuncio`. Con eso la mediana de los anuncios colocados pasa de
+6,33 a 6,25 €/m² y el contraste de la calle Tercios del Alcázar de 7,54 a 6,93 €/m². Cambia poco, pero
+el número que se enseña ahora se puede comprobar a mano.

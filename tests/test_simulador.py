@@ -776,3 +776,35 @@ class TestParidadEscenarioFamiliar(unittest.TestCase):
             rent = min(eco.RENT.get(clase, eco.RENT["barrio"]), eco.RENT_FAMILIAR)
             self.assertLessEqual(rent, eco.RENT.get(clase, eco.RENT["barrio"]))
         self.assertEqual(min(eco.RENT["poligono"], eco.RENT_FAMILIAR), 3.5)
+
+
+class TestAnunciosEnElComparador(unittest.TestCase):
+    """El comparador puede medir un local anunciado: usa su precio y sus metros tal cual."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.raiz = pathlib.Path(__file__).resolve().parents[1]
+        js = (cls.raiz / "docs" / "alquiler.js").read_text(encoding="utf-8")
+        cls.alq = json.loads(js[js.index("{"):js.rindex("}") + 1])
+        av = (cls.raiz / "docs" / "avanzado.js").read_text(encoding="utf-8")
+        cls.cap = json.loads(av[av.index("{"):av.rindex("}") + 1])["captacion"]
+
+    def test_el_eur_m2_del_anuncio_cuadra_con_precio_y_metros(self):
+        for l in self.alq["locales"]:
+            self.assertAlmostEqual(l["eur_m2"], l["precio"] / l["m2"], delta=0.02)
+
+    def test_hay_anuncios_que_se_pueden_comparar(self):
+        calles = {c["calle"] for c in self.cap}
+        usables = [l for l in self.alq["locales"]
+                   if l["calle_modelo"] in calles and l["precio"] and l["m2"]]
+        self.assertGreaterEqual(len(usables), 20)
+
+    def test_el_navegador_usa_el_precio_del_anuncio_y_no_la_media(self):
+        html = (self.raiz / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("const rentM2 = o.rentM2 != null ? o.rentM2", html)
+        self.assertIn("const rent = m2 * rentM2;", html)
+        self.assertIn("opcionesCmp(", html)
+        # la ficha del anuncio lleva al mismo cálculo: precio y metros del cartel
+        self.assertIn("state.params.rentOverride = l.eur_m2;", html)
+        self.assertIn("state.params.m2 = l.m2;", html)
