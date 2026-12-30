@@ -1,19 +1,19 @@
-"""Population allocation and business economics for the Talavera simulator.
+"""Datos y supuestos de la ciudad: población, viajes a pie, horarios y tamaño de los locales.
 
-Every number that is not read from OpenStreetMap or from an official statistic is
-an explicit assumption, collected in ``ASSUMPTIONS`` so the model can be audited.
+Lo que tiene fuente se lee de ``datos.py``; lo que no, está en ``ASSUMPTIONS`` para poder revisarlo.
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, field
+
+from . import datos
 
 # --------------------------------------------------------------------------
 # Grounded inputs
 # --------------------------------------------------------------------------
 
 #: INE padrón, 1 Jan 2026 (table 2902): municipality of Talavera de la Reina.
-POP_MUNICIPALITY_INE_2026 = 84_757
+POP_MUNICIPALITY_INE_2026 = datos.POB_MUNICIPIO
 POP_MUNICIPALITY_INE_2025 = 83_803
 
 #: citypopulation.de, locality "Talavera de la Reina" (capital del municipio), 2025 estimate.
@@ -33,31 +33,35 @@ URBAN_RADIUS_M = 4000.0
 # Assumptions (labelled as such everywhere they surface)
 # --------------------------------------------------------------------------
 
+_URB = datos.INE["urbanos"]
+#: Vecinos con trabajo: actividad y paro son del INE, sobre los mayores de 16 años (el 85%).
+OCUPADOS = round(_URB["actividad_pct"]["valor"] / 100 * (1 - _URB["paro_pct"]["valor"] / 100) * 0.85, 3)
+
 ASSUMPTIONS = {
-    "employment_rate": 0.42,          # share of residents with a job
+    "employment_rate": OCUPADOS,      # share of residents with a job (INE)
     "student_rate": 0.15,             # share of residents in school/university on a weekday
     "detour_factor": 1.25,            # network distance / straight-line distance
     "levels_default": {"apartments": 4.0, "residential": 3.0, "terrace": 2.0,
                        "detached": 1.5, "house": 1.5, "yes": 2.5, "commercial": 3.0},
-    "dwellings_per_100m2_gross": 1.0,  # not used directly; population is scaled to the INE total
-    "visitor_share": 0.03,            # day visitors per resident (tourism, comarca, shopping trips from outside)
+    # turistas que duermen aquí más la comarca que viene a comprar, por vecino
+    "visitor_share": round(datos.VISITANTES_DIA / POP_CITY_2025, 4),
     "weather_wet_factor": 0.72,       # footfall multiplier on a rainy day
     "sunday_factor": 0.45,            # footfall multiplier on Sunday vs a normal weekday
 }
 
 #: One-way pedestrian trip legs per resident per weekday, by purpose.
 TRIP_RATES = {
-    # Calibrado con el reparto modal del PMUS de Talavera (2024): solo el 10,23% de los
-    # desplazamientos al trabajo son a pie, así que el peso se mueve del trabajo a la
-    # compra, la hostelería y el paseo manteniendo el total de viajes a pie.
-    "trabajo": 0.09,
-    "colegio": 0.16,
-    "compra_diaria": 0.40,
-    "compra_ocio": 0.20,
-    "hosteleria": 0.26,
-    "servicios": 0.18,
+    # El trabajo sale de datos: ocupados × 26% que va andando (INE, 2021) × ida y vuelta × 85% que va
+    # ese día. El total cuadra con el 47% de viajes internos a pie del PMUS de Talavera; cómo se
+    # reparte el resto entre motivos es un supuesto.
+    "trabajo": round(OCUPADOS * _URB["trabajo_a_pie_pct"]["valor"] / 100 * 2 * 0.85, 2),
+    "colegio": 0.15,
+    "compra_diaria": 0.38,
+    "compra_ocio": 0.19,
+    "hosteleria": 0.25,
+    "servicios": 0.17,
     "salud": 0.06,
-    "paseo": 0.29,
+    "paseo": 0.27,
 }
 
 #: Huff distance decay (metres) per purpose: e^{-d/beta}.
@@ -110,44 +114,17 @@ WEEKEND_RATES = {
     "hosteleria": 1.55, "servicios": 0.35, "salud": 0.25, "paseo": 1.7,
 }
 
-#: Business economics. Ticket = average spend per paying visit (EUR); conv = share of
-#: visits that buy; employees and m2 are typical sizes; rent is EUR/m2/month by zone class.
+#: Personas y metros de un local corriente cuando OSM no dice nada.
 ECONOMICS = {
-    # category: (employees, ticket, conversion, m2)
-    "supermercado": (14, 22.0, 0.86, 800),
-    "panaderia": (3, 6.0, 0.92, 90),
-    "moda": (3, 42.0, 0.22, 120),
-    "hogar": (3, 48.0, 0.25, 150),
-    "hosteleria": (4, 12.0, 0.95, 110),
-    "servicios_personales": (2, 18.0, 0.85, 55),
-    "salud": (4, 35.0, 0.90, 110),
-    "banca": (5, 0.0, 0.0, 180),
-    "automocion": (5, 95.0, 0.35, 300),
-    "ocio_cultura": (3, 9.0, 0.90, 200),
-    "educacion": (14, 0.0, 0.0, 900),
-    "alimentacion_otros": (2, 12.0, 0.90, 60),
-    "otros_comercio": (2, 20.0, 0.40, 90),
-    "administracion": (8, 0.0, 0.0, 400),
-    "alojamiento": (6, 65.0, 1.00, 400),
-    "oficinas": (8, 0.0, 0.0, 200),
+    "supermercado": (14, 800), "panaderia": (3, 90), "moda": (3, 120), "hogar": (3, 150),
+    "hosteleria": (4, 110), "servicios_personales": (2, 55), "salud": (4, 110), "banca": (5, 180),
+    "automocion": (5, 300), "ocio_cultura": (3, 200), "educacion": (14, 900), "alimentacion_otros": (2, 60),
+    "otros_comercio": (2, 90), "administracion": (8, 400), "alojamiento": (6, 400), "oficinas": (8, 200),
 }
 
-#: Gross margin applied to turnover to estimate the shop's contribution.
-MARGIN = {
-    "supermercado": 0.24, "panaderia": 0.35, "moda": 0.50, "hogar": 0.45,
-    "hosteleria": 0.65, "servicios_personales": 0.60, "salud": 0.45, "banca": 0.0,
-    "automocion": 0.25, "ocio_cultura": 0.55, "educacion": 0.0,
-    "alimentacion_otros": 0.30, "otros_comercio": 0.40, "administracion": 0.0,
-    "alojamiento": 0.55, "oficinas": 0.0,
-}
-
-#: Monthly rent EUR/m2 by street class (assumption calibrated to Spanish mid-size city).
-# Cifra de negocios por persona ocupada en «Actividades profesionales, científicas y técnicas»:
-# 135.525 M€ / 1.169.535 ocupados = 115.880 € (INE, Estadística Estructural de Empresas, sector
-# Servicios, año 2024, nota de prensa de 31-3-2026).
-INGRESOS_POR_OCUPADO_PROF = 115880.0
-RENT_FAMILIAR = 4.5   # €/m²·mes: cuarto más barato de los anuncios reales (idealista, dic-2026)
-RENT = {"centro": 13.0, "eje": 9.5, "barrio": 6.5, "periferia": 4.5, "poligono": 3.5}
+#: €/m² y mes de un local, ajustado a los 27 anuncios que se pudieron situar en su calle (idealista,
+#: dic-2026; R² = 0,43): base para 120 m² en una calle de 2.000 peatones al día.
+ALQUILER = {"base": 6.61, "metros": -0.404, "paso": 0.119, "min": 2.5, "max": 20.0}
 
 CATEGORY_LABEL = {
     "supermercado": "Supermercado / alimentación",
@@ -199,12 +176,11 @@ class Business:
     passing: float = 0.0
     tags: dict = field(default_factory=dict)
 
-    def economics(self):
-        return ECONOMICS.get(self.category, (2, 20.0, 0.4, 90))
+    sector: str | None = None       # actividad del INE; None si no vende al público
 
 
 def employees_for(category: str, tags: dict | None = None) -> float:
-    base = ECONOMICS.get(category, (2, 20.0, 0.4, 90))[0]
+    base = ECONOMICS.get(category, (2, 90))[0]
     if tags:
         if tags.get("shop") == "supermarket" or tags.get("brand") in {
                 "Mercadona", "Lidl", "Carrefour", "Aldi", "Dia", "Alcampo", "Consum"}:
@@ -214,8 +190,3 @@ def employees_for(category: str, tags: dict | None = None) -> float:
         if tags.get("amenity") == "school":
             return 40.0
     return float(base)
-
-
-def revenue_of(visits: float, category: str) -> float:
-    _, ticket, conv, _ = ECONOMICS.get(category, (2, 20.0, 0.4, 90))
-    return visits * conv * ticket

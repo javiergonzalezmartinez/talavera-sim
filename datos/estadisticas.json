@@ -1,0 +1,1786 @@
+{
+ "precios": {
+  "ultimo_mes": "2026-11",
+  "de_2024": 1.0783,
+  "de_2025": 1.0502
+ },
+ "sectores": {
+  "cafeteria": {
+   "actividad": "Establecimientos de bebidas",
+   "grupo": "Establecimientos de bebidas",
+   "division": 56,
+   "empresas_es": 167571,
+   "cifra_es_meur": 26731,
+   "ocupados_es": 521239,
+   "ventas_empresa_es": 159521,
+   "ventas_ocupado_es": 51284,
+   "ventas_jornada": 49108,
+   "ventas_local_clm": 99279,
+   "ocupados_local_clm": 2.22,
+   "locales_clm": 7374,
+   "compras_pct": 0.4767,
+   "exteriores_pct": 0.1387,
+   "alquiler_pct_exteriores": 0.373,
+   "coste_jornada_2024": 19323,
+   "sueldo_clm_sobre_es": 0.77,
+   "jornada_media": 0.751,
+   "asalariados_pct": 0.7,
+   "excedente_pct": 0.123,
+   "excedente_micro_pct": 0.11,
+   "subida_salarial": 1.0377
+  },
+  "copas": {
+   "actividad": "Establecimientos de bebidas",
+   "grupo": "Establecimientos de bebidas",
+   "division": 56,
+   "empresas_es": 167571,
+   "cifra_es_meur": 26731,
+   "ocupados_es": 521239,
+   "ventas_empresa_es": 159521,
+   "ventas_ocupado_es": 51284,
+   "ventas_jornada": 49108,
+   "ventas_local_clm": 99279,
+   "ocupados_local_clm": 2.22,
+   "locales_clm": 7374,
+   "compras_pct": 0.4767,
+   "exteriores_pct": 0.1387,
+   "alquiler_pct_exteriores": 0.373,
+   "coste_jornada_2024": 19323,
+   "sueldo_clm_sobre_es": 0.77,
+   "jornada_media": 0.751,
+   "asalariados_pct": 0.7,
+   "excedente_pct": 0.123,
+   "excedente_micro_pct": 0.11,
+   "subida_salarial": 1.0377
+  },
+  "restaurante": {
+   "actividad": "Restaurantes y puestos de comidas",
+   "grupo": "Restaurantes y puestos de comidas",
+   "division": 56,
+   "empresas_es": 79508,
+   "cifra_es_meur": 41532,
+   "ocupados_es": 655594,
+   "ventas_empresa_es": 522363,
+   "ventas_ocupado_es": 63350,
+   "ventas_jornada": 60023,
+   "ventas_local_clm": 325098,
+   "ocupados_local_clm": 5.88,
+   "locales_clm": 3499,
+   "compras_pct": 0.4036,
+   "exteriores_pct": 0.1976,
+   "alquiler_pct_exteriores": 0.373,
+   "coste_jornada_2024": 22295,
+   "sueldo_clm_sobre_es": 0.77,
+   "jornada_media": 0.775,
+   "asalariados_pct": 0.811,
+   "excedente_pct": 0.095,
+   "excedente_micro_pct": 0.085,
+   "subida_salarial": 1.0377
+  },
+  "heladeria": {
+   "actividad": "Restaurantes y puestos de comidas",
+   "grupo": "Restaurantes y puestos de comidas",
+   "division": 56,
+   "empresas_es": 79508,
+   "cifra_es_meur": 41532,
+   "ocupados_es": 655594,
+   "ventas_empresa_es": 522363,
+   "ventas_ocupado_es": 63350,
+   "ventas_jornada": 60023,
+   "ventas_local_clm": 325098,
+   "ocupados_local_clm": 5.88,
+   "locales_clm": 3499,
+   "compras_pct": 0.4036,
+   "exteriores_pct": 0.1976,
+   "alquiler_pct_exteriores": 0.373,
+   "coste_jornada_2024": 22295,
+   "sueldo_clm_sobre_es": 0.77,
+   "jornada_media": 0.775,
+   "asalariados_pct": 0.811,
+   "excedente_pct": 0.095,
+   "excedente_micro_pct": 0.085,
+   "subida_salarial": 1.0377
+  },
+  "panaderia": {
+   "actividad": "Comercio al por menor de pan y productos de panadería, confitería y pastelería en establecimientos especializados",
+   "grupo": "Comercio al por menor de productos alimenticios, bebidas y tabaco en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 19201,
+   "cifra_es_meur": 4045,
+   "ocupados_es": 71160,
+   "ventas_empresa_es": 210662,
+   "ventas_ocupado_es": 56843,
+   "ventas_jornada": 74382,
+   "ventas_local_clm": 149183,
+   "ocupados_local_clm": 2.37,
+   "locales_clm": 1021,
+   "compras_pct": 0.5822,
+   "exteriores_pct": 0.0623,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 17854,
+   "sueldo_clm_sobre_es": 0.72,
+   "jornada_media": 0.844,
+   "asalariados_pct": 0.643,
+   "excedente_pct": 0.1,
+   "excedente_micro_pct": 0.065,
+   "subida_salarial": 1.0551
+  },
+  "gourmet": {
+   "actividad": "Otro comercio al por menor de productos alimenticios en establecimientos especializados",
+   "grupo": "Comercio al por menor de productos alimenticios, bebidas y tabaco en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 14230,
+   "cifra_es_meur": 3429,
+   "ocupados_es": 32851,
+   "ventas_empresa_es": 240944,
+   "ventas_ocupado_es": 104369,
+   "ventas_jornada": 138823,
+   "ventas_local_clm": 170628,
+   "ocupados_local_clm": 1.48,
+   "locales_clm": 757,
+   "compras_pct": 0.7506,
+   "exteriores_pct": 0.0623,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 18347,
+   "sueldo_clm_sobre_es": 0.72,
+   "jornada_media": 0.821,
+   "asalariados_pct": 0.643,
+   "excedente_pct": 0.074,
+   "excedente_micro_pct": 0.065,
+   "subida_salarial": 1.0551
+  },
+  "super_proximidad": {
+   "actividad": "Comercio al por menor en establecimientos no especializados, con predominio en productos alimenticios, bebidas y tabaco",
+   "grupo": "Comercio al por menor en establecimientos no especializados",
+   "division": 47,
+   "empresas_es": 34739,
+   "cifra_es_meur": 111712,
+   "ocupados_es": 489668,
+   "ventas_empresa_es": 3215761,
+   "ventas_ocupado_es": 228139,
+   "ventas_jornada": 147190,
+   "ventas_local_clm": 1552900,
+   "ocupados_local_clm": 6.45,
+   "locales_clm": 2578,
+   "compras_pct": 0.7427,
+   "exteriores_pct": 0.0855,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 23485,
+   "sueldo_clm_sobre_es": 0.944,
+   "jornada_media": 0.891,
+   "asalariados_pct": 0.691,
+   "excedente_pct": 0.059,
+   "excedente_micro_pct": 0.065,
+   "subida_salarial": 1.0551
+  },
+  "farmacia": {
+   "actividad": "Comercio al por menor de productos farmacéuticos en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 23387,
+   "cifra_es_meur": 23901,
+   "ocupados_es": 114997,
+   "ventas_empresa_es": 1021978,
+   "ventas_ocupado_es": 207840,
+   "ventas_jornada": 200841,
+   "ventas_local_clm": 553667,
+   "ocupados_local_clm": 2.88,
+   "locales_clm": 1158,
+   "compras_pct": 0.6005,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 24581,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.87,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.148,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "moda": {
+   "actividad": "Comercio al por menor de prendas de vestir en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 38992,
+   "cifra_es_meur": 23264,
+   "ocupados_es": 168124,
+   "ventas_empresa_es": 596627,
+   "ventas_ocupado_es": 138372,
+   "ventas_jornada": 144095,
+   "ventas_local_clm": 323229,
+   "ocupados_local_clm": 2.53,
+   "locales_clm": 1931,
+   "compras_pct": 0.6015,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 27510,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.778,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.106,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "floristeria": {
+   "actividad": "Comercio al por menor de flores, plantas, semillas, fertilizantes, animales de compañía y alimentos para los mismos en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 13321,
+   "cifra_es_meur": 3003,
+   "ocupados_es": 30221,
+   "ventas_empresa_es": 225453,
+   "ventas_ocupado_es": 99377,
+   "ventas_jornada": 97047,
+   "ventas_local_clm": 122141,
+   "ocupados_local_clm": 1.33,
+   "locales_clm": 660,
+   "compras_pct": 0.6142,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 24968,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.857,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.095,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "ceramica": {
+   "actividad": "Otro comercio al por menor de artículos nuevos en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 25833,
+   "cifra_es_meur": 6078,
+   "ocupados_es": 61852,
+   "ventas_empresa_es": 235278,
+   "ventas_ocupado_es": 98266,
+   "ventas_jornada": 96024,
+   "ventas_local_clm": 127464,
+   "ocupados_local_clm": 1.4,
+   "locales_clm": 1279,
+   "compras_pct": 0.5219,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 24992,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.856,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.115,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "optica": {
+   "actividad": "Otro comercio al por menor de artículos nuevos en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 25833,
+   "cifra_es_meur": 6078,
+   "ocupados_es": 61852,
+   "ventas_empresa_es": 235278,
+   "ventas_ocupado_es": 98266,
+   "ventas_jornada": 96024,
+   "ventas_local_clm": 127464,
+   "ocupados_local_clm": 1.4,
+   "locales_clm": 1279,
+   "compras_pct": 0.5219,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 24992,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.856,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.115,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "custom": {
+   "actividad": "Otro comercio al por menor de artículos nuevos en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 25833,
+   "cifra_es_meur": 6078,
+   "ocupados_es": 61852,
+   "ventas_empresa_es": 235278,
+   "ventas_ocupado_es": 98266,
+   "ventas_jornada": 96024,
+   "ventas_local_clm": 127464,
+   "ocupados_local_clm": 1.4,
+   "locales_clm": 1279,
+   "compras_pct": 0.5219,
+   "exteriores_pct": 0.1351,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 24992,
+   "sueldo_clm_sobre_es": 0.81,
+   "jornada_media": 0.856,
+   "asalariados_pct": 0.706,
+   "excedente_pct": 0.115,
+   "excedente_micro_pct": 0.135,
+   "subida_salarial": 1.0551
+  },
+  "ferreteria": {
+   "actividad": "Comercio al por menor de ferretería, pintura y vidrio en establecimientos especializados",
+   "grupo": "Comercio al por menor de otros artículos de uso doméstico en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 21092,
+   "cifra_es_meur": 13287,
+   "ocupados_es": 80660,
+   "ventas_empresa_es": 629935,
+   "ventas_ocupado_es": 164723,
+   "ventas_jornada": 121099,
+   "ventas_local_clm": 336570,
+   "ocupados_local_clm": 2.37,
+   "locales_clm": 1205,
+   "compras_pct": 0.6181,
+   "exteriores_pct": 0.1302,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 30569,
+   "sueldo_clm_sobre_es": 0.949,
+   "jornada_media": 0.906,
+   "asalariados_pct": 0.744,
+   "excedente_pct": 0.081,
+   "excedente_micro_pct": 0.069,
+   "subida_salarial": 1.0551
+  },
+  "libreria": {
+   "actividad": "Comercio al por menor de periódicos y artículos de papelería en establecimientos especializados",
+   "grupo": "Comercio al por menor de artículos culturales y recreativos en establecimientos especializados",
+   "division": 47,
+   "empresas_es": 9032,
+   "cifra_es_meur": 1709,
+   "ocupados_es": 16114,
+   "ventas_empresa_es": 189175,
+   "ventas_ocupado_es": 106034,
+   "ventas_jornada": 90255,
+   "ventas_local_clm": 87751,
+   "ocupados_local_clm": 0.92,
+   "locales_clm": 503,
+   "compras_pct": 0.6591,
+   "exteriores_pct": 0.1425,
+   "alquiler_pct_exteriores": 0.308,
+   "coste_jornada_2024": 22939,
+   "sueldo_clm_sobre_es": 0.804,
+   "jornada_media": 0.865,
+   "asalariados_pct": 0.714,
+   "excedente_pct": 0.076,
+   "excedente_micro_pct": 0.057,
+   "subida_salarial": 1.0551
+  },
+  "peluqueria": {
+   "actividad": "Peluquería y otros tratamientos de belleza",
+   "grupo": "Otros servicios personales",
+   "division": 96,
+   "empresas_es": 140439,
+   "cifra_es_meur": 5351,
+   "ocupados_es": 222248,
+   "ventas_empresa_es": 38099,
+   "ventas_ocupado_es": 24075,
+   "ventas_jornada": 20242,
+   "ventas_local_clm": 29558,
+   "ocupados_local_clm": 1.49,
+   "locales_clm": 5698,
+   "compras_pct": 0.1645,
+   "exteriores_pct": 0.2243,
+   "alquiler_pct_exteriores": 0.349,
+   "coste_jornada_2024": 19491,
+   "sueldo_clm_sobre_es": 0.812,
+   "jornada_media": 0.785,
+   "asalariados_pct": 0.642,
+   "excedente_pct": 0.206,
+   "excedente_micro_pct": 0.171,
+   "subida_salarial": 1.0871
+  },
+  "gimnasio": {
+   "actividad": "Actividades de los gimnasios",
+   "grupo": "Actividades deportivas",
+   "division": 93,
+   "empresas_es": 12817,
+   "cifra_es_meur": 1254,
+   "ocupados_es": 30146,
+   "ventas_empresa_es": 97807,
+   "ventas_ocupado_es": 41584,
+   "ventas_jornada": 18255,
+   "ventas_local_clm": 30916,
+   "ocupados_local_clm": 1.34,
+   "locales_clm": 617,
+   "compras_pct": 0.282,
+   "exteriores_pct": 0.2877,
+   "alquiler_pct_exteriores": 0.194,
+   "coste_jornada_2024": 13869,
+   "sueldo_clm_sobre_es": 0.433,
+   "jornada_media": 0.6,
+   "asalariados_pct": 0.81,
+   "excedente_pct": 0.205,
+   "excedente_micro_pct": 0.172,
+   "subida_salarial": 0.9808
+  },
+  "dental": {
+   "actividad": "Actividades odontológicas",
+   "grupo": "Actividades médicas y odontológicas",
+   "division": 86,
+   "empresas_es": 37619,
+   "cifra_es_meur": 9498,
+   "ocupados_es": 108940,
+   "ventas_empresa_es": 252478,
+   "ventas_ocupado_es": 87185,
+   "ventas_jornada": 75329,
+   "ventas_local_clm": 166375,
+   "ocupados_local_clm": 2.47,
+   "locales_clm": 1148,
+   "compras_pct": 0.3403,
+   "exteriores_pct": 0.2317,
+   "alquiler_pct_exteriores": 0.209,
+   "coste_jornada_2024": 25127,
+   "sueldo_clm_sobre_es": 0.812,
+   "jornada_media": 0.791,
+   "asalariados_pct": 0.792,
+   "excedente_pct": 0.259,
+   "excedente_micro_pct": 0.237,
+   "subida_salarial": 1.0729
+  },
+  "mascotas": {
+   "actividad": "Actividades veterinarias",
+   "grupo": "Actividades veterinarias",
+   "division": 75,
+   "empresas_es": 10711,
+   "cifra_es_meur": 1958,
+   "ocupados_es": 31071,
+   "ventas_empresa_es": 182845,
+   "ventas_ocupado_es": 63032,
+   "ventas_jornada": 77334,
+   "ventas_local_clm": 117751,
+   "ocupados_local_clm": 1.75,
+   "locales_clm": 658,
+   "compras_pct": 0.4069,
+   "exteriores_pct": 0.1621,
+   "alquiler_pct_exteriores": 0.235,
+   "coste_jornada_2024": 20102,
+   "sueldo_clm_sobre_es": 0.687,
+   "jornada_media": 0.854,
+   "asalariados_pct": 0.711,
+   "excedente_pct": 0.166,
+   "excedente_micro_pct": 0.167,
+   "subida_salarial": 1.0779
+  },
+  "academia": {
+   "actividad": "Otra educación n.c.o.p",
+   "grupo": "Otra educación",
+   "division": 85,
+   "empresas_es": 89052,
+   "cifra_es_meur": 7177,
+   "ocupados_es": 198084,
+   "ventas_empresa_es": 80597,
+   "ventas_ocupado_es": 36234,
+   "ventas_jornada": 34887,
+   "ventas_local_clm": 29563,
+   "ocupados_local_clm": 1.19,
+   "locales_clm": 3403,
+   "compras_pct": 0.1667,
+   "exteriores_pct": 0.315,
+   "alquiler_pct_exteriores": 0.18,
+   "coste_jornada_2024": 20283,
+   "sueldo_clm_sobre_es": 0.656,
+   "jornada_media": 0.613,
+   "asalariados_pct": 0.695,
+   "excedente_pct": 0.261,
+   "excedente_micro_pct": 0.227,
+   "subida_salarial": 1.1354
+  },
+  "consultoria": {
+   "actividad": "Otras actividades de consultoría de gestión empresarial",
+   "grupo": "Actividades de consultoría de gestión empresarial",
+   "division": 70,
+   "empresas_es": 23399,
+   "cifra_es_meur": 12264,
+   "ocupados_es": 104365,
+   "ventas_empresa_es": 524105,
+   "ventas_ocupado_es": 117506,
+   "ventas_jornada": 70700,
+   "ventas_local_clm": 143738,
+   "ocupados_local_clm": 1.78,
+   "locales_clm": 430,
+   "compras_pct": 0.2555,
+   "exteriores_pct": 0.3117,
+   "alquiler_pct_exteriores": 0.089,
+   "coste_jornada_2024": 29339,
+   "sueldo_clm_sobre_es": 0.585,
+   "jornada_media": 0.947,
+   "asalariados_pct": 0.827,
+   "excedente_pct": 0.142,
+   "excedente_micro_pct": 0.115,
+   "subida_salarial": 1.0729
+  },
+  "coworking": {
+   "actividad": "Actividades administrativas y auxiliares de oficina",
+   "grupo": "Actividades administrativas y auxiliares de oficina",
+   "division": 82,
+   "empresas_es": 12036,
+   "cifra_es_meur": 3108,
+   "ocupados_es": 29336,
+   "ventas_empresa_es": 258241,
+   "ventas_ocupado_es": 105951,
+   "ventas_jornada": 71336,
+   "ventas_local_clm": 193842,
+   "ocupados_local_clm": 2.02,
+   "locales_clm": 324,
+   "compras_pct": 0.2162,
+   "exteriores_pct": 0.3231,
+   "alquiler_pct_exteriores": 0.137,
+   "coste_jornada_2024": 30719,
+   "sueldo_clm_sobre_es": 0.832,
+   "jornada_media": 0.893,
+   "asalariados_pct": 0.737,
+   "excedente_pct": 0.167,
+   "excedente_micro_pct": 0.165,
+   "subida_salarial": 1.1517
+  }
+ },
+ "ventas_local": {
+  "bar": {
+   "actividad": "Establecimientos de bebidas",
+   "locales_clm": 7374,
+   "ventas": 99279,
+   "ocupados": 2.22
+  },
+  "restaurante": {
+   "actividad": "Restaurantes y puestos de comidas",
+   "locales_clm": 3499,
+   "ventas": 325098,
+   "ocupados": 5.88
+  },
+  "supermercado": {
+   "actividad": "Comercio al por menor en establecimientos no especializados, con predominio en productos alimenticios, bebidas y tabaco",
+   "locales_clm": 2578,
+   "ventas": 1552900,
+   "ocupados": 6.45
+  },
+  "fruteria": {
+   "actividad": "Comercio al por menor de frutas y hortalizas en establecimientos especializados",
+   "locales_clm": 662,
+   "ventas": 217758,
+   "ocupados": 1.93
+  },
+  "carniceria": {
+   "actividad": "Comercio al por menor de carne y productos cárnicos en establecimientos especializados",
+   "locales_clm": 1157,
+   "ventas": 195632,
+   "ocupados": 1.7
+  },
+  "panaderia": {
+   "actividad": "Comercio al por menor de pan y productos de panadería, confitería y pastelería en establecimientos especializados",
+   "locales_clm": 1021,
+   "ventas": 149183,
+   "ocupados": 2.37
+  },
+  "alimentacion": {
+   "actividad": "Otro comercio al por menor de productos alimenticios en establecimientos especializados",
+   "locales_clm": 757,
+   "ventas": 170628,
+   "ocupados": 1.48
+  },
+  "bebidas": {
+   "actividad": "Comercio al por menor de bebidas en establecimientos especializados",
+   "locales_clm": 143,
+   "ventas": 204346,
+   "ocupados": 1.34
+  },
+  "estanco": {
+   "actividad": "Comercio al por menor de productos de tabaco en establecimientos especializados",
+   "locales_clm": 486,
+   "ventas": 860603,
+   "ocupados": 1.86
+  },
+  "bazar": {
+   "actividad": "Otro comercio al por menor en establecimientos no especializados",
+   "locales_clm": 346,
+   "ventas": 1653429,
+   "ocupados": 9.44
+  },
+  "ropa": {
+   "actividad": "Comercio al por menor de prendas de vestir en establecimientos especializados",
+   "locales_clm": 1931,
+   "ventas": 323229,
+   "ocupados": 2.53
+  },
+  "calzado": {
+   "actividad": "Comercio al por menor de calzado y artículos de cuero en establecimientos especializados",
+   "locales_clm": 412,
+   "ventas": 231596,
+   "ocupados": 2.21
+  },
+  "joyeria": {
+   "actividad": "Comercio al por menor de artículos de relojería y joyería en establecimientos especializados",
+   "locales_clm": 413,
+   "ventas": 226182,
+   "ocupados": 1.5
+  },
+  "cosmetica": {
+   "actividad": "Comercio al por menor de productos cosméticos e higiénicos en establecimientos especializados",
+   "locales_clm": 326,
+   "ventas": 497206,
+   "ocupados": 3.3
+  },
+  "farmacia": {
+   "actividad": "Comercio al por menor de productos farmacéuticos en establecimientos especializados",
+   "locales_clm": 1158,
+   "ventas": 553667,
+   "ocupados": 2.88
+  },
+  "ortopedia": {
+   "actividad": "Comercio al por menor de artículos médicos y ortopédicos en establecimientos especializados",
+   "locales_clm": 225,
+   "ventas": 173589,
+   "ocupados": 1.59
+  },
+  "flores_mascotas": {
+   "actividad": "Comercio al por menor de flores, plantas, semillas, fertilizantes, animales de compañía y alimentos para los mismos en establecimientos especializados",
+   "locales_clm": 660,
+   "ventas": 122141,
+   "ocupados": 1.33
+  },
+  "otro_comercio": {
+   "actividad": "Otro comercio al por menor de artículos nuevos en establecimientos especializados",
+   "locales_clm": 1279,
+   "ventas": 127464,
+   "ocupados": 1.4
+  },
+  "segunda_mano": {
+   "actividad": "Comercio al por menor de artículos de segunda mano en establecimientos",
+   "locales_clm": 129,
+   "ventas": 127247,
+   "ocupados": 1.4
+  },
+  "textil_hogar": {
+   "actividad": "Comercio al por menor de textiles en establecimientos especializados",
+   "locales_clm": 614,
+   "ventas": 103988,
+   "ocupados": 1.34
+  },
+  "ferreteria": {
+   "actividad": "Comercio al por menor de ferretería, pintura y vidrio en establecimientos especializados",
+   "locales_clm": 1205,
+   "ventas": 336570,
+   "ocupados": 2.37
+  },
+  "muebles": {
+   "actividad": "Comercio al por menor de muebles, aparatos de iluminación y otros artículos de uso doméstico en establecimientos especializados",
+   "locales_clm": 1386,
+   "ventas": 232710,
+   "ocupados": 1.82
+  },
+  "electrodomesticos": {
+   "actividad": "Comercio al por menor de aparatos electrodomésticos en establecimientos especializados",
+   "locales_clm": 482,
+   "ventas": 166628,
+   "ocupados": 1.27
+  },
+  "informatica": {
+   "actividad": "Comercio al por menor de ordenadores, equipos periféricos y programas informáticos en establecimientos especializados",
+   "locales_clm": 252,
+   "ventas": 492023,
+   "ocupados": 2.06
+  },
+  "telefonia": {
+   "actividad": "Comercio al por menor de equipos de telecomunicaciones en establecimientos especializados",
+   "locales_clm": 163,
+   "ventas": 260449,
+   "ocupados": 2.47
+  },
+  "libreria": {
+   "actividad": "Comercio al por menor de libros en establecimientos especializados",
+   "locales_clm": 334,
+   "ventas": 104016,
+   "ocupados": 1.04
+  },
+  "papeleria": {
+   "actividad": "Comercio al por menor de periódicos y artículos de papelería en establecimientos especializados",
+   "locales_clm": 503,
+   "ventas": 87751,
+   "ocupados": 0.92
+  },
+  "deportes": {
+   "actividad": "Comercio al por menor de artículos deportivos en establecimientos especializados",
+   "locales_clm": 257,
+   "ventas": 661564,
+   "ocupados": 4.44
+  },
+  "juguetes": {
+   "actividad": "Comercio al por menor de juegos y juguetes en establecimientos especializados",
+   "locales_clm": 186,
+   "ventas": 130521,
+   "ocupados": 1.27
+  },
+  "gasolinera": {
+   "actividad": "Comercio al por menor de combustible para la automoción en establecimientos especializados",
+   "locales_clm": 858,
+   "ventas": 1923362,
+   "ocupados": 3.92
+  },
+  "taller": {
+   "actividad": "Mantenimiento y reparación de vehículos de motor",
+   "locales_clm": 3162,
+   "ventas": 242016,
+   "ocupados": 2.41
+  },
+  "concesionario": {
+   "actividad": "Venta de vehículos de motor",
+   "locales_clm": 1159,
+   "ventas": 2083654,
+   "ocupados": 3.64
+  },
+  "recambios": {
+   "actividad": "Comercio al por menor de repuestos y accesorios de vehículos de motor",
+   "locales_clm": 400,
+   "ventas": 300532,
+   "ocupados": 2.11
+  },
+  "motos": {
+   "actividad": "Venta, mantenimiento y reparación de motocicletas y de sus repuestos y accesorios",
+   "locales_clm": 180,
+   "ventas": 493150,
+   "ocupados": 1.96
+  },
+  "peluqueria": {
+   "actividad": "Peluquería y otros tratamientos de belleza",
+   "locales_clm": 5698,
+   "ventas": 29558,
+   "ocupados": 1.49
+  },
+  "tintoreria": {
+   "actividad": "Lavado y limpieza de prendas textiles y de piel",
+   "locales_clm": 235,
+   "ventas": 217607,
+   "ocupados": 5.24
+  },
+  "reparacion": {
+   "actividad": "Reparación de ordenadores, efectos personales y artículos de uso doméstico",
+   "locales_clm": 1486,
+   "ventas": 76079,
+   "ocupados": 1.23
+  },
+  "dentista": {
+   "actividad": "Actividades odontológicas",
+   "locales_clm": 1148,
+   "ventas": 166375,
+   "ocupados": 2.47
+  },
+  "medico": {
+   "actividad": "Actividades de medicina especializada",
+   "locales_clm": 950,
+   "ventas": 128300,
+   "ocupados": 1.64
+  },
+  "sanitario": {
+   "actividad": "Otras actividades sanitarias",
+   "locales_clm": 2953,
+   "ventas": 62276,
+   "ocupados": 1.53
+  },
+  "veterinario": {
+   "actividad": "Actividades veterinarias",
+   "locales_clm": 658,
+   "ventas": 117751,
+   "ocupados": 1.75
+  },
+  "gimnasio": {
+   "actividad": "Actividades de los gimnasios",
+   "locales_clm": 617,
+   "ventas": 30916,
+   "ocupados": 1.34
+  },
+  "academia": {
+   "actividad": "Otra educación n.c.o.p",
+   "locales_clm": 3403,
+   "ventas": 29563,
+   "ocupados": 1.19
+  },
+  "inmobiliaria": {
+   "actividad": "Actividades inmobiliarias por cuenta de terceros",
+   "locales_clm": 2084,
+   "ventas": 67657,
+   "ocupados": 1.29
+  },
+  "viajes": {
+   "actividad": "Actividades de las agencias de viajes",
+   "locales_clm": 389,
+   "ventas": 334326,
+   "ocupados": 1.33
+  },
+  "consultoria": {
+   "actividad": "Otras actividades de consultoría de gestión empresarial",
+   "locales_clm": 430,
+   "ventas": 143738,
+   "ocupados": 1.78
+  },
+  "alojamiento": {
+   "actividad": "Servicios de alojamiento",
+   "locales_clm": 1838,
+   "ventas": 187147,
+   "ocupados": 3.22
+  }
+ },
+ "gasto": {
+  "por_tipo": {
+   "cafeteria": {
+    "eur_persona": 415.3,
+    "partidas": {
+     "Consumiciones en bares y cafeterías": 415.3
+    }
+   },
+   "copas": {
+    "eur_persona": 7.0,
+    "partidas": {
+     "Consumiciones en pubs y discotecas": 7.0
+    }
+   },
+   "restaurante": {
+    "eur_persona": 575.0,
+    "partidas": {
+     "Menú del día en bares y restaurantes": 60.2,
+     "Comidas y cenas en restaurantes": 401.7,
+     "Servicios de comida rápida y comida para llevar": 113.1
+    }
+   },
+   "heladeria": {
+    "eur_persona": 20.8,
+    "partidas": {
+     "Helados y hielo": 20.8
+    }
+   },
+   "panaderia": {
+    "eur_persona": 234.8,
+    "partidas": {
+     "Pan": 111.2,
+     "Otros productos de panadería": 123.6
+    }
+   },
+   "gourmet": {
+    "eur_persona": 373.4,
+    "partidas": {
+     "Queso y requesón de origen animal y no animal": 98.1,
+     "Charcutería y carne seca, salada o ahumada": 177.8,
+     "Vinos de uva": 35.9,
+     "Aceite de oliva": 43.9,
+     "Confitura, mermelada y miel": 9.2,
+     "Espirituosos y licores": 8.6
+    }
+   },
+   "super_proximidad": {
+    "eur_persona": 2254.6,
+    "partidas": {
+     "Productos alimenticios": 2111.0,
+     "Bebidas no alcohólicas": 143.6
+    }
+   },
+   "farmacia": {
+    "eur_persona": 154.8,
+    "partidas": {
+     "Productos farmacéuticos": 141.8,
+     "Hierbas medicinales y productos homeopáticos": 8.5,
+     "Otros productos sanitarios para uso personal": 4.5
+    }
+   },
+   "moda": {
+    "eur_persona": 412.7,
+    "partidas": {
+     "Prendas de vestir para hombre": 145.9,
+     "Prendas de vestir para mujer": 202.2,
+     "Prendas de vestir para niños": 27.6,
+     "Prendas de vestir para niñas": 22.2,
+     "Prendas de vestir para bebés": 11.0,
+     "Complementos y accesorios de prendas de vestir": 3.9
+    }
+   },
+   "floristeria": {
+    "eur_persona": 23.1,
+    "partidas": {
+     "Plantas y flores": 16.6,
+     "Productos de jardinería": 6.5
+    }
+   },
+   "ceramica": {
+    "eur_persona": 4.4,
+    "partidas": {
+     "Cristalería, vajilla, vidrio, cerámica y porcelana": 4.4
+    }
+   },
+   "optica": {
+    "eur_persona": 41.6,
+    "partidas": {
+     "Gafas graduadas y otros artículos de apoyo a la visión": 41.6
+    }
+   },
+   "ferreteria": {
+    "eur_persona": 74.3,
+    "partidas": {
+     "Accesorios de ferretería": 15.0,
+     "Herramientas eléctricas y accesorios": 3.5,
+     "Herramientas y accesorios no eléctricos": 4.2,
+     "Materiales para el mantenimiento y reparaciones corrientes de la vivienda": 51.5
+    }
+   },
+   "libreria": {
+    "eur_persona": 55.0,
+    "partidas": {
+     "Libros educativos y de texto": 11.5,
+     "Otros libros": 16.4,
+     "Periódicos": 5.3,
+     "Revistas": 2.1,
+     "Artículos de papelería y pintura": 19.7
+    }
+   },
+   "peluqueria": {
+    "eur_persona": 152.9,
+    "partidas": {
+     "Peluquería": 123.7,
+     "Tratamientos de estética personal": 29.1
+    }
+   },
+   "gimnasio": {
+    "eur_persona": 116.5,
+    "partidas": {
+     "Participación en eventos deportivos": 116.5
+    }
+   },
+   "dental": {
+    "eur_persona": 236.8,
+    "partidas": {
+     "Servicios dentales ambulatorios": 236.8
+    }
+   },
+   "mascotas": {
+    "eur_persona": 125.4,
+    "partidas": {
+     "Servicios veterinarios y otro tipo de servicios para mascotas": 60.9,
+     "Artículos relativos a mascotas": 64.5
+    }
+   },
+   "academia": {
+    "eur_persona": 18.8,
+    "partidas": {
+     "Enseñanzas no relacionadas con el sistema educativo": 18.8
+    }
+   }
+  },
+  "elasticidad": {
+   "Índice general": 1.0,
+   "Alimentos y bebidas no alcohólicas": 0.7,
+   "Bebidas alcohólicas, tabaco y estupefacientes": 0.88,
+   "Vestido y calzado": 1.03,
+   "Vivienda, agua, electricidad, gas y otros combustibles": 0.76,
+   "Muebles, artículos del hogar y artículos para el mantenimiento corriente del hogar": 1.27,
+   "Sanidad": 1.32,
+   "Transporte": 1.61,
+   "Información y comunicaciones": 0.64,
+   "Actividades recreativas, deporte y cultura": 1.52,
+   "Servicios de educación": 1.38,
+   "Restaurantes y servicios de alojamiento": 1.34,
+   "Seguros y servicios financieros": 0.97,
+   "Cuidado personal, protección social, y bienes y servicios diversos": 1.11
+  },
+  "total_es": null,
+  "grupos_clm": {
+   "Total": 12603.69,
+   "Bebidas no alcohólicas": 153.31,
+   "Bebidas alcohólicas": 83.57,
+   "Tabaco": 111.38,
+   "Calzado": 128.3,
+   "Suministro de agua y otros servicios relacionados con la vivienda": 253.25,
+   "Electricidad, gas y otros combustibles": 624.55,
+   "Artículos textiles para el hogar": 28.0,
+   "Bienes y servicios para el mantenimiento corriente del hogar": 184.43,
+   "Utilización de vehículos personales": 991.56,
+   "Paquetes turísticos": 102.89,
+   "Servicios de alojamiento": 250.28,
+   "Productos alimenticios": 2002.8,
+   "Artículos de vestir": 384.29,
+   "Alquileres reales de la vivienda": 279.62,
+   "Alquileres imputados de la vivienda": 2628.2,
+   "Gastos corrientes de mantenimiento y reparación de la vivienda": 114.2,
+   "Muebles, artículos de amueblamiento, alfombras y otros revestimientos para suelos": 77.13,
+   "Electrodomésticos": 68.03,
+   "Cristalería, vajilla, cubertería y otros utensilios del hogar": 18.43,
+   "Herramientas para casa y jardín": 20.77,
+   "Medicamentos y productos sanitarios": 221.53,
+   "Servicios médicos y paramédicos y otros servicios de salud": 309.36,
+   "Compra de vehículos": 611.63,
+   "Servicios de transporte de pasajeros y de mercancías": 94.87,
+   "Equipos de información y de comunicaciones y software": 87.42,
+   "Servicios de información y comunicaciones": 306.23,
+   "Equipos para el ocio, la cultura y el deporte": 20.02,
+   "Juegos, juguetes y pasatiempos": 61.21,
+   "Jardinería y mascotas": 158.91,
+   "Servicios recreativos y deportivos y juegos de azar": 127.54,
+   "Servicios culturales": 66.57,
+   "Libros, prensa y papelería": 47.63,
+   "Enseñanza Infantil y Primaria": 18.77,
+   "Enseñanza Secundaria y Postsecundaria no superior": 28.05,
+   "Enseñanza Superior": 48.36,
+   "Enseñanzas no relacionadas con el sistema educativo": 14.86,
+   "Restauración": 964.4,
+   "Servicios de seguros": 435.88,
+   "Cuidados personales": 311.65,
+   "Efectos personales no declarados anteriormente": 51.1,
+   "Protección social y otros servicios": 105.83
+  },
+  "grupos_es": {
+   "Total": 14065.81,
+   "Bebidas no alcohólicas": 143.64,
+   "Bebidas alcohólicas": 83.17,
+   "Tabaco": 89.86,
+   "Calzado": 139.57,
+   "Suministro de agua y otros servicios relacionados con la vivienda": 381.68,
+   "Electricidad, gas y otros combustibles": 502.76,
+   "Artículos textiles para el hogar": 39.9,
+   "Bienes y servicios para el mantenimiento corriente del hogar": 241.84,
+   "Utilización de vehículos personales": 913.57,
+   "Paquetes turísticos": 151.07,
+   "Servicios de alojamiento": 189.91,
+   "Productos alimenticios": 2110.98,
+   "Artículos de vestir": 427.86,
+   "Alquileres reales de la vivienda": 583.98,
+   "Alquileres imputados de la vivienda": 3117.34,
+   "Gastos corrientes de mantenimiento y reparación de la vivienda": 88.58,
+   "Muebles, artículos de amueblamiento, alfombras y otros revestimientos para suelos": 91.49,
+   "Electrodomésticos": 79.48,
+   "Cristalería, vajilla, cubertería y otros utensilios del hogar": 24.56,
+   "Herramientas para casa y jardín": 22.79,
+   "Medicamentos y productos sanitarios": 216.95,
+   "Servicios médicos y paramédicos y otros servicios de salud": 349.44,
+   "Compra de vehículos": 551.9,
+   "Servicios de transporte de pasajeros y de mercancías": 145.42,
+   "Equipos de información y de comunicaciones y software": 102.17,
+   "Servicios de información y comunicaciones": 330.03,
+   "Equipos para el ocio, la cultura y el deporte": 48.93,
+   "Juegos, juguetes y pasatiempos": 45.32,
+   "Jardinería y mascotas": 149.47,
+   "Servicios recreativos y deportivos y juegos de azar": 182.19,
+   "Servicios culturales": 77.97,
+   "Libros, prensa y papelería": 55.05,
+   "Enseñanza Infantil y Primaria": 56.09,
+   "Enseñanza Secundaria y Postsecundaria no superior": 53.61,
+   "Enseñanza Superior": 99.79,
+   "Enseñanzas no relacionadas con el sistema educativo": 19.11,
+   "Restauración": 1125.15,
+   "Servicios de seguros": 508.36,
+   "Servicios financieros no declarados en otra parte": 6.8,
+   "Cuidados personales": 372.31,
+   "Efectos personales no declarados anteriormente": 60.18,
+   "Protección social y otros servicios": 85.53
+  },
+  "clm_sobre_es": 0.896
+ },
+ "estacionalidad": {
+  "region": {
+   "comercio": [
+    1.004,
+    1.032,
+    1.021,
+    1.016,
+    0.988,
+    0.979,
+    0.971,
+    1.014,
+    1.011,
+    1.004,
+    0.979,
+    0.992
+   ],
+   "servicios": [
+    1.014,
+    1.013,
+    1.005,
+    1.002,
+    0.99,
+    0.981,
+    0.971,
+    1.008,
+    0.99,
+    1.008,
+    1.014,
+    1.008
+   ]
+  },
+  "comercio": [
+   0.96,
+   0.854,
+   0.946,
+   0.955,
+   0.987,
+   1.021,
+   1.077,
+   0.992,
+   0.983,
+   1.009,
+   1.026,
+   1.191
+  ],
+  "super": [
+   0.903,
+   0.865,
+   0.967,
+   0.957,
+   0.981,
+   0.999,
+   1.075,
+   1.072,
+   0.995,
+   1.022,
+   0.986,
+   1.18
+  ],
+  "alimentacion": [
+   0.907,
+   0.873,
+   0.974,
+   0.973,
+   1.013,
+   1.019,
+   1.057,
+   1.006,
+   1.023,
+   1.019,
+   0.978,
+   1.16
+  ],
+  "hogar": [
+   0.915,
+   0.894,
+   0.983,
+   0.979,
+   1.028,
+   1.088,
+   1.139,
+   0.928,
+   0.937,
+   0.995,
+   1.055,
+   1.057
+  ],
+  "cultura": [
+   1.063,
+   0.725,
+   0.832,
+   0.898,
+   0.897,
+   1.014,
+   1.04,
+   0.99,
+   1.128,
+   0.988,
+   0.999,
+   1.427
+  ],
+  "otros": [
+   1.011,
+   0.818,
+   0.936,
+   0.977,
+   1.033,
+   1.052,
+   1.069,
+   0.909,
+   0.947,
+   1.006,
+   1.036,
+   1.206
+  ],
+  "hosteleria": [
+   0.826,
+   0.818,
+   0.939,
+   0.976,
+   1.042,
+   1.085,
+   1.161,
+   1.147,
+   1.051,
+   1.028,
+   0.914,
+   1.013
+  ],
+  "profesional": [
+   0.869,
+   0.891,
+   0.989,
+   0.967,
+   0.985,
+   1.057,
+   1.067,
+   0.752,
+   0.984,
+   1.068,
+   1.068,
+   1.304
+  ],
+  "consultoria": [
+   0.877,
+   0.836,
+   0.923,
+   0.937,
+   0.934,
+   1.073,
+   1.113,
+   0.838,
+   0.976,
+   1.11,
+   1.07,
+   1.312
+  ],
+  "oficina": [
+   0.999,
+   0.949,
+   1.021,
+   1.002,
+   1.0,
+   1.024,
+   1.049,
+   0.803,
+   0.968,
+   1.065,
+   1.003,
+   1.117
+  ]
+ },
+ "supervivencia": {
+  "total": [
+   0.785,
+   0.658,
+   0.549,
+   0.476,
+   0.424
+  ],
+  "10": [
+   0.853,
+   0.754,
+   0.665,
+   0.596,
+   0.536
+  ],
+  "11": [
+   0.912,
+   0.836,
+   0.77,
+   0.735,
+   0.677
+  ],
+  "13": [
+   0.812,
+   0.66,
+   0.532,
+   0.451,
+   0.375
+  ],
+  "14": [
+   0.773,
+   0.61,
+   0.472,
+   0.386,
+   0.33
+  ],
+  "15": [
+   0.774,
+   0.642,
+   0.495,
+   0.397,
+   0.324
+  ],
+  "16": [
+   0.842,
+   0.722,
+   0.604,
+   0.545,
+   0.488
+  ],
+  "18": [
+   0.825,
+   0.696,
+   0.58,
+   0.498,
+   0.444
+  ],
+  "20": [
+   0.829,
+   0.674,
+   0.564,
+   0.497,
+   0.448
+  ],
+  "22": [
+   0.854,
+   0.738,
+   0.64,
+   0.555,
+   0.506
+  ],
+  "23": [
+   0.868,
+   0.763,
+   0.703,
+   0.658,
+   0.586
+  ],
+  "25": [
+   0.874,
+   0.783,
+   0.684,
+   0.604,
+   0.546
+  ],
+  "26": [
+   0.795,
+   0.712,
+   0.596,
+   0.506,
+   0.429
+  ],
+  "28": [
+   0.88,
+   0.81,
+   0.741,
+   0.681,
+   0.616
+  ],
+  "31": [
+   0.834,
+   0.748,
+   0.626,
+   0.547,
+   0.472
+  ],
+  "32": [
+   0.802,
+   0.681,
+   0.574,
+   0.508,
+   0.465
+  ],
+  "33": [
+   0.821,
+   0.703,
+   0.621,
+   0.547,
+   0.492
+  ],
+  "38": [
+   0.842,
+   0.718,
+   0.627,
+   0.571,
+   0.52
+  ],
+  "41": [
+   0.783,
+   0.66,
+   0.558,
+   0.48,
+   0.421
+  ],
+  "42": [
+   0.829,
+   0.709,
+   0.646,
+   0.576,
+   0.475
+  ],
+  "43": [
+   0.82,
+   0.7,
+   0.592,
+   0.515,
+   0.457
+  ],
+  "45": [
+   0.817,
+   0.696,
+   0.586,
+   0.508,
+   0.455
+  ],
+  "46": [
+   0.791,
+   0.66,
+   0.548,
+   0.464,
+   0.409
+  ],
+  "47": [
+   0.775,
+   0.639,
+   0.513,
+   0.435,
+   0.382
+  ],
+  "49": [
+   0.873,
+   0.787,
+   0.704,
+   0.642,
+   0.593
+  ],
+  "50": [
+   0.783,
+   0.635,
+   0.557,
+   0.496,
+   0.461
+  ],
+  "52": [
+   0.833,
+   0.715,
+   0.613,
+   0.542,
+   0.495
+  ],
+  "53": [
+   0.651,
+   0.414,
+   0.283,
+   0.207,
+   0.162
+  ],
+  "55": [
+   0.834,
+   0.757,
+   0.667,
+   0.603,
+   0.549
+  ],
+  "56": [
+   0.774,
+   0.648,
+   0.524,
+   0.437,
+   0.374
+  ],
+  "58": [
+   0.751,
+   0.601,
+   0.483,
+   0.42,
+   0.366
+  ],
+  "59": [
+   0.781,
+   0.657,
+   0.566,
+   0.486,
+   0.423
+  ],
+  "61": [
+   0.798,
+   0.683,
+   0.581,
+   0.474,
+   0.426
+  ],
+  "62": [
+   0.777,
+   0.632,
+   0.531,
+   0.451,
+   0.397
+  ],
+  "63": [
+   0.782,
+   0.617,
+   0.497,
+   0.413,
+   0.353
+  ],
+  "64": [
+   0.921,
+   0.847,
+   0.778,
+   0.718,
+   0.657
+  ],
+  "66": [
+   0.729,
+   0.588,
+   0.492,
+   0.434,
+   0.393
+  ],
+  "68": [
+   0.853,
+   0.771,
+   0.697,
+   0.635,
+   0.593
+  ],
+  "69": [
+   0.822,
+   0.738,
+   0.659,
+   0.6,
+   0.557
+  ],
+  "70": [
+   0.83,
+   0.718,
+   0.617,
+   0.542,
+   0.489
+  ],
+  "71": [
+   0.775,
+   0.648,
+   0.555,
+   0.495,
+   0.449
+  ],
+  "72": [
+   0.715,
+   0.574,
+   0.487,
+   0.443,
+   0.409
+  ],
+  "73": [
+   0.77,
+   0.621,
+   0.501,
+   0.426,
+   0.374
+  ],
+  "74": [
+   0.711,
+   0.557,
+   0.438,
+   0.366,
+   0.319
+  ],
+  "75": [
+   0.836,
+   0.737,
+   0.65,
+   0.603,
+   0.55
+  ],
+  "77": [
+   0.802,
+   0.687,
+   0.595,
+   0.506,
+   0.452
+  ],
+  "78": [
+   0.781,
+   0.612,
+   0.495,
+   0.424,
+   0.377
+  ],
+  "79": [
+   0.719,
+   0.596,
+   0.48,
+   0.41,
+   0.368
+  ],
+  "80": [
+   0.741,
+   0.624,
+   0.524,
+   0.462,
+   0.438
+  ],
+  "81": [
+   0.779,
+   0.628,
+   0.501,
+   0.426,
+   0.376
+  ],
+  "82": [
+   0.766,
+   0.621,
+   0.509,
+   0.434,
+   0.384
+  ],
+  "85": [
+   0.746,
+   0.603,
+   0.489,
+   0.427,
+   0.383
+  ],
+  "86": [
+   0.795,
+   0.687,
+   0.597,
+   0.537,
+   0.498
+  ],
+  "87": [
+   0.855,
+   0.796,
+   0.724,
+   0.645,
+   0.592
+  ],
+  "88": [
+   0.827,
+   0.72,
+   0.608,
+   0.557,
+   0.503
+  ],
+  "90": [
+   0.739,
+   0.588,
+   0.464,
+   0.391,
+   0.344
+  ],
+  "91": [
+   0.747,
+   0.651,
+   0.551,
+   0.476,
+   0.428
+  ],
+  "92": [
+   0.853,
+   0.765,
+   0.661,
+   0.595,
+   0.548
+  ],
+  "93": [
+   0.807,
+   0.707,
+   0.613,
+   0.548,
+   0.501
+  ],
+  "95": [
+   0.819,
+   0.683,
+   0.563,
+   0.488,
+   0.428
+  ],
+  "96": [
+   0.811,
+   0.685,
+   0.571,
+   0.497,
+   0.446
+  ]
+ },
+ "salarios": {
+  "ano": 2024,
+  "es_media": 29540,
+  "es_mediana": 24497,
+  "clm_media": 26062,
+  "clm_mediana": 22046
+ },
+ "municipio": {
+  "empresas": {
+   "Total": 4960,
+   "Industria": 290,
+   "Construcción": 597,
+   "Comercio, transporte y hostelería": 1727,
+   "Información y comunicaciones": 68,
+   "Actividades financieras y de seguros": 122,
+   "Actividades inmobiliarias": 316,
+   "Actividades profesionales, científicas y técnicas; actividades administrativas y servicios auxiliares": 668,
+   "Educación, sanidad y servicios sociales": 490,
+   "Otros servicios personales": 682,
+   "Total servicios": 2346
+  },
+  "clm_comercio_transporte_hosteleria": 43569,
+  "clm_partes": {
+   "Comercio al por mayor": 6824.0,
+   "Comercio al por mayor de materias primas agrarias y de animales vivos": 529.0,
+   "Comercio al por mayor de productos alimenticios, bebidas y tabaco": 1491.0,
+   "Comercio al por mayor de artículos de uso doméstico": 789.0,
+   "Comercio al por mayor de equipos para las tecnologías de la información y las comunicaciones": 114.0,
+   "Comercio al por mayor de otra maquinaria, equipos y suministros": 418.0,
+   "Comercio al por mayor de vehículos de motor, motocicletas y sus repuestos y accesorios": 135.0,
+   "Comercio al por mayor no especializado": 248.0,
+   "Comercio al por menor": 17986.0,
+   "Comercio al por menor no especializado": 2885.0,
+   "Comercio al por menor de productos alimenticios, bebidas y tabaco": 4035.0,
+   "Comercio al por menor de combustible para la automoción": 465.0,
+   "Comercio al por menor de equipos para las tecnologías de la información y las comunicaciones": 279.0,
+   "Comercio al por menor de otros artículos de uso doméstico": 2888.0,
+   "Comercio al por menor de artículos culturales y recreativos": 874.0,
+   "Comercio al por menor de otros artículos, excepto vehículos de motor y motocicletas": 5095.0,
+   "Comercio al por menor de vehículos de motor, motocicletas y sus repuestos y accesorios": 1079.0,
+   "Transporte terrestre y por tubería": 7667.0,
+   "Transporte de pasajeros por ferrocarril": 0.0,
+   "Transporte de mercancías por ferrocarril": 1.0,
+   "Transporte de mercancías por carretera y servicios de mudanza": 6538.0,
+   "Transporte por tubería": 0.0,
+   "Transporte marítimo y por vías navegables interiores": 4.0,
+   "Transporte marítimo de pasajeros": 0.0,
+   "Transporte marítimo de mercancías": 4.0,
+   "Transporte de pasajeros por vías navegables interiores": 0.0,
+   "Transporte de mercancías por vías navegables interiores": 0.0,
+   "Transporte aéreo": 3.0,
+   "Transporte aéreo de pasajeros": 1.0,
+   "Transporte aéreo de mercancías y transporte espacial": 2.0,
+   "Actividades postales y de mensajería": 860.0,
+   "Actividades postales sometidas a la obligación del servicio universal": 0.0,
+   "Servicios de alojamiento": 1396.0,
+   "Servicios de comidas y bebidas": 8836.0
+  }
+ },
+ "urbanos": {
+  "hogares": {
+   "valor": 32581.0,
+   "ano": 2025
+  },
+  "viviendas_vacias_pct": {
+   "valor": 11.6,
+   "ano": 2021
+  },
+  "vivienda_eur_m2": {
+   "valor": 960.0,
+   "ano": 2025
+  },
+  "paro_pct": {
+   "valor": 21.06,
+   "ano": 2025
+  },
+  "actividad_pct": {
+   "valor": 56.75,
+   "ano": 2025
+  },
+  "empleo_servicios_pct": {
+   "valor": 75.8,
+   "ano": 2024
+  },
+  "trabajo_coche_pct": {
+   "valor": 59.3,
+   "ano": 2021
+  },
+  "trabajo_a_pie_pct": {
+   "valor": 26.0,
+   "ano": 2021
+  },
+  "trabajo_bus_pct": {
+   "valor": 10.0,
+   "ano": 2021
+  },
+  "pernoctaciones": {
+   "valor": 81049.0,
+   "ano": 2022
+  },
+  "plazas_turisticas": {
+   "valor": 878.0,
+   "ano": 2022
+  },
+  "mayores_65_pct": {
+   "valor": 21.1,
+   "ano": 2025
+  },
+  "edad_mediana": {
+   "valor": 46.41,
+   "ano": 2025
+  }
+ }
+}

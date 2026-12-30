@@ -6,9 +6,12 @@ import math
 from collections import Counter, defaultdict
 
 from . import catalog as cat_mod
+from . import datos
 from . import economics as eco
+from . import sectores
 from .geo import haversine, simplify
-from .model import City, kmeans_profiles, zone_key
+from .mercado import Mercado
+from .model import City, kmeans_profiles
 
 WEEKEND_RATES = {p: r * eco.WEEKEND_RATES.get(p, 1.0) for p, r in eco.TRIP_RATES.items()}
 SUNDAY_RATES = {
@@ -22,6 +25,20 @@ CLASSES = ["footway", "pedestrian", "living_street", "steps", "residential", "se
 
 SECTORS = [(0.0, "Centro"), (45, "Noreste"), (90, "Este"), (135, "Sureste"),
            (180, "Sur"), (225, "Suroeste"), (270, "Oeste"), (315, "Noroeste")]
+
+
+NOMBRE_SECTOR = {
+    "bar": "Bares y cafeterías", "restaurante": "Restaurantes", "supermercado": "Supermercados y tiendas de comida",
+    "fruteria": "Fruterías", "carniceria": "Carnicerías", "panaderia": "Panaderías y pastelerías", "ropa": "Tiendas de ropa",
+    "calzado": "Zapaterías", "joyeria": "Joyerías", "cosmetica": "Perfumerías", "farmacia": "Farmacias",
+    "textil_hogar": "Mercerías y textil", "ferreteria": "Ferreterías", "muebles": "Muebles y hogar",
+    "electrodomesticos": "Electrodomésticos", "telefonia": "Telefonía", "papeleria": "Papelerías", "libreria": "Librerías",
+    "taller": "Talleres", "peluqueria": "Peluquerías y estética", "dentista": "Dentistas", "medico": "Clínicas",
+    "veterinario": "Veterinarios", "gimnasio": "Gimnasios", "academia": "Academias", "inmobiliaria": "Inmobiliarias",
+    "viajes": "Agencias de viajes", "motos": "Motos", "reparacion": "Arreglos y reparaciones", "deportes": "Deportes",
+    "alimentacion": "Otras tiendas de comida", "consultoria": "Asesorías y consultorías", "bazar": "Bazares",
+    "tintoreria": "Tintorerías", "informatica": "Informática", "sanitario": "Fisioterapia y otros sanitarios",
+}
 
 
 def sector_label(dx: float, dy: float, dist: float) -> str:
@@ -58,6 +75,7 @@ def build(city: City, weekend_city: City, sunday_city: City,
             _flow_int(city.seg_daily.get(i, 0.0)),
             _flow_int(weekend_city.seg_daily.get(i, 0.0)),
             assign.get(i, -1),
+            _flow_int(sunday_city.seg_daily.get(i, 0.0)),
         ])
 
     # businesses
@@ -73,8 +91,9 @@ def build(city: City, weekend_city: City, sunday_city: City,
             "vw": _flow_int(wk[b.id].visits) if b.id in wk else 0,
             "vs": _flow_int(sd[b.id].visits) if b.id in sd else 0,
             "r": _flow_int(b.revenue),
+            "a": _flow_int(city.ventas_ano(b)),
             "p": _flow_int(b.passing),
-            "e": int(b.employees),
+            "e": int(b.employees), "k": b.sector,
             "t": b.osm_value,
         })
 
@@ -83,10 +102,11 @@ def build(city: City, weekend_city: City, sunday_city: City,
     for z in city.zones.values():
         if z.residents < 1 and z.jobs <= 0:
             continue
+        renta = {"renta": round(z.renta), "may": round(z.mayores, 1)} if z.residents >= 1 else {}
         zones.append({
             "x": round(z.x, 1), "y": round(z.y, 1),
             "res": _flow_int(z.residents), "jobs": _flow_int(z.jobs),
-            "lb": sector_label(z.x, z.y, math.hypot(z.x, z.y)),
+            "lb": sector_label(z.x, z.y, math.hypot(z.x, z.y)), **renta,
         })
 
     # street table
@@ -105,9 +125,6 @@ def build(city: City, weekend_city: City, sunday_city: City,
         row["footfall"] = round(row["footfall"])
         row["length_m"] = round(row["length_m"])
         row["class"] = _street_class(row["name"], row["footfall"], city)
-
-    # --- motor de viabilidad para la app: denominadores Huff por zona y propósito
-    huff = _huff_engine(city)
 
     # tejido empresarial para el canal b2b
     universe = [b for b in city.businesses
@@ -130,14 +147,18 @@ def build(city: City, weekend_city: City, sunday_city: City,
     # opportunity: demand vs supply per category in each sector
     opportunities = _opportunities(city)
 
-    layers = {"bus": [], "parking": [], "heritage": []}
-    for t in city.transit:
-        x, y = city.proj.to_xy(t["lat"], t["lon"])
-        layers["bus" if t["kind"] == "bus_stop" else "parking"].append(
-            {"x": round(x, 1), "y": round(y, 1), "n": t["name"]})
-    if places_path:
-        layers["heritage"] = _heritage(city, places_path)
-    layers["fondo"] = _background(city, "raw/osm_water.json")
+    capas = getattr(city, "capas", None)
+    if capas:
+        layers = capas   # ciudad reconstruida desde el dataset: las capas ya están hechas
+    else:
+        layers = {"bus": [], "parking": [], "heritage": []}
+        for t in city.transit:
+            x, y = city.proj.to_xy(t["lat"], t["lon"])
+            layers["bus" if t["kind"] == "bus_stop" else "parking"].append(
+                {"x": round(x, 1), "y": round(y, 1), "n": t["name"]})
+        if places_path:
+            layers["heritage"] = _heritage(city, places_path)
+        layers["fondo"] = _background(city, "raw/osm_water.json")
 
     trips_day = sum(city.seg_flow[p][i] for p in city.seg_flow for i in city.seg_flow[p])
     return {
@@ -146,7 +167,7 @@ def build(city: City, weekend_city: City, sunday_city: City,
             "generado": "2026-12-30",
             "poblacion": round(city.population),
             "poblacion_municipio_ine2026": eco.POP_MUNICIPALITY_INE_2026,
-            "viviendas_osm": len(city.buildings),
+            "viviendas_osm": getattr(city, "n_edificios", len(city.buildings)),
             "negocios": len(city.businesses),
             "calles": len([s for s in streets if s["name"] != "(sin nombre)"]),
             "segmentos": len(segs),
@@ -169,47 +190,33 @@ def build(city: City, weekend_city: City, sunday_city: City,
         "zones": zones,
         "cat": {k: {kk: round(vv) if isinstance(vv, float) else vv for kk, vv in v.items()}
                 for k, v in cat_totals.items()},
-        "huff": huff,
+        "zonas": [[round(z.x, 1), round(z.y, 1), round(z.residents, 1), round(z.edificios, 2)]
+                  for z in city.zones.values() if z.residents > 0 or z.edificios > 0],
+        "censo": city.control_censo,
+        "mercado": Mercado(city).exporta(),
+        "reparto": {"beta": {p: eco.BETA[p] for p in eco.PURPOSE_CATEGORIES},
+                    "pesos": eco.PURPOSE_CATEGORIES, "tasas": eco.TRIP_RATES, "ida": round(datos.IDA, 3)},
+        "gasto_visita": city.gasto_visita,
+        "dias_ano": city.dias_ano,
         "b2b": b2b,
         "catalogo": cat_mod.CATALOG,
         "costes": cat_mod.COSTS,
         "margen": cat_mod.MARGEN,
-        "econ": {k: {"ticket": v[1], "conv": v[2], "emp": v[0], "m2": v[3]}
-                 for k, v in eco.ECONOMICS.items()},
-        "alquiler": eco.RENT,
+        "econ": {k: {"emp": v[0], "m2": v[1]} for k, v in eco.ECONOMICS.items()},
+        "sectores": {k: {"ventas": round(sectores.VENTAS[k]), "tocan": round(sectores.LOCALES[k]),
+                         "actividad": v["actividad"]} for k, v in datos.INE["ventas_local"].items()},
+        "fuentes": datos.fuentes(),
+        "supuestos": datos.SUPUESTOS,
+        "ciudad_ine": {
+            "renta": datos.RENTA, "smi_mes": round(datos.SMI_MES), "sueldo_clm": datos.INE["salarios"]["clm_media"],
+            "comarca": datos.COMARCA, "turistas_dia": round(datos.TURISTAS_DIA),
+            "visitantes_dia": round(datos.VISITANTES_DIA), "turismo": datos.TURISMO,
+            "supervivencia": datos.INE["supervivencia"]["total"], "gasto_clm": datos.INE["gasto"]["grupos_clm"]},
         "perfiles": {"laborable": eco.TRIP_RATES,
                      "sabado": {k: round(v, 4) for k, v in WEEKEND_RATES.items()},
                      "domingo": SUNDAY_RATES},
         "opp": opportunities,
         "layers": layers,
-    }
-
-
-def _huff_engine(city: City) -> dict:
-    """Per-zone Huff denominators so the app can price a new business anywhere."""
-    zones = [z for z in city.zones.values() if z.residents > 1]
-    purposes = ["compra_diaria", "compra_ocio", "hosteleria", "servicios", "salud", "paseo"]
-    denom: dict[str, list[float]] = {}
-    for purpose in purposes:
-        beta = eco.BETA[purpose]
-        weights = eco.PURPOSE_CATEGORIES[purpose]
-        dests = [(b, weights.get(b.category, 0.0) * max(b.employees, 1.0))
-                 for b in city.businesses if weights.get(b.category, 0.0) > 0]
-        col = []
-        for z in zones:
-            total = 0.0
-            for b, w in dests:
-                d = math.hypot(b.x - z.x, b.y - z.y) * eco.ASSUMPTIONS["detour_factor"]
-                total += w * math.exp(-d / beta)
-            col.append(round(total, 2))
-        denom[purpose] = col
-    return {
-        "zonas": [[round(z.x, 1), round(z.y, 1), round(z.residents, 1)] for z in zones],
-        "denom": denom,
-        "beta": {p: eco.BETA[p] for p in purposes},
-        "pesos": {p: eco.PURPOSE_CATEGORIES[p] for p in purposes},
-        "tasas": eco.TRIP_RATES,
-        "detour": eco.ASSUMPTIONS["detour_factor"],
     }
 
 
@@ -224,33 +231,34 @@ def _street_class(name: str, footfall: float, city: City) -> str:
 
 
 def _opportunities(city: City) -> list[dict]:
-    """Demand index vs supply per sector and category."""
-    sectors: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
-    demand: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
-    for purpose, cats in eco.PURPOSE_CATEGORIES.items():
-        for (p, zk), trips in city.od_summary.items():
-            if p != purpose:
-                continue
-            z = city.zones.get(zk)
-            if z is None:
-                continue
-            label = sector_label(z.x, z.y, math.hypot(z.x, z.y))
-            for cat, w in cats.items():
-                demand[label][cat] += trips * w
+    """Locales de cada actividad que faltan en cada zona para que toquen a sus vecinos.
+
+    Se reparten los que hay en el mapa: compararlos con los del INE diría sobre todo qué
+    calles tiene OpenStreetMap sin dibujar.
+    """
+    vecinos: dict[str, float] = defaultdict(float)
+    for z in city.zones.values():
+        vecinos[sector_label(z.x, z.y, math.hypot(z.x, z.y))] += z.residents
+    hay: dict[str, Counter] = defaultdict(Counter)
     for b in city.businesses:
-        label = sector_label(b.x, b.y, math.hypot(b.x, b.y))
-        sectors[label][b.category] += 1
+        if b.sector:
+            hay[b.sector][sector_label(b.x, b.y, math.hypot(b.x, b.y))] += 1
+    tipos = {k: t["id"] for t in reversed(cat_mod.CATALOG) for k, w in t.get("compite", {}).items()
+             if w == 1.0 and t["id"] != "custom"}
+    total = sum(vecinos.values())
     out = []
-    for label, cats in demand.items():
-        for cat, dem in cats.items():
-            supply = sectors[label].get(cat, 0)
-            if dem < 200:
-                continue
-            out.append({"zona": label, "cat": cat, "demanda": round(dem),
-                        "negocios": int(supply),
-                        "ratio": round(dem / max(supply, 1))})
-    out.sort(key=lambda r: -r["ratio"])
-    return out[:200]
+    for sector, donde in hay.items():
+        n = sum(donde.values())
+        if n < 8 or sector == "otro_comercio":
+            continue
+        for zona, pob in vecinos.items():
+            tocan = n * pob / total
+            if tocan - donde[zona] >= 1:
+                out.append({"zona": zona, "actividad": NOMBRE_SECTOR.get(sector, sector.capitalize()), "sector": sector,
+                            "tipo": tipos.get(sector), "vecinos_pct": round(pob / total * 100, 1), "ciudad": n,
+                            "tocan": round(tocan, 1), "hay": donde[zona], "faltan": round(tocan - donde[zona], 1)})
+    out.sort(key=lambda r: -r["faltan"])
+    return out
 
 
 def _background(city: City, path: str) -> list[dict]:

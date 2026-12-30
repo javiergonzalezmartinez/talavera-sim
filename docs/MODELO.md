@@ -11,7 +11,7 @@ la Reina y se recorta a un radio de 4 km desde la Plaza del Pan, que es donde es
 | Elemento | Cantidad |
 | --- | --- |
 | Tramos de calle | 16.150 |
-| Calles con nombre | 664 |
+| Calles con nombre | 663 |
 | Cruces (nodos de la red) | 14.257 |
 | Edificios | 6.538 |
 | Locales con nombre | 1.121 |
@@ -19,26 +19,21 @@ la Reina y se recorta a un radio de 4 km desde la Plaza del Pan, que es donde es
 La red peatonal incluye aceras, calles peatonales, residenciales, de servicio, travesías y caminos
 urbanos; se excluyen autovías y pistas rurales. Cada tramo lleva un coste = longitud × penalización
 por tipo de calle (una acera es más cómoda que una travesía con tráfico), y ese coste es lo que
-después usan las rutas.
+después usan las rutas. Los sentidos únicos son para los coches: a pie se anda en las dos direcciones, salvo
+que OpenStreetMap diga lo contrario para peatones (`oneway:foot`).
 
 ## 2. La población
 
-La ciudad tiene **79.246 habitantes** (estimación municipal 2025; el municipio entero tiene 84.757
-según el INE a 1-1-2026). Esa población se reparte por los edificios residenciales según su huella y
-sus plantas:
+La ciudad tiene **79.246 habitantes** (el municipio, 84.757 según el INE a 1-1-2026) y se divide en celdas de
+**200 × 200 m**. El INE publica cuántos vecinos, qué renta y qué edad tiene cada una de las 62 secciones censales
+de Talavera. Cada celda recibe los vecinos de las secciones que pisa; dentro de una sección, los edificios residenciales
+de OpenStreetMap (huella × plantas) dicen en qué parte hay viviendas.
 
-```
-peso(edificio) = superficie × plantas_estimadas
-plantas_estimadas = building:levels, o el valor por defecto del tipo
-                    (apartamentos 4, residencial 3, adosado 2, unifamiliar 1,5…)
-```
+Antes solo se usaban los edificios. Como OSM tiene muchos sin dibujar, 19.846 vecinos (el 25%) caían en una sección que
+no es la suya. **Ejemplo:** en la 01004 salían 4.733 vecinos y en su parte de la ciudad viven 838.
 
-Los edificios industriales, comerciales, docentes y sanitarios no aportan población. Después se
-suaviza un 38% hacia las celdas vecinas para representar las viviendas que OSM no tiene dibujadas.
-El resultado se normaliza para que la suma cuadre exactamente con los 79.246 habitantes.
-
-La ciudad se divide en celdas de **200 × 200 m** (810 zonas). Cada zona guarda sus residentes, sus
-empleos y sus locales.
+Quedan fuera las dos secciones de las pedanías. Las cuatro que se extienden kilómetros por el campo solo ponen la parte
+que hace falta para que la suma dé los 79.246.
 
 ## 3. Los viajes
 
@@ -46,21 +41,24 @@ Cada residente genera, de media y en un día laborable, estos desplazamientos **
 
 | Motivo | Viajes por persona y día | Distancia media que tolera |
 | --- | --- | --- |
-| Trabajo | 0,09 | 2.500 m |
-| Colegio | 0,16 | 1.200 m |
-| Compra diaria | 0,40 | 450 m |
-| Compra de ocio | 0,24 | 700 m |
-| Bares y restaurantes | 0,26 | 900 m |
-| Servicios (peluquería, banco, gestoría) | 0,18 | 600 m |
+| Trabajo | 0,17 | 2.500 m |
+| Colegio | 0,15 | 1.200 m |
+| Compra diaria | 0,38 | 450 m |
+| Compra de ocio | 0,19 | 700 m |
+| Bares y restaurantes | 0,25 | 900 m |
+| Servicios (peluquería, banco, gestoría) | 0,17 | 600 m |
 | Salud | 0,06 | 1.200 m |
-| Paseo | 0,29 | 700 m |
+| Paseo | 0,27 | 700 m |
 
-Total: unos **130.000 viajes peatonales al día** y **10,2 millones de pasos por tramo**, porque cada
-viaje recorre de media una decena de tramos.
+Suman 1,64, unos **130.000 viajes al día**: el 48% de los viajes internos, frente al 47% del PMUS de Talavera. El del
+trabajo sale de datos: trabaja el 38,1% de los vecinos (56,75% de actividad y 21,06% de paro), el 26% va andando (INE,
+2021), ida y vuelta, y un 15% no va ese día. El reparto del resto entre motivos es un supuesto.
 
-El sábado y el domingo cambian las tasas (el trabajo casi desaparece, la hostelería y el paseo
-suben). Además se añade un **3% de visitantes de fuera** (turismo, comarca, compras) que entran por
-la estación de autobuses y los aparcamientos y se mueven por el casco.
+Entran además **2.640 personas de fuera al día**: 498 turistas (181.917 al año, medidos con móviles) y 2.142 compradores
+de la comarca (14.993 habitantes equivalentes, una vez por semana).
+
+De cada viaje solo cuenta como visita la ida. La encuesta de movilidad de Madrid dice que el 91,8% de los viajes tiene la
+casa en un extremo, así que 46 de cada 100 son la vuelta.
 
 ## 4. A dónde va cada viaje (modelo de Huff)
 
@@ -91,310 +89,121 @@ motivo (el pico de la compra es a media mañana; el del paseo y la hostelería, 
 perfiles de las calles se agrupan en 8 formas típicas con k-medias, para que la app pueda enseñar la
 curva de cada calle sin guardar 24 números por tramo.
 
-## 6. Del paso a las cuentas del negocio
+## 6. Cuánto vendería un negocio
 
-Un negocio nuevo capta clientes por dos vías, según su tipo:
+Las ventas no salen de los viajes: salen del INE. Es un modelo de Huff anclado en euros.
 
-- **Destino** (restaurante, tienda de ropa, clínica): entra en el modelo de Huff como un destino más y
-  se lleva la parte de la demanda que le toca frente a los locales que ya existen.
-- **Flujo** (panadería, heladería, floristería): vive de lo que pasa por delante; capta un porcentaje
-  del paso de la calle.
-- **Mixto** (gourmet con degustación, cafetería, cerámica): suma las dos cosas.
-- **B2B** (consultoría, coworking): no depende del peatón. Se calcula con el tejido de empresas
-  (1.045 empresas de 2+ empleados) y un ritmo de captación anual.
-
-Además se aplica un factor de **visibilidad** (0,8 a 1,0 según el paso de la calle): una calle muerta
-no vende igual aunque esté en el centro.
-
-La cuenta mensual:
+1. **El mercado.** Para cada tipo se suman los locales con los que compite, dibujados o no, por lo que vende uno medio
+   de su actividad en Castilla-La Mancha. Cuántos tocan a Talavera sale de los que hay en la región por habitante.
+2. **De dónde sale el dinero.** De cada celda, según sus vecinos y su renta: `vecinos × (renta / media)^ε`. La `ε` sale
+   de comparar los hogares del quintil que más gasta con los del que menos (0,70 en comida, 1,34 en restaurantes). Se suman
+   la comarca y los turistas, que entran por los aparcamientos y la estación.
+3. **Quién se lo lleva.** El 47,33% de los clientes va a pie y el resto en coche. En cada grupo:
 
 ```
-ingresos   = clientes/día × conversión × ticket × 26 días (+ eventos)
-margen     = ingresos × margen bruto de la categoría
-costes     = alquiler (m² × €/m² de la calle) + personal + fijos + 8% variable
-beneficio  = margen − costes
+parte del nuevo = A · e^(−d/β) / (Σ A_k · e^(−d_k/β) + A · e^(−d/β))
+A (tirón, en €) = ventas por persona del sector × personas × tirón × efecto del paso
+efecto del paso = (peatones / 1.086)^γ     γ: 0,05 si van a propósito, 0,15 mixto, 0,25 si vive del que pasa
 ```
 
-El personal se ajusta solo: a partir de 9.000 € de ingresos al mes hace falta otra persona, aunque el
-usuario haya puesto menos.
+`β` va de 450 a 1.200 m andando y es de 2.500 m en coche. Un negocio corriente en un sitio corriente vende justo la
+media de su sector; `docs/motor.js` y los tests lo comprueban.
+
+La comarca se mide con la ley de Reilly: cada pueblo reparte sus compras entre los municipios de alrededor según sus
+tiendas y el cuadrado de la distancia. **Ejemplo:** Pepino, 3.497 vecinos a 8 km, hace en Talavera el 50%.
+
+## 6 bis. Lo que queda, con un ejemplo entero
+
+Cafetería de 70 m² con dos personas, una de ellas tú, en Calle Trinidad. Euros de noviembre de 2026, sin IVA, un mes medio:
+
+| Paso | Cuenta | € |
+| --- | --- | --- |
+| Lo que vende una normal | 52.953 € al año por jornada (INE) × 2 ÷ 12 | 8.826 |
+| El sitio | × 1,51 (vecinos, renta, competencia y 8.532 peatones) | **13.353** |
+| Compras | 47,7% de las ventas (INE) | −6.369 |
+| Sueldos | 1,5 jornadas × 1.983 € (con esas ventas hacen falta 2,5 personas) | −2.975 |
+| Alquiler | 70 m² × 9,77 €/m² | −684 |
+| Luz, seguro, gestoría | 8,7% en el sector; la mitad es fija | −965 |
+| Cuota de autónomos | tramo de 2027 | −429 |
+| **Te queda** | antes de impuestos | **1.931** |
+| En un año malo | −1,28 × 30% del margen bruto | −750 |
+
+- **Sueldos.** El coste real por jornada de cada sector (INE), llevado a Castilla-La Mancha y a 2026, nunca por debajo
+  del salario mínimo de 2027: 18.004 € × 1,322 = 23.801 € al año.
+- **Plantilla.** Una persona atiende hasta un 25% más que la media de su sector. A partir de ahí se contrata por medias
+  jornadas o se dejan pasar clientes: lo que deje más dinero.
+- **Alquiler.** Ajuste sobre 27 anuncios: `6,61 × (m²/120)^−0,404 × (peatones/2.000)^0,119` (R² = 0,43).
+- **Dinero para abrir.** Obra (650 €/m² en una cafetería), equipo, primer género, dos meses de fianza y uno por adelantado.
+- **Riesgo.** El margen bruto varía un 30% de un año a otro. Es un supuesto; en hostelería da un riesgo parecido a los
+  cierres reales (20% y 18% al año).
 
 ## 7. Los escenarios
 
 Cada escenario se ejecuta sobre una ciudad recién cargada y se compara con el día laborable base:
 
-| Escenario | Qué cambia | Efecto medido |
-| --- | --- | --- |
-| Día de lluvia | los viajes a pie × 0,72 | −24,0% de paso, −24,9% de visitas |
-| Domingo comercial | tasas de fin de semana con tiendas abiertas | +18,0% de paso, +19,9% de visitas |
-| Sin turismo | sin visitantes de fuera | −11,3% de paso, −12,7% de visitas |
-| Barrio nuevo | +5.000 residentes al norte | +12,1% de paso, +5,6% de visitas |
-| Centro comercial | hipermercado y 30 locales en el polígono | no crea demanda neta: la mueve |
-| Peatonalizar Sol y Trinidad | +18% de atractivo en sus locales | efecto agregado pequeño, concentrado |
-| 250 empleos en Noblejas | +87 residentes en la ciudad | +0,1%: el empleo de la comarca no mueve el paso urbano |
-| Mercadillo semanal (40 puestos) | 40 puestos nuevos en el parque grande | −0,2% global, pero −7,7% en Calle Don Aurelio y +5% en Plaza de San Jerónimo: mueve el paso, no lo crea |
-| Línea de bus nueva | +8% de accesibilidad en 300 m de la línea | +1,1% de paso y +1,3% de facturación; +9% en las calles del recorrido |
+| Escenario | Qué cambia | Paso | Visitas | Ventas |
+| --- | --- | --- | --- | --- |
+| Día de lluvia | viajes a pie × 0,72 | −23,7% | −26,8% | −26,7% |
+| Domingo con comercio abierto | tasas de ocio de fin de semana | +22,1% | +26,1% | +30,2% |
+| Sin visitantes de fuera | solo residentes | −4,8% | −5,3% | −6,2% |
+| La comarca viene el doble | 2.142 compradores más al día | +4,3% | +4,3% | +5,1% |
+| Barrio nuevo | 5.000 vecinos al norte | +14,8% | +6,1% | +6,4% |
+| Centro comercial | hipermercado y tiendas en el polígono | −2,3% | 0,0% | −0,7% |
+| Peatonalizar Sol y Trinidad | +18% de atractivo en sus locales | 0,0% | 0,0% | −0,1% |
+| 250 empleos en Noblejas | 87 vecinos más | +0,1% | +0,1% | +0,1% |
+| Mercadillo semanal | 40 puestos en el parque | 0,0% | 0,0% | −0,2% |
+| Línea de bus | +8% de accesibilidad a 300 m | +1,7% | +1,9% | +1,8% |
+
+El centro comercial, el mercadillo y la peatonalización mueven las compras de sitio, no las crean.
 
 ## 8. Qué se puede contrastar
 
-| Control | Valor del modelo | Referencia | Fuente |
+| Qué | Simulador | Real | Fuente |
 | --- | --- | --- | --- |
-| Población de la ciudad | 79.246 | 79.246 | estimación municipal 2025 |
-| Población del municipio | 84.757 | 84.757 | INE, padrón 1-1-2026 |
-| Locales | 1.121 | sin censo comparable | OpenStreetMap |
-| Empleo en locales | 7.559 | 33.283 ocupados (42% de la población) | supuesto de ocupación |
+| Riesgo anual de una cafetería | 20% | 18% | Cierres en hostelería, INE |
+| Riesgo anual de una librería | 9% | 18% | Cierres en comercio, INE |
+| Lo que deja al año una cafetería corriente | 15.132 € | 11.650 € | Excedente de los bares de 2 a 9 personas, INE |
+| Ventas de la hostelería, con IVA | 88 M€ | 80 M€ | Lo que dicen gastar los vecinos, INE |
+| Viajes al trabajo andando | 26% | 26% | INE; es un dato de entrada |
+| Viajes internos a pie | 48% | 47% | PMUS; es un dato de entrada |
 
-La última fila es la más honesta del documento: **el comercio y la hostelería explican menos de una
-cuarta parte del empleo de la ciudad**. El resto (industria, sanidad, educación, administración,
-logística) no está en el callejero comercial y el modelo no lo inventa.
+El análisis «La cuenta del simulador contra la del INE» lo hace para 20 negocios: en 16, lo que queda de cada 100 €
+vendidos se aparta 8 € o menos. El paso de cada calle no se puede contrastar: no hay aforos públicos.
 
 ## 9. Los supuestos, todos juntos
 
-Están en `talavera_sim/economics.py` y `talavera_sim/catalog.py`, a la vista y cambiables:
+Están en `talavera_sim/datos.py` (`SUPUESTOS`) y en la pestaña Fuentes: hasta dónde camina la gente, cuánto ayuda el paso,
+cuánto varía un año, cuánto aguanta una persona, cada cuánto viene la comarca, cuánto compra un turista, el ticket de casi
+todos los negocios y el equipo y el primer género de cada tipo.
 
-- Ocupación: 42% de la población.
-- Rodeo de la red: 1,25 × la distancia en línea recta.
-- Visitantes de fuera: 3% de los viajes.
-- Lluvia: 72% del paso.
-- Alquiler: centro 13 €/m², eje 9,5, barrio 6,5, periferia 4,5, polígono 3,5 al mes.
-- Personal: 1.650 €/mes por persona (coste empresa).
-- Variables: 8% de los ingresos.
-- Márgenes por categoría: del 24% del supermercado al 70% del gimnasio y la coctelería.
+## 10. ¿Aguanta si cambian los supuestos?
 
-Cambiar cualquiera de ellos es cuestión de editar una línea y volver a construir; la app también deja
-tocar ticket, conversión, metros, personal y margen sin reconstruir nada.
+`build_robustez.py` deja quietos los datos del INE y mueve lo que no tiene fuente: la gente camina un 30% menos o más, el
+paso cuenta la mitad o el doble, y va en coche el 70% o el 35%. De las 1.686 combinaciones que dan un sueldo, 1.501 lo
+dan en los siete casos. De las diez mejores calles de cada negocio se mantienen 3,3. Quedarse con la primera cuesta como
+mucho 57 € al mes en el negocio mediano: hay muchas calles casi iguales.
 
-## 10. Anclas y aglomeración
-
-Un local no solo consume paso: también lo produce. Para cada negocio se cuentan sus visitas y los
-tramos que recorre la gente hasta él (el modelo guarda la longitud media del camino de cada zona).
-Multiplicando ambas cosas sale **cuántos pases mete en la red**; sumando el número de locales a
-150 m sale el **índice de ancla**, que premia a quien arrastra gente a un entorno con comercio.
-
-| Local | Visitas/día | Pases inducidos | Locales a 150 m |
-| --- | --- | --- | --- |
-| Hospital Ntra. Sra. del Prado | 1.168 | ~105.600 | 0 |
-| El Prado (centro comercial) | 500 | ~16.200 | 54 |
-| Primaprix | 240 | ~9.100 | 119 |
-
-La **aglomeración** compara los locales de cada categoría que tienen vecinos de lo suyo a 300 m con
-los que están solos: bares +9,2% de visitas por local, moda +8,2%, banca +3,0%, automoción +1,5%.
+`build_sensibilidad.py` hace lo mismo con la ciudad entera: caminar un 30% menos quita un 12,2% de paso y un 30% más
+suma un 8,1%; con un 20% más o menos de viajes, el paso cambia un 19,6%.
 
 ## 11. Estacionalidad
 
-Índices mensuales por categoría sobre la media anual (supuestos de comercio español de ciudad media,
-declarados como tales en `talavera_sim/analytics.py`). Agosto hunde moda (−45%) y hogar (−35%);
-diciembre sube moda (+45%) y alimentación (+25%).
+Índices mensuales del INE (comercio al por menor y servicios, media de 2023 a 2025), corregidos con lo que Castilla-La
+Mancha se aparta de España cada mes. La hostelería va de −17% en febrero a +16% en agosto; las tiendas de ropa y otros
+artículos hacen +20% en diciembre y −8% en agosto. Peluquerías, gimnasios, academias y dentistas no tienen índice: se
+dejan planos y la app lo dice.
 
-## 12. Vitalidad y aforo
+## 12. Negocios que viven de empresas
 
-- **Vitalidad** = paso peatonal × (0,5 + diversidad). La diversidad es `1 − HHI` sobre las categorías
-  de la calle: una calle con veinte tiendas iguales es más frágil que una con diez usos.
-- **Aforo**: cada local se compara con lo que su superficie aguanta (2,5 clientes/m²/día en comercio,
-  4 en hostelería, 1,5 en usos con cita). Solo dos locales superan el 90% y los dos son sanitarios,
-  que quedan fuera del control.
+La consultoría vende lo que una media de su sector, y la calle solo le cambia el alquiler. El coworking se mide en puestos
+ocupados (18 al 60%, supuesto) por la cuota.
 
-## 13. Sensibilidad y Monte Carlo
+## 13. Los locales que ya existen
 
-**Tornado del negocio**: se mueve cada supuesto ±15-30% y se mide cuánto cambia el beneficio mensual.
+Cada local de OpenStreetMap se asocia a una actividad del INE (`sectores.py`). La media de los de un mismo sector vende lo
+que dice el INE; las visitas del modelo reparten quién más y quién menos. Los que no venden al público no llevan ventas.
 
-**Tornado del modelo**: se reejecuta la ciudad entera con cada supuesto cambiado.
+## 14. Comparar dos calles y el mapa
 
-| Variante | Pases | Visitas | Facturación |
-| --- | --- | --- | --- |
-| Viajes a pie +20% | +18,6% | +17,8% | +18,1% |
-| Tolerancia a la distancia −30% | −9,2% | +0,2% | +0,3% |
-| Ocupación 50% (en vez de 42%) | +3,6% | 0,0% | 0,0% |
-
-La tasa de viajes manda; la tolerancia a la distancia solo reparte; la ocupación apenas mueve el
-comercio porque el trabajo no es una categoría comercial.
-
-**Monte Carlo**: 600 tiradas por negocio con ruido del ±15% en ticket y atracción, ±20% en conversión
-y ±10% en personal y metros. Devuelve P10, mediana, P90 y probabilidad de perder dinero.
-
-## 14. Locales en alquiler (datos reales)
-
-`scripts/alquiler.py` lee los anuncios de idealista, los normaliza y los cruza con el callejero por
-nombre de calle. En la carga del 30-12-2026: 23 anuncios, 16 colocados, mediana **6,29 €/m²/mes**.
-El modelo supone 4,5-13 €/m² según el tipo de calle; la comparación por calle está en la app.
-
-## 15. El recomendador
-
-`build_avanzado.py` cruza 20 arquetipos con las 133 calles de mayor captación y calcula, para cada
-combinación, visitas, ingresos, P50 y P10 (beneficio menos 1,28 desviaciones, con σ = 30% del margen
-bruto), inversión estimada (350 €/m² de obra + 3 meses de alquiler) y probabilidad de pérdida.
-El ranking va por **P10**: si sale con mala suerte, sale.
-
-## 16. Lo que sigue sin estar
-
-- Tráfico rodado, aparcamiento y competencia de centros comerciales no mapeados.
-- Horarios de apertura reales por local (el modelo usa un horario tipo por arquetipo).
-- Estacionalidad turística de la ciudad (solo el 3% de visitantes, constante todo el año).
-- Precios de venta y obra reales: la inversión es una horquilla de trabajo.
-
-## 16 bis. Contraste con el plan de movilidad de la ciudad (PMUS)
-
-El Plan de Movilidad Urbana Sostenible de Talavera (2024) da el reparto modal real:
-
-| Dato del PMUS | Valor |
-| --- | --- |
-| Viajes internos a pie | 47,33% |
-| Viajes totales a pie (incluye salidas del municipio) | 30,91% |
-| Desplazamientos al trabajo a pie | 10,23% |
-| Bicicleta | 0,44% |
-
-El modelo, con 1,64 viajes a pie por persona y día sobre unos 3,4 viajes internos, da un **48% de
-viajes internos a pie**: cuadra con el plan. Donde no cuadraba era en el trabajo: daba un 36% de
-desplazamientos al trabajo a pie frente al 10,23% del PMUS. Se corrigió bajando el motivo trabajo de
-0,30 a 0,09 y repartiendo esos viajes a compra, hostelería y paseo, sin cambiar el total. Ahora da
-11%, en línea con el plan.
-
-## 17. ¿Se queda el dinero en el barrio? (calibración con el INE)
-
-El gasto de los hogares no es infinito. La Encuesta de Presupuestos Familiares de 2024 (INE) da un
-gasto medio de **34.044 € por hogar y año**, con estos grupos: alimentos 5.391 €, restaurantes y
-alojamiento 3.374 €, transporte 3.877 €, vivienda 11.029 €, menaje 1.274 €, vestido 1.432 €,
-sanidad 1.377 €, ocio 1.692 €. Con un hogar medio de 2,4 personas sale el gasto por persona, y de ahí
-la capacidad de gasto de cada zona según sus residentes.
-
-Comparando esa capacidad con lo que factura el comercio simulado:
-
-| Categoría | Cobertura (facturación / gasto de los vecinos) |
-| --- | --- |
-| Otro comercio | 299% |
-| Alimentación (súper, panadería, tienda) | 149% |
-| Bares y restaurantes | 185% |
-| Servicios personales | 99% |
-| Moda y complementos | 93% |
-| Automoción | 85% |
-| Ocio y cultura | 69% |
-| **Total comercial** | **129%** |
-
-Dos conclusiones:
-
-1. **El modelo es un 29% generoso en el total**, y bastante más en alimentación y hostelería. Puede
-   ser generosidad del modelo o que Talavera capture gasto de su comarca: el modelo solo mete un 3%
-   de visitantes de fuera, y la ciudad ejerce de capital de comarca. Con un 25% de demanda externa
-   cuadraría. Las dos explicaciones están vivas y no se pueden separar con los datos disponibles.
-2. Por eso el recomendador **descuenta cada categoría** con su cobertura antes de ordenar
-   (supermercado ×0,66, hostelería ×0,67, otros comercio ×0,33). Nunca infla al alza.
-
-## 18. Robustez del ranking
-
-Repitiendo el recomendador con los viajes a pie un 20% por debajo y por encima, **ninguna de las 20
-mejores combinaciones sigue en el top-20 en las tres variantes**.
-Traducido: con números calibrados, la calle concreta depende más del supuesto que del sitio. El
-simulador sirve para descartar zonas, comparar clusters y poner orden de magnitud a la inversión; no
-para elegir un portal sin pisar la calle.
-
-## 18 bis. El efecto comarca como escenario
-
-La comarca no es una nota a pie de página: es demanda. El escenario «La comarca compra aquí» mete
-25.000 personas de alrededor con una tasa de visita del 15% diario (unos 3.750 visitantes al día
-frente a los 2.377 del escenario base). El resultado: **+18% de paso peatonal, +20% de visitas a
-locales y +16,8% de facturación** en la ciudad. Las calles del borde de la ciudad y las de acceso son
-las que más notan, que es justo lo que cabría esperar y lo que no se ve en un modelo que solo cuenta
-residentes.
-
-## 19. El contraste con los locales que ya existen (y la cuenta del local familiar)
-
-Un modelo de demanda puede ser coherente y aun así estar ciego. La prueba más dura no es un control
-interno: es comparar lo que el modelo cree viable con los locales que la ciudad ya sostiene hoy.
-
-Para cada categoría comercial se cuentan los locales reales mapeados en OpenStreetMap y se mira si el
-modelo encuentra, en alguna de las 140 calles probadas, un tipo de negocio de esa categoría con
-beneficio positivo en el escenario pesimista (P10).
-
-- Con la cuenta de una sociedad normal (alquiler de la calle y todos los empleados en nómina), el
-  modelo no ve viable ningún tipo en el **49%** de los 1.121 locales reales: moda, ocio, hogar,
-  supermercado de proximidad, panadería, educación, otro comercio. Y sin embargo ahí están.
-- Con la cuenta del **local familiar** (el dueño trabaja dentro y no cobra nómina, alquiler del cuarto
-  más barato de los anuncios reales: 4,5 €/m²), la cifra sin explicar baja al **14%** y los tipos
-  viables pasan de 6 a 12 de 21 (la consultoría y el coworking entran por el canal de empresas). Aparecen moda, cerámica, floristería, gimnasio, gourmet, heladería,
-  clínica dental en casi cualquier calle.
-
-Lo que sigue sin explicar ni así: supermercado de proximidad (71 locales), educación (59) y panadería
-(30). Los tres tienen algo en común: compiten con cadenas y franquicias, o son servicios con
-subvención o con locales cedidos, y el modelo los trata como negocio independiente con alquiler de
-mercado.
-
-La lectura práctica para quien quiera abrir algo: **si va a trabajar dentro, el abanico de negocios que
-salen las cuentas se duplica**. Si va a poner empleados desde el primer día, se queda en hostelería,
-peluquería y clínica dental, y en las calles con paso. Ese es el dato que separa un plan de negocio de
-un deseo.
-
-Implementación: `talavera_sim/analytics.py:analisis_contraste` (por categoría, no por tipo, porque OSM
-no distingue un colmado de una tienda gourmet) y `build_avanzado.recomendador(..., familiar=True)`.
-
-En la app, la pestaña **Probar un negocio** tiene la casilla *Yo trabajo en el negocio*: descuenta una
-nómina y pone el alquiler del cuarto más barato de los anuncios. Y la tabla de **Qué abrir y dónde**
-enseña, para cada tipo, en cuántas de las 140 calles sale viable de una forma y de la otra.
-
-## 20. El canal de empresas (consultoría y compañía)
-
-Una consultoría no vive del peatón: vive de la cartera de clientes. Meterla en el mismo modelo que una
-panadería sería un error, así que tiene su propia cuenta, anclada a un dato publicado:
-
-- **Cifra de negocios por persona ocupada** en «Actividades profesionales, científicas y técnicas»:
-  135.525 M€ de facturación entre 1.169.535 ocupados = **115.880 € por persona y año** (INE,
-  Estadística Estructural de Empresas, sector Servicios, 2024; nota de prensa de 31-3-2026).
-- **La calle no trae clientes, pero cambia lo que puedes cobrar y lo que te cuesta el local**: factor
-  1,10 en el centro, 1,00 en eje comercial, 0,95 en barrio, 0,85 en periferia.
-- **Competencia**: oficinas y asesorías a menos de 1 km descuentan poco a poco (factor 1/(1+0,004·(n−1)):
-  con 58 oficinas cerca, ×0,80). No se descuenta más porque el dato del INE ya es un promedio del sector
-  en toda España, competencia incluida.
-- **Margen bruto 68%**: en servicios profesionales el coste grande es la gente, y la gente ya está en
-  la línea de personal. Dejarlo en el 55% de un comercio era contar dos veces el mismo coste.
-
-Resultado con dos personas: unos 13.400 €/mes de facturación y **3.700 €/mes de beneficio** en una calle
-de barrio, y sale viable en **131 de las 140 calles** con dos sueldos pagados, 140 de 140 con el dueño
-trabajando dentro. Es el negocio menos dependiente de la ubicación de todo el catálogo: el local importa
-por imagen y acceso, no por paso. El coworking, en cambio, no aguanta a los precios y metros de hoy
-(200 m², 18 puestos): sale negativo en todas las calles.
-
-## 21. Comparar dos calles: la misma cuenta, dos sitios
-
-La pestaña «Comparar dos calles» no tiene modelo propio: usa exactamente las mismas fórmulas,
-la misma calibración por gasto de los hogares y el mismo alquiler por tipo de calle que el ranking
-de «Qué abrir y dónde». Eso es deliberado, porque una comparación que no cuadre con el ranking
-no sirve para decidir. Se comprobó fila por fila: para las 60 combinaciones del ranking, las 60 del
-ranking con el dueño dentro y el mejor sitio de los 21 tipos, el P10 calculado en el navegador
-coincide con el calculado en Python al euro (tolerancia 2%, desviación real 0-1 €).
-
-Qué enseña cada fila:
-
-- **Peatones/día y habitantes a 10 min**: el paso de la calle y su mercado de proximidad.
-- **Clientes/día**: la demanda que sale del modelo de atracción, no del paso bruto.
-- **Alquiler €/m² y alquiler/mes**: el precio medio del tipo de calle; si el dueño trabaja dentro,
-  baja al cuarto más barato de los anuncios reales (4,5 €/m²).
-- **Inversión de partida**: obra (350 €/m²) más tres meses de alquiler.
-- **Beneficio P10 y P50**, en las dos formas de montarlo: con todo el personal en nómina y con el
-  dueño dentro sin sueldo.
-- **Probabilidad de perder dinero** y **retorno**, que es lo que de verdad ordena una decisión.
-
-El P10 se calcula como en el resto del simulador: P50 menos 1,28 desviaciones típicas, con una
-desviación del 30% del margen bruto. Es el escenario pesimista, no un desastre: un año flojo.
-
-Límite honesto: la calle se mide por su centro y su paso medio. Dos portales de la misma calle
-pueden diferir más que estas dos calles; para eso está la ficha del tramo en el mapa.
-
-## 22. El mapa de «dónde sale bien»
-
-La capa nueva del mapa colorea cada calle por el beneficio pesimista (P10) del negocio elegido en esa
-calle: verde si con mala suerte sigue ganando dinero, rojo si lo pierde, y la intensidad crece con la
-distancia a cero. Es el ranking convertido en mapa, con las mismas cuentas de la pestaña «Comparar dos
-calles», y con dos decisiones que conviene entender:
-
-- **Escala robusta**: el color se satura al percentil 90 de los valores absolutos, no al máximo. Si se
-  escalara al máximo, las cuatro calles extremas apagarían las otras 659.
-- **Todas las calles, no las 140 del ranking**: aquí se pintan las 663 calles con nombre. El ranking
-  ordena solo las 140 con más población a 10 minutos, que son las que compiten por el mismo cliente.
-  Por eso una calle pequeña puede salir verde en el mapa y no aparecer en la tabla: en el mapa se ve
-  que el negocio aguanta, en el ranking se ve cuál de las calles grandes es la mejor.
-
-Lo que enseña de un vistazo, con los datos de hoy: la consultoría sale bien en 652 de las 663 calles
-(el negocio menos dependiente del sitio de todo el catálogo), el restaurante en 506, el gimnasio en 26,
-y la panadería, la farmacia, la librería y la tienda gourmet en ninguna. El centro histórico aparece
-verde en casi todos los tipos: es donde el alquiler alto se compensa con el paso.
-
-Aviso de lectura: que una calle salga verde no significa que haya un local libre, ni que el local sea
-bueno. Significa que las cuentas del modelo aguantan ahí con los supuestos a la vista.
+Usan la misma cuenta que todo lo demás, con los ajustes que tengas puestos. En el mapa, verde es que deja al menos el
+salario mínimo si trabajas dentro, o que gana dinero si pagas a todo el personal.

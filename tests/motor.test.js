@@ -1,0 +1,130 @@
+// La cuenta de la app (docs/motor.js) tiene que dar lo mismo que la de Python (talavera_sim).
+// Uso: node --test tests/
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const MOTOR = require("../docs/motor.js");
+
+function carga(fichero) {
+  const txt = fs.readFileSync(path.join(__dirname, "..", "docs", fichero), "utf8");
+  return JSON.parse(txt.slice(txt.indexOf("=") + 1).trim().replace(/;$/, ""));
+}
+
+const D = carga("data.js"), AV = carga("avanzado.js"), motor = MOTOR.crear(D, AV);
+
+function compara(filas, dentro) {
+  for (const f of filas) {
+    const t = motor.tipoDe(f.id), c = motor.cuenta(t, motor.parametros(t, dentro), motor.lugarDeCalle(f.calle));
+    // el paso de la calle viaja redondeado a peatones enteros: de ahí el margen
+    const margen = 5 + Math.abs(f.ingresos) * 0.002;
+    for (const [mio, suyo] of [[c.p50, f.p50], [c.p10, f.p10], [c.p90, f.p90], [c.ingresos, f.ingresos]])
+      assert.ok(Math.abs(mio - suyo) <= margen, `${f.id} en ${f.calle}: ${mio} frente a ${suyo}`);
+    assert.ok(Math.abs(c.inversion - f.inversion) <= margen, `${f.id}: inversión ${c.inversion} y ${f.inversion}`);
+    assert.equal(c.gente, f.personas);
+  }
+}
+
+test("con todo el personal contratado, la app da lo mismo que Python", () => compara(AV.recomendador, false));
+test("con el dueño dentro, también", () => compara(AV.recomendador_dentro, true));
+
+test("un negocio normal en una calle normal vende lo que uno medio del INE", () => {
+  for (const t of D.catalogo) {
+    if (t.canal === "b2b") continue;
+    const sitios = motor.ranking(t, motor.parametros(t)).map(r => r.sitio).sort((a, b) => a - b);
+    const mediana = sitios[sitios.length >> 1];
+    assert.ok(mediana > 0.8 && mediana < 1.2, `${t.id}: ${mediana}`);
+  }
+});
+
+test("la cuenta cuadra: lo que entra menos lo que sale es lo que queda", () => {
+  for (const t of D.catalogo) {
+    const c = motor.cuenta(t, motor.parametros(t), motor.lugarDeCalle("Calle Trinidad"));
+    assert.ok(Math.abs(c.ingresos - c.costes - c.p50) < 1e-6, t.id);
+  }
+});
+
+test("nadie cuesta menos que el salario mínimo", () => {
+  for (const t of D.catalogo) assert.ok(t.real.coste_jornada >= D.costes.coste_minimo_jornada, t.id);
+});
+
+test("el dueño dentro ahorra una jornada, ni más ni menos", () => {
+  const t = motor.tipoDe("cafeteria"), loc = motor.lugarDeCalle("Calle Trinidad");
+  const a = motor.cuenta(t, motor.parametros(t, false), loc), b = motor.cuenta(t, motor.parametros(t, true), loc);
+  assert.ok(Math.abs(b.p50 + b.cuota - a.p50 - a.cuota - t.real.coste_jornada / 12) < 1e-6);
+});
+
+test("vender más nunca deja menos dinero", () => {
+  for (const t of D.catalogo) {
+    let antes = -Infinity;
+    for (const tiron of [0.6, 0.8, 1, 1.2, 1.4, 1.7, 2]) {
+      const c = motor.cuenta(t, {...motor.parametros(t, true), tiron}, motor.lugarDeCalle("Calle Trinidad"));
+      assert.ok(c.p50 >= antes - 35, `${t.id} con tirón ${tiron}: ${c.p50} tras ${antes}`);
+      antes = c.p50;
+    }
+  }
+});
+
+test("cobrar más por cliente deja atender más euros con la misma gente", () => {
+  const t = motor.tipoDe("peluqueria"), p = {...motor.parametros(t, true), tiron: 1.6}, loc = motor.lugarDeCalle("Calle Trinidad");
+  assert.ok(motor.cuenta(t, {...p, ticket: 40}, loc).p50 > motor.cuenta(t, p, loc).p50 + 200);
+});
+
+test("en el punto de equilibrio no se gana ni se pierde, y con un objetivo queda ese dinero", () => {
+  for (const t of D.catalogo) {
+    for (const objetivo of [0, 1500]) {
+      const p = motor.parametros(t, true), loc = motor.lugarDeCalle("Calle Trinidad");
+      const e = motor.equilibrio(t, p, loc, objetivo);
+      if (!e || t.canal === "b2b") continue;
+      const base = motor.cuenta(t, p, loc);
+      const variable = p.margin - t.real.otros_pct * (1 - D.costes.otros_fijos);
+      const nominas = Math.max(0, e.gente - 1) * t.real.coste_jornada / 12;
+      const neto = e.ingresos * variable - base.alquiler - base.otrosFijos - nominas;
+      assert.ok(Math.abs(neto - motor.cuotaAutonomo(neto) - objetivo) < 1, `${t.id} ${objetivo}: ${neto}`);
+    }
+  }
+});
+
+test("más tirón vende más, pero nunca en la misma proporción", () => {
+  const t = motor.tipoDe("moda"), loc = motor.lugarDeCalle("Calle Trinidad"), p = motor.parametros(t);
+  const uno = motor.cuenta(t, p, loc).demanda, dos = motor.cuenta(t, {...p, tiron: 2}, loc).demanda;
+  assert.ok(dos > uno * 1.5 && dos < uno * 2, `${uno} → ${dos}`);
+});
+
+test("el ticket no cambia las ventas, solo cuántos clientes hacen falta", () => {
+  const t = motor.tipoDe("cafeteria"), loc = motor.lugarDeCalle("Calle Trinidad"), p = motor.parametros(t);
+  const a = motor.cuenta(t, p, loc), b = motor.cuenta(t, {...p, ticket: p.ticket * 2}, loc);
+  assert.equal(a.ingresos, b.ingresos);
+  assert.ok(Math.abs(a.clientes / b.clientes - 2) < 1e-9);
+});
+
+test("lo que pierden los demás no supera lo que vende el nuevo", () => {
+  for (const id of ["cafeteria", "farmacia", "super_proximidad", "peluqueria"]) {
+    const t = motor.tipoDe(id), p = motor.parametros(t), loc = motor.lugarDeCalle("Calle Trinidad");
+    const pierden = motor.canibaliza(t, p, loc, D.biz).reduce((a, b) => a + b, 0);
+    const vende = motor.cuenta(t, p, loc).demanda * 12;
+    assert.ok(pierden > 0 && pierden <= vende, `${id}: ${pierden} de ${vende}`);
+  }
+});
+
+test("el reparto por meses suma el año", () => {
+  for (const t of D.catalogo) {
+    assert.ok(Math.abs(t.meses.reduce((a, b) => a + b, 0) - 12) < 0.02, t.id);
+    const p = motor.parametros(t), c = motor.cuenta(t, p, motor.lugarDeCalle("Calle Trinidad"));
+    const total = motor.anual(t, p, c).reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(total - c.p50 * 12) < 5 + c.ingresos * 0.02, `${t.id}: ${total} y ${c.p50 * 12}`);
+  }
+});
+
+test("la simulación con azar es repetible y ordenada", () => {
+  const t = motor.tipoDe("panaderia"), p = motor.parametros(t, true), loc = motor.lugarDeCalle("Calle Trinidad");
+  const a = motor.montecarlo(t, p, loc, 200), b = motor.montecarlo(t, p, loc, 200);
+  assert.deepEqual(a, b);
+  assert.ok(a.p10 < a.p50 && a.p50 < a.p90);
+});
+
+test("P10 igual a cero es un 10% de probabilidad de perder", () => {
+  assert.ok(Math.abs(MOTOR.probPerdida(1.28, 1) - 0.1) < 0.001);
+  assert.equal(MOTOR.probPerdida(5, 0), 0);
+});

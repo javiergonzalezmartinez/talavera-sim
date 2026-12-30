@@ -1,4 +1,4 @@
-"""Contrasta los negocios reales de la ciudad con lo que el modelo ve viable (P10).
+"""Contrasta los negocios reales de la ciudad con los que el modelo ve viables.
 
 Lee docs/analysis_base.json y docs/avanzado.js, calcula el contraste y lo deja dentro
 de docs/analysis_base.json y docs/analysis.js.
@@ -14,7 +14,8 @@ def main() -> None:
     base = json.load(open("docs/analysis_base.json", encoding="utf-8"))
     av = open("docs/avanzado.js", encoding="utf-8").read()
     av = json.loads(av[av.index("=") + 1:].rstrip().rstrip(";"))
-    contraste = an.analisis_contraste(base["categorias"]["tabla"], av["viables_por_tipo"],
+    viables = {t["id"]: t["gana_dentro"] for t in av["tipos"]}
+    contraste = an.analisis_contraste(base["categorias"]["tabla"], viables,
                                       base["meta"]["poblacion"], probadas=140)
     base["contraste"] = contraste
     json.dump(base, open("docs/analysis_base.json", "w", encoding="utf-8"), ensure_ascii=False)

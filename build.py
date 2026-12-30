@@ -7,13 +7,13 @@ import sys
 import time
 
 from talavera_sim import export
-from talavera_sim.model import City
+from talavera_sim.dataset import RAW, cargar
 
 
-def main(raw: str = "raw/osm_urban.json", out: str = "docs/data.json") -> dict:
+def main(raw: str = RAW, out: str = "docs/data.json") -> dict:
     t0 = time.time()
     print("· construyendo la ciudad (red, viviendas, negocios)…")
-    city = City(raw)
+    city = cargar(raw)
     print(f"  {len(city.segments)} segmentos, {len(city.businesses)} negocios, "
           f"{round(sum(z.residents for z in city.zones.values()))} habitantes")
 
@@ -22,15 +22,16 @@ def main(raw: str = "raw/osm_urban.json", out: str = "docs/data.json") -> dict:
     print(f"  {time.time()-t0:.0f}s")
 
     print("· sábado…")
-    weekend = City(raw)
+    weekend = cargar(raw)
     weekend.run(rates=export.WEEKEND_RATES)
     print(f"  {time.time()-t0:.0f}s")
 
     print("· domingo…")
-    sunday = City(raw)
+    sunday = cargar(raw)
     sunday.run(rates=export.SUNDAY_RATES)
     print(f"  {time.time()-t0:.0f}s")
 
+    city.calibra_ventas(weekend, sunday)
     print("· exportando…")
     data = export.build(city, weekend, sunday, places_path="raw/osm_places.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -44,7 +45,6 @@ def main(raw: str = "raw/osm_urban.json", out: str = "docs/data.json") -> dict:
         fh.write(";\n")
     size = os.path.getsize(out) / 1e6
     print(f"  {out}  {size:.1f} MB")
-    print(f"  viajes peatonales/día: {data['meta']['viajes_peatones_dia']:,}")
     print(f"  pases/día: {data['meta']['pases_dia']:,}")
     return data
 

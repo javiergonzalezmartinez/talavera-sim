@@ -2,16 +2,17 @@
 from __future__ import annotations
 
 import math
-import statistics
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+from . import censo, datos, osm, sectores
 from . import economics as eco
-from . import osm
 from .geo import Projection, haversine
 from .network import Graph
 
 ZONE_SIZE = 200.0  # metres
+#: Días de cada clase en 2027, con 14 festivos.
+LABORABLES, SABADOS, FESTIVOS = 250, 51, 64
 
 
 def zone_key(x: float, y: float) -> tuple[int, int]:
@@ -29,6 +30,10 @@ class Zone:
     node: tuple[float, float] | None = None
     klass: str = "barrio"
     label: str = ""
+    edificios: float = 0.0          # peso de las viviendas dibujadas en OSM
+    renta: float = datos.RENTA["talavera"]
+    menores: float = 0.0
+    mayores: float = 0.0
 
 
 class City:
@@ -50,6 +55,8 @@ class City:
         self.zones: dict[tuple[int, int], Zone] = {}
         self.businesses: list[eco.Business] = []
         self.seg_flow: dict[str, list[float]] = {}
+        self.gasto_visita: dict[str, float] = {}
+        self.dias_ano: dict[str, float] = {}
         self._build_zones()
         self._allocate_population()
         self._build_businesses()
@@ -87,6 +94,7 @@ class City:
         for seg in self.segments:
             self._zone(*seg["a"])
             self._zone(*seg["b"])
+        self._con_calle = set(self.zones)
 
     def _allocate_population(self) -> None:
         weights: dict[tuple[int, int], float] = defaultdict(float)
@@ -112,7 +120,14 @@ class City:
                     blurred[(key[0] + di, key[1] + dj)] += zone.residents * w
         for key, value in blurred.items():
             z = self._zone((key[0] + 0.5) * ZONE_SIZE, (key[1] + 0.5) * ZONE_SIZE)
-            z.residents = value
+            z.edificios = value
+        self._reparte_vecinos()
+
+    def _reparte_vecinos(self) -> None:
+        """Vecinos, renta y edad de cada celda según el padrón por sección censal."""
+        self.control_censo = censo.reparte(
+            [z for z in self.zones.values() if z.edificios > 0 or z.key in self._con_calle],
+            ZONE_SIZE, self.population)
 
     def _build_businesses(self) -> None:
         for i, p in enumerate(self.pois):
@@ -127,6 +142,7 @@ class City:
             self.businesses.append(b)
         for b in self.businesses:
             b.zone = hash(zone_key(b.x, b.y))
+            b.sector = sectores.sector_de(b.category, b.osm_value)
         self._assign_business_streets()
         for zone in self.zones.values():
             zone.jobs = sum(self.businesses[i].employees for i in zone.businesses)
@@ -216,8 +232,10 @@ class City:
             gates = self._gateway_zones()
             if gates:
                 v_legs = eco.POP_CITY_2025 * visitor_share * 2.2
-                per_gate = v_legs / len(gates)
-                for purpose in ("compra_ocio", "hosteleria", "paseo"):
+                motivos = ("compra_ocio", "hosteleria", "paseo")
+                # el total del día se reparte entre los motivos; no se repite en cada uno
+                per_gate = v_legs / len(gates) / len(motivos)
+                for purpose in motivos:
                     beta = 2500.0
                     noise = {i: 1.0 + rng.uniform(-0.12, 0.12) for i in range(len(self.segments))}
                     od = self._business_demand(purpose, gates, per_gate, beta,
@@ -285,23 +303,24 @@ class City:
             self.camino_medio = defaultdict(list)
         by_dest: dict[tuple[float, float], list] = defaultdict(list)
         for o, d, t in od:
-            by_dest[d.node].append((o, t))
+            by_dest[d.node].append((o, t, d.key))
         for node, pairs in by_dest.items():
-            if sum(t for _, t in pairs) < 5:
+            if sum(t for _, t, _ in pairs) < 5:
                 continue
             dist, prev_node, prev_seg = self.graph.dijkstra(node, noise)
-            for o, t in pairs:
+            for o, t, destino in pairs:
                 if o.node not in dist:
                     continue
                 camino = self.graph.path_segments(prev_node, prev_seg, o.node)
                 for seg_idx in camino:
                     target[seg_idx] += t
-                self.camino_medio[d.key].append((t, len(camino)))
+                self.camino_medio[destino].append((t, len(camino)))
 
     def _business_visits(self) -> None:
         for i, b in enumerate(self.businesses):
-            b.visits = self.business_trips.get(i, 0.0)
-            b.revenue = eco.revenue_of(b.visits, b.category)
+            # de cada viaje solo cuenta la ida: la vuelta a casa no es otra visita
+            b.visits = self.business_trips.get(i, 0.0) * datos.IDA
+            b.revenue = b.visits * self.gasto_visita.get(b.sector, 0.0)
         daily = defaultdict(float)
         for values in self.seg_flow.values():
             for seg, v in values.items():
@@ -311,6 +330,30 @@ class City:
             seg = b.tags.get("_seg")
             if seg is not None:
                 b.passing = daily.get(seg, 0.0)
+
+    def ventas_ano(self, b: eco.Business) -> float:
+        return b.revenue * self.dias_ano.get(b.category, 0.0)
+
+    def calibra_ventas(self, sabado: "City", domingo: "City") -> None:
+        """Gasto por visita de cada sector para que un local medio venda lo que dice el INE.
+
+        El reparto entre locales lo ponen las visitas del modelo; el total, la estadística.
+        """
+        del_ano: dict[str, float] = defaultdict(float)
+        por_cat: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0])
+        cuantos: dict[str, int] = defaultdict(int)
+        for b, s, d in zip(self.businesses, sabado.businesses, domingo.businesses):
+            if not b.sector:
+                continue
+            visitas = LABORABLES * b.visits + SABADOS * s.visits + FESTIVOS * d.visits
+            del_ano[b.sector] += visitas
+            cuantos[b.sector] += 1
+            por_cat[b.category][0] += visitas
+            por_cat[b.category][1] += b.visits
+        self.gasto_visita = {k: round(sectores.VENTAS[k] * cuantos[k] / v, 3) for k, v in del_ano.items() if v}
+        self.dias_ano = {k: round(a / b, 1) for k, (a, b) in por_cat.items() if b}
+        for b in self.businesses:
+            b.revenue = b.visits * self.gasto_visita.get(b.sector, 0.0)
 
     # -------------------------------------------------------------- outputs
     def hourly(self, purpose_flows: dict[str, dict[int, float]] | None = None) -> list[list[float]]:

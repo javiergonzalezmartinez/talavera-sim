@@ -1,0 +1,127 @@
+{
+ "retencion": 0.846,
+ "equivalentes": 14993,
+ "municipios": 335,
+ "principales": [
+  {
+   "municipio": "Pepino",
+   "habitantes": 3497,
+   "km": 8,
+   "cuota": 0.502
+  },
+  {
+   "municipio": "Calera y Chozas",
+   "habitantes": 4926,
+   "km": 17,
+   "cuota": 0.237
+  },
+  {
+   "municipio": "Velada",
+   "habitantes": 2876,
+   "km": 19,
+   "cuota": 0.214
+  },
+  {
+   "municipio": "Segurilla",
+   "habitantes": 1414,
+   "km": 11,
+   "cuota": 0.408
+  },
+  {
+   "municipio": "San Román de los Montes",
+   "habitantes": 2274,
+   "km": 14,
+   "cuota": 0.252
+  },
+  {
+   "municipio": "Mejorada",
+   "habitantes": 1422,
+   "km": 11,
+   "cuota": 0.398
+  },
+  {
+   "municipio": "Pueblanueva, La",
+   "habitantes": 2201,
+   "km": 15,
+   "cuota": 0.23
+  },
+  {
+   "municipio": "Cazalegas",
+   "habitantes": 2231,
+   "km": 15,
+   "cuota": 0.216
+  },
+  {
+   "municipio": "Herencias, Las",
+   "habitantes": 861,
+   "km": 11,
+   "cuota": 0.435
+  },
+  {
+   "municipio": "Alcaudete de la Jara",
+   "habitantes": 1817,
+   "km": 27,
+   "cuota": 0.131
+  },
+  {
+   "municipio": "Oropesa",
+   "habitantes": 2628,
+   "km": 39,
+   "cuota": 0.09
+  },
+  {
+   "municipio": "Belvís de la Jara",
+   "habitantes": 1491,
+   "km": 31,
+   "cuota": 0.158
+  },
+  {
+   "municipio": "Cebolla",
+   "habitantes": 3402,
+   "km": 28,
+   "cuota": 0.063
+  },
+  {
+   "municipio": "Arenas de San Pedro",
+   "habitantes": 6474,
+   "km": 44,
+   "cuota": 0.033
+  },
+  {
+   "municipio": "Cervera de los Montes",
+   "habitantes": 527,
+   "km": 12,
+   "cuota": 0.332
+  },
+  {
+   "municipio": "Candeleda",
+   "habitantes": 5033,
+   "km": 54,
+   "cuota": 0.033
+  },
+  {
+   "municipio": "Navalmoral de la Mata",
+   "habitantes": 17483,
+   "km": 77,
+   "cuota": 0.009
+  },
+  {
+   "municipio": "Navalcán",
+   "habitantes": 1855,
+   "km": 34,
+   "cuota": 0.084
+  },
+  {
+   "municipio": "Puente del Arzobispo, El",
+   "habitantes": 1165,
+   "km": 43,
+   "cuota": 0.1
+  },
+  {
+   "municipio": "Malpica de Tajo",
+   "habitantes": 1687,
+   "km": 29,
+   "cuota": 0.067
+  }
+ ]
+}

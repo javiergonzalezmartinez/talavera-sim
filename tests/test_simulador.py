@@ -13,9 +13,11 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from talavera_sim import analytics, catalog, economics as eco, export, osm
+from talavera_sim import analytics, catalog, censo, datos, economics as eco, export, negocio, osm, sectores
+from talavera_sim.dataset import ciudad_desde_dataset
 from talavera_sim.geo import (Projection, centroid, haversine, point_in_polygon,
                               polygon_area, polyline_length, simplify)
+from talavera_sim.mercado import Mercado
 from talavera_sim.model import City, kmeans_profiles, zone_key
 from talavera_sim.network import Graph
 
@@ -104,12 +106,6 @@ class TestEconomia(unittest.TestCase):
         self.assertGreater(eco.building_weight("residential", 6, 200),
                            eco.building_weight("residential", 1, 200))
 
-    def test_la_facturacion_crece_con_las_visitas(self):
-        self.assertGreater(eco.revenue_of(100, "moda"), eco.revenue_of(50, "moda"))
-
-    def test_categoria_desconocida_no_revienta(self):
-        self.assertGreaterEqual(eco.revenue_of(10, "inexistente"), 0)
-
     def test_todas_las_categorias_del_catalogo_existen_en_la_economia(self):
         for t in catalog.CATALOG:
             for c in t["cats"]:
@@ -124,7 +120,7 @@ class TestEconomia(unittest.TestCase):
             self.assertIn(t["canal"], ("destino", "flujo", "mixto", "b2b"), t["id"])
 
     def test_los_supuestos_de_costes_son_positivos(self):
-        for k in ("personal_mes", "otros_m2_mes", "otros_fijo_mes", "dias_mes"):
+        for k in ("holgura", "otros_fijos", "meses_fianza", "smi_mes", "sigma"):
             self.assertGreater(catalog.COSTS[k], 0, k)
 
 
@@ -274,7 +270,7 @@ class TestAnalisis(unittest.TestCase):
 
     def test_validacion_incluye_el_control_de_poblacion(self):
         r = analytics.analisis_validacion(self.city)
-        self.assertTrue(any("Población" in c["control"] for c in r["tabla"]))
+        self.assertTrue(any("Vecinos" in c["control"] for c in r["tabla"]))
 
     def test_matriz_cubre_los_arquetipos_salvo_b2b(self):
         r = analytics.matriz_oportunidades(self.city, streets=4, top=2)
@@ -294,11 +290,12 @@ class TestExportacion(unittest.TestCase):
         cls.data = export.build(base, sabado, domingo, places_path=None)
 
     def test_estructura(self):
-        for k in ("meta", "seg", "names", "streets", "biz", "zones", "catalogo", "huff"):
+        for k in ("meta", "seg", "names", "streets", "biz", "zones", "catalogo", "mercado", "fuentes"):
             self.assertIn(k, self.data)
 
-    def test_cada_tramo_tiene_nueve_campos(self):
-        self.assertTrue(all(len(s) == 9 for s in self.data["seg"]))
+    def test_cada_tramo_tiene_diez_campos(self):
+        # x1, y1, x2, y2, calle, clase, laborable, sábado, perfil horario, domingo
+        self.assertTrue(all(len(s) == 10 for s in self.data["seg"]))
 
     def test_los_indices_de_calle_son_validos(self):
         n = len(self.data["names"])
@@ -310,10 +307,12 @@ class TestExportacion(unittest.TestCase):
             self.assertIsInstance(s[6], int)
             self.assertGreaterEqual(s[6], 0)
 
-    def test_los_denominadores_huff_son_positivos(self):
-        for purpose, col in self.data["huff"]["denom"].items():
-            self.assertEqual(len(col), len(self.data["huff"]["zonas"]), purpose)
-            self.assertTrue(all(v >= 0 for v in col))
+    def test_el_mercado_de_cada_tipo_esta_completo(self):
+        m = self.data["mercado"]
+        for tipo, col in m["tipos"].items():
+            for clave in ("masa", "pie", "coche"):
+                self.assertEqual(len(col[clave]), len(m["puntos"]), f"{tipo}:{clave}")
+                self.assertTrue(all(v >= 0 for v in col[clave]), tipo)
 
     def test_el_catalogo_viaja_completo(self):
         self.assertEqual(len(self.data["catalogo"]), len(catalog.CATALOG))
@@ -331,10 +330,6 @@ class TestZonas(unittest.TestCase):
 
     def test_dos_puntos_lejanos_no(self):
         self.assertNotEqual(zone_key(10.0, 10.0), zone_key(500.0, 500.0))
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestHorariosYSupuestos(unittest.TestCase):
@@ -356,14 +351,12 @@ class TestHorariosYSupuestos(unittest.TestCase):
         self.assertLess(eco.WEEKEND_RATES["trabajo"], 0.5)
 
     def test_los_margenes_estan_entre_cero_y_uno(self):
-        for cat, m in eco.MARGIN.items():
-            self.assertGreaterEqual(m, 0)
-            self.assertLessEqual(m, 1, cat)
+        for tipo, m in catalog.MARGEN.items():
+            self.assertTrue(0 < m < 1, tipo)
 
-    def test_los_alquileres_bajan_del_centro_a_la_periferia(self):
-        self.assertGreater(eco.RENT["centro"], eco.RENT["eje"])
-        self.assertGreater(eco.RENT["eje"], eco.RENT["barrio"])
-        self.assertGreater(eco.RENT["barrio"], eco.RENT["periferia"])
+    def test_el_alquiler_sube_con_el_paso_y_baja_con_los_metros(self):
+        self.assertGreater(negocio.alquiler_m2(80, 8000), negocio.alquiler_m2(80, 500))
+        self.assertGreater(negocio.alquiler_m2(40, 2000), negocio.alquiler_m2(200, 2000))
 
 
 class TestAnalisisNuevos(unittest.TestCase):
@@ -378,9 +371,14 @@ class TestAnalisisNuevos(unittest.TestCase):
             self.assertEqual(len(fila["meses"]), 12)
             self.assertTrue(all(v > 0 for v in fila["meses"].values()))
 
-    def test_agosto_es_peor_que_diciembre(self):
-        for fila in analytics.analisis_estacionalidad(self.city)["tabla"]:
-            self.assertLess(fila["meses"]["ago"], fila["meses"]["dic"])
+    def test_los_meses_de_cada_serie_promedian_uno(self):
+        for serie in ("super", "alimentacion", "otros", "hogar", "hosteleria"):
+            self.assertAlmostEqual(sum(datos.estacionalidad(serie)) / 12, 1.0, places=2, msg=serie)
+
+    def test_las_tiendas_venden_mas_en_diciembre_que_en_agosto(self):
+        for serie in ("otros", "hogar", "cultura"):
+            meses = datos.estacionalidad(serie)
+            self.assertLess(meses[7], meses[11], serie)
 
     def test_diversidad_entre_cero_y_uno(self):
         for fila in analytics.analisis_diversidad(self.city, minimo=1)["tabla"]:
@@ -538,10 +536,11 @@ class TestCatalogoCompleto(unittest.TestCase):
             self.assertGreater(t["m2"], 0, t["id"])
             self.assertGreaterEqual(t["personal"], 0, t["id"])
 
-    def test_los_que_viven_del_paso_declaran_captura(self):
+    def test_cada_tipo_compite_con_actividades_que_existen(self):
         for t in catalog.CATALOG:
-            if t["canal"] in ("flujo", "mixto"):
-                self.assertGreater(t["captura"], 0, t["id"])
+            for clave, peso in t.get("compite", {}).items():
+                self.assertIn(clave.split(":")[0], sectores.VENTAS, t["id"])
+                self.assertTrue(0 < peso <= 1, t["id"])
 
     def test_los_b2b_declaran_su_modelo(self):
         for t in catalog.CATALOG:
@@ -653,11 +652,9 @@ class TestEscenariosNuevos(unittest.TestCase):
         self.assertEqual(filas["banca"]["veredicto"], "el catálogo no prueba este tipo")
         self.assertAlmostEqual(filas["hosteleria"]["por_10k"], 1000.0)
 
-    def test_el_canal_de_empresas_esta_anclado_al_ine(self):
-        # 135.525 M€ / 1.169.535 ocupados (INE, EEESS 2024, sección M)
-        self.assertAlmostEqual(eco.INGRESOS_POR_OCUPADO_PROF, 115880.0, places=0)
-        self.assertGreater(catalog.MARGEN["consultoria"], 0.60)   # servicios: el coste es la gente
-        self.assertGreater(catalog.MARGEN["coworking"], 0.60)
+    def test_la_calle_no_cambia_las_ventas_de_una_consultoria(self):
+        t = next(t for t in catalog.CATALOG if t["id"] == "consultoria")
+        self.assertAlmostEqual(negocio.ventas_b2b(t) * 12, t["real"]["ventas_jornada"] * t["personal"])
 
     def test_el_contraste_incluye_los_negocios_de_empresas(self):
         cats = [{"categoria": "Oficinas y empresas", "clave": "oficinas", "locales": 79}]
@@ -680,15 +677,16 @@ class TestWebComparador(unittest.TestCase):
                       'function cuentaCalle(', 'if(name==="comparar") renderComparar();'):
             self.assertIn(trozo, self.html)
 
-    def test_calibracion_igual_que_el_ranking(self):
-        # la calibración descuenta la parte de clientes, no los eventos
-        self.assertIn("(ev.monthlyRevenue - eventos) * fac + eventos", self.html)
-        # P10 = P50 - 1,28 sigma, con sigma = 30% del margen bruto
-        self.assertIn("const sigma = Math.abs(bruto) * 0.30;", self.html)
-        self.assertIn("const p10 = p50 - 1.28*sigma", self.html)
+    def test_todos_los_elementos_que_busca_la_app_existen(self):
+        import re
+        ids = set(re.findall(r'id="([A-Za-z]\w*)"', self.html))
+        buscados = set(re.findall(r'getElementById\("(\w+)"\)', self.html))
+        self.assertEqual(buscados - ids, set())
 
-    def test_enlace_compartible(self):
-        self.assertIn("#tab=comparar&biz=", self.html)
+    def test_las_cuentas_salen_del_motor_comun(self):
+        # tests/motor.test.js comprueba que ese motor da lo mismo que el ranking
+        self.assertIn('<script src="motor.js"></script>', self.html)
+        self.assertNotIn("coste_jornada*", self.html)
 
 
 class TestMapaViable(unittest.TestCase):
@@ -701,13 +699,234 @@ class TestMapaViable(unittest.TestCase):
 
     def test_capa_conectada(self):
         for trozo in ('<option value="viable">', 'function p10PorCalle(', 'function rampP10(',
-                      'function actualizaLeyenda(', 'if(state.layer==="viable"){'):
+                      'function actualizaLeyenda('):
             self.assertIn(trozo, self.html)
 
-    def test_cache_por_tipo_y_dia(self):
-        self.assertIn('const k = typeId + "|" + (day||"wd");', self.html)
+    def test_guarda_lo_calculado(self):
         self.assertIn("if(p10cache[k]) return p10cache[k];", self.html)
 
     def test_escala_robusta(self):
         # el color se satura en el percentil 90, no en el máximo
         self.assertIn("abs[Math.floor(abs.length*0.9)]", self.html)
+
+
+class TestAPie(unittest.TestCase):
+    """Los peatones no respetan los sentidos únicos de los coches."""
+
+    def calle(self, **tags):
+        geom = [{"lat": 39.9633, "lon": -4.8308}, {"lat": 39.9643, "lon": -4.8308}]
+        return {"type": "way", "id": 1, "geometry": geom, "tags": {"highway": "residential", **tags}}
+
+    def grafo(self, **tags):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump({"elements": [self.calle(**tags)]}, fh)
+        try:
+            roads, *_ = osm.load(fh.name, PROJ)
+        finally:
+            os.unlink(fh.name)
+        return Graph.build(osm.road_segments(roads, PROJ))
+
+    def test_se_anda_en_contra_de_los_coches(self):
+        g = self.grafo(oneway="yes")
+        self.assertTrue(all(len(g.adj[n]) == 1 for n in g.nodes))
+
+    def test_se_respeta_el_sentido_unico_peatonal(self):
+        g = self.grafo(**{"oneway:foot": "yes"})
+        self.assertEqual(sorted(len(g.adj[n]) for n in g.nodes), [0, 1])
+
+
+class TestCaminos(unittest.TestCase):
+    def test_cada_destino_guarda_sus_propios_caminos(self):
+        ciudad = mini_city()
+        ciudad.run()
+        destinos = {zona for (_, zona), viajes in ciudad.od_summary.items() if viajes >= 5}
+        self.assertGreater(len(destinos), 0)
+        self.assertTrue(destinos <= set(ciudad.camino_medio))
+
+    def test_los_miles_no_cambian_las_comas_del_texto(self):
+        self.assertEqual(analytics.miles(33283.4), "33.283")
+        ciudad = mini_city()
+        self.assertIn(", así que", analytics.analisis_empleo(ciudad)["resumen"])
+
+
+class TestVisitantes(unittest.TestCase):
+    def test_los_visitantes_se_reparten_entre_motivos(self):
+        ciudad = mini_city()
+        ciudad.transit = [{"kind": "parking", "name": "", "lat": eco.CENTER[0], "lon": eco.CENTER[1]}]
+        ciudad.run(rates={k: 0.0 for k in eco.TRIP_RATES}, visitor_share=0.03)
+        total = sum(b.visits for b in ciudad.businesses)
+        self.assertGreater(total, 0)
+        self.assertLessEqual(total, eco.POP_CITY_2025 * 0.03 * 2.2 * 1.001)
+
+
+class TestProbabilidad(unittest.TestCase):
+    def test_p10_cero_es_un_ano_de_cada_diez(self):
+        self.assertAlmostEqual(negocio.prob_perdida(1280, 1000), 0.10, places=3)
+        self.assertAlmostEqual(negocio.prob_perdida(0, 1000), 0.50, places=6)
+
+
+class TestCiudadDesdeElDataset(unittest.TestCase):
+    """La ciudad se puede volver a simular sin descargar OpenStreetMap."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        ciudad = mini_city()
+        ciudad.run()
+        cls.original = ciudad
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+            json.dump(export.build(ciudad, ciudad, ciudad, places_path=None), fh)
+        try:
+            cls.copia = ciudad_desde_dataset(fh.name)
+        finally:
+            os.unlink(fh.name)
+        cls.copia.run()
+
+    def test_mismos_cruces_locales_y_habitantes(self):
+        self.assertEqual(len(self.copia.graph.nodes), len(self.original.graph.nodes))
+        self.assertEqual(len(self.copia.businesses), len(self.original.businesses))
+        self.assertAlmostEqual(sum(z.residents for z in self.copia.zones.values()), 1200, delta=1)
+
+    def test_mismas_visitas_y_mismo_paso(self):
+        for a, b in zip(self.copia.businesses, self.original.businesses):
+            self.assertAlmostEqual(a.visits, b.visits, delta=max(1.0, b.visits * 0.01), msg=b.name)
+        total = sum(self.original.seg_daily.values())
+        self.assertAlmostEqual(sum(self.copia.seg_daily.values()), total, delta=total * 0.02)
+
+
+class TestRobustez(unittest.TestCase):
+    def test_los_supuestos_vuelven_a_su_sitio(self):
+        from build_robustez import VARIANTES, corre
+        ciudad = mini_city()
+        ciudad.run()
+        antes = ([t.get("beta") for t in catalog.CATALOG], dict(catalog.EFECTO_PASO), datos.A_PIE)
+        for cambios in VARIANTES.values():
+            corre(ciudad, cambios)
+        self.assertEqual(antes, ([t.get("beta") for t in catalog.CATALOG], dict(catalog.EFECTO_PASO), datos.A_PIE))
+
+
+class TestDatosReales(unittest.TestCase):
+    """Los datos descargados son coherentes entre sí y no se han movido de unidad."""
+
+    def test_cada_tipo_tiene_su_ficha_del_ine(self):
+        for t in catalog.CATALOG:
+            r = t["real"]
+            self.assertTrue(15_000 < r["ventas_jornada"] < 400_000, t["id"])
+            self.assertTrue(0 < r["compras_pct"] < 0.8, t["id"])
+            self.assertTrue(0 < r["otros_pct"] < 0.35, t["id"])
+
+    def test_nadie_cobra_menos_que_el_salario_minimo(self):
+        for t in catalog.CATALOG:
+            self.assertGreaterEqual(t["real"]["coste_jornada"], round(datos.COSTE_MINIMO_JORNADA), t["id"])
+
+    def test_la_supervivencia_baja_cada_ano(self):
+        for clave, v in datos.INE["supervivencia"].items():
+            self.assertEqual(v, sorted(v, reverse=True), clave)
+
+    def test_la_cuota_de_autonomos_sube_por_tramos(self):
+        self.assertAlmostEqual(datos.cuota_autonomo(500), 206.53)
+        self.assertAlmostEqual(datos.cuota_autonomo(1_400), 303.61)
+        self.assertAlmostEqual(datos.cuota_autonomo(20_000), 609.28)
+
+    def test_cada_fuente_dice_que_ano_y_para_que(self):
+        for f in datos.fuentes():
+            for clave in ("grupo", "dato", "valor", "ano", "fuente", "uso"):
+                self.assertTrue(f[clave], f["dato"])
+            self.assertTrue(f["url"] == "" or f["url"].startswith("https://"), f["dato"])
+
+    def test_cada_local_de_osm_va_a_una_actividad_que_existe(self):
+        for etiqueta, sector in sectores.POR_ETIQUETA.items():
+            self.assertIn(sector, sectores.VENTAS, etiqueta)
+
+    def test_un_colegio_no_vende(self):
+        self.assertIsNone(sectores.sector_de("educacion", "school"))
+        self.assertEqual(sectores.sector_de("otros_comercio", "algo nuevo"), "otro_comercio")
+
+
+class TestCenso(unittest.TestCase):
+    def test_punto_dentro_y_fuera_de_un_poligono_con_hueco(self):
+        anillos = [[[0, 0], [10, 0], [10, 10], [0, 10]], [[4, 4], [6, 4], [6, 6], [4, 6]]]
+        self.assertTrue(censo.dentro(2, 2, anillos))
+        self.assertFalse(censo.dentro(5, 5, anillos))
+        self.assertFalse(censo.dentro(12, 5, anillos))
+
+    def test_las_secciones_suman_la_ciudad(self):
+        secs = censo.secciones()
+        self.assertEqual(len(secs), 60)
+        pob = censo.poblacion_urbana(secs, eco.POP_CITY_2025)
+        self.assertAlmostEqual(sum(pob.values()), eco.POP_CITY_2025, delta=1)
+        self.assertTrue(all(v > 0 for v in pob.values()))
+
+    def test_cada_zona_con_gente_lleva_renta(self):
+        for z in mini_city().zones.values():
+            if z.residents > 0:
+                self.assertTrue(8_000 < z.renta < 18_000)
+
+
+class TestMercado(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.city = mini_city()
+        cls.city.run()
+        cls.mercado = Mercado(cls.city)
+        cls.cafe = catalog.CATALOG[0]
+
+    def test_la_demanda_suma_uno(self):
+        for tipo, m in self.mercado.tipos.items():
+            self.assertAlmostEqual(sum(m["masa"]) / 1e6, 1.0, places=3, msg=tipo)
+
+    def test_nadie_vende_mas_que_toda_la_ciudad(self):
+        z = self.mercado.zonas[0]
+        for t in catalog.CATALOG:
+            if t["canal"] != "b2b":
+                v = self.mercado.ventas(t, z.x, z.y, 1000, tiron=1000)
+                self.assertLessEqual(v, self.mercado.tipos[t["id"]]["total"], t["id"])
+
+    def test_mas_paso_y_mas_tiron_venden_mas(self):
+        z = self.mercado.zonas[0]
+        base = self.mercado.ventas(self.cafe, z.x, z.y, 1000)
+        self.assertGreater(self.mercado.ventas(self.cafe, z.x, z.y, 1000, tiron=1.3), base)
+        self.mercado.paso_normal = 1000
+        self.assertGreater(self.mercado.ventas(self.cafe, z.x, z.y, 4000), self.mercado.ventas(self.cafe, z.x, z.y, 1000))
+
+    def test_lejos_de_todo_se_vende_menos(self):
+        z = self.mercado.zonas[0]
+        self.assertGreater(self.mercado.ventas(self.cafe, z.x, z.y, 1000),
+                           self.mercado.ventas(self.cafe, z.x + 5000, z.y, 1000))
+
+
+class TestCuenta(unittest.TestCase):
+    def test_el_dueno_dentro_ahorra_un_sueldo(self):
+        t = catalog.CATALOG[0]
+        a, b = negocio.cuenta(t, 9_000, 2_000), negocio.cuenta(t, 9_000, 2_000, dentro=True)
+        self.assertAlmostEqual(b["p50"] - a["p50"], t["real"]["coste_jornada"] / 12, delta=150)   # menos la cuota
+
+    def test_vender_mas_nunca_deja_menos(self):
+        for t in catalog.CATALOG:
+            normal = t["real"]["ventas_jornada"] * t["personal"] / 12
+            quedan = [negocio.cuenta(t, normal * k / 10, 2_000, dentro=True)["p50"] for k in range(5, 31)]
+            for a, b in zip(quedan, quedan[1:]):
+                self.assertGreaterEqual(b, a - 60, t["id"])   # el salto entre dos tramos de la cuota
+
+    def test_la_cuenta_se_parece_a_la_del_ine(self):
+        filas = analytics.analisis_cuentas()["tabla"]
+        cerca = [f for f in filas if abs(f["queda_modelo"] - f["queda_ine"]) <= 8]
+        self.assertGreaterEqual(len(cerca), len(filas) * 0.6)
+
+    def test_las_ventas_calibradas_dan_la_media_del_ine(self):
+        ciudad = mini_city()
+        ciudad.run()
+        ciudad.calibra_ventas(ciudad, ciudad)
+        por_sector = {}
+        for b in ciudad.businesses:
+            if b.sector and b.visits > 0:
+                por_sector.setdefault(b.sector, []).append(ciudad.ventas_ano(b))
+        self.assertTrue(por_sector)
+        for sector, ventas in por_sector.items():
+            self.assertAlmostEqual(sum(ventas) / len(ventas), sectores.VENTAS[sector],
+                                   delta=sectores.VENTAS[sector] * 0.02, msg=sector)
+
+
+if __name__ == "__main__":
+    unittest.main()
