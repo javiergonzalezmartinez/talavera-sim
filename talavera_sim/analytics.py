@@ -797,26 +797,15 @@ def analisis_validacion_alquiler(city: City) -> dict:
             "tabla": filas}
 
 
-#: Horario comercial típico por categoría (hora de apertura, hora de cierre; >24 pasa de medianoche).
-HORARIOS = {
-    "hosteleria": (8, 24), "panaderia": (7, 20), "supermercado": (9, 21),
-    "moda": (10, 21), "hogar": (10, 21), "otros_comercio": (10, 20),
-    "servicios_personales": (9, 20), "salud": (9, 21), "banca": (8.5, 14),
-    "oficinas": (8, 19), "educacion": (8, 17), "automocion": (9, 19),
-    "ocio_cultura": (17, 24), "alimentacion_otros": (9, 21), "administracion": (8, 15),
-    "alojamiento": (0, 24),
-}
-
-
 def analisis_horarios(city: City) -> dict:
     """A qué hora hay gente y a qué hora hay comercio abierto."""
     hourly = city.hourly()
     gente = [sum(hourly[h]) for h in range(24)]
     abiertos = [0] * 24
     for b in city.businesses:
-        apertura, cierre = HORARIOS.get(b.category, (9, 20))
+        apertura, cierre, partido = cat_mod.horario_de(b.category, b.sector, b.osm_value, b.employees)
         for h in range(24):
-            if apertura <= h < cierre or (cierre > 24 and h < cierre - 24):
+            if (apertura <= h < cierre or (cierre > 24 and h < cierre - 24)) and not (partido and 14 <= h < 17):
                 abiertos[h] += 1
     filas = []
     for h in range(24):

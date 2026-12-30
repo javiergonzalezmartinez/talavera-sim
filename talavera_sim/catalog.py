@@ -72,32 +72,32 @@ CATALOG = [
     },
     {
         "id": "peluqueria", "nombre": "Peluquería / estética", "canal": "destino", **SERVICIO,
-        "cats": ["servicios_personales"], "ticket": 24.0, "m2": 40, "personal": 1.5, "horario": [9, 20],
+        "cats": ["servicios_personales"], "ticket": 24.0, "m2": 40, "personal": 1.5, "horario": [9, 20], "partido": 1,
         "obra_m2": 500, "equipo": 8000, "beta": 600, "compite": {"peluqueria": 1.0},
         "nota": "Clientela de barrio con cita previa; el escaparate a pie de calle sigue sumando.",
     },
     {
         "id": "farmacia", "nombre": "Farmacia", "canal": "destino", **TIENDA, "iva": 0.06, "comarca": 0.3,
-        "cats": ["salud"], "ticket": 17.0, "m2": 90, "personal": 3, "horario": [9, 21], "equipo": 40000,
+        "cats": ["salud"], "ticket": 17.0, "m2": 90, "personal": 3, "horario": [9, 21], "partido": 1, "equipo": 40000,
         "beta": 700, "serie": "otros", "compite": {"farmacia": 1.0, "cosmetica": 0.1, "ortopedia": 0.2},
         "nota": "Muy regulada: no se puede abrir donde se quiera, y el traspaso de la licencia no está en la "
                 "cuenta. El modelo dice dónde encajaría.",
     },
     {
         "id": "moda", "nombre": "Tienda de ropa", "canal": "mixto", **TIENDA, "serie": "otros",
-        "cats": ["moda"], "ticket": 38.0, "m2": 110, "personal": 2, "horario": [10, 21], "stock_meses": 3,
+        "cats": ["moda"], "ticket": 38.0, "m2": 110, "personal": 2, "horario": [10, 21], "partido": 1, "stock_meses": 3,
         "beta": 900, "compite": {"ropa": 1.0, "calzado": 0.3, "deportes": 0.2, "bazar": 0.1},
         "nota": "Depende del eje comercial: cuanto más cerca del núcleo, mejor.",
     },
     {
         "id": "floristeria", "nombre": "Floristería", "canal": "flujo", **TIENDA, "iva": 0.10, "serie": "otros",
-        "cats": ["hogar"], "ticket": 20.0, "m2": 45, "personal": 1.5, "horario": [9, 20], "stock_meses": 0.5,
+        "cats": ["hogar"], "ticket": 20.0, "m2": 45, "personal": 1.5, "horario": [9, 20], "partido": 1, "stock_meses": 0.5,
         "beta": 700, "compite": {"flores_mascotas": 1.0},
         "nota": "El paso peatonal y un sitio para aparcar cinco minutos valen oro.",
     },
     {
         "id": "libreria", "nombre": "Librería / papelería", "canal": "mixto", **TIENDA, "iva": 0.10,
-        "cats": ["otros_comercio"], "ticket": 12.0, "m2": 80, "personal": 1, "horario": [9, 20], "stock_meses": 3,
+        "cats": ["otros_comercio"], "ticket": 12.0, "m2": 80, "personal": 1, "horario": [9, 20], "partido": 1, "stock_meses": 3,
         "beta": 700, "serie": "cultura", "compite": {"papeleria": 1.0, "libreria": 1.0, "juguetes": 0.2},
         "nota": "Un colegio o un instituto al lado cambia el resultado, y el modelo no lo tiene en cuenta.",
     },
@@ -118,7 +118,7 @@ CATALOG = [
     },
     {
         "id": "ceramica", "nombre": "Tienda de cerámica de Talavera", "canal": "mixto", **TIENDA,
-        "cats": ["otros_comercio", "ocio_cultura"], "ticket": 30.0, "m2": 80, "personal": 1, "horario": [10, 20],
+        "cats": ["otros_comercio", "ocio_cultura"], "ticket": 30.0, "m2": 80, "personal": 1, "horario": [10, 20], "partido": 1,
         "stock_meses": 3, "beta": 900, "turistas": 40.0, "serie": "otros",
         "compite": {"otro_comercio:pottery": 1.0, "otro_comercio:craft": 1.0, "otro_comercio:gift": 1.0,
                     "otro_comercio:art": 0.7, "muebles:houseware": 0.5, "muebles:interior_decoration": 0.4},
@@ -134,13 +134,13 @@ CATALOG = [
     },
     {
         "id": "ferreteria", "nombre": "Ferretería / bricolaje", "canal": "destino", **TIENDA, "serie": "hogar",
-        "cats": ["hogar"], "ticket": 18.0, "m2": 160, "personal": 2, "horario": [8, 20], "stock_meses": 3,
+        "cats": ["hogar"], "ticket": 18.0, "m2": 160, "personal": 2, "horario": [8, 20], "partido": 1, "stock_meses": 3,
         "beta": 900, "compite": {"ferreteria": 1.0, "bazar": 0.1, "muebles": 0.05},
         "nota": "Carga y aparcamiento pesan más que el escaparate.",
     },
     {
         "id": "dental", "nombre": "Clínica dental", "canal": "destino", **SERVICIO, "iva": 0.0, "comarca": 1.0,
-        "cats": ["salud"], "ticket": 130.0, "dias": 21, "m2": 110, "personal": 3, "horario": [9, 20],
+        "cats": ["salud"], "ticket": 130.0, "dias": 21, "m2": 110, "personal": 3, "horario": [9, 20], "partido": 1,
         "obra_m2": 600, "equipo": 60000, "beta": 1200, "compite": {"dentista": 1.0},
         "nota": "Cita previa: el ticket manda, la calle solo tiene que dar acceso y confianza.",
     },
@@ -153,14 +153,14 @@ CATALOG = [
     },
     {
         "id": "optica", "nombre": "Óptica", "canal": "mixto", **TIENDA, "iva": 0.10, "serie": "otros",
-        "cats": ["salud"], "ticket": 150.0, "m2": 70, "personal": 1.5, "horario": [10, 20], "equipo": 25000,
+        "cats": ["salud"], "ticket": 150.0, "m2": 70, "personal": 1.5, "horario": [10, 20], "partido": 1, "equipo": 25000,
         "beta": 900, "compite": {"otro_comercio:optician": 1.0, "otro_comercio:optometrist": 1.0},
         "nota": "Eje comercial con paso alto y ticket alto: pocas visitas, mucho margen.",
     },
     {
         "id": "mascotas", "nombre": "Tienda de mascotas / veterinaria", "canal": "destino", **SERVICIO,
         "cats": ["otros_comercio", "salud"], "ticket": 35.0, "dias": 25, "m2": 90, "personal": 2,
-        "horario": [10, 20], "obra_m2": 400, "equipo": 25000, "stock_meses": 1, "beta": 900, "comarca": 0.6,
+        "horario": [10, 20], "partido": 1, "obra_m2": 400, "equipo": 25000, "stock_meses": 1, "beta": 900, "comarca": 0.6,
         "serie": "comercio", "compite": {"veterinario": 1.0, "flores_mascotas": 0.3},
         "nota": "Barrio residencial con aparcamiento fácil.",
     },
@@ -173,7 +173,7 @@ CATALOG = [
     },
     {
         "id": "taller", "nombre": "Taller mecánico / automoción", "canal": "destino", **SERVICIO, "comarca": 1.0,
-        "cats": ["automocion"], "ticket": 180.0, "m2": 180, "personal": 2.5, "horario": [8, 19],
+        "cats": ["automocion"], "ticket": 180.0, "m2": 180, "personal": 2.5, "horario": [8, 19], "partido": 1,
         "obra_m2": 200, "equipo": 40000, "stock_meses": 0.5, "beta": 1200, "compite": {"taller": 1.0},
         "nota": "No vive del escaparate, vive de la avería: manda el acceso en coche y que se pueda aparcar.",
     },
@@ -239,7 +239,41 @@ COSTS = {
     "smi_mes": round(datos.SMI_MES, 2), "coste_minimo_jornada": round(datos.COSTE_MINIMO_JORNADA),
     "cuota_autonomo": [[t, c] for t, c in datos.CUOTA_AUTONOMO],
     "tarifa_plana": datos.TARIFA_PLANA, "meses_tarifa_plana": 12,
+    # de los que vendrían con la puerta cerrada, cuántos vuelven a otra hora, según a qué se va
+    "vuelven": {"flujo": 0.3, "mixto": 0.5, "destino": 0.7},
     "horas_jornada": 1780,       # horas al año de una jornada completa: 40 a la semana menos vacaciones y festivos
     "sigma": 0.30,               # desviación del margen bruto de un año a otro
     "alquiler": eco.ALQUILER,
 }
+
+#: Horario típico de los locales que ya hay (apertura y cierre; más de 24 pasa de medianoche). Es un supuesto.
+HORARIOS = {
+    "gasolinera": (6, 23), "carniceria": (9, 21), "fruteria": (9, 21),
+    "hosteleria": (8, 24), "panaderia": (7, 20), "supermercado": (9, 21),
+    "moda": (10, 21), "hogar": (10, 21), "otros_comercio": (10, 20),
+    "servicios_personales": (9, 20), "salud": (9, 21), "banca": (8.5, 14),
+    "oficinas": (8, 19), "educacion": (8, 17), "automocion": (9, 19),
+    "ocio_cultura": (17, 24), "alimentacion_otros": (9, 21), "administracion": (8, 15),
+    "alojamiento": (0, 24),
+}
+
+
+#: Los que cierran de 14 a 17 si son pequeños. Los grandes y las cadenas abren seguido. También es un supuesto.
+PARTIDO = {"menos_de": 6, "tipos": ["carniceria", "fruteria", "moda", "hogar", "otros_comercio", "servicios_personales",
+                                    "salud", "automocion", "alimentacion_otros"]}
+
+#: Los que suelen abrir los domingos. El resto cierra, salvo los pocos festivos autorizados.
+DOMINGO = ["hosteleria", "panaderia", "ocio_cultura", "alojamiento", "gasolinera"]
+
+
+def horario_de(categoria: str, sector: str | None = None, valor: str | None = None,
+               personas: float = 0) -> tuple[float, float, bool]:
+    """Apertura, cierre y si cierra a mediodía: lo de su tipo en el catálogo o, si no está, lo de su sector."""
+    pequeno = personas < PARTIDO["menos_de"]
+    if sector:
+        for clave in (f"{sector}:{valor}", sector):
+            for t in CATALOG:
+                if t["id"] != "custom" and t.get("compite", {}).get(clave) == 1:
+                    return (*t["horario"], pequeno and bool(t.get("partido")))
+    clave = sector if sector in HORARIOS else categoria
+    return (*HORARIOS.get(clave, (9, 20)), pequeno and clave in PARTIDO["tipos"])

@@ -92,13 +92,12 @@
   .bar i{display:block;height:100%;background:var(--accent)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media(max-width:560px){.grid2{grid-template-columns:1fr}}
-  .chart{width:100%;height:70px;display:block}
   .tabs2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
   .tabs2 button{background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:8px;
     padding:5px 9px;font-size:11.5px}
   .tabs2 button.on{background:var(--accent);color:#06210f;border-color:var(--accent);font-weight:700}
   a{color:var(--accent)}
-  .hidden{display:none}
+  .hidden,.pHoras.hidden{display:none !important}
   .row small{display:block;color:var(--dim);font-size:11px;line-height:1.4;margin-top:2px;font-weight:400}
   .row.suma{border-top:1px solid var(--dim);font-weight:650}
   .vivas{display:flex;gap:8px;align-items:flex-end;margin:8px 0;text-align:center;font-size:11px}
@@ -114,6 +113,12 @@
   .lee{min-height:17px;margin-top:4px;text-align:center}
   .horas{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 2px}
   .horas i{flex:1;border-radius:3px 3px 0 0;min-height:1px}
+  .horas button{flex:1;height:100%;min-width:0;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:pointer}
+  .reloj{display:flex;align-items:center;gap:8px;margin:12px 0 0}
+  .reloj button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;min-width:42px;height:38px;font:inherit;font-size:15px}
+  .reloj button.todo{font-size:12px;padding:0 10px;color:var(--dim)} .reloj button.todo.on{color:var(--accent);border-color:var(--accent)}
+  .reloj b{flex:1;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+  .row.toca{cursor:pointer} .row.toca>span::before{content:"";float:left;width:14px;height:14px;margin:1px 8px 0 0;border:1px solid var(--accent);border-radius:50%}
   .plano{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
   .plano select,.plano input{width:100%;margin-top:3px}
   .busca{position:relative;margin-bottom:8px}
@@ -245,7 +250,12 @@
         <label class="muted">Metros cuadrados<input id="pM2" type="number" inputmode="numeric" min="5" step="5" style="width:100%;margin-top:3px"></label>
         <label class="muted">Margen tras las compras (%)<input id="pMargin" type="number" inputmode="numeric" min="1" step="1" style="width:100%;margin-top:3px"></label>
         <label class="muted"><span id="pTicketLbl">Ticket con IVA (€)</span><input id="pTicket" type="number" inputmode="decimal" min="0.5" step="0.5" style="width:100%;margin-top:3px"></label>
+        <div class="plano pHoras" style="grid-template-columns:1fr 1fr;margin:0">
+          <label class="muted">Abres a las<select id="pAbre"></select></label>
+          <label class="muted">Cierras a las<select id="pCierra"></select></label></div>
       </div>
+      <label class="muted pHoras" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="pPartido" type="checkbox">
+        Cierro a mediodía, de 14 a 17 h</label>
       <div class="muted" style="margin-top:8px">El tirón es lo que tú pones: 100 vende como la media de tu sector y 130, un 30% más. El ticket no cambia lo que
       vendes: cambia cuántos clientes hacen falta y cuánto puede atender cada persona.</div>
     </div>
@@ -452,12 +462,20 @@ function rampP10(t){
   return `rgb(${c(0)},${c(1)},${c(2)})`;
 }
 const LEGEND_FLOW = document.getElementById("legend").innerHTML;
+const LEGEND_HORA = LEGEND_FLOW.replace("1.000<","100<").replace("4.000<","400<").replace("10.000<","1.000<").replace("18.000+ peatones/día","1.800+ peatones/hora");
+const LEYENDA = {
+  flow: ()=>state.hour<0 ? LEGEND_FLOW : LEGEND_HORA,
+  biz: ()=>`<span style="width:100%">Cada punto es un negocio: más grande, más visitas a pie ${cuando()}.${state.hour<0 && state.day!=="su" ? "" :
+    ` Suelen estar abiertos <b style="color:var(--txt)">${fmt(localesHoy().filter(h=>state.hour<0?h.abreDia:h.abierto[state.hour]).length)}</b> de ${fmt(BIZ.length)}; el resto, en gris.`}</span>`,
+  res: ()=>`<span style="width:100%">Cada círculo son los vecinos de una zona. No cambia con la hora.</span>`,
+  alq: ()=>`<span style="width:100%"><i style="background:#ffd166;width:8px;height:8px;border-radius:1px"></i>Local en alquiler. No cambia con la hora.</span>`,
+};
 function actualizaLeyenda(){
   const el = document.getElementById("legend");
   if(!el) return;
   document.getElementById("mapCuentaWrap").classList.toggle("hidden", state.layer!=="viable");
   document.getElementById("mapCuenta").value = state.params.dentro ? "1" : "0";
-  if(state.layer !== "viable"){ el.innerHTML = LEGEND_FLOW; return; }
+  if(state.layer !== "viable"){ el.innerHTML = LEYENDA[state.layer](); return; }
   const vals = p10PorCalle();
   const total = Object.keys(vals).length;
   const bien = Object.values(vals).filter(v=>v>0).length;
@@ -469,7 +487,7 @@ function actualizaLeyenda(){
     <span style="width:100%;margin-top:4px">${t.nombre}, ${state.params.dentro?"contigo dentro":"con todo el personal en nómina"}:
     ${liston()?`deja al menos ${eur(liston())} al mes`:"gana dinero"} en <b style="color:var(--txt)">${fmt(bien)}</b> de ${fmt(total)} calles en un año normal.</span>
     <span style="width:100%;color:var(--dim)">Usa los ajustes de «Probar un negocio» y todas las calles con nombre; «Qué abrir y dónde» solo
-    ordena las 140 con más vecinos cerca.</span>`;
+    ordena las 140 con más vecinos cerca. No cambia con la hora del mapa, sí con las de apertura.</span>`;
 }
 
 let fotograma = 0;
@@ -486,7 +504,7 @@ function tramosPorColor(){
     const abs = Object.values(vals).map(Math.abs).sort((a,b)=>a-b);
     p10max = Math.max(1, abs[Math.floor(abs.length*0.9)] || 1);   // escala robusta: el 10% extremo se satura
   }
-  const maxFlow = 18000, grupos = new Map();
+  const maxFlow = state.hour<0 ? 18000 : 1800, grupos = new Map();
   for(const s of SEG){
     let color = "#1c2836";
     if(state.layer==="flow"){
@@ -568,11 +586,12 @@ function pinta(){
   }
 
   if(state.layer==="biz"){
-    for(const b of BIZ){
-      const [sx,sy] = toScreen(b.x,b.y);
+    for(let i=0;i<BIZ.length;i++){
+      const b = BIZ[i], [sx,sy] = toScreen(b.x,b.y);
       if(sx<-20||sy<-20||sx>r.width+20||sy>r.height+20) continue;
-      ctx.fillStyle = CATCOL[b.c] || "#94a3b8";
-      const rad = clamp(Math.sqrt(b.v)*0.35*view.s*3, 1.4, 7);
+      const h = localesHoy()[i], abre = state.hour<0 ? h.abreDia : h.abierto[state.hour];
+      ctx.fillStyle = abre ? CATCOL[b.c] || "#94a3b8" : "#33404f";      // una hora media es la catorceava parte del día
+      const rad = !abre ? 1.4 : clamp(Math.sqrt(state.hour<0 ? h.dia : h.visitas[state.hour]*14)*0.35*view.s*3, 1.4, 7);
       ctx.beginPath(); ctx.arc(sx,sy,rad,0,7); ctx.fill();
     }
   }
@@ -711,6 +730,41 @@ function vacantesDe(calle){
   return window.ALQUILER.locales.filter(l=>l.calle_modelo===calle);
 }
 
+// ---- el día y la hora elegidos en el mapa mandan en todas las cifras de las fichas
+const DIAS = {wd:"un laborable", we:"un sábado", su:"un domingo"};
+const franja = h => `de ${h} a ${h+1} h`;
+const cuando = () => state.hour<0 ? DIAS[state.day] : `${franja(state.hour)}, ${DIAS[state.day]}`;
+const pocos = n => n>0 && n<9.95 ? fmt(n, 1) : fmt(n);
+const localesPorDia = {};
+const localesHoy = () => localesPorDia[state.day] || (localesPorDia[state.day] = BIZ.map(b=>MOT.localPorHoras(b, state.day)));
+const ahora = (dia, horas) => state.hour<0 ? dia : horas[state.hour];
+
+// Barras de las 24 horas para elegir una, con botones para afinar con el dedo
+function relojHTML(vals, abierto){
+  const mx = Math.max(...vals, 1e-9), h = state.hour;
+  return `<div class="reloj"><button data-paso="-1" aria-label="Una hora antes">−</button><b>${h<0?"Día completo":franja(h)}</b>
+      <button data-paso="1" aria-label="Una hora después">+</button><button class="todo${h<0?" on":""}" data-hora="-1">Todo el día</button></div>
+    <div class="horas" role="group" aria-label="Elegir hora">${vals.map((v,i)=>`<button data-hora="${i}" aria-label="${franja(i)}"><i
+      style="height:${Math.max(2,v/mx*100)}%;background:${h===i?"#5ad1a0":!abierto||abierto[i]?"#2f6f8f":"#2a3644"}"></i></button>`).join("")}</div>
+    <div class="muted" style="display:flex;justify-content:space-between"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>`;
+}
+function conectaReloj(el){
+  el.querySelectorAll("[data-hora]").forEach(b=>b.onclick=()=>ponHora(+b.dataset.hora));
+  el.querySelectorAll("[data-paso]").forEach(b=>b.onclick=()=>ponHora(state.hour<0 ? 12 : (state.hour + +b.dataset.paso + 24)%24));
+}
+let fichaPendiente = 0;
+function ponHora(h){
+  state.hour = h;
+  document.getElementById("hourRange").value = h;
+  document.getElementById("hourLbl").textContent = h<0 ? "día completo" : franja(h);
+  cambiaCuando();
+}
+function cambiaCuando(){
+  if(state.layer!=="viable") actualizaLeyenda();
+  draw();
+  if(!fichaPendiente) fichaPendiente = requestAnimationFrame(()=>{ fichaPendiente = 0; renderSelection(); });
+}
+
 function renderSelection(){
   const el = document.getElementById("selCard");
   if(!state.sel){ el.innerHTML = '<div class="muted">Toca una calle o un negocio del mapa para ver sus números.</div>'; return; }
@@ -718,7 +772,9 @@ function renderSelection(){
     const i = state.sel.i, s = SEG[i], name = segStreetName(i);
     const st = streetInfo(name);
     const f = flowOf(s, state.day, state.hour);
-    const nearby = BIZ.filter(b=>b.s===name).sort((a,b)=>b.v-a.v).slice(0,8);
+    const suyos = BIZ.map((b,i)=>({b, i})).filter(x=>x.b.s===name).map(x=>({...x, h:localesHoy()[x.i]}))
+      .map(x=>({...x, v:ahora(x.h.dia, x.h.visitas), a:ahora(x.b.a/12, x.h.ventas), abre:state.hour<0?x.h.abreDia:x.h.abierto[state.hour]}));
+    const nearby = suyos.slice().sort((a,b)=>b.v-a.v || b.b.v-a.b.v).slice(0,8), abren = suyos.filter(x=>x.abre).length;
     const cap = (window.AVANZADO && window.AVANZADO.captacion || []).find(c=>c.calle===name);
     const div = (window.ANALISIS && window.ANALISIS.diversidad && window.ANALISIS.diversidad.tabla || []).find(d=>d.calle===name);
     const alq = vacantesDe(name);
@@ -737,13 +793,13 @@ function renderSelection(){
         ${div?`<span class="pill">${div.categorias} categorías · vitalidad ${fmt(div.vitalidad)}</span>`:""}
         ${alqMedio?`<span class="pill">alquiler ${fmt(alqMedio,2)} €/m²</span>`:""}</div>
       <div class="kpis" style="margin:8px 0">
-        <div class="kpi"><b>${fmt(f)}</b><span>peatones${state.hour<0?"/día":" a las "+state.hour+":00"} en este tramo</span></div>
-        <div class="kpi"><b>${st?fmt(st.footfall):"–"}</b><span>peatones/día de media en la calle</span></div>
-        <div class="kpi"><b>${st?fmt(st.businesses):"–"}</b><span>negocios en la calle</span></div>
+        <div class="kpi"><b>${fmt(f)}</b><span>peatones en este tramo ${cuando()}</span></div>
+        <div class="kpi"><b>${lugar?fmt(ahora(lugar.flow[state.day], MOT.horario(CATALOGO[0], lugar, state.day).vals)):"–"}</b><span>de media en toda la calle ${cuando()}</span></div>
+        <div class="kpi"><b>${st?(state.hour<0?fmt(st.businesses):`${fmt(abren)} de ${fmt(suyos.length)}`):"–"}</b><span>${state.hour<0?"negocios en la calle":"negocios abiertos "+franja(state.hour)}</span></div>
         <div class="kpi"><b>${cap?fmt(cap.pob_10):"–"}</b><span>habitantes a 10 min</span></div>
       </div>
       ${cap?`<div class="muted">Captación: ${fmt(cap.pob_5)} hab. a 5 min · ${fmt(cap.pob_10)} a 10 min · ${fmt(cap.pob_15)} a 15 min andando.</div>`:""}
-      <canvas class="chart" id="chartSeg"></canvas>
+      ${relojHTML(Array.from({length:24}, (_,h)=>flowOf(s, state.day, h)))}
       ${topCats.length?`<h3>Qué hay en esta calle</h3><div>${topCats.map(([c,n])=>`<span class="pill">${CATNOM[c]||c}: ${n}</span>`).join("")}</div>`:""}
       ${mejores.length?`<h3>Qué negocio encajaría aquí</h3>
         <table><thead><tr><th>Negocio</th><th class="num">El sitio</th><th class="num">Año normal</th></tr></thead>
@@ -757,10 +813,11 @@ function renderSelection(){
         <td class="num">${eur(l.precio)}/mes</td><td class="num">${fmt(l.m2)} m²</td>
         <td class="num">${fmt(l.eur_m2,2)} €/m²</td></tr>`).join("")}</tbody></table>`:""}
       <h3>Locales con más visitas en esta calle</h3>
-      ${nearby.length? `<table><tbody>${nearby.map(b=>`<tr class="click" data-biz="${BIZ.indexOf(b)}">
+      ${nearby.length? `<table><tbody>${nearby.map(({b,i,v,a,abre})=>`<tr class="click" data-biz="${i}">
         <td>${esc(b.n)}</td><td class="muted">${CATNOM[b.c]||b.c}</td>
-        <td class="num">${fmt(b.v)}/día</td><td class="num">${b.a?eur(redondea(b.a/12)):"–"}</td></tr>`).join("")}</tbody></table>
-        <div class="muted" style="margin-top:4px">Visitas a pie de un día laborable y ventas al mes estimadas.</div>`
+        ${abre?`<td class="num">${pocos(v)}${state.hour<0?"/día":""}</td><td class="num">${b.a?eur(redondea(a)):"–"}</td>`
+          :'<td class="num muted">cerrado</td><td class="num">–</td>'}</tr>`).join("")}</tbody></table>
+        <div class="muted" style="margin-top:4px">${state.hour<0?`Visitas a pie ${cuando()} y ventas al mes`:`Visitas a pie y ventas ${cuando()}`}, estimadas${state.hour<0?"":" con el horario típico de cada tipo de negocio"}.</div>`
         : '<div class="muted">No hay negocios en el mapa en este tramo.</div>'}
     `;
     el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
@@ -771,7 +828,7 @@ function renderSelection(){
     });
     const bp = document.getElementById("btnProbarAqui");
     if(bp) bp.onclick = ()=>setLocation(MOT.lugarDeTramo(i));
-    drawHourChart("chartSeg", i);
+    conectaReloj(el);
   } else if(state.sel.kind==="alq"){
     const l = window.ALQUILER.locales[state.sel.i];
     const alqCalle = window.ALQUILER.locales.filter(x=>x.calle_modelo===l.calle_modelo);
@@ -806,43 +863,30 @@ function renderSelection(){
       if(loc) setLocation(loc, {rentOverride: l.precio/l.m2, m2: l.m2});
     };
   } else {
-    const b = BIZ[state.sel.i];
+    const b = BIZ[state.sel.i], h = localesHoy()[state.sel.i], hora = state.hour, abre = hora<0 ? h.abreDia : h.abierto[hora];
+    const otros = Object.keys(DIAS).filter(d=>d!==state.day), enOtros = otros.map(d=>{ const x = MOT.localPorHoras(b, d); return (hora<0 ? x.abreDia : x.abierto[hora]) ? pocos(ahora(x.dia, x.visitas)) : "cerrado"; });
     const sec = b.k && D.sectores[b.k], pareja = CATALOGO.find(t=>t.compite && t.compite[b.k]===1 && t.id!=="custom");
     el.innerHTML = `
       <h2>${esc(b.n)}</h2>
       <div style="margin:4px 0 8px"><span class="pill">${CATNOM[b.c]||b.c}</span>
         ${b.s?`<span class="pill">${esc(b.s)}</span>`:""}<span class="pill">${b.e} empleados (est.)</span></div>
       <div class="kpis">
-        <div class="kpi"><b>${fmt(b.v)}</b><span>visitas a pie en un día laborable</span></div>
-        <div class="kpi"><b>${fmt(b.vw)} / ${fmt(b.vs)}</b><span>sábado / domingo</span></div>
-        <div class="kpi"><b>${fmt(b.p)}</b><span>peatones que pasan por delante</span></div>
-        <div class="kpi"><b>${b.a?eur(redondea(b.a)):"–"}</b><span>ventas al año, estimadas</span></div>
+        <div class="kpi"><b>${abre?pocos(ahora(h.dia, h.visitas)):"Cerrado"}</b><span>${abre?"visitas a pie "+cuando():h.abreDia?franja(hora)+", por su horario típico":"los domingos no suele abrir"}</span></div>
+        <div class="kpi"><b>${enOtros.join(" / ")}</b><span>${otros.map(d=>DIAS[d].slice(3)).join(" / ")}${hora<0?"":" a esa hora"}</span></div>
+        <div class="kpi"><b>${pocos(ahora(h.delante, h.pasan))}</b><span>peatones por delante ${cuando()}</span></div>
+        <div class="kpi"><b>${!b.a||hora>=0&&!abre?"–":eur(redondea(ahora(b.a, h.ventas)))}</b><span>ventas ${hora<0?"al año":cuando()}, estimadas</span></div>
       </div>
+      ${relojHTML(h.abreDia?h.visitas:h.pasan, h.abierto)}
+      <div class="muted" style="margin-top:4px">${h.abreDia?`Visitas por hora con el horario típico de un negocio así, ${horarioTxt(h.desde, h.hasta, h.partido)}. No es el suyo.`
+        :"Las barras son la gente que pasa por delante, con el local cerrado."}</div>
       <div class="muted" style="margin-top:8px">${sec ? `Un local medio de «${sec.actividad.toLowerCase()}» vende ${eur(redondea(sec.ventas))} al año en
       Castilla-La Mancha (INE). Este, ${b.a>=sec.ventas?"más":"menos"}, por su tamaño, su sitio y los que tiene cerca. No es su
       contabilidad.` : "No vende al público o el INE no da ventas de su actividad, así que no se estima cuánto factura."}</div>
       ${pareja?`<div class="botones"><button class="boton" id="btnComoEste">Probar ${pareja.nombre.split(" /")[0].toLowerCase()} en su calle</button></div>`:""}
     `;
+    conectaReloj(el);
   }
 }
-function drawHourChart(id, segIdx){
-  const c = document.getElementById(id); if(!c) return;
-  const w = c.clientWidth, h = c.clientHeight;
-  c.width = w*dpr; c.height = h*dpr;
-  const g = c.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
-  const vals = []; for(let hh=0;hh<24;hh++) vals.push(flowOf(SEG[segIdx], state.day, hh));
-  const mx = Math.max(...vals, 1);
-  g.clearRect(0,0,w,h);
-  const bw = w/24;
-  for(let hh=0;hh<24;hh++){
-    const bh = (vals[hh]/mx)*(h-14);
-    g.fillStyle = state.hour===hh ? "#5ad1a0" : "#2f6f8f";
-    g.fillRect(hh*bw+1, h-12-bh, bw-2, bh);
-  }
-  g.fillStyle = "#8fa3b8"; g.font = "9px -apple-system, sans-serif";
-  g.fillText("0h", 0, h-2); g.fillText("12h", w/2-8, h-2); g.fillText("23h", w-16, h-2);
-}
-
 document.getElementById("selCard").addEventListener("click", e=>{
   if(e.target.id!=="btnComoEste") return;
   const b = BIZ[state.sel.i], t = CATALOGO.find(t=>t.compite && t.compite[b.k]===1 && t.id!=="custom");
@@ -881,7 +925,28 @@ function syncParams(){
   document.getElementById("pStaff").value = p.staff;
   document.getElementById("pMargin").value = Math.round(p.margin*100);
   document.getElementById("pDentro").checked = !!p.dentro;
+  document.querySelectorAll(".pHoras").forEach(x=>x.classList.toggle("hidden", currentType().canal==="b2b"));
+  document.getElementById("pAbre").innerHTML = opcionesAbre(p);
+  document.getElementById("pCierra").innerHTML = opcionesCierra(p);
+  document.getElementById("pPartido").checked = !!p.partido;
 }
+// ---- horario: de 3 a 20 horas seguidas, hasta las 6 de la mañana
+const enPunto = h => (h===24 ? "24" : ((h%24)+24)%24) + ":00";
+const horarioTxt = (a, b, partido) => `de ${Math.floor(a)}:${a%1?"30":"00"} a ${enPunto(b)}${partido?", cerrando de 14 a 17 h":""}`;
+const rango = (a, b) => Array.from({length:b-a+1}, (_,i)=>a+i);
+const opciones = (l, v) => l.map(h=>`<option value="${h}"${h===v?" selected":""}>${enPunto(h)}${h>24?" (madrugada)":""}</option>`).join("");
+const opcionesAbre = p => opciones(rango(5,22), p.abre);
+const opcionesCierra = p => opciones(rango(p.abre+3, Math.min(p.abre+20,30)), p.cierra);
+function arreglaHoras(p){
+  p.abre = clamp(Math.round(p.abre), 5, 22);
+  p.cierra = clamp(Math.round(p.cierra), p.abre+3, Math.min(p.abre+20, 30));
+  p.partido = p.partido ? 1 : 0;
+}
+const otroHorario = (type, p) => type.canal!=="b2b" && (p.abre!==type.horario[0] || p.cierra!==type.horario[1] || !!p.partido!==!!type.partido);
+function ponHorario(cambio){ Object.assign(state.params, cambio); arreglaHoras(state.params); syncParams(); cambianAjustes(); }
+document.getElementById("pAbre").onchange = e=>ponHorario({abre:+e.target.value});
+document.getElementById("pCierra").onchange = e=>ponHorario({cierra:+e.target.value});
+document.getElementById("pPartido").onchange = e=>ponHorario({partido:e.target.checked?1:0});
 document.getElementById("pDentro").addEventListener("change", e=>{
   state.params.dentro = e.target.checked;
   cambianAjustes();
@@ -941,7 +1006,8 @@ function notaSueldos(type, p, c){
   const tarifa = `${eur(r.coste_jornada/12)}, ${minimo ? "el salario mínimo de 2027 más la Seguridad Social" : "lo que cuesta en tu sector (INE)"}`;
   return (c.nominas ? `${jornadas(c.nominas)} × ${tarifa}` : "Nadie en nómina") +
     (p.dentro ? ". Tú ocupas un puesto y tu sueldo es lo que quede" : "") +
-    (c.gente > p.staff ? `. Para atender estas ventas hacen falta ${fmt(c.gente, c.gente%1?1:0)} personas` : "");
+    (c.gente > p.staff ? `. Para atender estas ventas hacen falta ${fmt(c.gente, c.gente%1?1:0)} personas` : "") +
+    (c.costeHoras > 0.5 ? `. Incluye ${eur(c.costeHoras)} por abrir más horas` : c.costeHoras < -0.5 ? `. Ya descontados ${eur(-c.costeHoras)} por abrir menos horas` : "");
 }
 
 function cuentaPasoAPaso(type, p, loc, c){
@@ -953,7 +1019,8 @@ function cuentaPasoAPaso(type, p, loc, c){
         `${eur(r.ventas_jornada)} al año por persona a jornada completa (INE) × ${personas(p.staff)} ÷ 12`)
       + (p.tiron!==1 ? fila("Tu tirón", veces(p.tiron), "Lo que tú vendes de más o de menos que uno corriente") : "")
       + (b2b ? "" : fila("Lo que pone el sitio", veces(c.sitio),
-        `Vecinos y su renta, competencia y ${fmt(loc.flow.wd)} peatones al día. El paso solo cuenta ${veces(c.paso)}`));
+        `Vecinos y su renta, competencia y ${fmt(loc.flow.wd)} peatones al día. El paso solo cuenta ${veces(c.paso)}`)
+        + (otroHorario(type, p) ? fila("Tu horario", veces(c.horario), `Abres ${horarioTxt(p.abre, p.cierra, p.partido)}. El de siempre en este negocio es ${horarioTxt(...type.horario, type.partido)}`) : ""));
   return arranque
     + (c.eventos ? fila("Eventos y catas", eur(c.eventos), `${type.eventos.por_mes} al mes × ${type.eventos.personas} personas × ${eur(type.eventos.ticket)} con IVA`) : "")
     + fila("Ventas al mes, sin IVA", eur(c.ingresos), c.clientes==null ? "" :
@@ -1009,22 +1076,39 @@ function objetivoHTML(type, p, loc, c, campo){
     ${fila("O cobrar más", partes(sube)+" más", `A los mismos clientes y con las mismas compras: el ticket pasaría de ${fmt(p.ticket, p.ticket%1?1:0)} a ${fmt(p.ticket*(1+sube),1)} €`)}`;
 }
 
+const conSigno = n => (n>0.5?"+":"") + eur(n);
 function horarioHTML(type, p, loc, c){
-  const h = MOT.horario(type, loc), max = Math.max(...h.vals, 1), del = type.canal==="flujo" || type.canal==="mixto";
+  const h = MOT.horario(type, loc, "wd", p), max = Math.max(...h.vals, 1), b2b = type.canal==="b2b", campo = b2b ? null : MOT.campo(type, loc);
   if(!h.total) return "";
-  const antes = MOT.horaExtra(type, p, c, h, h.desde-1), despues = MOT.horaExtra(type, p, c, h, h.hasta);
-  const hora = x => ((x%24)+24)%24 + ":00";
-  const extra = (nombre, x) => fila(nombre, colorea(x.queda), `Como mucho, ${eur(x.ventas)} más de ventas al mes. Una persona esa hora cuesta ${eur(x.sueldo)}`);
-  return `<h3>A qué hora pasa la gente</h3>
-    <div class="muted">Peatones por hora un día laborable. <span style="color:var(--accent)">■</span> abierto · <span style="color:#4a5d72">■</span> cerrado</div>
-    <div class="horas" data-lee="Toca una barra">${h.vals.map((v,i)=>`<i data-t="${i}:00 · ${fmt(v)} peatones · ${h.abierto[i]?"abierto":"cerrado"}"
+  const cambia = (nombre, cambio) => { const x = MOT.siAbres(type, p, loc, cambio, campo, c), s = Math.round(x.sueldo);
+    return fila(nombre, `<span style="color:var(--${x.queda>0.5?"accent":x.queda<-0.5?"bad":"dim"})">${conSigno(x.queda)}</span>`,
+      `${conSigno(x.ventas)} de ventas y ${s?conSigno(s)+" de sueldos":"los mismos sueldos"} al mes`, "toca\" data-horas=\""+Object.entries(cambio).map(x=>x.join(":")).join(",")); };
+  const habitual = {abre:type.horario[0], cierra:type.horario[1], partido:type.partido||0}, siempre = otroHorario(type, p) ? MOT.cuenta(type, {...p, ...habitual}, loc, campo) : null;
+  return `<h3>Tu horario y la gente que pasa</h3>
+    ${b2b ? "" : `<div class="plano" style="grid-template-columns:1fr 1fr">
+      <label class="muted">Abres a las<select id="hAbre">${opcionesAbre(p)}</select></label>
+      <label class="muted">Cierras a las<select id="hCierra">${opcionesCierra(p)}</select></label></div>
+    <label class="muted" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input id="hPartido" type="checkbox"${p.partido?" checked":""}> Cierro a mediodía, de 14 a 17 h</label>
+    ${fila("Con este horario te queda", colorea(c.p50, p.dentro?SMI:0), siempre ? `Con el de siempre en este negocio, ${horarioTxt(...type.horario, type.partido)}, te quedarían ${eur(siempre.p50)}` : "Es el de siempre en este tipo de negocio", "suma")}`}
+    <div class="muted" style="margin-top:8px">Peatones por hora un día laborable. <span style="color:var(--accent)">■</span> abierto · <span style="color:#4a5d72">■</span> cerrado</div>
+    <div class="horas">${h.vals.map((v,i)=>`<i data-t="${franja(i)} · ${fmt(v)} peatones · ${h.abierto[i]?"abierto":"cerrado"}"
       style="height:${v/max*100}%;background:${h.abierto[i]?"#5ad1a0":"#4a5d72"}"></i>`).join("")}</div>
     <div class="muted" style="display:flex;justify-content:space-between"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
     <div class="muted lee">Toca una barra</div>
-    ${fila("Pasa mientras abres", pct(h.dentro/h.total), `De ${hora(h.desde)} a ${hora(h.hasta)}. La mejor hora es la de las ${hora(h.mejor)}; la calle está más llena a las ${hora(h.punta)}`)}
-    ${del && type.canal!=="b2b" ? extra(`Abrir a las ${hora(h.desde-1)}`, antes)+extra(`Cerrar a las ${hora(h.hasta+1)}`, despues)
-      : `<div class="muted">A este negocio la gente va a propósito: alargar el horario apenas suma por la calle en la que está.</div>`}
-    <div class="muted" style="margin-top:4px">Las horas son un perfil de ciudad, no un aforo de esta calle.</div>`;
+    ${fila("Pasa mientras abres", pct(h.dentro/h.total), `La mejor hora para ti es ${franja(h.mejor)}; la calle está más llena ${franja(h.punta)}`)}
+    ${b2b ? '<div class="muted">A un negocio que vive de empresas el horario no le cambia las ventas.</div>' : `
+    <div class="muted" style="margin-top:8px">Qué cambiaría en lo que te queda al mes. Toca una para ponerla:</div>
+    ${p.abre>5 ? cambia(`Abrir a las ${enPunto(p.abre-1)}`, {abre:p.abre-1}) : ""}
+    ${p.cierra<Math.min(p.abre+20,30) ? cambia(`Cerrar a las ${enPunto(p.cierra+1)}`, {cierra:p.cierra+1}) : ""}
+    ${p.cierra>p.abre+3 ? cambia(`Cerrar a las ${enPunto(p.cierra-1)}`, {cierra:p.cierra-1}) : ""}
+    ${p.abre<14 && p.cierra>17 ? cambia(p.partido?"No cerrar a mediodía":"Cerrar a mediodía", {partido:p.partido?0:1}) : ""}
+    <div class="muted" style="margin-top:4px">Sale de a qué hora compra la gente en negocios así y de cuánta pasa por esta calle. Las horas son un perfil de ciudad, no un aforo.
+    Se supone que ${fmt(COSTES.vuelven[type.canal]*10)} de cada 10 que te encuentran cerrado vuelven a otra hora.</div>`}`;
+}
+function conectaHorario(el){
+  el.querySelectorAll("[data-horas]").forEach(r=>r.onclick=()=>ponHorario(Object.fromEntries(r.dataset.horas.split(",").map(x=>{ const [k,v] = x.split(":"); return [k,+v]; }))));
+  const pon = (id, f)=>{ const x = el.querySelector("#"+id); if(x) x.onchange = ()=>ponHorario(f(x)); };
+  pon("hAbre", x=>({abre:+x.value})); pon("hCierra", x=>({cierra:+x.value})); pon("hPartido", x=>({partido:x.checked?1:0}));
 }
 
 // ---------------------------------------------------------------- los tres primeros años
@@ -1099,14 +1183,15 @@ function leeClave(k){
 function leeAjustes(aj, p){
   for(const par of (aj||"").split(",")){
     const [k,v] = par.split(":");
-    if([...AJUSTES,"rentOverride"].includes(k) && isFinite(v) && v!=="" && +v>0) p[k] = +v;
+    if([...AJUSTES,"rentOverride"].includes(k) && isFinite(v) && v!=="" && (+v>0 || k==="partido")) p[k] = +v;
   }
+  arreglaHoras(p);
 }
 function renderCandidatos(){
   const el = document.getElementById("candidatos"), filas = CAND.lista.map(leeClave).filter(Boolean).sort((a,b)=>b.c.p50-a.c.p50);
   el.innerHTML = `<h2>Tus candidatos</h2>` + (filas.length ? `<div class="muted">Los que has guardado, de mejor a peor. Se quedan en este navegador.</div>
     <table><thead><tr><th>Negocio</th><th class="num">Te queda</th><th class="num">Año malo</th><th></th></tr></thead><tbody>
-    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div></td>
+    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"}${otroHorario(f.type, f.p)?" · "+horarioTxt(f.p.abre, f.p.cierra, f.p.partido):""} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div></td>
       <td class="num">${colorea(f.c.p50, f.p.dentro?SMI:0)}</td><td class="num">${colorea(f.c.p10)}</td>
       <td><button class="quitar" aria-label="Quitar">✕</button></td></tr>`).join("")}</tbody></table>`
     : `<div class="muted">Pulsa «Guardar» en la cuenta de un negocio y aparecerá aquí, para comparar varios a la vez aunque sean distintos.</div>`);
@@ -1307,7 +1392,7 @@ function renderBizResult(){
     state.sel={kind:"biz", i:+tr.dataset.biz}; ponCapa("biz"); showTab("mapa"); renderSelection(); draw();
   });
   conectaIr(el);
-  pliega(el); conectaCaja(type, p, c); conectaLectura(el);
+  pliega(el); conectaCaja(type, p, c); conectaLectura(el); conectaHorario(el);
   const bg = document.getElementById("btnGuardar");
   const pinta = ()=>{ bg.textContent = CAND.tiene(claveCandidato()) ? "Guardado ✓" : "Guardar"; };
   pinta(); bg.onclick = ()=>{ CAND.cambia(claveCandidato()); pinta(); };
@@ -1322,7 +1407,7 @@ function renderBizResult(){
   document.getElementById("btnInforme").onclick = ()=>{ construirInforme(type, p, loc); window.print(); };
 }
 // Lo que no hace falta para decidir a primera vista queda plegado. Lo que abras sigue abierto al recalcular.
-const PLEGADAS = ["De dónde vienen los clientes","Tu sector, según el INE","Oficinas cerca","A quién le quitas ventas","A qué hora pasa la gente",
+const PLEGADAS = ["De dónde vienen los clientes","Tu sector, según el INE","Oficinas cerca","A quién le quitas ventas","Tu horario y la gente que pasa",
   "El año completo","El año completo, no un mes medio","Dinero para abrir","Qué pesa más en el resultado","Todo moviéndose a la vez"];
 const abiertas = new Set();
 function pliega(el){
@@ -1342,7 +1427,7 @@ function conectaIr(el){
 
 // ---------------------------------------------------------------- enlaces
 // Negocio y ajustes que se han tocado, para que el enlace abra la misma cuenta
-const AJUSTES = ["ticket","tiron","m2","staff","margin"];
+const AJUSTES = ["ticket","tiron","m2","staff","margin","abre","cierra","partido"];
 function enlaceNegocio(){
   const base = MOT.parametros(currentType()), p = state.params;
   const cambios = AJUSTES.filter(k=>p[k]!==base[k]).map(k=>k+":"+p[k]);
@@ -1398,6 +1483,7 @@ function sensibilidadHTML(type, p, loc, c, campo){
     .map(([nombre, k, d])=>({nombre, menos:con({[k]:p[k]*(1-d)}), mas:con({[k]:p[k]*(1+d)})}));
   filas.push({nombre:"Alquiler: 20% menos o más", menos:con({rentOverride:c.rentM2*0.8}), mas:con({rentOverride:c.rentM2*1.2})});
   filas.push({nombre:"Media jornada menos o más", menos:con({staff:Math.max(0.5, p.staff-0.5)}), mas:con({staff:p.staff+0.5})});
+  if(type.canal!=="b2b") filas.push({nombre:"Cerrar una hora antes o después", menos:con({cierra:p.cierra-1}), mas:con({cierra:p.cierra+1})});
   const utiles = filas.filter(f=>Math.abs(f.menos)+Math.abs(f.mas) > 1)
     .sort((a,b)=>Math.max(Math.abs(b.menos),Math.abs(b.mas))-Math.max(Math.abs(a.menos),Math.abs(a.mas)));
   const peor = Math.max(1, ...utiles.map(f=>Math.max(Math.abs(f.menos), Math.abs(f.mas))));
@@ -1778,9 +1864,9 @@ function conceptos(){
     ["Vender más o cobrar más", (()=>{ const pel = MOT.tipoDe("peluqueria"), q = MOT.parametros(pel, true), x = MOT.cuenta(pel, q, loc), s = MOT.subidaPara(pel, x, SMI);
       return `A una peluquería le quedan ${eur(x.p50)} en Calle Trinidad. Para llegar a ${eur(SMI)} ${MOT.tironPara(pel, q, loc, SMI)==null?"no basta con más clientes, porque habría que contratar":"tendría que vender bastante más"}. Cobrando
       ${fmt(q.ticket*(1+s),1)} € en vez de ${fmt(q.ticket)} € a los mismos clientes, sí llega.`; })()],
-    ["Abrir una hora más", (()=>{ const h = MOT.horario(pan, loc), q = MOT.parametros(pan, true), x = MOT.horaExtra(pan, q, MOT.cuenta(pan, q, loc), h, h.hasta);
-      return `Una panadería de Calle Trinidad que abre de ${h.desde}:00 a ${h.hasta}:00 pilla al ${pct(h.dentro/h.total)} de la gente que pasa. Cerrar una hora más tarde sumaría como mucho ${eur(x.ventas)} de
-      ventas al mes y tener a alguien esa hora cuesta ${eur(x.sueldo)}: ${x.queda>0?`quedan ${eur(x.queda)}`:`se pierden ${eur(-x.queda)}`}.`; })()],
+    ["Abrir una hora más", (()=>{ const h = MOT.horario(pan, loc), q = MOT.parametros(pan, true), x = MOT.siAbres(pan, q, loc, {cierra:q.cierra+1});
+      return `Una panadería de Calle Trinidad que abre de ${h.desde}:00 a ${h.hasta}:00 pilla al ${pct(h.dentro/h.total)} de la gente que pasa. Cerrar una hora más tarde sumaría ${eur(x.ventas)} de
+      ventas al mes y cuesta ${eur(x.sueldo)} en sueldos. Descontadas también las compras, ${x.queda>0?`se ganan ${eur(x.queda)}`:`se pierden ${eur(-x.queda)}`}. En «Probar un negocio» puedes cambiar las horas.`; })()],
     ["Llegar a cinco años", `De cada 100 bares y restaurantes, ${fmt(r.supervivencia[4]*100)} siguen abiertos a los cinco años. Esta cafetería, con un ${pct(c.prob)} de riesgo al año, tiene algo ${MOT.vivosA5(cafe,p,c)>r.supervivencia[4]?"más":"menos"} de
       margen que una normal: llegarían unas ${fmt(MOT.vivosA5(cafe,p,c)*100)} de cada 100.`],
     ["Cuota de autónomos", `Depende de lo que ganas: si te quedan 600 € son ${fmt(MOT.cuotaAutonomo(600),0)} € al mes; con 1.500 €, ${fmt(MOT.cuotaAutonomo(1500),0)} €; con 3.000 €, ${fmt(MOT.cuotaAutonomo(3000),0)} €.`],
@@ -1852,7 +1938,7 @@ function construirInforme(type, p, loc){
   const c = MOT.cuenta(type, p, loc), eq = MOT.equilibrio(type, p, loc), sueldo = MOT.equilibrio(type, p, loc, SMI);
   const v = veredicto(type, c, p.dentro), nomina = MOT.cuenta(type, {...p, dentro:false}, loc), dentro = MOT.cuenta(type, {...p, dentro:true}, loc);
   const serie = MOT.anual(type, p, c), comp = competenciaDe(type, p, loc), r = type.real, b2b = type.canal==="b2b";
-  const caja = MOT.caja(type, p, c, {...CAJA, retirada: p.dentro ? CAJA.retirada : 0, ayudas: ayudasDe(p)}), hor = MOT.horario(type, loc);
+  const caja = MOT.caja(type, p, c, {...CAJA, retirada: p.dentro ? CAJA.retirada : 0, ayudas: ayudasDe(p)}), hor = MOT.horario(type, loc, "wd", p);
   const linea = (x, ...ys) => `<tr><td>${x}</td>${ys.map(y=>`<td class="num">${y}</td>`).join("")}</tr>`;
   const meta = e => !e ? "no se llega" : eur(e.ingresos)+(e.clientes==null?"":` (${cuantosClientes(type, Math.ceil(e.clientes*10)/10)})`);
   document.getElementById("informe").innerHTML = `
@@ -1902,6 +1988,7 @@ function construirInforme(type, p, loc){
       ${linea("Tirón frente a uno normal · Ticket con IVA", pct(p.tiron), fmt(p.ticket, p.ticket%1?2:0)+" €")}
       ${linea("Personas a jornada completa · Metros", fmt(p.staff,p.staff%1?1:0), fmt(p.m2)+" m²")}
       ${linea("Margen tras las compras · Alquiler", pct(p.margin), fmt(c.rentM2,2)+" €/m²")}
+      ${b2b?"":linea("Abre · Cierra", enPunto(p.abre), enPunto(p.cierra)+(hor.partido?" (cerrado de 14 a 17 h)":""))}
     </table>
     <h2>El año, mes a mes</h2>
     ${svgBarras(serie, MESES, {titulo:"Lo que queda cada mes", valor:eur})}
@@ -1914,7 +2001,7 @@ function construirInforme(type, p, loc){
       ${caja.mes_vuelta==null?"En tres años no se recupera lo puesto.":`Se recupera lo puesto en el mes ${caja.mes_vuelta}.`}</div>
     ${hor.total?`<h2>A qué hora pasa la gente</h2>
     ${svgBarras(hor.vals, hor.vals.map((_,i)=>i%3?"":i+" h"), {titulo:"Peatones por hora", valor:v=>fmt(v), colores:hor.vals.map((_,i)=>hor.abierto[i]?"#1f7a55":"#b9c6d3")})}
-    <div class="muted">Peatones por hora un día laborable. En verde, las horas de apertura (${hor.desde}:00 a ${hor.hasta%24}:00): entonces pasa el ${pct(hor.dentro/hor.total)} de la gente.</div>`:""}
+    <div class="muted">Peatones por hora un día laborable. En verde, las horas de apertura (${horarioTxt(hor.desde, hor.hasta, hor.partido)}): entonces pasa el ${pct(hor.dentro/hor.total)} de la gente.</div>`:""}
     <h2>El sector</h2>
     <table>
       ${linea("Un local medio en Castilla-La Mancha vende", eur(r.ventas_local)+"/año")}
@@ -2303,12 +2390,8 @@ document.getElementById("tabs").addEventListener("click", e=>{
   showTab(b.dataset.tab);
   scrollTo(0,0);
 });
-document.getElementById("daySel").onchange = e=>{ state.day = e.target.value; draw(); renderSelection(); };
-document.getElementById("hourRange").oninput = e=>{
-  state.hour = +e.target.value;
-  document.getElementById("hourLbl").textContent = state.hour<0 ? "día completo" : String(state.hour).padStart(2,"0")+":00";
-  draw();
-};
+document.getElementById("daySel").onchange = e=>{ state.day = e.target.value; cambiaCuando(); };
+document.getElementById("hourRange").oninput = e=>ponHora(+e.target.value);
 function ponCapa(capa){
   const sel = document.getElementById("layerSel");
   if(![...sel.options].some(o=>o.value===capa)) return;

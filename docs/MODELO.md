@@ -277,14 +277,32 @@ vivos a 5 años = (1 − cierre)^5
 La raíz es un supuesto: evita que un riesgo muy bajo prometa demasiado. Así, donde el simulador ve menos riesgo del real
 (las tiendas), el punto de partida lo pone el INE.
 
-## 18. A qué hora pasa la gente
+## 18. El horario
 
-El paso de cada hora es el de la calle, repartido con los perfiles por motivo de viaje del apartado 5. La app dice qué parte
-cae dentro del horario y cuál es la mejor hora. Abrir una hora más suma, como mucho, ventas en proporción a la gente que
-pasa en ella, y cuesta el sueldo de una persona: su coste anual entre 1.780 horas, por los días que se abre.
+El paso de cada hora es el de la calle, repartido con los perfiles por motivo de viaje del apartado 5. Pero a las 8 pasan
+muchos que van a trabajar y pocos que van a comprar ropa, así que los clientes de cada hora se calculan aparte:
 
-**Ejemplo:** la panadería de Calle Trinidad abre de 7:00 a 20:00 y pilla el 67% del paso. Cerrar a las 21:00 suma hasta
-2.387 € de ventas y deja 599 €. Abrir a las 6:00 pierde 86 €.
+```
+clientes a la hora h  ∝  gente que pasa a la hora h × ganas(tipo, h)
+ganas(tipo, h) = parte de los viajes a ese tipo de tienda que se hacen a la hora h / parte de todos los viajes a esa hora
+llega(horario) = lo que cae con la puerta abierta + lo que cae con la puerta cerrada × los que vuelven a otra hora
+tu horario     = llega(el que pongas) / llega(el de siempre en ese negocio)
+```
+
+Vuelven a otra hora el 30% si se compra al pasar (panadería), la mitad en una tienda y el 70% si se va a propósito
+(peluquería). Es un supuesto. «Tu horario» multiplica el atractivo del local, igual que el tirón, así que lo que ganas lo
+pierden otros. Con el horario de siempre vale 1 y la cuenta es la de antes.
+
+Cada hora de más se paga a la gente que hay a la vez en la tienda, por los días que se abre y a lo que cuesta una jornada
+entre 1.780 horas. Al abrir menos se ahorran esas horas, salvo las que hagan falta para atender lo que se sigue vendiendo, y
+nunca más de lo que se paga en nóminas. A los negocios que viven de empresas el horario no les cambia nada.
+
+**Ejemplo:** la panadería de Calle Trinidad abre de 7:00 a 20:00 y pilla el 67% del paso. Cerrar a las 21:00 suma 552 € de
+ventas y 348 € de sueldos: quedan 129 € menos. Cerrar a mediodía quita 3.297 € de ventas y 783 € de sueldos: 483 € menos.
+
+En el mapa, las visitas a pie de un día de cada local se reparten igual entre las horas en que suele abrir uno como él. Ese
+horario es un supuesto por tipo de negocio, no el del local: el comercio de menos de seis personas cierra de 14 a 17 y los
+domingos solo abren bares, panaderías, ocio, hoteles y gasolineras.
 
 ## 19. Los locales que se alquilan
 

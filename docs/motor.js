@@ -54,7 +54,8 @@
 
     function parametros(tipo, dentro) {
       return {ticket: tipo.ticket, tiron: 1, m2: tipo.m2, staff: tipo.personal,
-              margin: D.margen[tipo.id], dentro: !!dentro, rentOverride: null};
+              margin: D.margen[tipo.id], dentro: !!dentro, rentOverride: null,
+              abre: tipo.horario[0], cierra: tipo.horario[1], partido: tipo.partido || 0};
     }
 
     function pasoMedio(calle, dia) {
@@ -104,9 +105,9 @@
       return Math.min(M.tope_paso[1], Math.max(M.tope_paso[0], f));
     }
 
-    // Lo que vende al año uno normal de ese tamaño, por el tirón y por el paso de la calle
+    // Lo que vende al año uno normal de ese tamaño, por el tirón, por el paso de la calle y por el horario
     const tironEuros = (tipo, p, loc) =>
-      tipo.real.ventas_jornada * p.staff * p.tiron * efectoPaso(tipo, loc.flow.wd);
+      tipo.real.ventas_jornada * p.staff * p.tiron * efectoPaso(tipo, loc.flow.wd) * efectoHorario(tipo, p, loc);
 
     // Euros al año: qué parte de lo que gasta cada barrio se lleva este local
     function ventasAno(tipo, p, loc, cmp) {
@@ -149,11 +150,12 @@
     // Lo más que atiende una persona al mes. Son clientes: si cobras más a cada uno, son más euros.
     const topePorPersona = (tipo, p) => tipo.real.ventas_jornada * COSTES.holgura / 12 * p.ticket / tipo.ticket;
 
-    function resultado(tipo, p, loc, ingresos, personas) {
+    // ``extra``: jornadas que se pagan de más o de menos por abrir otras horas que las de siempre
+    function resultado(tipo, p, loc, ingresos, personas, extra = 0) {
       const r = tipo.real, rentM2 = p.rentOverride || alquilerM2(p.m2, loc.flow.wd), alquiler = p.m2 * rentM2;
       const gente = personas || Math.max(p.staff, Math.ceil(ingresos / topePorPersona(tipo, p) * 2 - 1e-9) / 2);
       const nominas = p.dentro ? Math.max(0, gente - 1) : gente;
-      const personal = nominas * r.coste_jornada / 12;
+      const costeHoras = Math.max(-nominas, extra) * r.coste_jornada / 12, personal = nominas * r.coste_jornada / 12 + costeHoras;
       const otrosFijos = r.otros_pct * COSTES.otros_fijos * r.ventas_jornada * p.staff / 12;
       const otros = otrosFijos + r.otros_pct * (1 - COSTES.otros_fijos) * ingresos;
       const bruto = ingresos * p.margin, compras = ingresos - bruto;
@@ -161,7 +163,7 @@
       const p50 = neto - cuota, sigma = Math.abs(bruto) * COSTES.sigma;
       const obra = p.m2 * tipo.obra_m2, genero = compras * tipo.stock_meses;
       const fianza = alquiler * (COSTES.meses_fianza + COSTES.meses_adelantados);
-      return {ingresos, compras, bruto, rentM2, alquiler, gente, nominas, personal, otros, otrosFijos, cuota,
+      return {ingresos, compras, bruto, rentM2, alquiler, gente, nominas, costeHoras, personal, otros, otrosFijos, cuota,
               costes: compras + alquiler + personal + otros + cuota, sigma,
               p50, p10: p50 - Z10 * sigma, p90: p50 + Z10 * sigma, prob: probPerdida(p50, sigma),
               abrir: {obra, equipo: tipo.equipo, genero, fianza}, inversion: obra + tipo.equipo + genero + fianza};
@@ -178,14 +180,26 @@
       return mejor;
     }
 
+    // Con otro horario se parte de la cuenta del de siempre: las ventas cambian lo que cambian los clientes y se
+    // pagan las horas de más. Si se abre menos, se ahorran las que no hagan falta para atender lo que queda.
+    function conHorario(tipo, p, loc, demanda, eventos, cmp) {
+      const siempre = {...p, abre: null, cierra: null, partido: null}, extra = jornadasDeMas(tipo, p);
+      const antes = ventasAno(tipo, siempre, loc, cmp).total / 12, c = conPlantilla(tipo, siempre, loc, antes + eventos);
+      const ingresos = (c.ingresos - eventos) * demanda / antes + eventos;
+      return resultado(tipo, p, loc, ingresos, c.gente,
+        extra > 0 ? extra : Math.min(0, Math.max(extra, ingresos / topePorPersona(tipo, p) - c.gente)));
+    }
+
     function cuenta(tipo, p, loc, cmp) {
       const b2b = tipo.canal === "b2b", eventos = eventosMes(tipo);
-      const v = b2b ? null : ventasAno(tipo, p, loc, cmp);
+      const cerca = b2b ? null : cmp || campo(tipo, loc), v = b2b ? null : ventasAno(tipo, p, loc, cerca);
       const demanda = b2b ? ventasEmpresas(tipo, p) : v.total / 12;
-      const c = conPlantilla(tipo, p, loc, demanda + eventos), tienda = c.ingresos - eventos;
+      const c = b2b || deSiempre(tipo, p) ? conPlantilla(tipo, p, loc, demanda + eventos)
+        : conHorario(tipo, p, loc, demanda, eventos, cerca), tienda = c.ingresos - eventos;
       const normales = tipo.real.ventas_jornada * p.staff / 12;
       return {...c, tienda, demanda, eventos, normales,
-              sitio: b2b ? 1 : demanda / (normales * p.tiron), paso: b2b ? 1 : efectoPaso(tipo, loc.flow.wd),
+              sitio: b2b ? 1 : demanda / (normales * p.tiron * efectoHorario(tipo, p, loc)),
+              horario: b2b ? 1 : efectoHorario(tipo, p, loc), paso: b2b ? 1 : efectoPaso(tipo, loc.flow.wd),
               aPie: v ? v.pie / v.total : null, clientes: b2b && !tipo.b2b.puestos ? null : clientesDe(tipo, p, tienda)};
     }
 
@@ -199,14 +213,16 @@
         if (lleno.p50 < objetivo) return null;
       }
       const tramo = COSTES.cuota_autonomo.find(([tope, c]) => tope === null || objetivo + c <= tope);
-      const base = resultado(tipo, p, loc, 0, p.staff);
+      const base = resultado(tipo, p, loc, 0, p.staff), extra = jornadasDeMas(tipo, p);
       for (let gente = p.staff; gente <= p.staff + 40; gente += 0.5) {
         const nominas = p.dentro ? Math.max(0, gente - 1) : gente;
-        const ingresos = (objetivo + tramo[1] + base.alquiler + base.otrosFijos +
-                          nominas * tipo.real.coste_jornada / 12) / variable;
-        if (ingresos <= Math.max(gente * topePorPersona(tipo, p), 0) + 1e-6)
-          return {ingresos, gente, clientes: tipo.canal === "b2b" && !tipo.b2b.puestos ? null
-            : clientesDe(tipo, p, Math.max(0, ingresos - eventosMes(tipo)))};
+        for (const e of extra < 0 ? [1, .75, .5, .25, 0].map(k => k * extra) : [extra]) {   // abriendo menos, ahorrando lo que se pueda
+          const ingresos = (objetivo + tramo[1] + base.alquiler + base.otrosFijos +
+                            (nominas + Math.max(-nominas, e)) * tipo.real.coste_jornada / 12) / variable;
+          if (ingresos <= Math.max((gente + e) * topePorPersona(tipo, p), 0) + 1e-6)
+            return {ingresos, gente, clientes: tipo.canal === "b2b" && !tipo.b2b.puestos ? null
+              : clientesDe(tipo, p, Math.max(0, ingresos - eventosMes(tipo)))};
+        }
       }
       return null;
     }
@@ -273,25 +289,122 @@
     }
 
     // ------------------------------------------------------------ horario
-    // Paso de cada hora en una calle entera o en un tramo, y qué cae dentro del horario del negocio.
-    function horario(tipo, loc, dia = "wd", desde = tipo.horario[0], hasta = tipo.horario[1]) {
-      const vals = new Array(24).fill(0), col = FLUJO[dia], real = correccion(loc.street);
-      const suma = (s, w) => {
+    // Paso de cada hora en una calle entera o en un tramo, sin corregir por los conteos.
+    const pasoHoras = new Map();
+    function porHoras(loc, dia) {
+      const col = FLUJO[dia];
+      const suma = (vals, s, w) => {
         const perfil = D.profiles[s[8]];
-        for (let h = 0; h < 24; h++) vals[h] += real * w * s[col] * (perfil ? perfil[h] : 1 / 24);
+        for (let h = 0; h < 24; h++) vals[h] += w * s[col] * (perfil ? perfil[h] : 1 / 24);
+        return vals;
       };
-      if (loc.seg != null) suma(SEG[loc.seg], 1);
-      else {
-        const i = NAMES.indexOf(loc.street);
-        let metros = 0;
-        for (const s of SEG) if (s[4] === i) metros += Math.hypot(s[2] - s[0], s[3] - s[1]);
-        if (metros) for (const s of SEG) if (s[4] === i) suma(s, Math.hypot(s[2] - s[0], s[3] - s[1]) / metros);
+      if (loc.seg != null) return suma(new Array(24).fill(0), SEG[loc.seg], 1);
+      if (!pasoHoras.has(dia)) {      // de una vez para todas las calles
+        const calles = new Map();
+        for (const s of SEG) {
+          if (s[4] < 0) continue;
+          const c = calles.get(NAMES[s[4]]) || {m: 0, vals: new Array(24).fill(0)}, m = Math.hypot(s[2] - s[0], s[3] - s[1]);
+          c.m += m; suma(c.vals, s, m);
+          calles.set(NAMES[s[4]], c);
+        }
+        for (const c of calles.values()) c.vals = c.vals.map(v => c.m ? v / c.m : 0);
+        pasoHoras.set(dia, calles);
       }
+      const c = pasoHoras.get(dia).get(loc.street);
+      return c ? c.vals : new Array(24).fill(0);
+    }
+
+    // Las horas que está abierto. Con horario partido se cierra de 14 a 17.
+    const MEDIODIA = [14, 15, 16];
+    function abiertas(desde, hasta, partido) {
       const abierto = new Array(24).fill(false);
-      for (let h = desde; h < hasta; h++) abierto[((h % 24) + 24) % 24] = true;
+      for (let h = Math.ceil(desde); h < hasta; h++) if (!partido || !MEDIODIA.includes(h)) abierto[((h % 24) + 24) % 24] = true;
+      return abierto;
+    }
+    const horasDe = (tipo, p) => ({desde: p && p.abre != null ? p.abre : tipo.horario[0],
+      hasta: p && p.cierra != null ? p.cierra : tipo.horario[1],
+      partido: !!(p && p.partido != null ? p.partido && p.abre < 14 && p.cierra > 17 : tipo.partido)});
+    const lasDeSiempre = tipo => abiertas(tipo.horario[0], tipo.horario[1], tipo.partido);
+    const deSiempre = (tipo, p) => { const h = horasDe(tipo, p);
+      return h.desde === tipo.horario[0] && h.hasta === tipo.horario[1] && h.partido === !!tipo.partido; };
+
+    // Cuánto compra en un tipo de tienda, a cada hora, la gente que pasa: a las 8 pasan muchos que van a
+    // trabajar y pocos que van a comprar ropa. Sale de los motivos de viaje. 1 es la media del día.
+    const ganas = new Map(), motivos = Object.keys(D.reparto.tasas);
+    const ciudad = new Array(24).fill(0).map((_, h) => motivos.reduce((a, m) => a + D.reparto.tasas[m] * D.reparto.horas[m][h], 0) /
+      motivos.reduce((a, m) => a + D.reparto.tasas[m], 0) || 1);
+    function ganasPorHora(categoria) {
+      if (!ganas.has(categoria)) {
+        const R = D.reparto;
+        const suyos = motivos.map(m => [m, R.tasas[m] * ((R.pesos[m] || {})[categoria] || 0)]).filter(x => x[1]);
+        const total = suyos.reduce((a, x) => a + x[1], 0);
+        ganas.set(categoria, new Array(24).fill(0).map((_, h) => !total ? 1 :
+          suyos.reduce((a, [m, w]) => a + w * R.horas[m][h], 0) / total / ciudad[h]));
+      }
+      return ganas.get(categoria);
+    }
+    // Qué parte de los clientes de un día vendría a cada hora si no se cerrara nunca
+    function clientesHora(categoria, paso) {
+      const g = ganasPorHora(categoria), v = paso.map((n, h) => n * g[h]), t = v.reduce((a, b) => a + b, 0);
+      return v.map(n => t ? n / t : 1 / 24);
+    }
+
+    // Lo que cambian las ventas por abrir otras horas que las de siempre en ese negocio. Quien te encuentra cerrado
+    // no se pierde del todo: una parte vuelve a otra hora.
+    const repartos = new Map();
+    function efectoHorario(tipo, p, loc) {
+      if (tipo.canal === "b2b" || deSiempre(tipo, p)) return 1;
+      const h = horasDe(tipo, p), vuelven = COSTES.vuelven[tipo.canal], clave = tipo.id + "|" + (loc.seg != null ? loc.seg : loc.street);
+      if (!repartos.has(clave)) repartos.set(clave, clientesHora(tipo.cats[0], porHoras(loc, "wd")));
+      const quien = repartos.get(clave);
+      const llega = abierto => { const w = quien.reduce((a, v, i) => a + (abierto[i] ? v : 0), 0); return w + (1 - w) * vuelven; };
+      return llega(abiertas(h.desde, h.hasta, h.partido)) / llega(lasDeSiempre(tipo));
+    }
+
+    // Horas al día de más o de menos que las de siempre y las jornadas que suponen, según cuánta gente hay a la vez
+    // en la tienda. Con más horas se atiende a más clientes y se pagan más sueldos; con menos, al revés.
+    const cuantas = abierto => abierto.filter(Boolean).length;
+    function horasDeMas(tipo, p) {
+      if (tipo.canal === "b2b" || deSiempre(tipo, p)) return 0;
+      const h = horasDe(tipo, p);
+      return cuantas(abiertas(h.desde, h.hasta, h.partido)) - cuantas(lasDeSiempre(tipo));
+    }
+    function alaVez(tipo, p) {
+      return Math.max(1, p.staff * COSTES.horas_jornada / (cuantas(lasDeSiempre(tipo)) * tipo.dias * 12));
+    }
+    const jornadasDeMas = (tipo, p) => horasDeMas(tipo, p) * alaVez(tipo, p) * tipo.dias * 12 / COSTES.horas_jornada;
+
+    // El paso hora a hora y qué cae dentro del horario del negocio (el de ``p`` o, sin él, el de siempre)
+    function horario(tipo, loc, dia = "wd", p = null) {
+      const real = correccion(loc.street), vals = porHoras(loc, dia).map(v => v * real);
+      const {desde, hasta, partido} = horasDe(tipo, p), abierto = abiertas(desde, hasta, partido);
       const total = vals.reduce((a, b) => a + b, 0), dentro = vals.reduce((a, v, h) => a + (abierto[h] ? v : 0), 0);
       const mejor = vals.reduce((m, v, h) => abierto[h] && (m < 0 || v > vals[m]) ? h : m, -1);
-      return {vals, abierto, total, dentro, mejor, punta: vals.indexOf(Math.max(...vals)), desde, hasta};
+      return {vals, abierto, total, dentro, mejor, punta: vals.indexOf(Math.max(...vals)), desde, hasta, partido};
+    }
+
+    // Qué pasa si se cambia el horario: la cuenta entera otra vez, y la diferencia
+    function siAbres(tipo, p, loc, cambio, cmp, antes) {
+      const a = antes || cuenta(tipo, p, loc, cmp), b = cuenta(tipo, {...p, ...cambio}, loc, cmp);
+      return {ventas: b.ingresos - a.ingresos, sueldo: b.costeHoras - a.costeHoras, queda: b.p50 - a.p50};
+    }
+
+    // ------------------------------------------------------------ un local del mapa, hora a hora
+    // Sus visitas a pie de un día repartidas entre las horas en que suele abrir uno como él
+    function localPorHoras(b, dia = "wd") {
+      const suyo = D.catalogo.find(t => t.id !== "custom" && t.compite && b.k && t.compite[b.k + ":" + b.t] === 1) ||
+                   D.catalogo.find(t => t.id !== "custom" && t.compite && b.k && t.compite[b.k] === 1);
+      const clave = D.horarios[b.k] ? b.k : b.c, [desde, hasta] = suyo ? suyo.horario : D.horarios[clave] || [9, 20];
+      const partido = b.e < D.partido.menos_de && !!(suyo ? suyo.partido : D.partido.tipos.includes(clave));
+      const abreDia = dia !== "su" || D.domingo.includes(b.k) || D.domingo.includes(b.c);
+      const loc = b.s ? lugarDeCalle(b.s) : null, abierto = abreDia ? abiertas(desde, hasta, partido) : new Array(24).fill(false);
+      const paso = loc ? porHoras(loc, dia) : ciudad, suma = paso.reduce((a, v) => a + v, 0) || 1;
+      const quien = clientesHora(b.c, paso).map((v, h) => abierto[h] ? v : 0);
+      const total = quien.reduce((a, v) => a + v, 0) || 1, visitas = abreDia ? b[{wd: "v", we: "vw", su: "vs"}[dia]] : 0;
+      const delante = b.p * (loc && loc.flow.wd ? loc.flow[dia] / loc.flow.wd : 1);
+      return {desde, hasta, partido, abreDia, abierto, visitas: quien.map(v => visitas * v / total), dia: visitas,
+              pasan: paso.map(v => delante * v / suma), delante,
+              ventas: quien.map(v => b.v ? b.a / (D.dias_ano[b.c] || 365) * visitas / b.v * v / total : 0)};
     }
 
     // ------------------------------------------------------------ conteos de peatones
@@ -333,15 +446,6 @@
       return {calles: filas, nivel: Math.exp(medio), factores, vale: filas.length >= 3};
     }
     const ponAforo = factores => { aforo = factores || new Map(); };
-
-    // Abrir una hora más: como mucho, ventas en proporción a la gente que pasa en ella; y lo que cuesta
-    // tener a una persona esa hora todos los días que se abre.
-    function horaExtra(tipo, p, c, h, hora) {
-      const variable = p.margin - tipo.real.otros_pct * (1 - COSTES.otros_fijos);
-      const ventas = h.dentro ? c.tienda * h.vals[((hora % 24) + 24) % 24] / h.dentro : 0;
-      const sueldo = tipo.real.coste_jornada / COSTES.horas_jornada * tipo.dias;
-      return {ventas, sueldo, queda: ventas * variable - sueldo};
-    }
 
     // ------------------------------------------------------------ competencia
     function tironDe(tipo, b) {
@@ -408,7 +512,7 @@
     }
 
     return {tipoDe, parametros, lugarDeCalle, lugarDeTramo, campo, ventasAno, cuenta, equilibrio, tironPara,
-            conteo, calibra, ponAforo, subidaPara, anual, caja, vivosA5, horario, horaExtra, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
+            conteo, calibra, ponAforo, subidaPara, anual, caja, vivosA5, horario, siAbres, localPorHoras, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
             topePorPersona, calles: [...captacion.keys()]};
   }
 
