@@ -1,0 +1,45 @@
+"""Construye el dataset completo: ejecuta los tres tipos de día y escribe web/data.json."""
+from __future__ import annotations
+
+import os
+import sys
+import time
+
+from talavera_sim import export
+from talavera_sim.model import City
+
+
+def main(raw: str = "raw/osm_urban.json", out: str = "web/data.json") -> dict:
+    t0 = time.time()
+    print("· construyendo la ciudad (red, viviendas, negocios)…")
+    city = City(raw)
+    print(f"  {len(city.segments)} segmentos, {len(city.businesses)} negocios, "
+          f"{round(sum(z.residents for z in city.zones.values()))} habitantes")
+
+    print("· día laborable…")
+    city.run()
+    print(f"  {time.time()-t0:.0f}s")
+
+    print("· sábado…")
+    weekend = City(raw)
+    weekend.run(rates=export.WEEKEND_RATES)
+    print(f"  {time.time()-t0:.0f}s")
+
+    print("· domingo…")
+    sunday = City(raw)
+    sunday.run(rates=export.SUNDAY_RATES)
+    print(f"  {time.time()-t0:.0f}s")
+
+    print("· exportando…")
+    data = export.build(city, weekend, sunday, places_path="raw/osm_places.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    export.save(data, out)
+    size = os.path.getsize(out) / 1e6
+    print(f"  {out}  {size:.1f} MB")
+    print(f"  viajes peatonales/día: {data['meta']['viajes_peatones_dia']:,}")
+    print(f"  pases/día: {data['meta']['pases_dia']:,}")
+    return data
+
+
+if __name__ == "__main__":
+    main(*(sys.argv[1:] or []))

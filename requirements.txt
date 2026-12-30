@@ -1,0 +1,2 @@
+# Solo biblioteca estándar para el motor; pytest para los tests.
+pytest>=8.0

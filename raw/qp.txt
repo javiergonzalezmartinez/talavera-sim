@@ -1,0 +1,11 @@
+[out:json][timeout:60];
+area["name"="Talavera de la Reina"]["boundary"="administrative"]["admin_level"="8"]->.a;
+(
+  node(area.a)["place"~"suburb|neighbourhood|quarter|village|hamlet|locality"];
+  way(area.a)["place"~"suburb|neighbourhood|quarter"];
+  node(area.a)["tourism"~"attraction|museum|artwork|viewpoint"]["name"];
+  way(area.a)["historic"]["name"];
+  node(area.a)["historic"]["name"];
+  way(area.a)["amenity"~"school|hospital|marketplace"]["name"];
+);
+out center tags;

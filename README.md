@@ -1,0 +1,107 @@
+# Simulador de negocios de Talavera de la Reina
+
+Un gemelo digital de la ciudad para probar **cualquier tipo de negocio en cualquier calle** y ver
+cuánta gente pasaría por delante, cuántos clientes tendría y si las cuentas salen.
+
+La ciudad se reconstruye con datos abiertos (OpenStreetMap) y población oficial (INE), se simulan
+los viajes peatonales de sus 79.246 habitantes y se reparte esa demanda entre sus 1.121 negocios
+mapeados. Sobre ese modelo se puede abrir un local nuevo, cerrar una calle, peatonalizar el centro,
+meter 5.000 vecinos más o poner a llover, y ver qué cambia.
+
+Es el hermano urbano de [line-sim](https://github.com/javiergonzalezmartinez/line-sim), el simulador
+de planta farmacéutica: mismo espíritu, otra escala.
+
+## Qué se puede hacer
+
+- **Mapa de afluencia**: paso peatonal estimado de las 664 calles con nombre, hora a hora (0-23 h) y
+  por tipo de día (laborable, sábado, domingo).
+- **Probar un negocio**: 22 arquetipos (cafetería, restaurante, gourmet con degustación y eventos,
+  consultoría, coworking, farmacia, cerámica de Talavera, gimnasio, óptica, academia…) o números a
+  medida. Se toca una calle y salen clientes/día, ingresos, costes, beneficio, punto de equilibrio y
+  a quién le quitaría clientes.
+- **Mejores calles**: prueba ~1.400 ubicaciones y ordena las mejores para ese negocio.
+- **Análisis**: ranking de calles, perfil horario de la ciudad, mapa comercial por categorías,
+  cobertura de servicios a 5/10/15 min andando, empleo, competencia puerta con puerta, matriz
+  negocio × calle y validación contra datos oficiales.
+- **Escenarios**: peatonalización, centro comercial nuevo, barrio nuevo, lluvia, domingo comercial,
+  caída del turismo y empleo nuevo en la comarca. Cada uno reejecuta el modelo entero.
+
+## Cómo se abre
+
+- **En el navegador, sin instalar nada**: abre `web/index.html` (funciona sin conexión).
+- **En el móvil**: la misma página; el mapa se mueve con el dedo.
+- Los enlaces admiten estado: `index.html#tab=negocio&biz=gourmet&seg=2000`.
+
+## Cómo se construye desde cero
+
+```bash
+python3 -m pip install -r requirements.txt   # solo pytest; el motor usa biblioteca estándar
+
+# 1. Descargar los datos de OpenStreetMap (una vez, ~2 s cada consulta)
+python3 scripts/descargar_datos.py           # deja los .json en raw/
+
+# 2. Simular la ciudad y exportar el dataset de la app (3 tipos de día, ~90 s)
+python3 build.py                             # escribe web/data.json y web/data.js
+
+# 3. Análisis y escenarios (~5 min: cada escenario reejecuta el modelo)
+python3 build_analisis.py base
+python3 build_analisis.py esc:peatonal,centro
+python3 build_analisis.py esc:barrio,lluvia
+python3 build_analisis.py esc:domingo,turismo,noblejas
+python3 build_analisis.py merge              # escribe web/analysis.js
+```
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+62 pruebas sobre geometría, clasificación de locales, economía del local, red peatonal, reparto de
+población, coherencia del modelo (sin flujos negativos, la lluvia baja el paso, las visitas no
+superan la demanda, los perfiles horarios suman 1) y el contrato del dataset que consume la app.
+
+## Qué hay dentro
+
+```
+talavera_sim/
+  geo.py          proyección local, distancias, simplificación, polígonos
+  osm.py          lectura del extracto de Overpass y clasificación de locales
+  network.py      grafo peatonal, nodo más cercano, Dijkstra
+  economics.py    población, tasas de viaje, atractivos, economía del local (supuestos)
+  model.py        zonas, reparto de población, demanda, elección de destino, asignación a calles
+  catalog.py      los 22 arquetipos de negocio y los costes de explotación
+  analytics.py    análisis y escenarios (todo sale del modelo, nada escrito a mano)
+  export.py       dataset compacto para la web
+build.py          construye la ciudad y exporta la app
+build_analisis.py análisis y escenarios
+web/index.html    la app (una página, sin dependencias)
+tests/            62 pruebas
+docs/MODELO.md    el modelo explicado y sus límites
+```
+
+## Datos y fuentes
+
+| Dato | Fuente |
+| --- | --- |
+| Población del municipio (84.757) | INE, padrón a 1-1-2026 |
+| Población de la ciudad (79.246) | Estimación municipal, 2025 |
+| Calles, edificios, locales, río y parques | OpenStreetMap vía Overpass, descarga del 30-12-2026 |
+| Costes, tickets, márgenes y alquileres | Supuestos de trabajo del autor, a la vista en `talavera_sim/catalog.py` |
+
+## Lo que este simulador no sabe
+
+- **Faltan locales.** Los que hay son los mapeados en OpenStreetMap; el comercio real es algo mayor,
+  sobre todo el pequeño y el reciente. La competencia que ves es un suelo, no un techo.
+- **Los precios son supuestos.** Tickets, conversiones, márgenes y alquileres no son datos del
+  mercado local: son valores de partida razonables y ajustables en la propia app.
+- **No modela tráfico rodado, aparcamiento ni competencia de fuera del callejero.** Un centro
+  comercial de la periferia que no esté mapeado no existe para el modelo.
+- **La población se reparte por huellas de edificio.** Donde OSM no dibuja edificios, se suaviza
+  alrededor; en zonas nuevas o con mucha autopromoción puede quedarse corta.
+- **Un resultado negativo no cierra nada.** Dice que con esos números ese negocio en esa calle no
+  aguanta. Cambia los supuestos y mira cuánto tendría que mejorar.
+
+## Licencia
+
+MIT. Los datos de OpenStreetMap son © colaboradores de OpenStreetMap y se usan bajo ODbL.
