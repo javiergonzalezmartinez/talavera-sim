@@ -91,9 +91,42 @@ def recomendador(city: City, max_calles: int = 140, familiar: bool = False) -> l
                              * eco.ASSUMPTIONS["detour_factor"] / beta) for b, w in dests)
             for z in zonas
         ]
+    universo = sum(1 for b in city.businesses if b.category in ("oficinas", "otros_comercio", "servicios_personales",
+                                                                "hosteleria", "salud", "moda", "ocio_cultura"))
+    oficinas = [b for b in city.businesses if b.category == "oficinas"]
     salida = []
     for t in cat_mod.CATALOG:
-        if t["canal"] == "b2b" or t["id"] == "custom":
+        if t["id"] == "custom":
+            continue
+        if t["canal"] == "b2b":
+            for c in calles:
+                # la calle no trae clientes a una consultoría: cambia imagen, acceso y precio
+                factor_ubi = {"centro": 1.10, "eje": 1.00, "barrio": 0.95, "periferia": 0.85}.get(c["tipo"], 0.95)
+                cerca = sum(1 for b in oficinas if math.hypot(b.x - c["x"], b.y - c["y"]) < 1000)
+                factor_comp = 1.0 / (1.0 + 0.004 * max(0, cerca - 1))
+                cli = universo * t["b2b"]["clientes_por_ano"] * factor_ubi * factor_comp
+                if t["b2b"].get("puestos"):
+                    ingresos = t["b2b"]["puestos"] * t["b2b"].get("ocupacion", 0.6) * t["b2b"]["cuota_mes"] * factor_ubi
+                else:
+                    # ancla real: cifra de negocios por persona ocupada en «Actividades profesionales,
+                    # científicas y técnicas» (INE, Estadística Estructural de Empresas 2024): 115.880 €
+                    ingresos = t["personal"] * eco.INGRESOS_POR_OCUPADO_PROF * factor_ubi * factor_comp / 12.0
+                rent = t["m2"] * (eco.RENT_FAMILIAR if familiar else eco.RENT.get(c["tipo"], eco.RENT["barrio"]))
+                gente = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"]))
+                staff = max(0, gente - 1) * cat_mod.COSTS["personal_mes"] if familiar else gente * cat_mod.COSTS["personal_mes"]
+                otros = t["m2"] * cat_mod.COSTS["otros_m2_mes"] + cat_mod.COSTS["otros_fijo_mes"]
+                variable = ingresos * cat_mod.COSTS["variables_pct"]
+                p50 = ingresos * cat_mod.MARGEN.get(t["id"], 0.45) - (rent + staff + otros + variable)
+                sigma = abs(ingresos * cat_mod.MARGEN.get(t["id"], 0.45)) * 0.30
+                salida.append({
+                    "tipo": t["nombre"], "id": t["id"], "calle": c["calle"], "tipo_calle": c["tipo"],
+                    "visitas": round(cli / 12, 1), "ingresos": round(ingresos),
+                    "p50": round(p50), "p10": round(p50 - 1.28 * sigma), "p90": round(p50 + 1.28 * sigma),
+                    "prob_perdida": round(max(0.0, min(1.0, 0.5 - p50 / (2.563 * max(sigma, 1)))), 2),
+                    "inversion": round(t["m2"] * 350 + rent * 3),
+                    "pob_10": c["pob_10"], "peatones": c["peatones"], "calibracion": round(factor_ubi * factor_comp, 2),
+                    "b2b": True, "oficinas_1km": cerca,
+                })
             continue
         cw = {}
         for purpose, pesos in eco.PURPOSE_CATEGORIES.items():

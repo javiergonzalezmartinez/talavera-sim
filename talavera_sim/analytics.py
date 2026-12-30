@@ -1001,7 +1001,7 @@ def analisis_contraste(categorias: list, viables: dict, pop: int, probadas: int 
 
     tipos_por_cat: dict[str, list] = {}
     for t in cat_mod.CATALOG:
-        if t.get("canal") == "b2b" or t.get("id") == "custom":
+        if t.get("id") == "custom":
             continue
         for c in t["cats"]:
             tipos_por_cat.setdefault(c, []).append(t)

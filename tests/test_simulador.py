@@ -526,10 +526,10 @@ class TestRecomendador(unittest.TestCase):
         for r in self.mod.recomendador(self.city, max_calles=2):
             self.assertGreater(r["inversion"], 0)
 
-    def test_no_recomienda_negocios_b2b_ni_a_medida(self):
+    def test_recomienda_tambien_el_canal_de_empresas_pero_no_el_de_a_medida(self):
         ids = {r["id"] for r in self.mod.recomendador(self.city, max_calles=2)}
-        self.assertNotIn("consultoria", ids)
-        self.assertNotIn("custom", ids)
+        self.assertIn("consultoria", ids)      # tiene su propia cuenta, anclada al INE
+        self.assertNotIn("custom", ids)        # el negocio a medida no se puede recomendar
 
 
 class TestCatalogoCompleto(unittest.TestCase):
@@ -652,3 +652,15 @@ class TestEscenariosNuevos(unittest.TestCase):
         self.assertTrue(filas["moda"]["veredicto"].startswith("el modelo no ve viable"))
         self.assertEqual(filas["banca"]["veredicto"], "el catálogo no prueba este tipo")
         self.assertAlmostEqual(filas["hosteleria"]["por_10k"], 1000.0)
+
+    def test_el_canal_de_empresas_esta_anclado_al_ine(self):
+        # 135.525 M€ / 1.169.535 ocupados (INE, EEESS 2024, sección M)
+        self.assertAlmostEqual(eco.INGRESOS_POR_OCUPADO_PROF, 115880.0, places=0)
+        self.assertGreater(catalog.MARGEN["consultoria"], 0.60)   # servicios: el coste es la gente
+        self.assertGreater(catalog.MARGEN["coworking"], 0.60)
+
+    def test_el_contraste_incluye_los_negocios_de_empresas(self):
+        cats = [{"categoria": "Oficinas y empresas", "clave": "oficinas", "locales": 79}]
+        c = analytics.analisis_contraste(cats, {"consultoria": 131}, 79246)
+        self.assertEqual(c["filas"][0]["veredicto"], "coinciden")
+        self.assertEqual(c["filas"][0]["viables_mejor"], 131)

@@ -757,13 +757,22 @@ function evaluate(type, params, loc, day){
   const passing = day==="wd" ? loc.flow : day==="we" ? loc.flowWe : loc.flowWe*0.62;
   let visits = 0, channel = "";
   if(type.canal==="b2b"){
+    // Ancla real: cifra de negocios por persona ocupada en «Actividades profesionales, científicas
+    // y técnicas»: 135.525 M€ / 1.169.535 ocupados = 115.880 € (INE, EEESS 2024).
+    const ING_PROF = 115880;
+    const fUbi = ({centro:1.10, eje:1.00, barrio:0.95, periferia:0.85})[loc.cls] || 0.95;
+    const oficinas = BIZ.filter(b=>b.c==="oficinas" &&
+      Math.hypot(b.x-loc.x, b.y-loc.y) < 1000).length;
+    const fComp = 1/(1 + 0.004*Math.max(0, oficinas-1));
     const universe = D.b2b.empresas;
-    const clientes = universe * (type.b2b.clientes_por_ano || 0);
-    const proyectos = clientes * params.ticket;
-    const retainers = clientes * (type.b2b.retainer||0) * 12 * (type.b2b.cuota_mes||0);
-    const anual = proyectos + retainers;
-    return {visits: clientes/12, monthlyRevenue: anual/12, channel:"b2b", clientes, anual,
-            passing, cw};
+    let mensual;
+    if(type.b2b && type.b2b.puestos){
+      mensual = type.b2b.puestos * (type.b2b.ocupacion||0.6) * type.b2b.cuota_mes * fUbi;
+    } else {
+      mensual = params.staff * ING_PROF * fUbi * fComp / 12;
+    }
+    return {visits: params.staff, monthlyRevenue: mensual, channel:"b2b", clientes: params.staff,
+            anual: mensual*12, passing, cw, fUbi, fComp, oficinas};
   }
   const h = huffVisits(loc.x, loc.y, cw, params.attr, day);
   const vis = 0.8 + 0.2*Math.min(1, passing/6000);   // una calle muerta no vende igual
@@ -812,15 +821,18 @@ function renderBizResult(){
       <span class="pill">${({destino:"capta por destino",flujo:"vive del paso",mixto:"destino + paso",b2b:"mercado de empresas"})[type.canal]}</span>
       <span class="pill">${state.day==="wd"?"laborable":state.day==="we"?"sábado":"domingo"}</span></div>
     <div class="kpis">
-      <div class="kpi"><b>${type.canal==="b2b"?fmt(ev.clientes,1):fmt(ev.visits)}</b><span>${type.canal==="b2b"?"clientes/año":"clientes/día"}</span></div>
+      <div class="kpi"><b>${type.canal==="b2b"?fmt(ev.clientes,1):fmt(ev.visits)}</b><span>${type.canal==="b2b"?"personas que facturan":"clientes/día"}</span></div>
       <div class="kpi"><b>${eur(ev.monthlyRevenue)}</b><span>ingresos/mes</span></div>
       <div class="kpi"><b>${eur(profit)}</b><span>beneficio/mes</span></div>
       <div class="kpi"><b>${type.canal==="b2b"?eur(costs.total/Math.max(0.01,p.margin)):fmt(beVisits)}</b><span>${type.canal==="b2b"?"ingresos/mes para cubrir costes":"clientes/día para no perder dinero"}</span></div>
     </div>
     <h3>De dónde salen los clientes</h3>
     <div class="row"><span>Peatones que pasan por delante (${state.day==="wd"?"laborable":"fin de semana"})</span><b>${fmt(ev.passing)}/día</b></div>
-    ${type.canal==="b2b"?`<div class="row"><span>Empresas con las que puede trabajar en la ciudad</span><b>${fmt(D.b2b.empresas)}</b></div>
-      <div class="row"><span>Clientes nuevos al año (${pct(type.b2b.clientes_por_ano)})</span><b>${fmt(ev.clientes,1)}</b></div>`:""}
+    ${type.canal==="b2b"?`<div class="row"><span>Personas que facturan (tú y quien contrates)</span><b>${fmt(ev.clientes)}</b></div>
+      <div class="row"><span>Facturación por persona y año (INE, servicios profesionales)</span><b>${eur(115880)}</b></div>
+      <div class="row"><span>Factor de la calle (imagen, acceso y precio)</span><b>×${fmt(ev.fUbi,2)}</b></div>
+      <div class="row"><span>Oficinas y asesorías a menos de 1 km</span><b>${fmt(ev.oficinas)}</b></div>
+      <div class="row"><span>Empresas con las que puede trabajar en la ciudad</span><b>${fmt(D.b2b.empresas)}</b></div>`:""}
     ${(type.canal!=="flujo" && type.canal!=="b2b")?`<div class="row"><span>Clientes que vienen a propósito (modelo de atracción)</span><b>${fmt(ev.huff||0,1)}/día</b></div>`:""}
     ${type.canal==="flujo"?`<div class="row"><span>Captación sobre el paso (${pct(type.captura||0.01)})</span><b>${fmt(ev.visits,1)}/día</b></div>`:""}
     ${ev.eventos?`<div class="row"><span>Eventos y degustaciones (${type.eventos.por_mes}/mes)</span><b>${eur(ev.eventos)}/mes</b></div>`:""}
@@ -1523,6 +1535,9 @@ function renderModelo(){
       Con eso se calcula cuánto pueden gastar los vecinos de cada zona y se compara con lo que factura
       el comercio simulado. El comercio mapeado factura un 129% del gasto de los residentes; si se
       cuenta la comarca (25.000 personas más que compran aquí), baja al 98% y cuadra.</p>
+      <p>· <b>Estadística Estructural de Empresas del INE (2024)</b>: las «actividades profesionales,
+      científicas y técnicas» facturan 115.880 € por persona ocupada al año. Con ese ancla se calcula la
+      consultoría y el resto del canal de empresas, que no vive del peatón.</p>
       <p>· <b>Anuncios de alquiler reales</b> (45 locales de idealista, 27 geolocalizados): el modelo
       supone 4,5-13 €/m² según la calle y los anuncios dan 6,33 €/m² de mediana.</p>
       <p>Con esa calibración, solo 5 de los 20 tipos de negocio salen viables en alguna calle con

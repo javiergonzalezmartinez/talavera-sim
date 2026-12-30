@@ -328,3 +328,25 @@ no distingue un colmado de una tienda gourmet) y `build_avanzado.recomendador(..
 En la app, la pestaña **Probar un negocio** tiene la casilla *Yo trabajo en el negocio*: descuenta una
 nómina y pone el alquiler del cuarto más barato de los anuncios. Y la tabla de **Qué abrir y dónde**
 enseña, para cada tipo, en cuántas de las 140 calles sale viable de una forma y de la otra.
+
+## 20. El canal de empresas (consultoría y compañía)
+
+Una consultoría no vive del peatón: vive de la cartera de clientes. Meterla en el mismo modelo que una
+panadería sería un error, así que tiene su propia cuenta, anclada a un dato publicado:
+
+- **Cifra de negocios por persona ocupada** en «Actividades profesionales, científicas y técnicas»:
+  135.525 M€ de facturación entre 1.169.535 ocupados = **115.880 € por persona y año** (INE,
+  Estadística Estructural de Empresas, sector Servicios, 2024; nota de prensa de 31-3-2026).
+- **La calle no trae clientes, pero cambia lo que puedes cobrar y lo que te cuesta el local**: factor
+  1,10 en el centro, 1,00 en eje comercial, 0,95 en barrio, 0,85 en periferia.
+- **Competencia**: oficinas y asesorías a menos de 1 km descuentan poco a poco (factor 1/(1+0,004·(n−1)):
+  con 58 oficinas cerca, ×0,80). No se descuenta más porque el dato del INE ya es un promedio del sector
+  en toda España, competencia incluida.
+- **Margen bruto 68%**: en servicios profesionales el coste grande es la gente, y la gente ya está en
+  la línea de personal. Dejarlo en el 55% de un comercio era contar dos veces el mismo coste.
+
+Resultado con dos personas: unos 13.400 €/mes de facturación y **3.700 €/mes de beneficio** en una calle
+de barrio, y sale viable en **131 de las 140 calles** con dos sueldos pagados, 140 de 140 con el dueño
+trabajando dentro. Es el negocio menos dependiente de la ubicación de todo el catálogo: el local importa
+por imagen y acceso, no por paso. El coworking, en cambio, no aguanta a los precios y metros de hoy
+(200 m², 18 puestos): sale negativo en todas las calles.

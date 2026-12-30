@@ -142,6 +142,10 @@ MARGIN = {
 }
 
 #: Monthly rent EUR/m2 by street class (assumption calibrated to Spanish mid-size city).
+# Cifra de negocios por persona ocupada en «Actividades profesionales, científicas y técnicas»:
+# 135.525 M€ / 1.169.535 ocupados = 115.880 € (INE, Estadística Estructural de Empresas, sector
+# Servicios, año 2024, nota de prensa de 31-3-2026).
+INGRESOS_POR_OCUPADO_PROF = 115880.0
 RENT_FAMILIAR = 4.5   # €/m²·mes: cuarto más barato de los anuncios reales (idealista, dic-2026)
 RENT = {"centro": 13.0, "eje": 9.5, "barrio": 6.5, "periferia": 4.5, "poligono": 3.5}
 

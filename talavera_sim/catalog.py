@@ -163,9 +163,9 @@ COSTS = {
 
 MARGEN = {
     "cafeteria": 0.68, "restaurante": 0.62, "panaderia": 0.35, "super_proximidad": 0.24,
-    "gourmet": 0.42, "consultoria": 0.55, "peluqueria": 0.62, "farmacia": 0.30,
+    "gourmet": 0.42, "consultoria": 0.68, "peluqueria": 0.62, "farmacia": 0.30,
     "moda": 0.50, "floristeria": 0.45, "libreria": 0.32, "gimnasio": 0.70,
-    "coworking": 0.60, "ceramica": 0.50, "heladeria": 0.65, "ferreteria": 0.32,
+    "coworking": 0.65, "ceramica": 0.50, "heladeria": 0.65, "ferreteria": 0.32,
     "dental": 0.65, "academia": 0.55, "optica": 0.60, "mascotas": 0.38, "copas": 0.70,
     "custom": 0.45,
 }
