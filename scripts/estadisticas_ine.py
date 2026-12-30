@@ -62,6 +62,7 @@ ACTIVIDAD = {
     "coworking": ("Actividades administrativas y auxiliares de oficina",
                   "Actividades administrativas y auxiliares de oficina",
                   "Actividades administrativas de oficina y otras actividades auxiliares a las empresas", 82),
+    "taller": ("Mantenimiento y reparación de vehículos de motor",) * 3 + (45,),
 }
 
 #: Actividad y división regional de los locales que ya existen (clave: sector en talavera_sim/sectores.py).
@@ -138,6 +139,7 @@ GASTO = {
     "dental": ["Servicios dentales ambulatorios"],
     "mascotas": ["Servicios veterinarios y otro tipo de servicios para mascotas", "Artículos relativos a mascotas"],
     "academia": ["Enseñanzas no relacionadas con el sistema educativo"],
+    "taller": ["Mantenimiento y reparaciones de vehículos personales en talleres"],
 }
 
 #: Grupo de gasto (2 dígitos) del que sale la elasticidad a la renta de cada negocio.
@@ -204,7 +206,8 @@ def sectores() -> dict:
             t = ("T1", "T2", "T3")
             if all(v.get((a, q)) for a in (2024, 2026) for q in t):
                 salarial[nombre.split(".")[0]] = sum(v[2026, q] for q in t) / sum(v[2024, q] for q in t)
-    division = {47: "Comercio al por menor, excepto de vehículos de motor y motocicletas",
+    division = {45: "Venta y reparación de vehículos de motor y motocicletas",
+                47: "Comercio al por menor, excepto de vehículos de motor y motocicletas",
                 56: "Servicios de comidas y bebidas", 96: "Otros servicios personales", 85: "Educación",
                 93: "Actividades deportivas, recreativas y de entretenimiento", 86: "Actividades sanitarias",
                 75: "Actividades veterinarias", 82: "Actividades administrativas de oficina y otras actividades "

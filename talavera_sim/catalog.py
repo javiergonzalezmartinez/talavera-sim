@@ -172,6 +172,12 @@ CATALOG = [
         "nota": "La noche se concentra en muy pocas calles: el modelo lo muestra en el mapa de las 23 h.",
     },
     {
+        "id": "taller", "nombre": "Taller mecánico / automoción", "canal": "destino", **SERVICIO, "comarca": 1.0,
+        "cats": ["automocion"], "ticket": 180.0, "m2": 180, "personal": 2.5, "horario": [8, 19],
+        "obra_m2": 200, "equipo": 40000, "stock_meses": 0.5, "beta": 1200, "compite": {"taller": 1.0},
+        "nota": "No vive del escaparate, vive de la avería: manda el acceso en coche y que se pueda aparcar.",
+    },
+    {
         "id": "custom", "nombre": "Negocio a medida (tú pones los números)", "canal": "mixto", **TIENDA,
         "cats": ["otros_comercio"], "ticket": 20.0, "m2": 90, "personal": 2, "horario": [9, 20], "beta": 700,
         "serie": "comercio", "compite": {"otro_comercio": 1.0},
@@ -190,6 +196,7 @@ GRUPO_GASTO = {
     "ferreteria": "Muebles, artículos del hogar y artículos para el mantenimiento corriente del hogar",
     "ceramica": "Muebles, artículos del hogar y artículos para el mantenimiento corriente del hogar",
 }
+GRUPO_GASTO["taller"] = "Transporte"
 GASTO_DEFECTO = "Actividades recreativas, deporte y cultura"
 
 
@@ -231,6 +238,8 @@ COSTS = {
     "meses_fianza": datos.MESES_FIANZA, "meses_adelantados": 1,
     "smi_mes": round(datos.SMI_MES, 2), "coste_minimo_jornada": round(datos.COSTE_MINIMO_JORNADA),
     "cuota_autonomo": [[t, c] for t, c in datos.CUOTA_AUTONOMO],
+    "tarifa_plana": datos.TARIFA_PLANA, "meses_tarifa_plana": 12,
+    "horas_jornada": 1780,       # horas al año de una jornada completa: 40 a la semana menos vacaciones y festivos
     "sigma": 0.30,               # desviación del margen bruto de un año a otro
     "alquiler": eco.ALQUILER,
 }

@@ -111,6 +111,18 @@
   .ejemplo{font-size:12.5px;line-height:1.5;padding-bottom:12px} .ejemplo p{margin:0 0 8px}
   .sube{color:var(--accent)} .baja{color:var(--bad)}
   .dato{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.45} .dato:last-child{border-bottom:0}
+  .lee{min-height:17px;margin-top:4px;text-align:center}
+  .horas{display:flex;align-items:flex-end;gap:2px;height:64px;margin:8px 0 2px}
+  .horas i{flex:1;border-radius:3px 3px 0 0;min-height:1px}
+  .plano{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+  .plano select,.plano input{width:100%;margin-top:3px}
+  .busca{position:relative;margin-bottom:8px}
+  .busca div{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--panel2);border:1px solid var(--line);
+    border-radius:0 0 10px 10px;max-height:240px;overflow:auto}
+  .busca div:empty{display:none}
+  .busca button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);
+    color:var(--txt);padding:11px 10px;font-size:13px;font-family:inherit}
+  .quitar{background:none;border:0;color:var(--dim);font-size:16px;padding:8px}
   .tramo{font-size:12px;margin:16px 4px 8px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   footer{padding:14px 16px 0;color:var(--dim);font-size:10.5px;line-height:1.5;max-width:1100px;margin:0 auto}
   #informe{display:none}
@@ -122,9 +134,11 @@
   #informe.previsualizar .num{text-align:right}
   #informe.previsualizar .muted{color:#555}
   @media print{
-    body{background:#fff;color:#111;padding:0}
+    html,body{background:#fff !important;color:#111;padding:0}
     header,footer,main{display:none !important}
-    #informe{display:block !important;color:#111;font-size:11.5px}
+    #informe{display:block !important;color:#111;font-size:11.5px;background:#fff !important}
+    #informe svg{max-height:120px;break-inside:avoid}
+    #informe h2{break-after:avoid} #informe table{break-inside:avoid} #informe svg+.muted{break-before:avoid}
     #informe h1{font-size:16px;margin:0 0 2px}
     #informe h2{font-size:12px;margin:12px 0 4px;color:#111;border-bottom:1px solid #ccc}
     #informe table{width:100%;border-collapse:collapse;font-size:10.5px}
@@ -144,7 +158,7 @@
     <button data-tab="negocio">Probar un negocio</button>
     <button data-tab="reco">Qué abrir y dónde</button>
     <button data-tab="ejemplos">Ejemplos</button>
-    <button data-tab="comparar">Comparar dos calles</button>
+    <button data-tab="comparar">Comparar</button>
     <button data-tab="analisis">Análisis</button>
     <button data-tab="calles">Calles</button>
     <button data-tab="oport">Dónde falta qué</button>
@@ -192,6 +206,12 @@
             <option value="viable">Dónde sale bien el negocio elegido</option>
           </select>
         </label>
+        <label id="mapCuentaWrap" class="hidden">Cuenta
+          <select id="mapCuenta">
+            <option value="1">Si trabajas tú</option>
+            <option value="0">Con todo en nómina</option>
+          </select>
+        </label>
       </div>
     </div>
     <div class="legend" id="legend">
@@ -227,17 +247,20 @@
     </div>
     <div class="card">
       <h2>2. Dónde ponerlo</h2>
+      <div class="busca"><input id="calleBusca" type="text" autocomplete="off" placeholder="Escribe la calle…" aria-label="Buscar calle" style="width:100%;padding:9px">
+        <div id="calleLista"></div></div>
       <div class="tabs2">
-        <button id="btnPick" class="on">Elegir en el mapa</button>
+        <button id="btnPick">Elegir en el mapa</button>
         <button id="btnBest">Ver las mejores calles</button>
       </div>
-      <div class="muted" id="pickHint">Pulsa «Elegir en el mapa», toca una calle y vuelve aquí.</div>
+      <div class="muted" id="pickHint">También puedes tocarla en el mapa o ver dónde sale mejor este negocio.</div>
       <div id="bestWrap" class="hidden"></div>
     </div>
     <div class="card" id="bizResult"><div class="muted">Elige un negocio y una calle para ver cómo funcionaría.</div></div>
   </section>
 
   <section id="tab-comparar" class="hidden">
+    <div class="card" id="candidatos"></div>
     <div class="card">
       <h2>Dos calles, el mismo negocio</h2>
       <div class="muted">La misma cuenta en dos calles, trabajando tú dentro y con todo el personal en nómina.</div>
@@ -273,6 +296,11 @@
       las mejores calles de ese negocio.</div>
       <div class="scroll"><table id="oportTable"><thead><tr>
         <th>Actividad y zona</th><th class="num">Tocarían</th><th class="num">Hay</th><th class="num">Faltan</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Lo que la ciudad tiene y se puede probar</h2>
+      <div class="muted" id="cubreNota"></div>
+      <div class="scroll"><table id="cubreTable"><thead><tr><th>Categoría</th><th class="num">Locales</th><th>¿Se puede probar?</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -417,6 +445,8 @@ const LEGEND_FLOW = document.getElementById("legend").innerHTML;
 function actualizaLeyenda(){
   const el = document.getElementById("legend");
   if(!el) return;
+  document.getElementById("mapCuentaWrap").classList.toggle("hidden", state.layer!=="viable");
+  document.getElementById("mapCuenta").value = state.params.dentro ? "1" : "0";
   if(state.layer !== "viable"){ el.innerHTML = LEGEND_FLOW; return; }
   const vals = p10PorCalle();
   const total = Object.keys(vals).length;
@@ -752,8 +782,10 @@ function renderSelection(){
         <table><tbody>${alqCalle.filter(x=>x!==l).map(x=>`<tr><td>${esc(x.numero||"local")}</td>
         <td class="num">${eur(x.precio)}/mes</td><td class="num">${fmt(x.m2)} m²</td>
         <td class="num">${fmt(x.eur_m2,2)} €/m²</td></tr>`).join("")}</tbody></table>`:""}
-      <div class="botones"><button id="btnAlq" class="boton fuerte">Probar un negocio en este local</button></div>
+      ${encajeHTML(l)}
+      <div class="botones"><button id="btnAlq" class="boton fuerte">Probar el negocio que tengo elegido</button></div>
       <div class="muted">Se usan sus ${fmt(l.m2)} m² y su alquiler, no los del tipo de negocio.</div>`;
+    conectaEncaje(el);
     const btn = document.getElementById("btnAlq");
     if(btn) btn.onclick = ()=>{
       const loc = MOT.lugarDeCalle(l.calle_modelo);
@@ -946,7 +978,121 @@ function sectorHTML(type, p, c){
     ${s ? `<div class="muted" style="margin-top:8px">De cada 100 empresas del sector que abrieron en 2019, seguían vivas:</div>
       <div class="vivas">${s.map((v,i)=>`<div><i style="height:${v*56}px"></i><b>${fmt(v*100)}</b><span>${i+1} ${i?"años":"año"}</span></div>`).join("")}</div>
       <div class="muted">Cierra el ${fmt((1-Math.pow(s[4],0.2))*100)}% cada año. A este negocio, aquí, el simulador le da un ${pct(c.prob)} de
-      probabilidad de perder dinero en un año.</div>` : ""}`;
+      probabilidad de perder dinero en un año: de cada 100 como el tuyo, unos <b style="color:var(--txt)">${fmt(MOT.vivosA5(type, p, c)*100)}</b> llegarían a los cinco años.</div>` : ""}`;
+}
+
+// Qué tendría que cambiar para llegar al objetivo, o cuánto puede torcerse sin dejar de llegar
+function objetivoHTML(type, p, loc, c, campo){
+  const meta = p.dentro ? SMI : 0, que = p.dentro ? "llegar al salario mínimo" : "no perder";
+  if(type.b2b && type.b2b.puestos) return "";
+  const k = MOT.tironPara(type, p, loc, meta, campo), sube = MOT.subidaPara(type, c, meta);
+  const rel = k==null ? null : k/p.tiron-1;
+  if(c.p50 >= meta) return `<h3>Cuánto puede torcerse</h3>
+    ${fila("Vender menos de lo previsto", rel==null?"–":partes(-rel)+" menos", p.dentro ? "Y aun así llegas al salario mínimo" : "Y aun así no pierdes")}
+    ${fila("O bajar los precios", partes(Math.min(1,-sube)), "Con los mismos clientes y las mismas compras")}`;
+  return `<h3>Qué tendría que pasar para ${que}</h3>
+    ${fila("Vender más", rel==null?"no basta":partes(rel)+" más", rel==null?"Con estos precios, vender más obliga a contratar y no compensa":"Que lo que venderías aquí siendo corriente")}
+    ${fila("O cobrar más", partes(sube)+" más", `A los mismos clientes y con las mismas compras: el ticket pasaría de ${fmt(p.ticket, p.ticket%1?1:0)} a ${fmt(p.ticket*(1+sube),1)} €`)}`;
+}
+
+function horarioHTML(type, p, loc, c){
+  const h = MOT.horario(type, loc), max = Math.max(...h.vals, 1), del = type.canal==="flujo" || type.canal==="mixto";
+  if(!h.total) return "";
+  const antes = MOT.horaExtra(type, p, c, h, h.desde-1), despues = MOT.horaExtra(type, p, c, h, h.hasta);
+  const hora = x => ((x%24)+24)%24 + ":00";
+  const extra = (nombre, x) => fila(nombre, colorea(x.queda), `Como mucho, ${eur(x.ventas)} más de ventas al mes. Una persona esa hora cuesta ${eur(x.sueldo)}`);
+  return `<h3>A qué hora pasa la gente</h3>
+    <div class="muted">Peatones por hora un día laborable. <span style="color:var(--accent)">■</span> abierto · <span style="color:#4a5d72">■</span> cerrado</div>
+    <div class="horas" data-lee="Toca una barra">${h.vals.map((v,i)=>`<i data-t="${i}:00 · ${fmt(v)} peatones · ${h.abierto[i]?"abierto":"cerrado"}"
+      style="height:${v/max*100}%;background:${h.abierto[i]?"#5ad1a0":"#4a5d72"}"></i>`).join("")}</div>
+    <div class="muted" style="display:flex;justify-content:space-between"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+    <div class="muted lee">Toca una barra</div>
+    ${fila("Pasa mientras abres", pct(h.dentro/h.total), `De ${hora(h.desde)} a ${hora(h.hasta)}. La mejor hora es la de las ${hora(h.mejor)}; la calle está más llena a las ${hora(h.punta)}`)}
+    ${del && type.canal!=="b2b" ? extra(`Abrir a las ${hora(h.desde-1)}`, antes)+extra(`Cerrar a las ${hora(h.hasta+1)}`, despues)
+      : `<div class="muted">A este negocio la gente va a propósito: alargar el horario apenas suma por la calle en la que está.</div>`}
+    <div class="muted" style="margin-top:4px">Las horas son un perfil de ciudad, no un aforo de esta calle.</div>`;
+}
+
+// ---------------------------------------------------------------- los tres primeros años
+const CAJA = {rampa:6, retirada:1000, mes:0};
+function graficoCaja(serie, claro){
+  const w=340, h=130, izq=4, der=4, arr=12, aba=16, n=serie.length, saldos=serie.map(x=>x.saldo);
+  const mx=Math.max(0,...saldos), mn=Math.min(0,...saldos), r=(mx-mn)||1;
+  const x=i=>izq+(w-izq-der)*i/(n-1), y=v=>arr+(h-arr-aba)*(mx-v)/r, tinta=claro?"#555":"#8fa3b8", linea=claro?"#1f7a55":"#5ad1a0";
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="Dinero en la cuenta mes a mes, de ${eur(saldos[0])} a ${eur(saldos[n-1])}">
+    <line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="${tinta}" stroke-width="1" stroke-dasharray="${mn<0&&mx>0?"3 3":""}" opacity=".7"/>
+    <polyline points="${saldos.map((v,i)=>x(i).toFixed(1)+","+y(v).toFixed(1)).join(" ")}" fill="none" stroke="${linea}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(n-1)}" cy="${y(saldos[n-1])}" r="4" fill="${linea}"/>
+    ${[0,12,24,35].map(i=>`<text x="${x(i)}" y="${h-3}" font-size="10" fill="${tinta}" text-anchor="${i===0?"start":i===35?"end":"middle"}">${i===0?"abres":i===35?"3 años":i/12===1?"1 año":"2 años"}</text>`).join("")}
+    <text x="${w-2}" y="${Math.max(10,y(0)-4)}" font-size="10" fill="${tinta}" text-anchor="end">0 €</text>
+    ${claro?"":serie.map((v,i)=>`<rect x="${x(i)-w/n/2}" y="0" width="${w/n}" height="${h}" fill="transparent" data-t="Mes ${i+1}: ${v.neto>=0?"entran":"salen"} ${eur(Math.abs(v.neto))} · en la cuenta, ${eur(v.saldo)}"/>`).join("")}
+  </svg>`;
+}
+function cajaHTML(type, p, c){
+  const q = {...CAJA, retirada: p.dentro ? CAJA.retirada : 0}, k = MOT.caja(type, p, c, q);
+  return `<h3>Los tres primeros años</h3>
+    <div class="muted">El dinero de tu cuenta desde que abres: empieza en lo que cuesta abrir, vendes la mitad de lo normal y vas subiendo.</div>
+    <div class="plano">
+      <label class="muted">Tardas en llenar<select id="cajaRampa">${[[0,"nada"],[3,"3 meses"],[6,"6 meses"],[12,"1 año"],[18,"año y medio"]].map(([v,t])=>`<option value="${v}"${v===q.rampa?" selected":""}>${t}</option>`).join("")}</select></label>
+      <label class="muted">Sacas al mes (€)<input id="cajaRetirada" type="number" inputmode="numeric" min="0" step="100" value="${q.retirada}"${p.dentro?"":" disabled"}></label>
+      <label class="muted">Abres en<select id="cajaMes">${MESES.map((m,i)=>`<option value="${i}"${i===q.mes?" selected":""}>${mesLargo(i)}</option>`).join("")}</select></label>
+    </div>
+    <div>${graficoCaja(k.serie)}</div><div class="muted lee">Toca el gráfico para ver cada mes</div>
+    ${fila("Dinero que hace falta de verdad", eur(k.hace_falta), k.bache>0 ? `${eur(c.inversion)} para abrir y ${eur(k.bache)} para aguantar hasta el mes ${k.mes_fondo+1}` : "Lo que cuesta abrir: no hay bache después", "suma")}
+    ${fila("El mes cubre gastos", k.mes_cubre==null?"no en tres años":"desde el mes "+k.mes_cubre, p.dentro&&q.retirada?`Contando los ${eur(q.retirada)} que sacas`:"")}
+    ${fila("Recuperas lo que pusiste", k.mes_vuelta==null?"no en tres años":"en el mes "+k.mes_vuelta)}
+    <div class="muted">Con la tarifa plana de autónomos el primer año. Sin préstamo ni impuestos.</div>`;
+}
+function conectaCaja(type, p, c){
+  const pinta = ()=>{ const w = document.getElementById("cajaWrap"); w.innerHTML = cajaHTML(type, p, c); conectaCaja(type, p, c); conectaLectura(w); };
+  for(const [id,k] of [["cajaRampa","rampa"],["cajaRetirada","retirada"],["cajaMes","mes"]])
+    document.getElementById(id).onchange = e=>{ CAJA[k] = Math.max(0, +e.target.value||0); pinta(); };
+}
+// al tocar o pasar por una marca, su valor sale escrito debajo
+function conectaLectura(el){
+  el.querySelectorAll("[data-t]").forEach(m=>{
+    const lee = (m.closest(".horas") || m.closest("svg").parentNode).parentNode.querySelectorAll(".lee");
+    const cont = m.closest(".horas") || m.closest("svg").parentNode;
+    const salida = [...lee].find(x=>cont.compareDocumentPosition(x) & 4);
+    m.onpointerenter = m.onclick = ()=>{ if(salida) salida.textContent = m.dataset.t; };
+  });
+}
+
+// ---------------------------------------------------------------- candidatos guardados en este navegador
+const CAND = {
+  lista: (()=>{ try{ const v = JSON.parse(localStorage.getItem("candidatos")||"[]"); return Array.isArray(v)?v.filter(x=>typeof x==="string"):[]; }catch(e){ return []; } })(),
+  tiene(k){ return this.lista.includes(k); },
+  cambia(k){ this.lista = this.tiene(k) ? this.lista.filter(x=>x!==k) : [...this.lista, k].slice(-12);
+    try{ localStorage.setItem("candidatos", JSON.stringify(this.lista)); }catch(e){} },
+};
+const claveCandidato = () => `${enlaceNegocio()}&${state.loc.seg==null ? "en="+encodeURIComponent(state.loc.street) : "seg="+state.loc.seg}`;
+// de la clave guardada (la misma del enlace) al negocio, sus ajustes y su sitio
+function leeClave(k){
+  const h = new URLSearchParams(k), type = MOT.tipoDe(h.get("biz")), p = MOT.parametros(type, h.get("dentro")==="1");
+  leeAjustes(h.get("aj"), p);
+  const n = parseInt(h.get("seg"),10), loc = SEG[n] ? MOT.lugarDeTramo(n) : MOT.lugarDeCalle(h.get("en"));
+  return loc && {k, type, p, loc, c: MOT.cuenta(type, p, loc)};
+}
+function leeAjustes(aj, p){
+  for(const par of (aj||"").split(",")){
+    const [k,v] = par.split(":");
+    if([...AJUSTES,"rentOverride"].includes(k) && isFinite(v) && v!=="" && +v>0) p[k] = +v;
+  }
+}
+function renderCandidatos(){
+  const el = document.getElementById("candidatos"), filas = CAND.lista.map(leeClave).filter(Boolean).sort((a,b)=>b.c.p50-a.c.p50);
+  el.innerHTML = `<h2>Tus candidatos</h2>` + (filas.length ? `<div class="muted">Los que has guardado, de mejor a peor. Se quedan en este navegador.</div>
+    <table><thead><tr><th>Negocio</th><th class="num">Te queda</th><th class="num">Año malo</th><th></th></tr></thead><tbody>
+    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div></td>
+      <td class="num">${colorea(f.c.p50, f.p.dentro?SMI:0)}</td><td class="num">${colorea(f.c.p10)}</td>
+      <td><button class="quitar" aria-label="Quitar">✕</button></td></tr>`).join("")}</tbody></table>`
+    : `<div class="muted">Pulsa «Guardar» en la cuenta de un negocio y aparecerá aquí, para comparar varios a la vez aunque sean distintos.</div>`);
+  el.querySelectorAll("tr[data-i]").forEach(tr=>{
+    const f = filas[+tr.dataset.i];
+    tr.onclick = ()=>{ eligeNegocio(f.type.id); state.params = {...f.p}; syncParams();
+      setLocation(f.loc, f.p.rentOverride ? {rentOverride:f.p.rentOverride, m2:f.p.m2} : undefined); scrollTo(0,0); };
+    tr.querySelector(".quitar").onclick = e=>{ e.stopPropagation(); CAND.cambia(f.k); renderCandidatos(); };
+  });
 }
 
 function veredicto(type, c, dentro){
@@ -988,6 +1134,7 @@ function renderBizResult(){
       <div class="kpi"><b>${eur(c.inversion)}</b><span>dinero para abrir</span></div>
     </div>
     <div class="botones">
+      <button id="btnGuardar" class="boton">Guardar</button>
       <button id="btnComparar" class="boton">Comparar con otra calle</button>
       <button id="btnEnlace" class="boton">Compartir enlace</button>
       <button id="btnInforme" class="boton">Informe en PDF</button></div>
@@ -997,6 +1144,8 @@ function renderBizResult(){
     ${fila("Para no perder", meta(eq), eq && eq.clientes!=null ? `${eur(eq.ingresos)} al mes; aquí venderías ${eur(c.ingresos)}` : "")}
     ${fila(p.dentro?"Para sacarte el salario mínimo":"Para ganar un salario mínimo", meta(sueldo), sueldo && sueldo.clientes!=null ? `${eur(sueldo.ingresos)} al mes para que queden ${eur(SMI)}` : "")}
     ${sueldo?"":`<div class="muted">${noLlega(type, p)}</div>`}
+    ${objetivoHTML(type, p, loc, c, campo)}
+    <div id="cajaWrap">${cajaHTML(type, p, c)}</div>
     ${b2b ? "" : `<h3>De dónde vienen los clientes</h3>
     ${fila("Vecinos de la ciudad", partes(origen.vecinos))}
     ${fila("Pueblos de la comarca", partes(origen.comarca), "Por lo cerca que están y las tiendas que tienen")}
@@ -1014,16 +1163,21 @@ function renderBizResult(){
       <td class="num">${fmt(m)} m</td></tr>`).join("")}</tbody></table><div class="muted" style="margin-top:4px">Euros al mes. Lo que vende cada
       local es una estimación, no su contabilidad.</div>`
       : '<div class="muted">No hay ninguno dibujado en el mapa. Puede ser una oportunidad o la señal de que no hay mercado.</div>'}
+    ${horarioHTML(type, p, loc, c)}
     ${anualHTML(type, p, c)}
     ${abrirHTML(c)}
     ${sensibilidadHTML(type, p, loc, c, campo)}
-    <div class="muted" style="margin-top:10px">Es una estimación para descartar y priorizar, no un estudio de mercado. Todos los datos, en
+    <div class="muted fin" style="margin-top:12px">Es una estimación para descartar y priorizar, no un estudio de mercado. Todos los datos, en
     <a href="#" data-ir="fuentes">Fuentes</a>.</div>
   `;
   el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
     state.sel={kind:"biz", i:+tr.dataset.biz}; ponCapa("biz"); showTab("mapa"); renderSelection(); draw();
   });
   conectaIr(el);
+  pliega(el); conectaCaja(type, p, c); conectaLectura(el);
+  const bg = document.getElementById("btnGuardar");
+  const pinta = ()=>{ bg.textContent = CAND.tiene(claveCandidato()) ? "Guardado ✓" : "Guardar"; };
+  pinta(); bg.onclick = ()=>{ CAND.cambia(claveCandidato()); pinta(); };
   document.getElementById("btnComparar").onclick = ()=>{
     initComparar();
     document.getElementById("cmpBiz").value = state.bizType;
@@ -1033,6 +1187,20 @@ function renderBizResult(){
   document.getElementById("btnEnlace").onclick = e=>comparte(e.target,
     `tab=negocio&${enlaceNegocio()}&${loc.seg==null ? "en="+encodeURIComponent(loc.street) : "seg="+loc.seg}`);
   document.getElementById("btnInforme").onclick = ()=>{ construirInforme(type, p, loc); window.print(); };
+}
+// Lo que no hace falta para decidir a primera vista queda plegado. Lo que abras sigue abierto al recalcular.
+const PLEGADAS = ["De dónde vienen los clientes","Tu sector, según el INE","Oficinas cerca","A quién le quitas ventas","A qué hora pasa la gente",
+  "El año completo","El año completo, no un mes medio","Dinero para abrir","Qué pesa más en el resultado","Todo moviéndose a la vez"];
+const abiertas = new Set();
+function pliega(el){
+  el.querySelectorAll(":scope > h3").forEach(h=>{
+    const t = h.textContent; if(!PLEGADAS.includes(t)) return;
+    const d = document.createElement("details"), s = document.createElement("summary");
+    s.textContent = t; d.append(s); d.open = abiertas.has(t);
+    let n = h.nextElementSibling; h.replaceWith(d);
+    while(n && n.tagName!=="H3" && n.tagName!=="DETAILS" && n.id!=="cajaWrap" && !n.classList.contains("fin")){ const m = n.nextElementSibling; d.append(n); n = m; }
+    d.ontoggle = ()=>abiertas[d.open?"add":"delete"](t);
+  });
 }
 // enlaces dentro del texto que llevan a otra pestaña
 function conectaIr(el){
@@ -1160,6 +1328,18 @@ function descargarCSV(nombre, cabecera, filas){
   setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
 }
 
+// sugerencias al escribir: primero las que empiezan así, luego las que lo llevan dentro
+document.getElementById("calleBusca").oninput = e=>{
+  const q = sinTildes(e.target.value.trim()), lista = document.getElementById("calleLista");
+  if(q.length<2){ lista.innerHTML = ""; return; }
+  const limpio = c => sinTildes(c).replace(/^(calle|avenida|plaza|paseo|ronda|travesia|callejon|camino)( de(l| la| los| las)?)? /,"");
+  const hay = MOT.calles.filter(c=>sinTildes(c).includes(q))
+    .sort((a,b)=>limpio(b).startsWith(q)-limpio(a).startsWith(q) || a.localeCompare(b,"es")).slice(0,8);
+  lista.innerHTML = hay.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join("") || '<div class="muted" style="position:static;padding:10px;border:0">Ninguna calle se llama así.</div>';
+  lista.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
+    lista.innerHTML = ""; e.target.value = ""; e.target.blur(); setLocation(MOT.lugarDeCalle(b.dataset.c));
+    document.getElementById("bizResult").scrollIntoView({block:"start"}); });
+};
 const sinTildes = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function verCalle(nombre){
   const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===nombre);
@@ -1198,6 +1378,20 @@ function renderOport(){
     <td class="num">${fmt(o.tocan,1)}</td><td class="num">${o.hay}</td><td class="num">${fmt(o.faltan,1)}</td></tr>`).join("");
   tb.querySelectorAll("tr[data-tipo]").forEach(tr=>tr.onclick=()=>{
     eligeNegocio(tr.dataset.tipo); showTab("negocio"); scrollTo(0,0); document.getElementById("btnBest").click(); });
+}
+
+// Qué categorías reales cubre el catálogo y cuáles no
+function renderCubre(){
+  const cuenta = {}, tipos = {};
+  BIZ.forEach(b=>{ cuenta[b.c] = (cuenta[b.c]||0)+1; });
+  CATALOGO.forEach(t=>{ if(t.id!=="custom") t.cats.forEach(c=>{ (tipos[c]=tipos[c]||[]).push(t.nombre.split(" /")[0]); }); });
+  const motivo = {banca:"No: una sucursal la decide el banco", administracion:"No: son oficinas públicas",
+    alojamiento:"No: el mapa solo tiene dos"};
+  const filas = Object.entries(cuenta).sort((a,b)=>b[1]-a[1]), si = filas.reduce((a,[c,n])=>a+(tipos[c]?n:0),0);
+  document.getElementById("cubreNota").innerHTML = `${fmt(si)} de los ${fmt(BIZ.length)} locales del mapa son de una categoría que se puede probar. Ejemplo: hay
+    ${fmt(cuenta.automocion||0)} de automoción, y desde ahora se puede probar un taller mecánico.`;
+  document.querySelector("#cubreTable tbody").innerHTML = filas.map(([c,n])=>`<tr><td>${CATNOM[c]||c}</td><td class="num">${fmt(n)}</td>
+    <td>${tipos[c] ? "Sí: "+tipos[c].slice(0,2).join(", ")+(tipos[c].length>2?"…":"") : `<span class="muted">${motivo[c]||"Como negocio a medida"}</span>`}</td></tr>`).join("");
 }
 
 // ---------------------------------------------------------------- resumen
@@ -1440,6 +1634,17 @@ function conceptos(){
     ["Cuándo se recupera", `Abrir cuesta ${eur(c.inversion)}. Con ${eur(c.p50)} al mes son ${retornoTxt(retorno(c.inversion,c.p50))}, si no te quedaras nada para ti.`],
     ["Colchón", `En ${mesLargo(serie.indexOf(Math.min(...serie)))} a la cafetería le quedan ${eur(Math.min(...serie))} y en ${mesLargo(serie.indexOf(Math.max(...serie)))}, ${eur(Math.max(...serie))}.
       ${colchon(serie) ? `Necesita ${eur(colchon(serie))} guardados para los meses en rojo.` : "Ningún mes pierde, así que no necesita colchón en un año normal."}`],
+    ["Los tres primeros años", (()=>{ const k = MOT.caja(cafe, p, c, {rampa:6, retirada:1000, mes:0});
+      return `Abres la cafetería en enero con ${eur(c.inversion)}. El primer mes vendes la mitad de lo normal y ${k.serie[0].neto<0?"salen":"entran"} ${eur(Math.abs(k.serie[0].neto))}. Si además sacas
+      1.000 € al mes para vivir, la cuenta baja ${eur(k.bache)} más hasta el mes ${k.mes_fondo+1}. El dinero que hace falta de verdad son ${eur(k.hace_falta)}.`; })()],
+    ["Vender más o cobrar más", (()=>{ const pel = MOT.tipoDe("peluqueria"), q = MOT.parametros(pel, true), x = MOT.cuenta(pel, q, loc), s = MOT.subidaPara(pel, x, SMI);
+      return `A una peluquería le quedan ${eur(x.p50)} en Calle Trinidad. Para llegar a ${eur(SMI)} ${MOT.tironPara(pel, q, loc, SMI)==null?"no basta con más clientes, porque habría que contratar":"tendría que vender bastante más"}. Cobrando
+      ${fmt(q.ticket*(1+s),1)} € en vez de ${fmt(q.ticket)} € a los mismos clientes, sí llega.`; })()],
+    ["Abrir una hora más", (()=>{ const h = MOT.horario(pan, loc), q = MOT.parametros(pan, true), x = MOT.horaExtra(pan, q, MOT.cuenta(pan, q, loc), h, h.hasta);
+      return `Una panadería de Calle Trinidad que abre de ${h.desde}:00 a ${h.hasta}:00 pilla al ${pct(h.dentro/h.total)} de la gente que pasa. Cerrar una hora más tarde sumaría como mucho ${eur(x.ventas)} de
+      ventas al mes y tener a alguien esa hora cuesta ${eur(x.sueldo)}: ${x.queda>0?`quedan ${eur(x.queda)}`:`se pierden ${eur(-x.queda)}`}.`; })()],
+    ["Llegar a cinco años", `De cada 100 bares y restaurantes, ${fmt(r.supervivencia[4]*100)} siguen abiertos a los cinco años. Esta cafetería, con un ${pct(c.prob)} de riesgo al año, tiene algo ${MOT.vivosA5(cafe,p,c)>r.supervivencia[4]?"más":"menos"} de
+      margen que una normal: llegarían unas ${fmt(MOT.vivosA5(cafe,p,c)*100)} de cada 100.`],
     ["Cuota de autónomos", `Depende de lo que ganas: si te quedan 600 € son ${fmt(MOT.cuotaAutonomo(600),0)} € al mes; con 1.500 €, ${fmt(MOT.cuotaAutonomo(1500),0)} €; con 3.000 €, ${fmt(MOT.cuotaAutonomo(3000),0)} €.`],
     ["Alquiler", `En una calle con 2.000 peatones, un local de 50 m² sale a ${fmt(alq(50,2000),2)} €/m² y uno de 200 m², a ${fmt(alq(200,2000),2)}. El pequeño paga
       ${eur(50*alq(50,2000))} al mes; el grande, ${eur(200*alq(200,2000))}.`],
@@ -1493,10 +1698,23 @@ function renderFuentes(){
       ${D.supuestos.map(([a,b])=>`<div class="dato"><b>${a}</b><div>${b.charAt(0).toUpperCase()+b.slice(1)}</div></div>`).join("")}</div>`;
 }
 
+// Barras en SVG: se imprimen nítidas y se ajustan al ancho del papel
+function svgBarras(vals, nombres, {titulo, valor, colores}){
+  const w=520, h=120, arr=12, aba=16, mx=Math.max(0,...vals), mn=Math.min(0,...vals), r=(mx-mn)||1, bw=w/vals.length, alto=h-arr-aba;
+  const y0=arr+alto*mx/r, i1=vals.indexOf(mx), i2=vals.indexOf(Math.min(...vals));
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block" role="img" aria-label="${titulo}">
+    ${vals.map((v,i)=>`<rect x="${(i*bw+1).toFixed(1)}" y="${(v>=0?y0-v/r*alto:y0).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(0.6,Math.abs(v)/r*alto).toFixed(1)}" rx="2"
+      fill="${colores?colores[i]:v>=0?"#1f7a55":"#b23a48"}"/>`).join("")}
+    <line x1="0" x2="${w}" y1="${y0}" y2="${y0}" stroke="#888" stroke-width=".6"/>
+    ${[...new Set([i1,i2])].map(i=>`<text x="${Math.min(w-22,Math.max(22,i*bw+bw/2))}" y="${vals[i]>=0?y0-vals[i]/r*alto-3:Math.min(h-aba+8,y0-vals[i]/r*alto+9)}" font-size="9" fill="#333" text-anchor="middle">${valor(vals[i])}</text>`).join("")}
+    ${nombres.map((n,i)=>`<text x="${i*bw+bw/2}" y="${h-2}" font-size="9" fill="#555" text-anchor="middle">${n}</text>`).join("")}</svg>`;
+}
+
 function construirInforme(type, p, loc){
   const c = MOT.cuenta(type, p, loc), eq = MOT.equilibrio(type, p, loc), sueldo = MOT.equilibrio(type, p, loc, SMI);
   const v = veredicto(type, c, p.dentro), nomina = MOT.cuenta(type, {...p, dentro:false}, loc), dentro = MOT.cuenta(type, {...p, dentro:true}, loc);
   const serie = MOT.anual(type, p, c), comp = competenciaDe(type, p, loc), r = type.real, b2b = type.canal==="b2b";
+  const caja = MOT.caja(type, p, c, {...CAJA, retirada: p.dentro ? CAJA.retirada : 0}), hor = MOT.horario(type, loc);
   const linea = (x, ...ys) => `<tr><td>${x}</td>${ys.map(y=>`<td class="num">${y}</td>`).join("")}</tr>`;
   const meta = e => !e ? "no se llega" : eur(e.ingresos)+(e.clientes==null?"":` (${cuantosClientes(type, Math.ceil(e.clientes*10)/10)})`);
   document.getElementById("informe").innerHTML = `
@@ -1515,11 +1733,20 @@ function construirInforme(type, p, loc){
     </table>
     <h2>Las dos formas de montarlo</h2>
     <table>
-      ${linea("", "Con empleados", "Tú dentro")}
+      ${linea("Al mes", "Con empleados", "Tú dentro")}
       ${linea("Queda al mes, año normal", eur(nomina.p50), eur(dentro.p50))}
       ${linea("Queda al mes, año malo", eur(nomina.p10), eur(dentro.p10))}
       ${linea("Probabilidad de perder dinero", pct(nomina.prob), pct(dentro.prob))}
       ${linea("Jornadas en nómina", fmt(nomina.nominas,1), fmt(dentro.nominas,1)+" + tú")}
+    </table>
+    <div class="muted">«Tú dentro» no paga tu sueldo: lo que queda es para ti.</div>
+    <h2>Si te pagas un sueldo</h2>
+    <table>
+      ${linea("Trabajando tú dentro, te queda", eur(dentro.p50))}
+      ${linea(`Si te pagas el salario mínimo (${eur(SMI)} al mes), sobra`, eur(dentro.p50-SMI))}
+      ${linea(`Si te pagas el sueldo medio de la región (${eur(D.ciudad_ine.sueldo_clm/12)} brutos al mes), sobra`, eur(dentro.p50-D.ciudad_ine.sueldo_clm/12))}
+      ${linea("Con el alquiler un 20% más caro, te queda", eur(MOT.cuenta(type, {...p, dentro:true, rentOverride:c.rentM2*1.2}, loc).p50))}
+      ${linea("Con el alquiler un 20% más barato, te queda", eur(MOT.cuenta(type, {...p, dentro:true, rentOverride:c.rentM2*0.8}, loc).p50))}
     </table>
     <h2>Cuenta mensual</h2>
     <table>
@@ -1532,8 +1759,24 @@ function construirInforme(type, p, loc){
       ${linea("<b>Queda en un año normal</b>", `<b>${eur(c.p50)}</b>`)}
       ${linea("Dinero para abrir", eur(c.inversion))}
     </table>
-    <h2>Mes a mes</h2><div style="overflow-x:auto"><table style="min-width:520px"><tr>${MESES.map(m=>`<td class="num">${m}</td>`).join("")}</tr>
-      <tr>${serie.map(x=>`<td class="num">${eur(x)}</td>`).join("")}</tr></table></div>
+    <h2>Los supuestos que has puesto</h2>
+    <table>
+      ${linea("Tirón frente a uno normal · Ticket con IVA", pct(p.tiron), fmt(p.ticket, p.ticket%1?2:0)+" €")}
+      ${linea("Personas a jornada completa · Metros", fmt(p.staff,p.staff%1?1:0), fmt(p.m2)+" m²")}
+      ${linea("Margen tras las compras · Alquiler", pct(p.margin), fmt(c.rentM2,2)+" €/m²")}
+    </table>
+    <h2>El año, mes a mes</h2>
+    ${svgBarras(serie, MESES, {titulo:"Lo que queda cada mes", valor:eur})}
+    <div class="muted">${type.serie?"Con los meses buenos y malos de su sector (INE).":"Sin meses buenos y malos: el INE no publica índice de este sector."} Al año, ${eur(serie.reduce((a,b)=>a+b,0))};
+      el peor mes, ${eur(Math.min(...serie))}, y el mejor, ${eur(Math.max(...serie))}.</div>
+    <h2>Los tres primeros años</h2>
+    ${graficoCaja(caja.serie, true)}
+    <div class="muted">Dinero en la cuenta desde que se abre en ${mesLargo(CAJA.mes)}, tardando ${CAJA.rampa} meses en vender lo normal${p.dentro?` y sacando ${eur(CAJA.retirada)} al mes para vivir`:""}. Hacen falta
+      <b>${eur(caja.hace_falta)}</b>: ${eur(c.inversion)} para abrir y ${eur(caja.bache)} para el bache del principio.
+      ${caja.mes_vuelta==null?"En tres años no se recupera lo puesto.":`Se recupera lo puesto en el mes ${caja.mes_vuelta}.`}</div>
+    ${hor.total?`<h2>A qué hora pasa la gente</h2>
+    ${svgBarras(hor.vals, hor.vals.map((_,i)=>i%3?"":i+" h"), {titulo:"Peatones por hora", valor:v=>fmt(v), colores:hor.vals.map((_,i)=>hor.abierto[i]?"#1f7a55":"#b9c6d3")})}
+    <div class="muted">Peatones por hora un día laborable. En verde, las horas de apertura (${hor.desde}:00 a ${hor.hasta%24}:00): entonces pasa el ${pct(hor.dentro/hor.total)} de la gente.</div>`:""}
     <h2>El sector</h2>
     <table>
       ${linea("Un local medio en Castilla-La Mancha vende", eur(r.ventas_local)+"/año")}
@@ -1549,7 +1792,39 @@ function construirInforme(type, p, loc){
     priorizar, no un estudio de mercado ni una contabilidad.</div>`;
 }
 
+// Los tres negocios que más dejarían en un local que se alquila
+function encajeHTML(l){
+  const mejores = MOT.encajan(l).slice(0,3);
+  if(!mejores.length) return `<div class="muted" style="margin-top:8px">${l.calle_modelo?"Por sus metros no encaja con ningún negocio del catálogo.":"No se ha podido situar en el mapa."}</div>`;
+  return `<h3>Qué encaja en este local</h3><table><thead><tr><th>Negocio</th><th class="num">Te queda</th><th class="num">Año malo</th></tr></thead><tbody>
+    ${mejores.map(({tipo,c})=>`<tr class="click" data-local="${window.ALQUILER.locales.indexOf(l)}" data-tipo="${tipo.id}"><td>${tipo.nombre}</td>
+      <td class="num">${colorea(c.p50,SMI)}</td><td class="num">${colorea(c.p10)}</td></tr>`).join("")}</tbody></table>
+    <div class="muted" style="margin-top:4px">Al mes, trabajando tú dentro, con sus metros y su alquiler.</div>`;
+}
+function conectaEncaje(el){
+  el.querySelectorAll("tr[data-local]").forEach(tr=>tr.onclick=()=>{
+    const l = window.ALQUILER.locales[+tr.dataset.local];
+    eligeNegocio(tr.dataset.tipo); state.params.dentro = true;
+    setLocation(MOT.lugarDeCalle(l.calle_modelo), {rentOverride:l.precio/l.m2, m2:l.m2}); scrollTo(0,0);
+  });
+}
+
 // ---------------------------------------------------------------- recomendador
+function localesHTML(){
+  const AL = window.ALQUILER;
+  if(!AL) return "";
+  const filas = AL.locales.map(l=>({l, m:MOT.encajan(l)[0]})).filter(x=>x.m).sort((a,b)=>b.m.c.p50-a.m.c.p50);
+  const e = filas[0];
+  return `<div class="card"><h2>Locales que se alquilan: qué pondría en cada uno</h2>
+    <div class="muted">${filas.length} anuncios de ${AL.fuente} del 30 de diciembre, situados en su calle, con sus metros y su precio. El negocio que más dejaría en cada uno,
+    trabajando tú dentro.</div>
+    ${e?`<div class="caso">Ejemplo: ${fmt(e.l.m2)} m² en ${esc(e.l.calle_modelo)} por ${eur(e.l.precio)} al mes. Lo que más dejaría es ${minuscula(e.m.tipo.nombre)}: ${eur(e.m.c.p50)} al mes en un año
+      normal y ${eur(e.m.c.p10)} en uno malo.</div>`:""}
+    <div class="scroll"><table><thead><tr><th>Local</th><th>Negocio</th><th class="num">Te queda</th></tr></thead><tbody>
+    ${filas.map(({l,m})=>`<tr class="click" data-local="${AL.locales.indexOf(l)}" data-tipo="${m.tipo.id}"><td>${esc(l.calle_modelo)}<div class="muted">${fmt(l.m2)} m² · ${eur(l.precio)}</div></td>
+      <td>${m.tipo.nombre.split(" /")[0]}</td><td class="num">${colorea(m.c.p50,SMI)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="muted" style="margin-top:6px">No sabe si el local vale para ese uso: salida de humos, licencia o estado de la obra. Faltan la farmacia y los negocios que viven de empresas.</div></div>`;
+}
 function renderReco(){
   const A = window.AVANZADO, R = window.ROBUSTEZ;
   const wrap = document.getElementById("recoWrap");
@@ -1579,6 +1854,8 @@ function renderReco(){
       <div class="muted" style="margin-top:8px">Toca una fila para ver la cuenta. Ganar mucho en una calle no quiere decir que haya hueco para varios:
       cada cuenta supone que solo abre uno.</div>
     </div>
+
+    ${localesHTML()}
 
     <div class="card">
       <h2>Las mejores calles de cada negocio</h2>
@@ -1626,7 +1903,7 @@ function renderReco(){
     A.tipos.flatMap(t=>cuentas(t.id).map(({calle,con,dentro})=>{ const n = Math.round;
       return [t.tipo, calle, dentro.sitio.toFixed(2), dentro.clientes==null?"":dentro.clientes.toFixed(1), n(dentro.ingresos), n(dentro.p50), n(dentro.p10),
         n(con.p50), n(con.p10), dentro.prob.toFixed(2), n(dentro.inversion), n(dentro.loc.flow.wd)]; })));
-  conectaFilas(wrap);
+  conectaFilas(wrap); conectaEncaje(wrap);
 }
 
 // ---------------------------------------------------------------- comparar
@@ -1728,6 +2005,7 @@ function renderComparar(){
     filaCmp("Dinero para abrir", invA, invB, v=>eur(v), false),
     filaCmp("Año normal · tú dentro", fa.p50, fb.p50, v=>eur(v)),
     filaCmp("Año malo · tú dentro", fa.p10, fb.p10, v=>eur(v)),
+    filaCmp("Lo que sobra si te pagas el salario mínimo", fa.p50-SMI, fb.p50-SMI, v=>eur(v)),
     filaCmp("Probabilidad de perder · tú dentro", fa.prob, fb.prob, v=>pct(v), false),
     filaCmp("Año normal · todo en nómina", ea.p50, eb.p50, v=>eur(v)),
     filaCmp("Año malo · todo en nómina", ea.p10, eb.p10, v=>eur(v)),
@@ -1817,9 +2095,9 @@ function showTab(name){
   if(name==="mapa"){ resize(); if(!encuadrado){ fit(); encuadrado = true; } draw(); }
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
-  if(name==="comparar") renderComparar();
+  if(name==="comparar"){ renderCandidatos(); renderComparar(); }
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
-  if(name==="oport") renderOport();
+  if(name==="oport"){ renderOport(); renderCubre(); }
   if(name==="ejemplos") renderEjemplos();
   if(name==="fuentes") renderFuentes();
   if(name==="modelo") renderModelo();
@@ -1842,6 +2120,10 @@ function ponCapa(capa){
   actualizaLeyenda(); draw();
 }
 document.getElementById("layerSel").onchange = e=>ponCapa(e.target.value);
+document.getElementById("mapCuenta").onchange = e=>{
+  state.params.dentro = e.target.value==="1"; syncParams(); actualizaLeyenda(); draw();
+  if(state.loc) renderBizResult();
+};
 document.getElementById("btnPick").onclick = ()=>{
   state.pick = true; showTab("mapa");
   document.getElementById("pickHint").textContent = "Toca la calle donde quieres poner el negocio.";
@@ -1864,11 +2146,8 @@ function applyHash(){
   if(h.get("hour")) { state.hour = +h.get("hour"); document.getElementById("hourRange").value = state.hour;
     document.getElementById("hourLbl").textContent = state.hour<0?"día completo":String(state.hour).padStart(2,"0")+":00"; }
   if(h.get("biz")) eligeNegocio(h.get("biz"));
-  if(h.get("aj")) for(const par of h.get("aj").split(",")){
-    const [k,v] = par.split(":");
-    if([...AJUSTES,"rentOverride"].includes(k) && isFinite(v) && v!=="") state.params[k] = +v;
-  }
-  if(h.get("dentro")) state.params.dentro = h.get("dentro")==="1";
+  leeAjustes(h.get("aj"), state.params);
+  for(const k of ["dentro","dentroMapa"]) if(h.get(k)) state.params.dentro = h.get(k)==="1";
   syncParams();
   if(h.get("a")) state.cmpA = h.get("a");
   if(h.get("b")) state.cmpB = h.get("b");

@@ -674,7 +674,7 @@ class TestWebComparador(unittest.TestCase):
     def test_pestana_conectada(self):
         for trozo in ('data-tab="comparar"', 'id="tab-comparar"', 'id="cmpA"', 'id="cmpB"',
                       'id="cmpBiz"', 'id="cmpOut"', 'function renderComparar(',
-                      'function cuentaCalle(', 'if(name==="comparar") renderComparar();'):
+                      'function cuentaCalle(', 'if(name==="comparar"){ renderCandidatos(); renderComparar(); }'):
             self.assertIn(trozo, self.html)
 
     def test_todos_los_elementos_que_busca_la_app_existen(self):
@@ -708,6 +708,42 @@ class TestMapaViable(unittest.TestCase):
     def test_escala_robusta(self):
         # el color se satura en el percentil 90, no en el máximo
         self.assertIn("abs[Math.floor(abs.length*0.9)]", self.html)
+
+
+class TestPiezasParaDecidir(unittest.TestCase):
+    """Lo que ayuda a decidir está conectado en la ficha, en el informe y en las pestañas."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_la_ficha_lleva_horario_caja_y_objetivo(self):
+        for trozo in ("${objetivoHTML(type, p, loc, c, campo)}", "${horarioHTML(type, p, loc, c)}",
+                      "${cajaHTML(type, p, c)}", "A qué hora pasa la gente", "Los tres primeros años"):
+            self.assertIn(trozo, self.html)
+
+    def test_el_informe_lleva_graficos_y_el_sueldo_del_dueno(self):
+        informe = self.html[self.html.index("function construirInforme("):self.html.index("function encajeHTML(")]
+        for trozo in ("Si te pagas un sueldo", "svgBarras(serie", "svgBarras(hor.vals", "graficoCaja(caja.serie, true)"):
+            self.assertIn(trozo, informe)
+
+    def test_el_informe_se_imprime_en_blanco(self):
+        self.assertIn("html,body{background:#fff !important", self.html.split("@media print")[1][:300])
+
+    def test_los_candidatos_no_rompen_sin_almacenamiento(self):
+        # en una vista previa o en modo privado el navegador puede negar localStorage
+        for linea in self.html.splitlines():
+            if "localStorage." in linea:
+                self.assertIn("try{", linea)
+
+
+class TestTaller(unittest.TestCase):
+    def test_la_automocion_se_puede_probar(self):
+        t = next(t for t in catalog.CATALOG if t["id"] == "taller")
+        self.assertEqual(t["cats"], ["automocion"])
+        self.assertEqual(sectores.sector_de("automocion", "car_repair"), "taller")
+        self.assertGreater(t["real"]["gasto_persona"], 200)
 
 
 class TestAPie(unittest.TestCase):

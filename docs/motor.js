@@ -208,11 +208,94 @@
       return null;
     }
 
+    // Cuánto habría que vender frente a la media del sector (1 = igual) para que quede ``objetivo``.
+    // Null si ni vendiendo el triple.
+    function tironPara(tipo, p, loc, objetivo, cmp) {
+      const c = cmp || campo(tipo, loc), queda = k => cuenta(tipo, {...p, tiron: k}, loc, c).p50;
+      let a = 0.05, b = 3;
+      if (queda(b) < objetivo) return null;
+      if (queda(a) >= objetivo) return a;
+      for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (queda(m) >= objetivo) b = m; else a = m; }
+      return b;
+    }
+
+    // Cuánto habría que subir los precios, con los mismos clientes y las mismas compras, para que quede
+    // ``objetivo``. Negativo: lo que se podrían bajar.
+    function subidaPara(tipo, c, objetivo) {
+      const tramo = COSTES.cuota_autonomo.find(([tope, q]) => tope === null || objetivo + q <= tope);
+      const falta = objetivo + tramo[1] - (c.p50 + c.cuota);
+      return falta / (c.ingresos * (1 - tipo.real.otros_pct * (1 - COSTES.otros_fijos)));
+    }
+
     // Beneficio mes a mes: la estacionalidad mueve las ventas, no el alquiler ni las nóminas.
     function anual(tipo, p, c, indices = tipo.meses) {
       const variable = p.margin - tipo.real.otros_pct * (1 - COSTES.otros_fijos);
       const fijo = c.alquiler + c.personal + c.otrosFijos + c.cuota;
       return indices.map(k => c.ingresos * k * variable - fijo);
+    }
+
+    // El dinero en la cuenta mes a mes desde que se abre: se empieza vendiendo la mitad y se llega a lo
+    // normal en ``rampa`` meses. ``retirada`` es lo que sacas para vivir. ``mes``: 0 es enero.
+    function caja(tipo, p, c, {rampa = 6, retirada = 0, mes = 0, meses = 36} = {}) {
+      const variable = p.margin - tipo.real.otros_pct * (1 - COSTES.otros_fijos);
+      const fijo = c.alquiler + c.personal + c.otrosFijos;
+      const serie = [];
+      let saldo = -c.inversion;
+      for (let i = 0; i < meses; i++) {
+        const lleno = rampa > 0 ? Math.min(1, 0.5 + 0.5 * i / rampa) : 1;
+        const cuota = i < COSTES.meses_tarifa_plana ? COSTES.tarifa_plana : c.cuota;
+        const neto = c.ingresos * lleno * tipo.meses[(mes + i) % 12] * variable - fijo - cuota;
+        saldo += neto - retirada;
+        serie.push({neto, saldo});
+      }
+      const fondo = Math.min(-c.inversion, ...serie.map(s => s.saldo));
+      const vuelta = serie.findIndex(s => s.saldo >= 0);
+      const primero = serie.findIndex(s => s.neto >= retirada);
+      return {serie, hace_falta: -fondo, bache: -fondo - c.inversion,
+              mes_fondo: serie.findIndex(s => s.saldo === fondo), mes_vuelta: vuelta < 0 ? null : vuelta + 1,
+              mes_cubre: primero < 0 ? null : primero + 1};
+    }
+
+    // De cada 100 como este, cuántos llegarían vivos a los cinco años. Parte de los cierres reales del
+    // sector (INE) y los mueve según el riesgo calculado aquí frente al de un negocio normal.
+    function vivosA5(tipo, p, c) {
+      const s = tipo.real.supervivencia;
+      if (!s) return null;
+      const n = parametros(tipo, p.dentro), normal = resultado(tipo, n, {flow: {wd: M.paso_normal}},
+        tipo.real.ventas_jornada * n.staff / 12 + eventosMes(tipo));
+      const razon = Math.min(2, Math.max(0.5, Math.sqrt((c.prob + 0.02) / (normal.prob + 0.02))));
+      return Math.pow(1 - Math.min(0.9, (1 - Math.pow(s[4], 0.2)) * razon), 5);
+    }
+
+    // ------------------------------------------------------------ horario
+    // Paso de cada hora en una calle entera o en un tramo, y qué cae dentro del horario del negocio.
+    function horario(tipo, loc, dia = "wd", desde = tipo.horario[0], hasta = tipo.horario[1]) {
+      const vals = new Array(24).fill(0), col = FLUJO[dia];
+      const suma = (s, w) => {
+        const perfil = D.profiles[s[8]];
+        for (let h = 0; h < 24; h++) vals[h] += w * s[col] * (perfil ? perfil[h] : 1 / 24);
+      };
+      if (loc.seg != null) suma(SEG[loc.seg], 1);
+      else {
+        const i = NAMES.indexOf(loc.street);
+        let metros = 0;
+        for (const s of SEG) if (s[4] === i) metros += Math.hypot(s[2] - s[0], s[3] - s[1]);
+        if (metros) for (const s of SEG) if (s[4] === i) suma(s, Math.hypot(s[2] - s[0], s[3] - s[1]) / metros);
+      }
+      const abierto = new Array(24).fill(false);
+      for (let h = desde; h < hasta; h++) abierto[((h % 24) + 24) % 24] = true;
+      const total = vals.reduce((a, b) => a + b, 0), dentro = vals.reduce((a, v, h) => a + (abierto[h] ? v : 0), 0);
+      const mejor = vals.reduce((m, v, h) => abierto[h] && (m < 0 || v > vals[m]) ? h : m, -1);
+      return {vals, abierto, total, dentro, mejor, punta: vals.indexOf(Math.max(...vals)), desde, hasta};
+    }
+
+    // Abrir una hora más: como mucho, ventas en proporción a la gente que pasa en ella; y lo que cuesta
+    // tener a una persona esa hora todos los días que se abre.
+    function horaExtra(tipo, p, c, h, hora) {
+      const variable = p.margin - tipo.real.otros_pct * (1 - COSTES.otros_fijos);
+      const ventas = h.dentro ? c.tienda * h.vals[((hora % 24) + 24) % 24] / h.dentro : 0;
+      const sueldo = tipo.real.coste_jornada / COSTES.horas_jornada * tipo.dias;
+      return {ventas, sueldo, queda: ventas * variable - sueldo};
     }
 
     // ------------------------------------------------------------ competencia
@@ -272,8 +355,20 @@
       }).sort((a, b) => b.p50 - a.p50);
     }
 
-    return {tipoDe, parametros, lugarDeCalle, lugarDeTramo, campo, ventasAno, cuenta, equilibrio, anual,
-            canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
+    // Qué negocios caben en un local de alquiler, con sus metros y su precio, de mejor a peor
+    function encajan(local, dentro = true) {
+      const loc = lugarDeCalle(local.calle_modelo);
+      if (!loc) return [];
+      return D.catalogo.filter(t => t.canal !== "b2b" && !["custom", "farmacia"].includes(t.id) &&
+          local.m2 >= t.m2 * 0.6 && local.m2 <= t.m2 * 1.8)
+        .map(tipo => {
+          const p = {...parametros(tipo, dentro), m2: local.m2, rentOverride: local.precio / local.m2};
+          return {tipo, p, loc, c: cuenta(tipo, p, loc)};
+        }).sort((a, b) => b.c.p50 - a.c.p50);
+    }
+
+    return {tipoDe, parametros, lugarDeCalle, lugarDeTramo, campo, ventasAno, cuenta, equilibrio, tironPara,
+            subidaPara, anual, caja, vivosA5, horario, horaExtra, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
             topePorPersona, calles: [...captacion.keys()]};
   }
 

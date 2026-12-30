@@ -532,6 +532,30 @@
    "excedente_pct": 0.167,
    "excedente_micro_pct": 0.165,
    "subida_salarial": 1.1517
+  },
+  "taller": {
+   "actividad": "Mantenimiento y reparación de vehículos de motor",
+   "grupo": "Mantenimiento y reparación de vehículos de motor",
+   "division": 45,
+   "empresas_es": 46166,
+   "cifra_es_meur": 14576,
+   "ocupados_es": 138548,
+   "ventas_empresa_es": 315729,
+   "ventas_ocupado_es": 105205,
+   "ventas_jornada": 91284,
+   "ventas_local_clm": 242016,
+   "ocupados_local_clm": 2.41,
+   "locales_clm": 3162,
+   "compras_pct": 0.5478,
+   "exteriores_pct": 0.1118,
+   "alquiler_pct_exteriores": 0.187,
+   "coste_jornada_2024": 31045,
+   "sueldo_clm_sobre_es": 0.874,
+   "jornada_media": 0.921,
+   "asalariados_pct": 0.735,
+   "excedente_pct": 0.089,
+   "excedente_micro_pct": 0.08,
+   "subida_salarial": 1.064
   }
  },
  "ventas_local": {
@@ -958,6 +982,12 @@
     "eur_persona": 18.8,
     "partidas": {
      "Enseñanzas no relacionadas con el sistema educativo": 18.8
+    }
+   },
+   "taller": {
+    "eur_persona": 302.5,
+    "partidas": {
+     "Mantenimiento y reparaciones de vehículos personales en talleres": 302.5
     }
    }
   },

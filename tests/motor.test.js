@@ -128,3 +128,58 @@ test("P10 igual a cero es un 10% de probabilidad de perder", () => {
   assert.ok(Math.abs(MOTOR.probPerdida(1.28, 1) - 0.1) < 0.001);
   assert.equal(MOTOR.probPerdida(5, 0), 0);
 });
+
+const TRINIDAD = () => motor.lugarDeCalle("Calle Trinidad");
+
+test("vendiendo lo que dice tironPara, queda justo el objetivo", () => {
+  for (const t of D.catalogo) {
+    if (t.canal === "b2b") continue;
+    const p = motor.parametros(t, true), k = motor.tironPara(t, p, TRINIDAD(), 1500);
+    if (k === null || k <= 0.05) continue;
+    const queda = motor.cuenta(t, {...p, tiron: k}, TRINIDAD()).p50;
+    assert.ok(queda >= 1500 && queda < 1560, `${t.id}: ${queda}`);
+  }
+});
+
+test("subiendo los precios lo que dice subidaPara, queda el objetivo", () => {
+  const t = motor.tipoDe("peluqueria"), p = motor.parametros(t, true), c = motor.cuenta(t, p, TRINIDAD());
+  const x = motor.subidaPara(t, c, 1500), ventas = c.ingresos * (1 + x);
+  const otros = c.otrosFijos + t.real.otros_pct * (1 - D.costes.otros_fijos) * ventas;
+  const neto = ventas - c.compras - c.personal - c.alquiler - otros;
+  assert.ok(x > 0 && Math.abs(neto - motor.cuotaAutonomo(neto) - 1500) < 1);
+});
+
+test("la caja empieza en la inversión y el dinero que hace falta nunca es menos", () => {
+  for (const t of D.catalogo) {
+    const p = motor.parametros(t, true), c = motor.cuenta(t, p, TRINIDAD());
+    const k = motor.caja(t, p, c, {rampa: 6, retirada: 1000});
+    assert.equal(k.serie.length, 36);
+    assert.ok(Math.abs(k.serie[0].saldo - (k.serie[0].neto - 1000 - c.inversion)) < 1e-6);
+    assert.ok(k.hace_falta >= c.inversion - 1e-6 && k.bache >= -1e-6, t.id);
+    const rapida = motor.caja(t, p, c, {rampa: 0, retirada: 1000});
+    assert.ok(rapida.hace_falta <= k.hace_falta + 1e-6, t.id);
+  }
+});
+
+test("un negocio con más riesgo que el normal llega menos veces a los cinco años", () => {
+  const t = motor.tipoDe("cafeteria"), p = motor.parametros(t, true);
+  const bueno = motor.vivosA5(t, p, motor.cuenta(t, {...p, tiron: 1.2}, TRINIDAD()));
+  const malo = motor.vivosA5(t, p, motor.cuenta(t, {...p, tiron: 0.6}, TRINIDAD()));
+  assert.ok(bueno > malo && bueno < 1 && malo > 0, `${bueno} y ${malo}`);
+});
+
+test("las horas suman el paso del día y el horario puede pasar de medianoche", () => {
+  const loc = TRINIDAD(), h = motor.horario(motor.tipoDe("copas"), loc);
+  assert.ok(Math.abs(h.total - loc.flow.wd) < loc.flow.wd * 0.03, `${h.total} y ${loc.flow.wd}`);
+  assert.ok(h.abierto[23] && h.abierto[1] && !h.abierto[12]);
+  assert.ok(h.dentro > 0 && h.dentro < h.total && h.abierto[h.mejor]);
+});
+
+test("en cada local de alquiler se usan sus metros y su precio", () => {
+  const AL = carga("alquiler.js").locales.filter(l => l.calle_modelo);
+  assert.ok(AL.length > 20);
+  for (const l of AL) for (const {tipo, c} of motor.encajan(l)) {
+    assert.ok(Math.abs(c.alquiler - l.precio) < 1, l.calle);
+    assert.ok(l.m2 >= tipo.m2 * 0.6 && l.m2 <= tipo.m2 * 1.8);
+  }
+});

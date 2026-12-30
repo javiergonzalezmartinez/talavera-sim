@@ -167,7 +167,7 @@ El centro comercial, el mercadillo y la peatonalización mueven las compras de s
 | Viajes al trabajo andando | 26% | 26% | INE; es un dato de entrada |
 | Viajes internos a pie | 48% | 47% | PMUS; es un dato de entrada |
 
-El análisis «La cuenta del simulador contra la del INE» lo hace para 20 negocios: en 16, lo que queda de cada 100 €
+El análisis «La cuenta del simulador contra la del INE» lo hace para 21 negocios: en 17, lo que queda de cada 100 €
 vendidos se aparta 8 € o menos. El paso de cada calle no se puede contrastar: no hay aforos públicos.
 
 ## 9. Los supuestos, todos juntos
@@ -179,9 +179,9 @@ todos los negocios y el equipo y el primer género de cada tipo.
 ## 10. ¿Aguanta si cambian los supuestos?
 
 `build_robustez.py` deja quietos los datos del INE y mueve lo que no tiene fuente: la gente camina un 30% menos o más, el
-paso cuenta la mitad o el doble, y va en coche el 70% o el 35%. De las 1.686 combinaciones que dan un sueldo, 1.501 lo
-dan en los siete casos. De las diez mejores calles de cada negocio se mantienen 3,3. Quedarse con la primera cuesta como
-mucho 57 € al mes en el negocio mediano: hay muchas calles casi iguales.
+paso cuenta la mitad o el doble, y va en coche el 70% o el 35%. De las 1.803 combinaciones que dan un sueldo, 1.605 lo
+dan en los siete casos. De las diez mejores calles de cada negocio se mantienen 3,4. Quedarse con la primera cuesta como
+mucho 64 € al mes en el negocio mediano: hay muchas calles casi iguales.
 
 `build_sensibilidad.py` hace lo mismo con la ciudad entera: caminar un 30% menos quita un 12,2% de paso y un 30% más
 suma un 8,1%; con un 20% más o menos de viajes, el paso cambia un 19,6%.
@@ -207,3 +207,51 @@ que dice el INE; las visitas del modelo reparten quién más y quién menos. Los
 
 Usan la misma cuenta que todo lo demás, con los ajustes que tengas puestos. En el mapa, verde es que deja al menos el
 salario mínimo si trabajas dentro, o que gana dinero si pagas a todo el personal.
+
+## 15. Qué tendría que pasar
+
+Dos cuentas al revés, con el objetivo de llegar al salario mínimo si trabajas dentro, o de no perder si pagas a todos:
+
+- **Vender más o menos.** Se busca el tirón con el que queda justo el objetivo. Tiene en cuenta que a partir de cierto punto
+  hay que contratar; por eso a veces no hay ninguno.
+- **Cobrar más o menos.** Con los mismos clientes y las mismas compras, `subida = lo que falta ÷ (ventas × (1 − gastos
+  variables))`.
+
+**Ejemplo:** una peluquería en Calle Trinidad deja 610 €. Vender más no basta, porque obliga a contratar. Cobrar 32,2 € en
+vez de 24 €, sí.
+
+## 16. Los tres primeros años
+
+La cuenta empieza en lo que cuesta abrir. El primer mes se vende la mitad de lo normal y se sube en línea recta hasta el
+mes que tú digas (6 si no lo cambias). Cada mes lleva su índice del INE, los sueldos y el alquiler enteros, la tarifa plana
+de autónomos los 12 primeros meses y lo que sacas para vivir. Sin préstamo ni impuestos.
+
+**Ejemplo:** una panadería en Calle Trinidad que abre en enero, tarda seis meses y saca 1.000 € al mes necesita 56.742 €:
+54.909 para abrir y 1.832 para el bache. Recupera lo puesto en el mes 23.
+
+## 17. Cuántos llegarían a cinco años
+
+Se parte de los cierres reales del sector (INE) y se mueven según el riesgo calculado aquí frente al de un negocio normal:
+
+```
+cierre = cierre del sector × √(riesgo aquí / riesgo de uno normal)     entre la mitad y el doble
+vivos a 5 años = (1 − cierre)^5
+```
+
+La raíz es un supuesto: evita que un riesgo muy bajo prometa demasiado. Así, donde el simulador ve menos riesgo del real
+(las tiendas), el punto de partida lo pone el INE.
+
+## 18. A qué hora pasa la gente
+
+El paso de cada hora es el de la calle, repartido con los perfiles por motivo de viaje del apartado 5. La app dice qué parte
+cae dentro del horario y cuál es la mejor hora. Abrir una hora más suma, como mucho, ventas en proporción a la gente que
+pasa en ella, y cuesta el sueldo de una persona: su coste anual entre 1.780 horas, por los días que se abre.
+
+**Ejemplo:** la panadería de Calle Trinidad abre de 7:00 a 20:00 y pilla el 85% del paso. Cerrar a las 21:00 suma hasta
+1.278 € de ventas y deja 159 €. Abrir a las 6:00 pierde 182 €.
+
+## 19. Los locales que se alquilan
+
+Para cada anuncio situado se prueban los negocios cuyos metros encajan (entre 0,6 y 1,8 veces los suyos), con el precio y los
+metros del anuncio. Fuera quedan la farmacia, que necesita licencia, y los que viven de empresas. No sabe si el local sirve
+para ese uso.

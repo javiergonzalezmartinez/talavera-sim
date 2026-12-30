@@ -14,18 +14,28 @@ de planta farmacéutica: mismo espíritu, otra escala.
 
 - **Mapa de afluencia**: paso peatonal estimado de las 663 calles con nombre, hora a hora (0-23 h) y
   por tipo de día (laborable, sábado, domingo).
-- **Probar un negocio**: 21 tipos o números a medida. Se toca una calle y sale la cuenta de un mes línea a línea, con
-  la fórmula y la fuente de cada número, el año malo, lo que hay que vender para llegar al salario mínimo, a quién le
-  quita ventas, los datos del INE de ese sector y el dinero para abrir.
-- **Qué abrir y dónde**: 2.940 combinaciones de negocio y calle, trabajando tú dentro y con todo el personal en nómina.
+- **Probar un negocio**: 22 tipos o números a medida. Se escribe la calle o se toca en el mapa y sale la cuenta de un mes
+  línea a línea, con la fórmula y la fuente de cada número, y el año malo.
+- **Qué tendría que pasar**: cuánto más habría que vender o cobrar para llegar al salario mínimo o, si ya llegas, cuánto
+  puede torcerse.
+- **Los tres primeros años**: el dinero de la cuenta mes a mes desde que abres, el bache del principio y cuánto hace
+  falta de verdad.
+- **A qué hora pasa la gente**: qué parte del paso pilla tu horario y si compensa abrir una hora más, contando el sueldo
+  de esa hora.
+- **Qué abrir y dónde**: 3.080 combinaciones de negocio y calle, trabajando tú dentro y con todo el personal en nómina.
+- **Locales que se alquilan**: 45 anuncios de idealista; en los 27 que se han podido situar dice qué negocio dejaría más
+  con sus metros y su precio.
+- **Candidatos**: guarda los que te gusten y compáralos en una tabla, aunque sean negocios distintos.
+- **Informe para el banco**: veredicto, las dos formas de montarlo, qué queda si te pagas un sueldo, cuenta, supuestos y
+  gráficos del año, de la caja y del horario. Se imprime en dos páginas.
 - **Ejemplos**: uno calculado para cada negocio, cada concepto y cada análisis.
 - **Fuentes**: todos los datos reales con su valor, su año y su enlace, y la lista de lo que es un supuesto.
 - **Análisis**: 25, entre ellos lo que vende un negocio medio, cuántos aguantan de verdad, la cuenta del simulador
   contra la del INE, quién vive en cada barrio, la gente de fuera y los locales que faltan en el mapa.
 - **Escenarios**: diez, cada uno con la ciudad simulada otra vez (peatonalizar, centro comercial, barrio nuevo,
   lluvia, mercadillo…).
-- **Locales en alquiler reales**: 45 anuncios de idealista, 27 situados en su calle; se prueba un negocio con sus
-  metros y su alquiler.
+- **Lo que falta**: qué actividades hay de menos en cada zona para sus vecinos, y qué parte de los 1.121 locales del mapa
+  es de una categoría que se puede probar (1.076; el resto son bancos, oficinas públicas y dos alojamientos).
 
 ## Lo que sale
 
@@ -35,6 +45,7 @@ Al mes, en una calle corriente de las 140 con más vecinos cerca y trabajando t�
 | --- | --- | --- |
 | Restaurante | 4.422 € | 121 de 140 |
 | Tienda de ropa | 4.120 € | 117 |
+| Taller mecánico | 2.446 € | 117 |
 | Panadería | 2.230 € | 92 |
 | Cafetería | 1.261 € | 43 |
 | Librería | 1.114 € | 3 |
@@ -42,7 +53,7 @@ Al mes, en una calle corriente de las 140 con más vecinos cerca y trabajando t�
 
 Con todo el personal en nómina, solo la farmacia aguanta un mal año, y su cuenta no incluye la licencia.
 
-## Comparar dos calles
+## Comparar
 
 La pestaña **Comparar dos calles** pone la misma cuenta en dos sitios y dice cuál deja más y por qué. Si has tocado los
 ajustes en «Probar un negocio», compara con ellos. Enlace directo:
@@ -72,7 +83,8 @@ Cómo se hace en la app, en dos minutos:
 2. Pulsa **Ver las mejores calles**.
 3. Compara dos candidatas en **Comparar dos calles**.
 4. Marca o desmarca **Yo trabajo en el negocio** para ver las dos versiones del plan.
-5. Descarga el **informe** de cada finalista.
+5. Guarda los finalistas y míralos juntos en **Comparar**.
+6. Descarga el **informe** de cada uno.
 
 ## Cómo se abre
 
@@ -114,7 +126,7 @@ node --test tests/motor.test.js              # las cuentas de la app contra el r
 ```
 
 Cubren la geometría, la red, el reparto de vecinos por sección censal, las ventas, la cuenta y los datos del INE. Los de
-Node comprueban que la app y Python dan lo mismo en las 420 filas publicadas del ranking, que nadie cuesta menos que el
+Node comprueban que la app y Python dan lo mismo en las 440 filas publicadas del ranking, que nadie cuesta menos que el
 salario mínimo, que el negocio nuevo no vende más de lo que pierden los demás y que en el punto de equilibrio no se gana
 ni se pierde.
 
@@ -180,13 +192,15 @@ En hostelería cuadra. En tiendas el simulador ve menos riesgo del que hay.
 
 - **El paso de las calles no está contrastado.** No hay aforos públicos de peatones en Talavera.
 - **Es más firme el negocio que la calle.** Al cambiar los supuestos sin fuente (hasta dónde camina la gente, cuánto
-  ayuda el paso, cuántos van en coche), de las diez mejores calles de cada negocio se mantienen 3,3.
+  ayuda el paso, cuántos van en coche), de las diez mejores calles de cada negocio se mantienen 3,4.
 - **La media no eres tú.** El INE dice lo que vende un negocio corriente. Lo que tú vendas de más o de menos es el
   «tirón», y lo pones a mano.
 - **Faltan locales en el mapa.** Hay 860 de las actividades con datos y a la ciudad le tocan unos 2.280. Los que faltan
   compiten igual, pero repartidos por zonas y sin nombre.
 - **No ve el portal**: aparcamiento, salida de humos, escaparate, obras.
 - **Supone que abre uno solo.**
+- **Las horas son un perfil de ciudad**, no un aforo de cada calle.
+- **La caja no cuenta préstamos ni impuestos**, y lo que se tarda en vender lo normal lo pones tú.
 
 ## Licencia
 

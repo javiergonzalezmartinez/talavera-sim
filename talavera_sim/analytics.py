@@ -72,7 +72,6 @@ def base_snapshot(city: City) -> dict:
 def scenario(city: City, nombre: str, mutate=None, rates=None, weather=1.0,
              visitor_share: float | None = None) -> dict:
     """Ejecuta el modelo con un cambio sobre una ciudad sin simular y compara con la base."""
-    global _BASE_CACHE
     if _BASE_CACHE is None:
         base_snapshot(city)
     base = _BASE_CACHE["totales"]

@@ -40,6 +40,8 @@ CUOTA_AUTONOMO = [(670, 206.53), (900, 227.19), (1166.70, 268.50), (1300, 300.51
                   (1850, 361.44), (2030, 382.09), (2330, 402.75), (2760, 428.56), (3190, 454.38),
                   (3620, 480.20), (4050, 506.01), (6000, 547.32), (None, 609.28)]
 
+TARIFA_PLANA = 89.5            # 80 € más la cotización de equidad (MEI), los 12 primeros meses
+
 #: Empresas de comercio, transporte y hostelería por habitante, Talavera frente a Castilla-La Mancha.
 POB_MUNICIPIO = 84_757
 DENSIDAD = (INE["municipio"]["empresas"]["Comercio, transporte y hostelería"] / POB_MUNICIPIO
@@ -152,6 +154,8 @@ def fuentes() -> list[dict]:
           "https://www.laboral-social.com/subida-smi-2027-salario-minimo-1286-euros", "Poner un suelo al coste de cada empleado"),
         f("Las normas", "Cuota de autónomos", "de 207 a 609 € al mes", "2027", "Seguridad Social, 15 tramos", "",
           "Restar lo que paga el dueño cada mes"),
+        f("Las normas", "Tarifa plana para nuevos autónomos", "unos 90 € al mes el primer año", "2027",
+          "Seguridad Social", "", "Calcular la caja de los tres primeros años"),
         f("Las normas", "Fianza de un local", "2 meses", "vigente", "Ley de Arrendamientos Urbanos, art. 36",
           "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003", "Calcular el dinero para abrir"),
         f("Las normas", "Sueldo medio en la región", f"{_n(INE['salarios']['clm_media'])} € brutos al año", "2024",
@@ -175,5 +179,7 @@ SUPUESTOS = [
     ("Cuánto compra un turista", "en bares, el triple que un vecino; en cerámica, 40 veces más"),
     ("Ticket de cada negocio", "salvo restaurantes, bares y supermercados, es una cifra de trabajo: solo cambia el número de clientes"),
     ("Equipo y primer género", "una cifra por tipo de negocio, a la vista en su ficha"),
+    ("Cuánto se tarda en vender lo normal", "seis meses, empezando por la mitad; se puede cambiar"),
+    ("Cuántos llegan a cinco años en tu sitio", "la media del INE, movida según el riesgo que calcula el simulador"),
     ("Paso de cada calle", "sale del modelo; no hay aforos públicos con los que contrastarlo"),
 ]
