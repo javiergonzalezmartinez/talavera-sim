@@ -70,7 +70,13 @@ def factores_calibracion(city: City) -> dict[str, float]:
     return factores
 
 
-def recomendador(city: City, max_calles: int = 140) -> list[dict]:
+def recomendador(city: City, max_calles: int = 140, familiar: bool = False) -> list[dict]:
+    """Combinaciones negocio × calle ordenadas por el beneficio pesimista (P10).
+
+    familiar=True modela el local de toda la vida: el dueño trabaja dentro (no cobra
+    nómina) y el alquiler es el del cuarto más barato de los anuncios reales, no el
+    de la calle. Es la forma en la que de verdad aguantan media ciudad.
+    """
     calles = captaciones(city)[:max_calles]
     factores = factores_calibracion(city)
     zonas = [z for z in city.zones.values() if z.residents > 1]
@@ -113,8 +119,13 @@ def recomendador(city: City, max_calles: int = 140) -> list[dict]:
                 ingresos += t["eventos"]["por_mes"] * t["eventos"]["personas"] * t["eventos"]["ticket"]
             margen = cat_mod.MARGEN.get(t["id"], 0.45)
             bruto = ingresos * margen
-            rent = t["m2"] * eco.RENT.get(c["tipo"], eco.RENT["barrio"])
-            staff = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"])) * cat_mod.COSTS["personal_mes"]
+            if familiar:
+                rent = t["m2"] * eco.RENT_FAMILIAR
+                gente = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"]))
+                staff = max(0, gente - 1) * cat_mod.COSTS["personal_mes"]
+            else:
+                rent = t["m2"] * eco.RENT.get(c["tipo"], eco.RENT["barrio"])
+                staff = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"])) * cat_mod.COSTS["personal_mes"]
             otros = t["m2"] * cat_mod.COSTS["otros_m2_mes"] + cat_mod.COSTS["otros_fijo_mes"]
             variable = ingresos * cat_mod.COSTS["variables_pct"]
             costes = rent + staff + otros + variable
@@ -140,15 +151,37 @@ def main() -> None:
     city.run()
     cap = captaciones(city)
     rec = recomendador(city)
+    rec_fam = recomendador(city, familiar=True)
     por_tipo = {}
     for r in rec:
         por_tipo.setdefault(r["id"], r)
     viables = {}
     for r in rec:
         viables[r["id"]] = viables.get(r["id"], 0) + (1 if r["p10"] > 0 else 0)
+    viables_fam = {}
+    fam_tipo = {}
+    for r in rec_fam:
+        viables_fam[r["id"]] = viables_fam.get(r["id"], 0) + (1 if r["p10"] > 0 else 0)
+        fam_tipo.setdefault(r["id"], r)
+    contraste = an.analisis_contraste(
+        an.analisis_categorias(city)["tabla"], viables, round(sum(z.residents for z in city.zones.values())))
+    contraste_fam = an.analisis_contraste(
+        an.analisis_categorias(city)["tabla"], viables_fam, round(sum(z.residents for z in city.zones.values())))
+    tipos_viables = sum(1 for v in viables.values() if v > 0)
+    tipos_viables_fam = sum(1 for v in viables_fam.values() if v > 0)
     datos = {
         "por_tipo": list(por_tipo.values()),
         "viables_por_tipo": viables,
+        "viables_por_tipo_familiar": viables_fam,
+        "familiar_por_tipo": list(fam_tipo.values()),
+        "contraste": contraste,
+        "contraste_familiar": contraste_fam,
+        "resumen_familiar": {
+            "viables_p10": sum(1 for r in rec_fam if r["p10"] > 0),
+            "tipos_viables": tipos_viables_fam,
+            "mejor_p10": rec_fam[0]["p10"] if rec_fam else None,
+        },
+        "tipos_viables": tipos_viables,
         "factores": factores_calibracion(city),
         "captacion": cap,
         "recomendador": rec[:60],

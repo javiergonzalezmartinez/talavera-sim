@@ -285,3 +285,33 @@ mejores combinaciones sigue en el top-20 en las tres variantes**.
 Traducido: con números calibrados, la calle concreta depende más del supuesto que del sitio. El
 simulador sirve para descartar zonas, comparar clusters y poner orden de magnitud a la inversión; no
 para elegir un portal sin pisar la calle.
+
+## 19. El contraste con los locales que ya existen (y la cuenta del local familiar)
+
+Un modelo de demanda puede ser coherente y aun así estar ciego. La prueba más dura no es un control
+interno: es comparar lo que el modelo cree viable con los locales que la ciudad ya sostiene hoy.
+
+Para cada categoría comercial se cuentan los locales reales mapeados en OpenStreetMap y se mira si el
+modelo encuentra, en alguna de las 140 calles probadas, un tipo de negocio de esa categoría con
+beneficio positivo en el escenario pesimista (P10).
+
+- Con la cuenta de una sociedad normal (alquiler de la calle y todos los empleados en nómina), el
+  modelo no ve viable ningún tipo en el **49%** de los 1.121 locales reales: moda, ocio, hogar,
+  supermercado de proximidad, panadería, educación, otro comercio. Y sin embargo ahí están.
+- Con la cuenta del **local familiar** (el dueño trabaja dentro y no cobra nómina, alquiler del cuarto
+  más barato de los anuncios reales: 4,5 €/m²), la cifra sin explicar baja al **14%** y los tipos
+  viables pasan de 5 a 11 de 19. Aparecen moda, cerámica, floristería, gimnasio, gourmet, heladería,
+  clínica dental en casi cualquier calle.
+
+Lo que sigue sin explicar ni así: supermercado de proximidad (71 locales), educación (59) y panadería
+(30). Los tres tienen algo en común: compiten con cadenas y franquicias, o son servicios con
+subvención o con locales cedidos, y el modelo los trata como negocio independiente con alquiler de
+mercado.
+
+La lectura práctica para quien quiera abrir algo: **si va a trabajar dentro, el abanico de negocios que
+salen las cuentas se duplica**. Si va a poner empleados desde el primer día, se queda en hostelería,
+peluquería y clínica dental, y en las calles con paso. Ese es el dato que separa un plan de negocio de
+un deseo.
+
+Implementación: `talavera_sim/analytics.py:analisis_contraste` (por categoría, no por tipo, porque OSM
+no distingue un colmado de una tienda gourmet) y `build_avanzado.recomendador(..., familiar=True)`.

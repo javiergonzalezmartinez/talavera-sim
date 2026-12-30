@@ -953,6 +953,7 @@ def analisis_fuga(city: City) -> dict:
 
 def build_all(city: City) -> dict:
     """Ejecuta los análisis que no requieren reejecutar el modelo."""
+    matriz = matriz_oportunidades(city)
     return {
         "calles": analisis_calles(city),
         "horario": analisis_horario(city),
@@ -972,6 +973,59 @@ def build_all(city: City) -> dict:
         "vacantes": analisis_vacantes(city),
         "fuga": analisis_fuga(city),
         "pmus": analisis_pmus(city),
-        "matriz": matriz_oportunidades(city),
+        "matriz": matriz,
         "validacion": analisis_validacion(city),
+    }
+
+def analisis_contraste(categorias: list, viables: dict, pop: int, probadas: int = 140) -> dict:
+    """Contrasta lo que el modelo cree viable con los negocios que de verdad existen.
+
+    categorias: filas de analisis_categorias (locales reales por categoría de OSM).
+    viables: calles con beneficio positivo en el escenario pesimista (P10) por tipo.
+    Se compara por categoría y no por tipo porque OSM no distingue, por ejemplo, una
+    tienda gourmet de un colmado: varios tipos del catálogo comparten categoría.
+    """
+    from . import catalog as cat_mod
+
+    tipos_por_cat: dict[str, list] = {}
+    for t in cat_mod.CATALOG:
+        if t.get("canal") == "b2b" or t.get("id") == "custom":
+            continue
+        for c in t["cats"]:
+            tipos_por_cat.setdefault(c, []).append(t)
+
+    filas = []
+    for row in categorias:
+        clave = row["clave"]
+        tipos = tipos_por_cat.get(clave, [])
+        vivs = [viables.get(t["id"]) for t in tipos if viables.get(t["id"]) is not None]
+        mejor = max(vivs) if vivs else None
+        if not tipos:
+            veredicto = "el catálogo no prueba este tipo"
+        elif not vivs:
+            veredicto = "sin probar"
+        elif mejor == 0:
+            veredicto = "el modelo no ve viable ningún tipo de esta categoría"
+        else:
+            veredicto = "coinciden"
+        filas.append({
+            "categoria": row["categoria"], "clave": clave,
+            "reales": row["locales"], "por_10k": round(row["locales"] / pop * 10000.0, 1) if pop else 0.0,
+            "tipos": [t["nombre"] for t in tipos],
+            "viables_mejor": mejor, "probadas": probadas,
+            "veredicto": veredicto,
+        })
+    filas.sort(key=lambda f: -f["reales"])
+    total = sum(f["reales"] for f in filas)
+    no_expl = sum(f["reales"] for f in filas if f["veredicto"].startswith("el modelo no ve viable"))
+    pct = round(100.0 * no_expl / total) if total else 0
+    return {
+        "id": "contraste",
+        "titulo": "Lo que el modelo dice y lo que la ciudad ya tiene",
+        "resumen": (f"De {total} locales reales, {no_expl} ({pct}%) están en categorías donde el modelo no ve "
+                    "viable ningún negocio con el escenario pesimista, y sin embargo ahí están. La diferencia no "
+                    "es de calle: es que el modelo no ve la economía de un local familiar, con el dueño dentro y "
+                    "un alquiler que no sale en los portales."),
+        "no_explicados": no_expl, "total_reales": total, "pct_no_explicados": pct,
+        "filas": filas,
     }

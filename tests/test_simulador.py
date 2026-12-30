@@ -636,3 +636,19 @@ class TestEscenariosNuevos(unittest.TestCase):
         ciudad = mini_city()
         x, y = analytics._parque_grande(ciudad)
         self.assertLess(math.hypot(x, y), 5000)
+
+    def test_el_contraste_separa_lo_que_el_modelo_explica(self):
+        cats = [
+            {"categoria": "Bares", "clave": "hosteleria", "locales": 100},
+            {"categoria": "Moda", "clave": "moda", "locales": 40},
+            {"categoria": "Banca", "clave": "banca", "locales": 10},
+        ]
+        viables = {"restaurante": 50, "moda": 0}
+        c = analytics.analisis_contraste(cats, viables, 1000)
+        self.assertEqual(c["total_reales"], 150)
+        self.assertEqual(c["no_explicados"], 40)
+        filas = {f["clave"]: f for f in c["filas"]}
+        self.assertEqual(filas["hosteleria"]["veredicto"], "coinciden")
+        self.assertTrue(filas["moda"]["veredicto"].startswith("el modelo no ve viable"))
+        self.assertEqual(filas["banca"]["veredicto"], "el catálogo no prueba este tipo")
+        self.assertAlmostEqual(filas["hosteleria"]["por_10k"], 1000.0)

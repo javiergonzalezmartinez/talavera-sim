@@ -142,6 +142,7 @@ MARGIN = {
 }
 
 #: Monthly rent EUR/m2 by street class (assumption calibrated to Spanish mid-size city).
+RENT_FAMILIAR = 4.5   # €/m²·mes: cuarto más barato de los anuncios reales (idealista, dic-2026)
 RENT = {"centro": 13.0, "eje": 9.5, "barrio": 6.5, "periferia": 4.5, "poligono": 3.5}
 
 CATEGORY_LABEL = {
