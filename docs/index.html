@@ -1257,9 +1257,7 @@ function renderReco(){
   if(!A){ wrap.innerHTML = '<div class="card muted">Sin datos del recomendador.</div>'; return; }
   const r = A.resumen;
   const top = A.recomendador;
-  const porTipo = {};
-  top.forEach(x=>{ if(!porTipo[x.id]) porTipo[x.id] = x; });
-  const filas = Object.values(porTipo).sort((a,b)=>b.p10-a.p10);
+  const filas = (A.por_tipo || []).slice().sort((a,b)=>b.p10-a.p10);
   wrap.innerHTML = `
     <div class="card">
       <h2>Qué abrir y dónde: el ranking honesto</h2>
@@ -1281,14 +1279,16 @@ function renderReco(){
     <div class="card">
       <h2>El mejor sitio para cada tipo de negocio</h2>
       <table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th>
-      <th class="num">P50</th><th class="num">Inversión</th><th class="num">Retorno</th></tr></thead><tbody>
+      <th class="num">P50</th><th class="num">Inversión</th><th class="num">Retorno</th>
+      <th class="num">Calles viables</th></tr></thead><tbody>
       ${filas.map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
         <td>${x.tipo}</td><td>${x.calle}</td>
         <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td>
         <td class="num">${eur(x.inversion)}</td>
-        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td></tr>`).join("")}
+        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td>
+        <td class="num">${(A.viables_por_tipo||{})[x.id] ?? 0}</td></tr>`).join("")}
       </tbody></table>
-      <div class="muted" style="margin-top:8px">Inversión = obra estimada (350 €/m²) + 3 meses de alquiler. Toca una fila para probarlo en el simulador.</div>
+      <div class="muted" style="margin-top:8px">Inversión = obra estimada (350 €/m²) + 3 meses de alquiler. Última columna: en cuántas calles sale viable en el peor caso. Toca una fila para probarlo en el simulador.</div>
     </div>
 
     <div class="card">

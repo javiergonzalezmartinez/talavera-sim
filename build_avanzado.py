@@ -140,7 +140,15 @@ def main() -> None:
     city.run()
     cap = captaciones(city)
     rec = recomendador(city)
+    por_tipo = {}
+    for r in rec:
+        por_tipo.setdefault(r["id"], r)
+    viables = {}
+    for r in rec:
+        viables[r["id"]] = viables.get(r["id"], 0) + (1 if r["p10"] > 0 else 0)
     datos = {
+        "por_tipo": list(por_tipo.values()),
+        "viables_por_tipo": viables,
         "factores": factores_calibracion(city),
         "captacion": cap,
         "recomendador": rec[:60],
