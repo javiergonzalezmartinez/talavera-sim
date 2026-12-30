@@ -44,10 +44,18 @@ def parsear() -> list[dict]:
                 calle, numero = coincidencia.group(1), coincidencia.group(2)
             precio_v = int(precio.group(1).replace(".", ""))
             m2 = int(metros.group(1))
+            # a veces el número viene como campo propio: "Calle Trinidad, 4, Centro..."
+            resto = partes[1:]
+            if resto and resto[0].isdigit():
+                numero = resto[0]
+                resto = resto[1:]
+            barrio = resto[0] if resto else ""
+            if len(barrio) > 34 or barrio.isdigit():
+                barrio = ""
             clave = (norm(calle), numero, precio_v, m2)
             items[clave] = {
                 "calle": calle, "numero": numero,
-                "barrio": partes[1] if len(partes) > 1 else "",
+                "barrio": barrio,
                 "precio": precio_v, "m2": m2,
                 "eur_m2": (float(eurm2.group(1).replace(",", ".")) if eurm2
                            else round(precio_v / m2, 2)),
