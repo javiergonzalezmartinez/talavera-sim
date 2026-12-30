@@ -473,3 +473,139 @@ class TestSensibilidadDelModelo(unittest.TestCase):
             if nombre == "base":
                 continue
             self.assertTrue(set(cambio) & {"beta", "tasa", "ocupacion"}, nombre)
+
+
+class TestRecomendador(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "build_avanzado.py")
+        spec = importlib.util.spec_from_file_location("avanzado", ruta)
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+        cls.city = mini_city()
+        cls.city.run(rates={"compra_diaria": 0.4, "hosteleria": 0.2})
+        cls.cap = cls.mod.captaciones(cls.city)
+
+    def test_la_captacion_crece_con_el_radio(self):
+        for fila in self.cap:
+            self.assertLessEqual(fila["pob_5"], fila["pob_10"])
+            self.assertLessEqual(fila["pob_10"], fila["pob_15"])
+
+    def test_la_captacion_esta_ordenada(self):
+        valores = [f["pob_10"] for f in self.cap]
+        self.assertEqual(valores, sorted(valores, reverse=True))
+
+    def test_la_captacion_no_supera_la_poblacion(self):
+        total = sum(z.residents for z in self.city.zones.values())
+        for fila in self.cap:
+            self.assertLessEqual(fila["pob_15"], total * 1.001)
+
+    def test_cada_calle_lleva_su_tipo_y_sus_locales(self):
+        for fila in self.cap:
+            self.assertIn(fila["tipo"], ("centro", "eje", "barrio", "periferia"))
+            self.assertGreaterEqual(fila["locales"], 0)
+
+    def test_el_recomendador_ordena_por_pesimista(self):
+        rec = self.mod.recomendador(self.city, max_calles=4)
+        valores = [r["p10"] for r in rec]
+        self.assertEqual(valores, sorted(valores, reverse=True))
+
+    def test_p10_menor_que_p50_menor_que_p90(self):
+        for r in self.mod.recomendador(self.city, max_calles=2):
+            self.assertLessEqual(r["p10"], r["p50"])
+            self.assertLessEqual(r["p50"], r["p90"])
+
+    def test_la_probabilidad_de_perdida_esta_entre_cero_y_uno(self):
+        for r in self.mod.recomendador(self.city, max_calles=2):
+            self.assertGreaterEqual(r["prob_perdida"], 0)
+            self.assertLessEqual(r["prob_perdida"], 1)
+
+    def test_la_inversion_es_positiva(self):
+        for r in self.mod.recomendador(self.city, max_calles=2):
+            self.assertGreater(r["inversion"], 0)
+
+    def test_no_recomienda_negocios_b2b_ni_a_medida(self):
+        ids = {r["id"] for r in self.mod.recomendador(self.city, max_calles=2)}
+        self.assertNotIn("consultoria", ids)
+        self.assertNotIn("custom", ids)
+
+
+class TestCatalogoCompleto(unittest.TestCase):
+    def test_cada_arquetipo_tiene_sus_metros_y_personal(self):
+        for t in catalog.CATALOG:
+            self.assertGreater(t["m2"], 0, t["id"])
+            self.assertGreaterEqual(t["personal"], 0, t["id"])
+
+    def test_los_que_viven_del_paso_declaran_captura(self):
+        for t in catalog.CATALOG:
+            if t["canal"] in ("flujo", "mixto"):
+                self.assertGreater(t["captura"], 0, t["id"])
+
+    def test_los_b2b_declaran_su_modelo(self):
+        for t in catalog.CATALOG:
+            if t["canal"] == "b2b":
+                self.assertIn("b2b", t, t["id"])
+
+    def test_los_eventos_declaran_personas_y_ticket(self):
+        for t in catalog.CATALOG:
+            if "eventos" in t:
+                for clave in ("por_mes", "personas", "ticket"):
+                    self.assertIn(clave, t["eventos"], t["id"])
+
+    def test_todos_los_margenes_del_catalogo_existen(self):
+        for t in catalog.CATALOG:
+            self.assertIn(t["id"], catalog.MARGEN, t["id"])
+
+
+class TestDetallesDelModelo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.city = mini_city()
+        cls.city.run(rates={"compra_diaria": 0.4})
+
+    def test_el_reparto_horario_tiene_veinticuatro_filas(self):
+        self.assertEqual(len(self.city.hourly()), 24)
+
+    def test_cada_calle_lleva_su_clase(self):
+        for fila in self.city.street_table():
+            self.assertIn(fila["class"], ("centro", "eje", "barrio", "periferia"))
+
+    def test_las_zonas_con_gente_tienen_poblacion_positiva(self):
+        for z in self.city.zones.values():
+            self.assertGreaterEqual(z.residents, 0)
+
+    def test_el_turismo_devuelve_calles(self):
+        r = analytics.analisis_turismo(self.city)
+        self.assertIn("calles", r)
+        self.assertGreater(r["id"], "")
+
+    def test_el_ratio_de_empleo_es_positivo(self):
+        self.assertGreater(analytics.analisis_empleo(self.city)["ratio"], 0)
+
+    def test_la_saturacion_reparte_cien_por_cien(self):
+        filas = analytics.analisis_saturacion(self.city)["tabla"]
+        if filas:
+            self.assertLessEqual(sum(f["cuota"] for f in filas), 100.5)
+
+    def test_quantize_redondea_al_paso(self):
+        from talavera_sim.geo import quantize
+        self.assertAlmostEqual(quantize(12.34, 0.5), 12.5)
+
+    def test_chunks_no_pierde_elementos(self):
+        from talavera_sim.geo import chunks
+        self.assertEqual(sum(len(c) for c in chunks(range(23), 5)), 23)
+
+    def test_el_export_lleva_la_metadata_completa(self):
+        base = mini_city()
+        base.run(rates={"compra_diaria": 0.3})
+        datos = export.build(base, base, base, places_path=None)
+        for clave in ("poblacion", "negocios", "calles", "segmentos", "km_red"):
+            self.assertIn(clave, datos["meta"])
+
+    def test_las_zonas_del_export_llevan_etiqueta(self):
+        base = mini_city()
+        base.run(rates={"compra_diaria": 0.3})
+        datos = export.build(base, base, base, places_path=None)
+        self.assertTrue(all("lb" in z for z in datos["zones"]))

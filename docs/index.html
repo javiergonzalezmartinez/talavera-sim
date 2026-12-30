@@ -153,6 +153,8 @@
   <section id="tab-calles" class="hidden">
     <div class="card">
       <h2>Calles por afluencia peatonal estimada</h2>
+      <button id="csvCalles" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+        border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px">Descargar CSV</button>
       <input id="streetSearch" type="text" placeholder="Buscar calle…" style="width:100%;margin-bottom:8px">
       <div class="scroll"><table id="streetTable"><thead><tr>
         <th>Calle</th><th class="num">Peatones/día</th><th class="num">Pico/h</th>
@@ -844,6 +846,16 @@ function renderBest(){
 }
 
 // ---------------------------------------------------------------- calles / oportunidades
+function descargarCSV(nombre, cabecera, filas){
+  const esc = v => `"${String(v).replace(/"/g,'""')}"`;
+  const texto = [cabecera.map(esc).join(";"), ...filas.map(f=>f.map(esc).join(";"))].join("\n");
+  const blob = new Blob(["\ufeff"+texto], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nombre;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
 function renderStreets(filter=""){
   const tb = document.querySelector("#streetTable tbody");
   const rows = STREETS.filter(s=>s.name.toLowerCase().includes(filter.toLowerCase())).slice(0,400);
@@ -1084,6 +1096,8 @@ function renderReco(){
 
     <div class="card">
       <h2>Las 25 mejores combinaciones</h2>
+      <button id="csvReco" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line);
+        border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px">Descargar CSV completo</button>
       <div class="scroll"><table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">Clientes/día</th>
       <th class="num">Ingresos/mes</th><th class="num">P10</th><th class="num">P50</th><th class="num">P90</th></tr></thead><tbody>
       ${top.slice(0,25).map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
@@ -1104,6 +1118,10 @@ function renderReco(){
         <td class="num">${fmt(c.peatones)}</td></tr>`).join("")}
       </tbody></table></div>
     </div>`;
+  const btn = document.getElementById("csvReco");
+  if(btn) btn.onclick = ()=>descargarCSV("recomendador_talavera.csv",
+    ["negocio","calle","tipo_calle","clientes_dia","ingresos_mes","p10","p50","p90","prob_perdida","inversion","poblacion_10min","peatones_dia"],
+    A.recomendador.map(x=>[x.tipo, x.calle, x.tipo_calle, x.visitas, x.ingresos, x.p10, x.p50, x.p90, x.prob_perdida, x.inversion, x.pob_10, x.peatones]));
   wrap.querySelectorAll("tr[data-calle]").forEach(tr=>tr.onclick=()=>{
     const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===tr.dataset.calle);
     if(idx<0) return;
@@ -1200,6 +1218,10 @@ document.getElementById("btnPick").onclick = ()=>{
 document.getElementById("btnBest").onclick = ()=>{ state.pick=false;
   document.getElementById("btnPick").classList.remove("on"); renderBest(); };
 document.getElementById("streetSearch").oninput = e=>renderStreets(e.target.value);
+document.getElementById("csvCalles").onclick = ()=>descargarCSV(
+  "calles_talavera.csv",
+  ["calle","peatones_dia","pico_hora","negocios","metros","tipo"],
+  STREETS.map(r=>[r.name, r.footfall, r.peak_hour, r.businesses, r.length_m, r.class]));
 
 window.addEventListener("resize", ()=>{ dpr = Math.min(2, window.devicePixelRatio||1); resize(); });
 

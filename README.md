@@ -25,6 +25,13 @@ de planta farmacéutica: mismo espíritu, otra escala.
   negocio × calle y validación contra datos oficiales.
 - **Escenarios**: peatonalización, centro comercial nuevo, barrio nuevo, lluvia, domingo comercial,
   caída del turismo y empleo nuevo en la comarca. Cada uno reejecuta el modelo entero.
+- **Qué abrir y dónde**: 2.660 combinaciones negocio × calle ordenadas por el beneficio pesimista
+  (P10), con inversión estimada y captación de habitantes a 5/10/15 min andando.
+- **Locales en alquiler reales**: 23 anuncios de idealista geolocalizados, con su €/m² y el paso
+  peatonal de su calle; se pueden probar negocios con el alquiler del anuncio.
+- **Análisis**: anclas (qué negocios meten pases en la red), aglomeración por categoría,
+  estacionalidad, vitalidad y diversidad de calles, control de aforo, sensibilidad (tornado del
+  negocio y de la ciudad entera) y Monte Carlo con probabilidad de perder dinero.
 
 ## Cómo se abre
 

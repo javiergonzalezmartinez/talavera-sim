@@ -160,3 +160,71 @@ Están en `talavera_sim/economics.py` y `talavera_sim/catalog.py`, a la vista y 
 
 Cambiar cualquiera de ellos es cuestión de editar una línea y volver a construir; la app también deja
 tocar ticket, conversión, metros, personal y margen sin reconstruir nada.
+
+## 10. Anclas y aglomeración
+
+Un local no solo consume paso: también lo produce. Para cada negocio se cuentan sus visitas y los
+tramos que recorre la gente hasta él (el modelo guarda la longitud media del camino de cada zona).
+Multiplicando ambas cosas sale **cuántos pases mete en la red**; sumando el número de locales a
+150 m sale el **índice de ancla**, que premia a quien arrastra gente a un entorno con comercio.
+
+| Local | Visitas/día | Pases inducidos | Locales a 150 m |
+| --- | --- | --- | --- |
+| Hospital Ntra. Sra. del Prado | 1.168 | ~101.700 | 0 |
+| El Prado (centro comercial) | 500 | ~16.400 | 54 |
+| Primaprix | 240 | ~7.800 | 119 |
+
+La **aglomeración** compara los locales de cada categoría que tienen vecinos de lo suyo a 300 m con
+los que están solos: bares +9,2% de visitas por local, moda +8,2%, banca +3,0%, automoción +1,5%.
+
+## 11. Estacionalidad
+
+Índices mensuales por categoría sobre la media anual (supuestos de comercio español de ciudad media,
+declarados como tales en `talavera_sim/analytics.py`). Agosto hunde moda (−45%) y hogar (−35%);
+diciembre sube moda (+45%) y alimentación (+25%).
+
+## 12. Vitalidad y aforo
+
+- **Vitalidad** = paso peatonal × (0,5 + diversidad). La diversidad es `1 − HHI` sobre las categorías
+  de la calle: una calle con veinte tiendas iguales es más frágil que una con diez usos.
+- **Aforo**: cada local se compara con lo que su superficie aguanta (2,5 clientes/m²/día en comercio,
+  4 en hostelería, 1,5 en usos con cita). Solo dos locales superan el 90% y los dos son sanitarios,
+  que quedan fuera del control.
+
+## 13. Sensibilidad y Monte Carlo
+
+**Tornado del negocio**: se mueve cada supuesto ±15-30% y se mide cuánto cambia el beneficio mensual.
+
+**Tornado del modelo**: se reejecuta la ciudad entera con cada supuesto cambiado.
+
+| Variante | Pases | Visitas | Facturación |
+| --- | --- | --- | --- |
+| Viajes a pie +20% | +18,6% | +17,8% | +18,1% |
+| Tolerancia a la distancia −30% | −9,2% | +0,2% | +0,3% |
+| Ocupación 50% (en vez de 42%) | +3,6% | 0,0% | 0,0% |
+
+La tasa de viajes manda; la tolerancia a la distancia solo reparte; la ocupación apenas mueve el
+comercio porque el trabajo no es una categoría comercial.
+
+**Monte Carlo**: 600 tiradas por negocio con ruido del ±15% en ticket y atracción, ±20% en conversión
+y ±10% en personal y metros. Devuelve P10, mediana, P90 y probabilidad de perder dinero.
+
+## 14. Locales en alquiler (datos reales)
+
+`scripts/alquiler.py` lee los anuncios de idealista, los normaliza y los cruza con el callejero por
+nombre de calle. En la carga del 30-12-2026: 23 anuncios, 16 colocados, mediana **6,29 €/m²/mes**.
+El modelo supone 4,5-13 €/m² según el tipo de calle; la comparación por calle está en la app.
+
+## 15. El recomendador
+
+`build_avanzado.py` cruza 20 arquetipos con las 133 calles de mayor captación y calcula, para cada
+combinación, visitas, ingresos, P50 y P10 (beneficio menos 1,28 desviaciones, con σ = 30% del margen
+bruto), inversión estimada (350 €/m² de obra + 3 meses de alquiler) y probabilidad de pérdida.
+El ranking va por **P10**: si sale con mala suerte, sale.
+
+## 16. Lo que sigue sin estar
+
+- Tráfico rodado, aparcamiento y competencia de centros comerciales no mapeados.
+- Horarios de apertura reales por local (el modelo usa un horario tipo por arquetipo).
+- Estacionalidad turística de la ciudad (solo el 3% de visitantes, constante todo el año).
+- Precios de venta y obra reales: la inversión es una horquilla de trabajo.
