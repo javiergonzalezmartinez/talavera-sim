@@ -533,15 +533,36 @@ function renderSelection(){
     const st = streetInfo(name);
     const f = flowOf(s, state.day, state.hour);
     const nearby = BIZ.filter(b=>b.s===name).sort((a,b)=>b.v-a.v).slice(0,8);
+    const cap = (window.AVANZADO && window.AVANZADO.captacion || []).find(c=>c.calle===name);
+    const div = (window.ANALISIS && window.ANALISIS.diversidad && window.ANALISIS.diversidad.tabla || []).find(d=>d.calle===name);
+    const alq = vacantesDe(name);
+    const alqMedio = alq.length ? alq.reduce((a,l)=>a+l.eur_m2,0)/alq.length : null;
+    const cats = {};
+    BIZ.filter(b=>b.s===name).forEach(b=>{ cats[b.c] = (cats[b.c]||0)+1; });
+    const topCats = Object.entries(cats).sort((a,b)=>b[1]-a[1]).slice(0,6);
+    const mejores = (window.AVANZADO && window.AVANZADO.recomendador || [])
+      .filter(r=>r.calle===name).sort((a,b)=>b.p10-a.p10).slice(0,3);
     el.innerHTML = `
       <h2>${name}</h2>
+      <div style="margin:4px 0 8px"><span class="pill">${st?st.class:"–"}</span>
+        <span class="pill">${st?fmt(st.length_m)+" m":"–"}</span>
+        ${div?`<span class="pill">${div.categorias} categorías · vitalidad ${fmt(div.vitalidad)}</span>`:""}
+        ${alqMedio?`<span class="pill">alquiler ${fmt(alqMedio,2)} €/m²</span>`:""}</div>
       <div class="kpis" style="margin:8px 0">
         <div class="kpi"><b>${fmt(f)}</b><span>peatones ${state.hour<0?"/día":"a las "+state.hour+":00"}</span></div>
         <div class="kpi"><b>${st?fmt(st.footfall):"–"}</b><span>peatones/día en la calle</span></div>
         <div class="kpi"><b>${st?fmt(st.businesses):"–"}</b><span>negocios en la calle</span></div>
-        <div class="kpi"><b>${st?st.class:"–"}</b><span>tipo de calle</span></div>
+        <div class="kpi"><b>${cap?fmt(cap.pob_10):"–"}</b><span>habitantes a 10 min</span></div>
       </div>
+      ${cap?`<div class="muted">Captación: ${fmt(cap.pob_5)} hab. a 5 min · ${fmt(cap.pob_10)} a 10 min · ${fmt(cap.pob_15)} a 15 min andando.</div>`:""}
       <canvas class="chart" id="chartSeg"></canvas>
+      ${topCats.length?`<h3>Qué hay en esta calle</h3><div>${topCats.map(([c,n])=>`<span class="pill">${CATNOM[c]||c}: ${n}</span>`).join("")}</div>`:""}
+      ${mejores.length?`<h3>Qué negocio encajaría aquí</h3>
+        <table><tbody>${mejores.map(m=>`<tr class="click" data-tipo="${m.id}">
+          <td>${m.tipo}</td><td class="num">P10 ${eur(m.p10)}</td><td class="num">P50 ${eur(m.p50)}</td>
+          <td class="num">${m.p50>0?fmt(m.inversion/m.p50,1)+" años":"–"}</td></tr>`).join("")}</tbody></table>`:""}
+      <div style="margin-top:10px"><button id="btnProbarAqui" style="background:var(--accent);color:#06210f;
+        border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px">Probar un negocio en esta calle</button></div>
       ${vacantesDe(name).length?`<h3>Locales en alquiler en esta calle</h3>
         <table><tbody>${vacantesDe(name).map(l=>`<tr><td>${l.numero||"local"}</td>
         <td class="num">${eur(l.precio)}/mes</td><td class="num">${fmt(l.m2)} m²</td>
@@ -555,6 +576,13 @@ function renderSelection(){
     el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
       state.sel={kind:"biz", i:+tr.dataset.biz}; renderSelection(); draw();
     });
+    el.querySelectorAll("tr[data-tipo]").forEach(tr=>tr.onclick=()=>{
+      state.bizType = tr.dataset.tipo;
+      document.getElementById("bizSel").value = state.bizType;
+      resetParams(); setLocation(i);
+    });
+    const bp = document.getElementById("btnProbarAqui");
+    if(bp) bp.onclick = ()=>setLocation(i);
     drawHourChart("chartSeg", i);
   } else if(state.sel.kind==="alq"){
     const l = window.ALQUILER.locales[state.sel.i];
