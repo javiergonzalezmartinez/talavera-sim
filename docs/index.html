@@ -107,6 +107,7 @@
             <option value="flow">Afluencia peatonal</option>
             <option value="biz">Negocios por categoría</option>
             <option value="res">Residentes</option>
+            <option value="alq">Locales en alquiler</option>
           </select>
         </label>
       </div>
@@ -180,6 +181,7 @@
 
 <script src="data.js"></script>
 <script src="analysis.js"></script>
+<script src="alquiler.js"></script>
 <script>
 "use strict";
 const D = window.DATA;
@@ -322,6 +324,16 @@ function draw(){
     ctx.stroke();
   }
 
+  if(state.layer==="alq" && window.ALQUILER){
+    for(const l of window.ALQUILER.locales){
+      if(!l.dentro) continue;
+      const [sx,sy] = toScreen(l.x,l.y);
+      ctx.fillStyle = "#ffd166"; ctx.strokeStyle = "#0b0f14"; ctx.lineWidth = 1;
+      const r2 = Math.max(3, 4*Math.min(2, view.s));
+      ctx.fillRect(sx-r2, sy-r2, r2*2, r2*2); ctx.strokeRect(sx-r2, sy-r2, r2*2, r2*2);
+    }
+  }
+
   if(state.layer==="biz"){
     for(const b of BIZ){
       const [sx,sy] = toScreen(b.x,b.y);
@@ -431,10 +443,20 @@ function pickAt(px,py){
     const d = distSeg(px,py,x1,y1,x2,y2);
     if(d<bestSegD){bestSegD=d;bestSeg=i;}
   }
+  let bestAlq=null, bestAlqD=10;
+  if(window.ALQUILER){
+    window.ALQUILER.locales.forEach((l,i)=>{
+      if(!l.dentro) return;
+      const [sx,sy]=toScreen(l.x,l.y);
+      const d=Math.hypot(sx-px,sy-py);
+      if(d<bestAlqD){bestAlqD=d;bestAlq=i;}
+    });
+  }
   if(state.pick){
     if(bestSeg!=null){ setLocation(bestSeg); }
     return;
   }
+  if(bestAlq!=null){ state.sel={kind:"alq", i:bestAlq}; renderSelection(); draw(); return; }
   if(bestBiz!=null && bestBizD < (bestSegD+4)) state.sel={kind:"biz", i:bestBiz};
   else if(bestSeg!=null) state.sel={kind:"seg", i:bestSeg};
   renderSelection(); draw();
@@ -476,6 +498,34 @@ function renderSelection(){
       state.sel={kind:"biz", i:+tr.dataset.biz}; renderSelection(); draw();
     });
     drawHourChart("chartSeg", i);
+  } else if(state.sel.kind==="alq"){
+    const l = window.ALQUILER.locales[state.sel.i];
+    const alqCalle = window.ALQUILER.locales.filter(x=>x.calle_modelo===l.calle_modelo);
+    el.innerHTML = `
+      <h2>${l.calle}${l.numero?", "+l.numero:""}</h2>
+      <div style="margin:4px 0 8px"><span class="pill">En alquiler</span>
+        <span class="pill">${l.barrio||"Talavera"}</span>
+        ${l.pie_de_calle?'<span class="pill">A pie de calle</span>':""}</div>
+      <div class="kpis">
+        <div class="kpi"><b>${eur(l.precio)}</b><span>al mes</span></div>
+        <div class="kpi"><b>${fmt(l.m2)} m²</b><span>superficie</span></div>
+        <div class="kpi"><b>${fmt(l.eur_m2,2)} €/m²</b><span>alquiler</span></div>
+        <div class="kpi"><b>${l.flujo?fmt(l.flujo):"–"}</b><span>peatones/día en la calle</span></div>
+      </div>
+      <div class="muted" style="margin-top:8px">Anuncio real de ${window.ALQUILER.fuente} (30-dic-2026).
+      El paso peatonal es la estimación del modelo para esa calle, no del anuncio.</div>
+      ${alqCalle.length>1?`<h3>Otros locales en la misma calle</h3>
+        <table><tbody>${alqCalle.filter(x=>x!==l).map(x=>`<tr><td>${x.numero||""}</td>
+        <td class="num">${eur(x.precio)}/mes</td><td class="num">${fmt(x.m2)} m²</td>
+        <td class="num">${fmt(x.eur_m2,2)} €/m²</td></tr>`).join("")}</tbody></table>`:""}
+      <div style="margin-top:10px"><button id="btnAlq" style="background:var(--accent);color:#06210f;
+        border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:13px">
+        Probar un negocio en este local</button></div>`;
+    const btn = document.getElementById("btnAlq");
+    if(btn) btn.onclick = ()=>{
+      const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===l.calle_modelo);
+      if(idx>=0){ setLocation(idx); state.params.rentOverride = l.eur_m2; renderBizResult(); }
+    };
   } else {
     const b = BIZ[state.sel.i];
     const cat = CAT[b.c] || {count:1,visits:1,revenue:1};
@@ -525,6 +575,7 @@ function initBizForm(){
 function resetParams(){
   const t = currentType();
   state.params = {
+    rentOverride: null,
     ticket: t.ticket, conv: t.conversion, attr: t.atraccion, m2: t.m2,
     staff: t.personal, margin: (D.margen[t.id] ?? COSTES.margen_defecto)
   };
@@ -619,7 +670,7 @@ function evaluate(type, params, loc, day){
 }
 
 function costsOf(params, loc, monthlyRevenue){
-  const rentM2 = D.alquiler[loc.cls] || D.alquiler.barrio;
+  const rentM2 = params.rentOverride || D.alquiler[loc.cls] || D.alquiler.barrio;
   const rent = params.m2 * rentM2;
   const needed = Math.max(params.staff, Math.ceil((monthlyRevenue||0)/(COSTES.ingresos_por_persona||9000)));
   const staff = needed * COSTES.personal_mes;
@@ -664,7 +715,7 @@ function renderBizResult(){
     <h3>Cuenta de resultados mensual</h3>
     <div class="row"><span>Ingresos</span><b>${eur(ev.monthlyRevenue)}</b></div>
     <div class="row"><span>Margen bruto (${pct(p.margin)})</span><b>${eur(gross)}</b></div>
-    <div class="row"><span>Alquiler (${fmt(p.m2)} m² × ${fmt(costs.rentM2,1)} €/m²)</span><b>−${eur(costs.rent)}</b></div>
+    <div class="row"><span>Alquiler (${fmt(p.m2)} m² × ${fmt(costs.rentM2,1)} €/m²${p.rentOverride?" (anuncio real)":""})</span><b>−${eur(costs.rent)}</b></div>
     <div class="row"><span>Personal (${fmt(costs.needed)} personas × ${eur(COSTES.personal_mes)})</span><b>−${eur(costs.staff)}</b></div>
     <div class="row"><span>Suministros fijos, seguro y gestoría</span><b>−${eur(costs.other)}</b></div>
     <div class="row"><span>Variables (${pct(COSTES.variables_pct||0.08)} de ingresos: comisiones, mermas, energía)</span><b>−${eur(costs.variable)}</b></div>
@@ -829,6 +880,20 @@ function renderAnalisis(){
     </div>
 
     <div class="card">
+      <h2>${A.anclas.titulo}</h2>
+      <div class="muted">${A.anclas.resumen}</div>
+      ${tablaSimple(["Local","Categoría","Visitas/día","Pases que mete","Locales a 150 m","Índice"],
+        A.anclas.tabla.map(r=>[r.local, r.categoria, fmt(r.visitas), fmt(r.pases_inducidos), r.locales_cerca, fmt(r.indice_ancla)]))}
+    </div>
+
+    <div class="card">
+      <h2>${A.aglomeracion.titulo}</h2>
+      <div class="muted">${A.aglomeracion.resumen}</div>
+      ${tablaSimple(["Categoría","Locales","Solo","Agrupado","Efecto"],
+        A.aglomeracion.tabla.map(r=>[r.categoria, r.locales, fmt(r.visitas_solo), fmt(r.visitas_agrupado), (r.efecto_pct>0?"+":"")+fmt(r.efecto_pct,1)+" %"]))}
+    </div>
+
+    <div class="card">
       <h2>${M.titulo}</h2>
       <div class="muted">${M.resumen}</div>
       ${tablaSimple(["Negocio","Mejor calle","Beneficio/mes","Calles viables"],
@@ -951,7 +1016,12 @@ function applyHash(){
     document.getElementById("hourLbl").textContent = state.hour<0?"día completo":String(state.hour).padStart(2,"0")+":00"; }
   if(h.get("biz")) { state.bizType = h.get("biz"); document.getElementById("bizSel").value = state.bizType; resetParams(); }
   if(h.get("tab")) showTab(h.get("tab"));
+  if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer; }
   if(h.get("seg")) setLocation(+h.get("seg"));
+  if(h.get("alq")){ state.sel = {kind:"alq", i:+h.get("alq")}; renderSelection(); }
+  if(h.get("calle")){ const idx = SEG.findIndex(x=>x[4]>=0 && NAMES[x[4]]===h.get("calle"));
+    if(idx>=0){ state.sel={kind:"seg", i:idx}; renderSelection(); } }
+  draw();
 }
 
 // arranque

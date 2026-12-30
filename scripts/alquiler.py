@@ -1,0 +1,127 @@
+"""Lee los locales en alquiler publicados y los cruza con el modelo de la ciudad.
+
+Entrada: los textos de las páginas de idealista guardados en raw/alquiler/pagina*.txt
+(se obtienen con la herramienta de lectura de páginas del agente; idealista no
+sirve las fichas a un cliente HTTP normal).
+
+Salida: docs/alquiler.js con cada local geolocalizado, su calle y el paso peatonal
+que el modelo estima en esa calle.
+"""
+from __future__ import annotations
+
+import glob
+import json
+import re
+import statistics
+import unicodedata
+
+FUENTE = "idealista"
+
+
+def norm(texto: str) -> str:
+    texto = unicodedata.normalize("NFKD", texto)
+    texto = "".join(c for c in texto if not unicodedata.combining(c)).lower()
+    return re.sub(r"[^a-z0-9]+", " ", texto).strip()
+
+
+def parsear() -> list[dict]:
+    items: dict[tuple, dict] = {}
+    for ruta in sorted(glob.glob("raw/alquiler/pagina*.txt")):
+        with open(ruta, encoding="utf-8") as fh:
+            texto = fh.read()
+        for bloque in re.split(r"Local en ", texto)[1:]:
+            cabecera = bloque.split("Talavera de la Reina")[0].strip()
+            precio = re.search(r"([\d\.]+)\s*€/mes", bloque)
+            metros = re.search(r"(\d+)\s*m²", bloque)
+            if not (precio and metros):
+                continue
+            eurm2 = re.search(r"([\d,]+)\s*€/m²", bloque)
+            partes = [p.strip() for p in cabecera.split(",")]
+            calle = partes[0]
+            numero = None
+            coincidencia = re.match(r"^(.*?),\s*(\d+)$", calle)
+            if coincidencia:
+                calle, numero = coincidencia.group(1), coincidencia.group(2)
+            precio_v = int(precio.group(1).replace(".", ""))
+            m2 = int(metros.group(1))
+            clave = (norm(calle), numero, precio_v, m2)
+            items[clave] = {
+                "calle": calle, "numero": numero,
+                "barrio": partes[1] if len(partes) > 1 else "",
+                "precio": precio_v, "m2": m2,
+                "eur_m2": (float(eurm2.group(1).replace(",", ".")) if eurm2
+                           else round(precio_v / m2, 2)),
+                "pie_de_calle": "A pie de calle" in bloque,
+                "fuente": FUENTE,
+            }
+    return list(items.values())
+
+
+def geolocalizar(items: list[dict]) -> list[dict]:
+    """Coloca cada local en la calle del callejero que mejor encaja con su dirección."""
+    with open("docs/data.js", encoding="utf-8") as fh:
+        crudo = fh.read()
+    datos = json.loads(crudo.split("window.DATA=", 1)[1].rstrip(";\n"))
+    nombres = datos["names"]
+    # coordenadas medias de cada calle y su paso peatonal
+    calles: dict[str, dict] = {}
+    for s in datos["seg"]:
+        idx = s[4]
+        if idx < 0:
+            continue
+        nombre = nombres[idx]
+        c = calles.setdefault(nombre, {"x": 0.0, "y": 0.0, "n": 0, "flujo": 0.0})
+        c["x"] += (s[0] + s[2]) / 2
+        c["y"] += (s[1] + s[3]) / 2
+        c["n"] += 1
+        c["flujo"] = max(c["flujo"], s[6])
+    for c in calles.values():
+        c["x"] /= c["n"]
+        c["y"] /= c["n"]
+    indice = {norm(n): n for n in calles}
+    for it in items:
+        n = norm(it["calle"])
+        objetivo = indice.get(n)
+        if objetivo is None:
+            # "Calle Trinidad" y "Trinidad", o con el tipo delante
+            for clave, original in indice.items():
+                if n and (n in clave or clave in n) and abs(len(n) - len(clave)) <= 12:
+                    objetivo = original
+                    break
+        if objetivo:
+            c = calles[objetivo]
+            it.update({"calle_modelo": objetivo, "x": round(c["x"], 1),
+                       "y": round(c["y"], 1), "flujo": int(c["flujo"]), "dentro": True})
+        else:
+            it.update({"calle_modelo": None, "x": None, "y": None, "flujo": None, "dentro": False})
+    return items
+
+
+def resumen(items: list[dict]) -> dict:
+    dentro = [i for i in items if i["dentro"]]
+    precios = [i["eur_m2"] for i in dentro if i["eur_m2"]]
+    return {
+        "total": len(items),
+        "colocados": len(dentro),
+        "eur_m2_mediana": round(statistics.median(precios), 2) if precios else None,
+        "eur_m2_min": min(precios) if precios else None,
+        "eur_m2_max": max(precios) if precios else None,
+        "barrios": sorted({i["barrio"] for i in items if i["barrio"]}),
+    }
+
+
+def main() -> None:
+    items = geolocalizar(parsear())
+    datos = {"locales": items, "resumen": resumen(items), "fuente": FUENTE,
+             "fecha": "2026-12-30"}
+    with open("docs/alquiler.js", "w", encoding="utf-8") as fh:
+        fh.write("window.ALQUILER=")
+        json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write(";\n")
+    r = datos["resumen"]
+    print(f"{r['total']} locales, {r['colocados']} colocados en el callejero, "
+          f"mediana {r['eur_m2_mediana']} €/m²")
+
+
+if __name__ == "__main__":
+    main()

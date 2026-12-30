@@ -480,6 +480,66 @@ def analisis_validacion(city: City, dataset_meta: dict | None = None) -> dict:
             "tabla": checks}
 
 
+def analisis_anclas(city: City, n: int = 15) -> dict:
+    """Qué locales traen gente que después pasa por delante de los demás."""
+    medios = {}
+    for zk, pares in getattr(city, "camino_medio", {}).items():
+        total = sum(t for t, _ in pares)
+        if total:
+            medios[zk] = sum(t * k for t, k in pares) / total
+    filas = []
+    for b in city.businesses:
+        zk = zone_key(b.x, b.y)
+        tramos = medios.get(zk, 12.0)
+        inducidos = b.visits * tramos
+        vecinos = sum(1 for o in city.businesses
+                      if o is not b and math.hypot(o.x - b.x, o.y - b.y) < 150)
+        filas.append({
+            "local": b.name, "categoria": eco.CATEGORY_LABEL.get(b.category, b.category),
+            "visitas": round(b.visits), "tramos": round(tramos, 1),
+            "pases_inducidos": round(inducidos), "locales_cerca": vecinos,
+            "indice_ancla": round(inducidos * (1 + vecinos / 10)),
+        })
+    filas.sort(key=lambda f: -f["indice_ancla"])
+    return {
+        "id": "anclas", "titulo": "Qué negocios atraen a otros",
+        "resumen": ("Un local no solo vive del paso: también lo crea. Aquí se mide cuántos pases "
+                    "mete en la red cada negocio (sus visitas por los tramos que recorre la gente "
+                    "hasta él) y cuántos locales se benefician de tenerlo al lado."),
+        "tabla": filas[:n],
+        "total": len(filas),
+    }
+
+
+def analisis_aglomeracion(city: City, radio: float = 300.0) -> dict:
+    """¿Compensa estar agrupado con los de tu categoría?"""
+    grupos = defaultdict(list)
+    for b in city.businesses:
+        grupos[b.category].append(b)
+    filas = []
+    for cat, items in grupos.items():
+        if len(items) < 8:
+            continue
+        con_vecinos = []
+        for b in items:
+            vecinos = sum(1 for o in items if o is not b and math.hypot(o.x - b.x, o.y - b.y) <= radio)
+            con_vecinos.append((vecinos, b.visits))
+        con_vecinos.sort()
+        mitad = len(con_vecinos) // 2
+        bajo = [v for _, v in con_vecinos[:mitad]] or [0]
+        alto = [v for _, v in con_vecinos[mitad:]] or [0]
+        mb, ma = sum(bajo) / len(bajo), sum(alto) / len(alto)
+        filas.append({"categoria": eco.CATEGORY_LABEL.get(cat, cat),
+                      "locales": len(items),
+                      "visitas_solo": round(mb), "visitas_agrupado": round(ma),
+                      "efecto_pct": round((ma - mb) / mb * 100, 1) if mb else 0})
+    filas.sort(key=lambda f: -f["efecto_pct"])
+    return {"id": "aglomeracion", "titulo": "¿Compensa estar agrupado?",
+            "resumen": (f"Compara los locales de cada categoría que tienen vecinos de lo suyo a menos "
+                        f"de {int(radio)} m con los que están solos. Positivo = la agrupación atrae."),
+            "tabla": filas}
+
+
 def build_all(city: City) -> dict:
     """Ejecuta los análisis que no requieren reejecutar el modelo."""
     return {
@@ -491,6 +551,8 @@ def build_all(city: City) -> dict:
         "empleo": analisis_empleo(city),
         "turismo": analisis_turismo(city),
         "canibalizacion": analisis_canibalizacion(city),
+        "anclas": analisis_anclas(city),
+        "aglomeracion": analisis_aglomeracion(city),
         "matriz": matriz_oportunidades(city),
         "validacion": analisis_validacion(city),
     }

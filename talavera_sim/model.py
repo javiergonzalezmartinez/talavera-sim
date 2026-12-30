@@ -281,6 +281,8 @@ class City:
         return od
 
     def _assign(self, purpose: str, od, target: dict[int, float], noise=None) -> None:
+        if not hasattr(self, "camino_medio"):
+            self.camino_medio = defaultdict(list)
         by_dest: dict[tuple[float, float], list] = defaultdict(list)
         for o, d, t in od:
             by_dest[d.node].append((o, t))
@@ -291,8 +293,10 @@ class City:
             for o, t in pairs:
                 if o.node not in dist:
                     continue
-                for seg_idx in self.graph.path_segments(prev_node, prev_seg, o.node):
+                camino = self.graph.path_segments(prev_node, prev_seg, o.node)
+                for seg_idx in camino:
                     target[seg_idx] += t
+                self.camino_medio[d.key].append((t, len(camino)))
 
     def _business_visits(self) -> None:
         for i, b in enumerate(self.businesses):
