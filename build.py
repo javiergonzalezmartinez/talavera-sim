@@ -1,4 +1,4 @@
-"""Construye el dataset completo: ejecuta los tres tipos de día y escribe web/data.json."""
+"""Construye el dataset completo: ejecuta los tres tipos de día y escribe docs/data.json."""
 from __future__ import annotations
 
 import os
@@ -9,7 +9,7 @@ from talavera_sim import export
 from talavera_sim.model import City
 
 
-def main(raw: str = "raw/osm_urban.json", out: str = "web/data.json") -> dict:
+def main(raw: str = "raw/osm_urban.json", out: str = "docs/data.json") -> dict:
     t0 = time.time()
     print("· construyendo la ciudad (red, viviendas, negocios)…")
     city = City(raw)

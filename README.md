@@ -28,7 +28,7 @@ de planta farmacéutica: mismo espíritu, otra escala.
 
 ## Cómo se abre
 
-- **En el navegador, sin instalar nada**: abre `web/index.html` (funciona sin conexión).
+- **En el navegador, sin instalar nada**: abre `docs/index.html` (funciona sin conexión).
 - **En el móvil**: la misma página; el mapa se mueve con el dedo.
 - Los enlaces admiten estado: `index.html#tab=negocio&biz=gourmet&seg=2000`.
 
@@ -75,7 +75,7 @@ talavera_sim/
   export.py       dataset compacto para la web
 build.py          construye la ciudad y exporta la app
 build_analisis.py análisis y escenarios
-web/index.html    la app (una página, sin dependencias)
+docs/index.html    la app (una página, sin dependencias)
 tests/            62 pruebas
 docs/MODELO.md    el modelo explicado y sus límites
 ```
