@@ -1243,6 +1243,12 @@ function renderAnalisis(){
     <div class="card">
       <h2>${M.titulo}</h2>
       <div class="muted">${M.resumen}</div>
+      <div class="muted" style="margin-bottom:6px"><b>Ojo a la última columna:</b> aquí se cuenta el
+      beneficio esperado (el caso medio, P50), y por eso casi todas las calles salen viables. En
+      <b>Qué abrir y dónde</b> se ordena por el peor caso (P10) y las cifras bajan mucho. Las dos
+      tablas son ciertas: una dice «qué pasa si todo va normal», la otra «qué pasa si va mal».
+      Aquí van 19 tipos de comercio y servicios; la consultoría y el coworking tienen su propia
+      cuenta (canal de empresas) y solo aparecen en <b>Qué abrir y dónde</b>.</div>
       ${tablaSimple(["Negocio","Mejor calle","Beneficio/mes","Calles viables"],
         M.tabla.map(r=>[r.tipo, r.calle_top, eur(r.mejor_beneficio), r.cuantas_viables+" de "+r.probadas]))}
     </div>
