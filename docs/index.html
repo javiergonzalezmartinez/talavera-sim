@@ -1330,7 +1330,8 @@ function renderReco(){
   if(R && R.resumen){
     document.getElementById("robustezResumen").innerHTML =
       `Se repitió el cálculo con los viajes a pie un 20% por debajo y por encima de la base. ` +
-      `<b>${R.resumen.estables_en_todas} de 20</b> combinaciones siguen en el top-20 en las tres variantes. ` +
+      `<b>${R.resumen.estables_en_todas === 0 ? "Ninguna" : R.resumen.estables_en_todas + " de 20"}</b>` +
+      ` combinaciones siguen en el top-20 en las tres variantes. ` +
       `Es el aviso más serio de todo el simulador: con los números calibrados, la calle concreta depende ` +
       `del supuesto más que del sitio. Sirve para descartar zonas y comparar clusters, no para elegir portal.`;
     document.getElementById("robustezTabla").innerHTML = tablaSimple(

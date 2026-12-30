@@ -47,14 +47,17 @@ ASSUMPTIONS = {
 
 #: One-way pedestrian trip legs per resident per weekday, by purpose.
 TRIP_RATES = {
-    "trabajo": 0.30,
+    # Calibrado con el reparto modal del PMUS de Talavera (2024): solo el 10,23% de los
+    # desplazamientos al trabajo son a pie, así que el peso se mueve del trabajo a la
+    # compra, la hostelería y el paseo manteniendo el total de viajes a pie.
+    "trabajo": 0.09,
     "colegio": 0.16,
-    "compra_diaria": 0.32,
+    "compra_diaria": 0.40,
     "compra_ocio": 0.20,
-    "hosteleria": 0.20,
+    "hosteleria": 0.26,
     "servicios": 0.18,
     "salud": 0.06,
-    "paseo": 0.22,
+    "paseo": 0.29,
 }
 
 #: Huff distance decay (metres) per purpose: e^{-d/beta}.

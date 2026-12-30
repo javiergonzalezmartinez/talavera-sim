@@ -46,14 +46,14 @@ Cada residente genera, de media y en un día laborable, estos desplazamientos **
 
 | Motivo | Viajes por persona y día | Distancia media que tolera |
 | --- | --- | --- |
-| Trabajo | 0,30 | 2.500 m |
+| Trabajo | 0,09 | 2.500 m |
 | Colegio | 0,16 | 1.200 m |
-| Compra diaria | 0,34 | 450 m |
+| Compra diaria | 0,40 | 450 m |
 | Compra de ocio | 0,24 | 700 m |
-| Bares y restaurantes | 0,30 | 900 m |
+| Bares y restaurantes | 0,26 | 900 m |
 | Servicios (peluquería, banco, gestoría) | 0,18 | 600 m |
 | Salud | 0,06 | 1.200 m |
-| Paseo | 0,22 | 700 m |
+| Paseo | 0,29 | 700 m |
 
 Total: unos **140.000 viajes peatonales al día** y **11,5 millones de pasos por tramo**, porque cada
 viaje recorre de media una decena de tramos.
@@ -230,6 +230,23 @@ El ranking va por **P10**: si sale con mala suerte, sale.
 - Horarios de apertura reales por local (el modelo usa un horario tipo por arquetipo).
 - Estacionalidad turística de la ciudad (solo el 3% de visitantes, constante todo el año).
 - Precios de venta y obra reales: la inversión es una horquilla de trabajo.
+
+## 16 bis. Contraste con el plan de movilidad de la ciudad (PMUS)
+
+El Plan de Movilidad Urbana Sostenible de Talavera (2024) da el reparto modal real:
+
+| Dato del PMUS | Valor |
+| --- | --- |
+| Viajes internos a pie | 47,33% |
+| Viajes totales a pie (incluye salidas del municipio) | 30,91% |
+| Desplazamientos al trabajo a pie | 10,23% |
+| Bicicleta | 0,44% |
+
+El modelo, con 1,64 viajes a pie por persona y día sobre unos 3,4 viajes internos, da un **48% de
+viajes internos a pie**: cuadra con el plan. Donde no cuadraba era en el trabajo: daba un 36% de
+desplazamientos al trabajo a pie frente al 10,23% del PMUS. Se corrigió bajando el motivo trabajo de
+0,30 a 0,09 y repartiendo esos viajes a compra, hostelería y paseo, sin cambiar el total. Ahora da
+11%, en línea con el plan.
 
 ## 17. ¿Se queda el dinero en el barrio? (calibración con el INE)
 

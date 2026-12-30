@@ -833,6 +833,51 @@ CATEGORIAS_COMERCIALES = ("supermercado", "panaderia", "alimentacion_otros", "ho
 GASTO_SERVICIOS_PERSONALES = 420.0
 
 
+#: Reparto modal del Plan de Movilidad Urbana Sostenible de Talavera (PMUS, 2024).
+#: Fuente: PMUS de Talavera de la Reina, diagnóstico; datos de INE Indicadores Urbanos 2011
+#: para los viajes al trabajo.
+PMUS = {
+    "a_pie_global": 30.91,
+    "a_pie_internos": 47.33,
+    "bici": 0.44,
+    "transporte_publico_internos": 1.83,
+    "trabajo_a_pie": 10.23,
+    "trabajo_coche": 56.03,
+    "trabajo_bus": 5.37,
+}
+
+
+def analisis_pmus(city: City) -> dict:
+    """Contrasta el modelo con el reparto modal del plan de movilidad de la ciudad."""
+    peatones = sum(z.residents for z in city.zones.values())
+    viajes_pie = peatones * sum(eco.TRIP_RATES.values())
+    # viajes internos por persona y día: el PMUS no da el total, se usa 3,4 (media española)
+    viajes_internos = peatones * 3.4
+    cuota = viajes_pie / viajes_internos * 100
+    trabajo_pie = (eco.TRIP_RATES["trabajo"] / 2) / eco.ASSUMPTIONS["employment_rate"] * 100
+    filas = [
+        {"control": "Cuota de viajes a pie sobre viajes internos",
+         "modelo": round(cuota, 1), "pmus": PMUS["a_pie_internos"], "fuente": "PMUS Talavera 2024"},
+        {"control": "Cuota de viajes a pie sobre el total (incluye salidas del municipio)",
+         "modelo": None, "pmus": PMUS["a_pie_global"], "fuente": "PMUS Talavera 2024"},
+        {"control": "Desplazamientos al trabajo a pie",
+         "modelo": round(trabajo_pie, 1), "pmus": PMUS["trabajo_a_pie"],
+         "fuente": "PMUS / INE Indicadores Urbanos 2011"},
+        {"control": "Cuota de la bicicleta", "modelo": 0.0, "pmus": PMUS["bici"],
+         "fuente": "PMUS Talavera 2024"},
+    ]
+    return {
+        "id": "pmus", "titulo": "Contraste con el plan de movilidad de la ciudad",
+        "resumen": (f"El modelo mueve a pie {round(viajes_pie):,} viajes al día, el {round(cuota)}% de los "
+                    f"viajes internos estimados; el PMUS de Talavera da un {PMUS['a_pie_internos']}% para "
+                    f"los viajes internos. La cuota global del plan es menor ({PMUS['a_pie_global']}%) "
+                    f"porque incluye salidas del municipio en coche. Donde el modelo se pasa es en el "
+                    f"trabajo: da {round(trabajo_pie)}% de desplazamientos al trabajo a pie frente al "
+                    f"{PMUS['trabajo_a_pie']}% del plan.").replace(",", "."),
+        "tabla": filas, "fuente": "PMUS Talavera de la Reina (2024)",
+    }
+
+
 def analisis_fuga(city: City) -> dict:
     """Gasto que pueden hacer los vecinos frente a lo que factura el comercio de su zona."""
     zonas = [z for z in city.zones.values() if z.residents > 5]
@@ -877,7 +922,8 @@ def analisis_fuga(city: City) -> dict:
         "resumen": (f"Los vecinos pueden gastar {round(pot_com/1e6)} M€ al año en comercio y "
                     f"hostelería; lo que hay mapeado factura {round(of_com/1e6)} M€, el "
                     f"{round(of_com/pot_com*100)}% del potencial. Por encima del 100% el modelo es "
-                    f"generoso; muy por debajo, falta comercio o se va fuera."),
+                    f"generoso, o Talavera capta gasto de su comarca (que el modelo solo recoge con "
+                    f"un 3% de visitantes); muy por debajo, falta comercio o el dinero se va fuera."),
         "potencial_comercial": round(pot_com), "facturacion_comercial": round(of_com),
         "cobertura_comercial_pct": round(of_com / pot_com * 100, 1),
         "tabla": filas[:25], "categorias": cats,
@@ -906,6 +952,7 @@ def build_all(city: City) -> dict:
         "horarios": analisis_horarios(city),
         "vacantes": analisis_vacantes(city),
         "fuga": analisis_fuga(city),
+        "pmus": analisis_pmus(city),
         "matriz": matriz_oportunidades(city),
         "validacion": analisis_validacion(city),
     }
