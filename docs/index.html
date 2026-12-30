@@ -191,6 +191,7 @@
 <script src="alquiler.js"></script>
 <script src="sensibilidad.js"></script>
 <script src="avanzado.js"></script>
+<script src="robustez.js"></script>
 <script>
 "use strict";
 const D = window.DATA;
@@ -1134,6 +1135,12 @@ function renderReco(){
     </div>
 
     <div class="card">
+      <h2>¿Aguanta el ranking si cambian los supuestos?</h2>
+      <div class="muted" id="robustezResumen"></div>
+      <div id="robustezTabla"></div>
+    </div>
+
+    <div class="card">
       <h2>Captación: cuánta gente hay a un paseo de cada calle</h2>
       <div class="muted">Habitantes que viven a 5, 10 y 15 minutos andando. Es el mercado de proximidad real de la calle.</div>
       <div class="scroll" style="max-height:400px"><table><thead><tr><th>Calle</th>
@@ -1148,6 +1155,16 @@ function renderReco(){
   if(btn) btn.onclick = ()=>descargarCSV("recomendador_talavera.csv",
     ["negocio","calle","tipo_calle","clientes_dia","ingresos_mes","p10","p50","p90","prob_perdida","inversion","poblacion_10min","peatones_dia"],
     A.recomendador.map(x=>[x.tipo, x.calle, x.tipo_calle, x.visitas, x.ingresos, x.p10, x.p50, x.p90, x.prob_perdida, x.inversion, x.pob_10, x.peatones]));
+  const R = window.ROBUSTEZ;
+  if(R && R.resumen){
+    document.getElementById("robustezResumen").innerHTML =
+      `Se repitió el cálculo con los viajes a pie un 20% por debajo y por encima de la base. ` +
+      `<b>${R.resumen.estables_en_todas} de 20</b> combinaciones siguen en el top-20 en las tres variantes: ` +
+      `el resto del ranking depende del supuesto, no del sitio.`;
+    document.getElementById("robustezTabla").innerHTML = tablaSimple(
+      ["Combinación","Veces en el top-20 de 3"],
+      R.resumen.detalle.map(d=>[d.combinacion, d.variantes_top20===3?"3 · estable":d.variantes_top20]));
+  }
   wrap.querySelectorAll("tr[data-calle]").forEach(tr=>tr.onclick=()=>{
     const idx = SEG.findIndex(s=>s[4]>=0 && NAMES[s[4]]===tr.dataset.calle);
     if(idx<0) return;
