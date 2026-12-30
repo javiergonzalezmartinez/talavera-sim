@@ -664,3 +664,28 @@ class TestEscenariosNuevos(unittest.TestCase):
         c = analytics.analisis_contraste(cats, {"consultoria": 131}, 79246)
         self.assertEqual(c["filas"][0]["veredicto"], "coinciden")
         self.assertEqual(c["filas"][0]["viables_mejor"], 131)
+
+
+class TestWebComparador(unittest.TestCase):
+    """El comparador de dos calles usa las mismas cuentas que el ranking."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_pestana_conectada(self):
+        for trozo in ('data-tab="comparar"', 'id="tab-comparar"', 'id="cmpA"', 'id="cmpB"',
+                      'id="cmpBiz"', 'id="cmpOut"', 'function renderComparar(',
+                      'function cuentaCalle(', 'if(name==="comparar") renderComparar();'):
+            self.assertIn(trozo, self.html)
+
+    def test_calibracion_igual_que_el_ranking(self):
+        # la calibración descuenta la parte de clientes, no los eventos
+        self.assertIn("(ev.monthlyRevenue - eventos) * fac + eventos", self.html)
+        # P10 = P50 - 1,28 sigma, con sigma = 30% del margen bruto
+        self.assertIn("const sigma = Math.abs(bruto) * 0.30;", self.html)
+        self.assertIn("const p10 = p50 - 1.28*sigma", self.html)
+
+    def test_enlace_compartible(self):
+        self.assertIn("#tab=comparar&biz=", self.html)

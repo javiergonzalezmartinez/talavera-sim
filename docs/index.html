@@ -109,6 +109,7 @@
     <button data-tab="resumen" class="on">Resumen</button>
     <button data-tab="mapa">Mapa</button>
     <button data-tab="negocio">Probar un negocio</button>
+    <button data-tab="comparar">Comparar dos calles</button>
     <button data-tab="calles">Calles</button>
     <button data-tab="oport">Dónde falta qué</button>
     <button data-tab="analisis">Análisis</button>
@@ -197,6 +198,21 @@
       <div id="bestWrap" class="hidden"></div>
     </div>
     <div class="card" id="bizResult"><div class="muted">Elige un negocio y una calle para ver cómo funcionaría.</div></div>
+  </section>
+
+  <section id="tab-comparar" class="hidden">
+    <div class="card">
+      <h2>Dos calles, el mismo negocio</h2>
+      <div class="muted">Elige un negocio y dos calles. Se calculan las dos cuentas completas: con todo
+      el personal en nómina y con el dueño trabajando dentro. En verde, lo que gana en cada fila.</div>
+      <label class="muted" style="display:block;margin-top:10px">Negocio
+        <select id="cmpBiz" style="width:100%;padding:9px;margin-top:3px"></select></label>
+      <label class="muted" style="display:block;margin-top:8px">Calle A
+        <select id="cmpA" style="width:100%;padding:9px;margin-top:3px"></select></label>
+      <label class="muted" style="display:block;margin-top:8px">Calle B
+        <select id="cmpB" style="width:100%;padding:9px;margin-top:3px"></select></label>
+      <div id="cmpOut" style="margin-top:12px"></div>
+    </div>
   </section>
 
   <section id="tab-calles" class="hidden">
@@ -852,7 +868,10 @@ function renderBizResult(){
       : '<div class="muted">Ningún local de la misma categoría a menos de 450 m. Mercado libre… o aviso: puede que no haya mercado.</div>'}
     <div style="margin:10px 0"><button id="btnInforme" style="background:var(--panel2);color:var(--txt);
       border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px">
-      Ver informe para imprimir o guardar en PDF</button></div>
+      Ver informe para imprimir o guardar en PDF</button>
+      <button id="btnComparar" style="background:var(--panel2);color:var(--txt);
+      border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;margin-left:6px">
+      Comparar esta calle con otra</button></div>
     ${anualHTML(type, p, state.loc, ev, costs)}
     ${sensibilidadHTML(type, p, state.loc, ev, costs)}
     <div class="muted" style="margin-top:10px">Estimación con los supuestos del modelo, no una cuenta auditada.
@@ -861,6 +880,15 @@ function renderBizResult(){
   el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
     state.sel={kind:"biz", i:+tr.dataset.biz}; showTab("mapa"); renderSelection(); draw();
   });
+  const bc = document.getElementById("btnComparar");
+  if(bc) bc.onclick = ()=>{
+    showTab("comparar");
+    const sa = document.getElementById("cmpA");
+    if(sa) sa.value = state.loc.street;
+    const sb = document.getElementById("cmpBiz");
+    if(sb) sb.value = state.bizType;
+    renderComparar();
+  };
   const bi = document.getElementById("btnInforme");
   if(bi) bi.onclick = ()=>imprimirInforme(type, p, state.loc, ev, costs, comp, beVisits, verdict);
 }
@@ -1497,6 +1525,190 @@ function renderReco(){
   });
 }
 
+// ---------------------------------------------------------------- comparar
+// Dos calles, el mismo negocio, las dos formas de montarlo.
+// Se calcula con las mismas fórmulas y la misma calibración que el ranking de
+// «Qué abrir y dónde» (build_avanzado.py), para que las cifras cuadren con él.
+function factorCalib(type){
+  const F = (window.AVANZADO && window.AVANZADO.factores) || {};
+  const xs = (type.cats||[]).map(c => F[c] === undefined ? 1 : F[c]);
+  return xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : 1;
+}
+function capDe(calle){
+  const cap = (window.AVANZADO && window.AVANZADO.captacion) || [];
+  return cap.find(c => c.calle === calle) || null;
+}
+
+function cuentaCalle(typeId, calle, dentro, day){
+  const cap = capDe(calle);
+  const type = CATALOGO.find(c=>c.id===typeId) || CATALOGO[0];
+  if(!cap) return null;
+  const p = {rentOverride:null, ticket:type.ticket, conv:type.conversion, attr:type.atraccion,
+             m2:type.m2, staff:type.personal,
+             margin:(D.margen[type.id] ?? COSTES.margen_defecto), dentro:!!dentro};
+  const loc = {seg:null, x:cap.x, y:cap.y, street:calle, flow:cap.peatones, flowWe:cap.peatones,
+               cls:cap.tipo};
+  const ev = evaluate(type, p, loc, day);
+  const fac = type.canal === "b2b" ? 1 : factorCalib(type);
+  // igual que el ranking: la calibración descuenta la parte de clientes, no los eventos
+  const eventos = ev.eventos || 0;
+  const ingresos = (ev.monthlyRevenue - eventos) * fac + eventos;
+  const rentM2 = dentro ? Math.min(D.alquiler[cap.tipo] || D.alquiler.barrio, 4.5)
+                        : (D.alquiler[cap.tipo] || D.alquiler.barrio);
+  const rent = type.m2 * rentM2;
+  const gente = Math.max(type.personal, Math.ceil(ingresos / (COSTES.ingresos_por_persona || 9000)));
+  const pagados = dentro ? Math.max(0, gente-1) : gente;
+  const staffCost = pagados * COSTES.personal_mes;
+  const otros = type.m2*COSTES.otros_m2_mes + COSTES.otros_fijo_mes;
+  const variable = ingresos * (COSTES.variables_pct || 0.08);
+  const total = rent + staffCost + otros + variable;
+  const bruto = ingresos * p.margin;
+  const p50 = bruto - total;
+  const sigma = Math.abs(bruto) * 0.30;
+  const p10 = p50 - 1.28*sigma, p90 = p50 + 1.28*sigma;
+  const prob = Math.max(0, Math.min(1, 0.5 - p50/(2.563*Math.max(sigma,1))));
+  const inversion = type.m2*350 + rent*3;
+  return {type, calle, dentro, ev, ingresos, rent, rentM2, staffCost, otros, variable, total,
+          p50, p10, p90, prob, inversion, gente, pagados, fac,
+          clientes: type.canal==="b2b" ? ev.clientes : ev.visits, cap};
+}
+
+function initComparar(){
+  const sel = document.getElementById("cmpBiz");
+  if(!sel || sel.options.length) return;
+  sel.innerHTML = CATALOGO.filter(c=>c.id!=="custom")
+    .map(c=>`<option value="${c.id}">${c.nombre}</option>`).join("");
+  const calles = (((window.AVANZADO||{}).captacion)||[]).slice()
+    .sort((a,b)=>a.calle.localeCompare(b.calle,"es"));
+  const opt = calles.map(c=>`<option value="${c.calle.replace(/"/g,"&quot;")}">${c.calle}</option>`).join("");
+  const A = document.getElementById("cmpA"), B = document.getElementById("cmpB");
+  A.innerHTML = opt; B.innerHTML = opt;
+  const tiene = n => calles.some(c=>c.calle===n);
+  A.value = tiene("Calle Corredera del Cristo") ? "Calle Corredera del Cristo" : (calles[0]||{}).calle;
+  B.value = tiene("Calle del Prado") ? "Calle del Prado"
+          : tiene("Plaza de Aravaca") ? "Plaza de Aravaca" : (calles[1]||{}).calle;
+  if(state.cmpA && calles.some(c=>c.calle===state.cmpA)) A.value = state.cmpA;
+  if(state.cmpB && calles.some(c=>c.calle===state.cmpB)) B.value = state.cmpB;
+  sel.value = (CATALOGO.some(c=>c.id===state.bizType) ? state.bizType : "gourmet");
+  sel.onchange = ()=>{
+    state.bizType = sel.value;
+    const bs = document.getElementById("bizSel"); if(bs) bs.value = state.bizType;
+    resetParams();
+    renderComparar();
+  };
+  A.onchange = renderComparar; B.onchange = renderComparar;
+}
+
+function filaCmp(nombre, va, vb, texto, masAlto){
+  const a = va==null || isNaN(va) ? null : va;
+  const b = vb==null || isNaN(vb) ? null : vb;
+  let mejor = "";
+  if(a!=null && b!=null && Math.abs(a-b) > 1e-9){
+    const ganaA = masAlto===false ? a < b : a > b;
+    mejor = ganaA ? "a" : "b";
+  }
+  const cel = (v, quien) => `<td class="num" style="${v!=null && mejor===quien
+      ? "color:var(--accent);font-weight:700" : ""}">${v==null ? "–" : texto(v)}</td>`;
+  return `<tr><td>${nombre}</td>${cel(a,"a")}${cel(b,"b")}</tr>`;
+}
+
+function renderComparar(){
+  initComparar();
+  const out = document.getElementById("cmpOut");
+  if(!out) return;
+  const A = document.getElementById("cmpA"), B = document.getElementById("cmpB"), S = document.getElementById("cmpBiz");
+  if(!A || !S) return;
+  const calleA = A.value, calleB = B.value, typeId = S.value;
+  if(!calleA || !calleB){ out.innerHTML = '<div class="muted">Elige dos calles.</div>'; return; }
+  const day = state.day || "wd";
+  const ea = cuentaCalle(typeId, calleA, false, day), eb = cuentaCalle(typeId, calleB, false, day);
+  const fa = cuentaCalle(typeId, calleA, true, day),  fb = cuentaCalle(typeId, calleB, true, day);
+  if(!ea || !eb){ out.innerHTML = '<div class="muted">Sin datos de captación para esa calle.</div>'; return; }
+  const t = ea.type;
+  const esB2B = t.canal === "b2b";
+  const etiquetaClientes = esB2B ? "Personas que facturan" : "Clientes/día";
+
+  // ganador por escenario
+  const dif = (x,y) => x - y;
+  const ganador = (va, vb) => va===vb ? null : (va > vb ? "a" : "b");
+  const gP10 = ganador(ea.p10, eb.p10), gFam = ganador(fa.p10, fb.p10);
+  const nombre = q => q==="a" ? calleA : q==="b" ? calleB : "las dos";
+  const invA = ea.inversion, invB = eb.inversion;
+  const retA = ea.p50 > 0 ? invA/ea.p50 : null, retB = eb.p50 > 0 ? invB/eb.p50 : null;
+  const retFA = fa.p50 > 0 ? fa.inversion/fa.p50 : null, retFB = fb.p50 > 0 ? fb.inversion/fb.p50 : null;
+  const retTxt = v => v==null ? "nunca" : v>30 ? "más de 30 años" : fmt(v,1)+" años";
+
+  let resumen = "";
+  if(!gP10 && !gFam){
+    resumen = `Empate técnico: ${calleA} y ${calleB} salen prácticamente iguales con este negocio.`;
+  } else {
+    const q = gP10 || gFam, w = q==="a" ? ea : eb, l = q==="a" ? eb : ea;
+    const wf = q==="a" ? fa : fb, lf = q==="a" ? fb : fa;
+    const d1 = w.p10 - l.p10, d2 = wf.p10 - lf.p10;
+    resumen = `<b>${q==="a"?calleA:calleB}</b> aguanta mejor: ${eur(d1)}/mes más en el peor caso con
+      todo el personal en nómina y ${eur(d2)}/mes más si trabajas tú dentro.`;
+    if(l.p10 <= 0 && w.p10 > 0) resumen += ` La otra pierde dinero incluso en el escenario central.`;
+    else if(w.p10 <= 0) resumen += ` Ojo: en el peor caso las dos pierden dinero; esto es una comparación entre malas opciones.`;
+    const rw = w.p50>0 ? w.inversion/w.p50 : null, rl = l.p50>0 ? l.inversion/l.p50 : null;
+    if(rw && rl && rw<30 && rl<30) resumen += ` La inversión se recupera ${fmt(Math.abs(rw-rl),1)} años ${rw<rl?"antes":"después"}.`;
+    else if(rw && rl) resumen += ` El retorno es tan largo en las dos (${retTxt(rw)} frente a ${retTxt(rl)}) que el local no se paga con el beneficio.`;
+  }
+
+  const kpis = `
+    <div class="kpis" style="margin:8px 0;grid-template-columns:1fr 1fr">
+      <div class="kpi"><b>${eur(ea.p10)}</b><span>P10 · ${calleA}</span></div>
+      <div class="kpi"><b>${eur(eb.p10)}</b><span>P10 · ${calleB}</span></div>
+      <div class="kpi"><b>${eur(fa.p10)}</b><span>P10 si trabajas tú · ${calleA}</span></div>
+      <div class="kpi"><b>${eur(fb.p10)}</b><span>P10 si trabajas tú · ${calleB}</span></div>
+    </div>`;
+
+  const filas = [
+    filaCmp("Peatones/día en la calle", ea.cap.peatones, eb.cap.peatones, v=>fmt(v)),
+    filaCmp("Habitantes a 10 min andando", ea.cap.pob_10, eb.cap.pob_10, v=>fmt(v)),
+    filaCmp(etiquetaClientes, ea.clientes, eb.clientes, v=>fmt(v, esB2B?1:0)),
+    filaCmp("Ingresos/mes", ea.ingresos, eb.ingresos, v=>eur(v)),
+    filaCmp("Alquiler €/m²", ea.rentM2, eb.rentM2, v=>fmt(v,1)+" €", false),
+    filaCmp("Alquiler/mes", ea.rent, eb.rent, v=>eur(v), false),
+    filaCmp("Personal/mes", ea.staffCost, eb.staffCost, v=>eur(v), false),
+    filaCmp("Inversión de partida", invA, invB, v=>eur(v), false),
+    filaCmp("Beneficio P10 · con empleados", ea.p10, eb.p10, v=>eur(v)),
+    filaCmp("Beneficio P50 · con empleados", ea.p50, eb.p50, v=>eur(v)),
+    filaCmp("Beneficio P10 · si trabajas tú", fa.p10, fb.p10, v=>eur(v)),
+    filaCmp("Beneficio P50 · si trabajas tú", fa.p50, fb.p50, v=>eur(v)),
+    filaCmp("Probabilidad de perder dinero · con empleados", ea.prob, eb.prob, v=>pct(v), false),
+    filaCmp("Probabilidad de perder dinero · si trabajas tú", fa.prob, fb.prob, v=>pct(v), false),
+    filaCmp("Retorno · con empleados", retA, retB, retTxt, false),
+    filaCmp("Retorno · si trabajas tú", retFA, retFB, retTxt, false),
+  ];
+
+  out.innerHTML = `
+    <div class="card" style="margin:0;padding:0;border:0;background:transparent">
+      <h3 style="margin-top:4px">${t.nombre}: ${calleA} contra ${calleB}</h3>
+      ${kpis}
+      <div class="scroll"><table><thead><tr><th>Concepto</th><th class="num">${calleA}</th>
+        <th class="num">${calleB}</th></tr></thead><tbody>
+        <tr><td>Tipo de calle</td><td class="num">${ea.cap.tipo}</td><td class="num">${eb.cap.tipo}</td></tr>
+        ${filas.join("")}
+      </tbody></table></div>
+      <div class="muted" style="margin-top:10px;line-height:1.5">${resumen}</div>
+      <div class="muted" style="margin-top:8px">En verde, lo que gana en cada fila. P10 es el escenario
+      pesimista (mal año, no un desastre), P50 el central. Los números salen con la calibración por
+      gasto real de los hogares (×${fmt(ea.fac,2)} en este tipo) y el alquiler medio del tipo de calle
+      (${fmt(D.alquiler[ea.cap.tipo]||D.alquiler.barrio,1)} €/m²); si trabajas tú, el alquiler baja al
+      cuarto más barato de los anuncios reales (4,5 €/m²) y se descuenta tu nómina.</div>
+      <div class="muted" style="margin-top:8px">La calle se mide por su centro y su paso peatonal medio,
+      no por un portal concreto. Dos locales de la misma calle pueden diferir más que estas dos calles:
+      para eso, toca la calle en el mapa y mira la ficha del tramo.</div>
+    </div>`;
+
+  const enlace = document.getElementById("cmpLink");
+  if(enlace){
+    const q = `#tab=comparar&biz=${encodeURIComponent(typeId)}&a=${encodeURIComponent(calleA)}&b=${encodeURIComponent(calleB)}`;
+    enlace.href = q;
+    enlace.dataset.q = q;
+  }
+}
+
 // ---------------------------------------------------------------- modelo
 function renderModelo(){
   const m = D.meta;
@@ -1603,13 +1815,14 @@ function renderModelo(){
 function showTab(name){
   state.tab = name;
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
-  ["resumen","mapa","negocio","calles","oport","analisis","reco","modelo"].forEach(t=>{
+  ["resumen","mapa","negocio","comparar","calles","oport","analisis","reco","modelo"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
   if(name==="resumen") renderResumen();
   if(name==="mapa") { resize(); if(!(view.s>0)) fit(); draw(); }
   if(name==="analisis" && window.ANALISIS) renderAnalisis();
   if(name==="reco" && window.AVANZADO) renderReco();
+  if(name==="comparar") renderComparar();
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
   if(name==="oport") renderOport();
   if(name==="modelo") renderModelo();
@@ -1652,6 +1865,8 @@ function applyHash(){
     document.getElementById("hourLbl").textContent = state.hour<0?"día completo":String(state.hour).padStart(2,"0")+":00"; }
   if(h.get("biz")) { state.bizType = h.get("biz"); document.getElementById("bizSel").value = state.bizType; resetParams(); }
   if(h.get("dentro")) { state.params.dentro = h.get("dentro")==="1"; syncParams(); }
+  if(h.get("a")) state.cmpA = h.get("a");
+  if(h.get("b")) state.cmpB = h.get("b");
   if(h.get("tab")) showTab(h.get("tab"));
   if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer; }
   if(h.get("seg")) setLocation(+h.get("seg"));

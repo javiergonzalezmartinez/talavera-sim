@@ -35,6 +35,14 @@ de planta farmacéutica: mismo espíritu, otra escala.
   estacionalidad, vitalidad y diversidad de calles, control de aforo, sensibilidad (tornado del
   negocio y de la ciudad entera) y Monte Carlo con probabilidad de perder dinero.
 
+## Comparar dos calles
+
+La pestaña **Comparar dos calles** pone la misma cuenta en dos sitios: peatones, habitantes a 10
+minutos, clientes/día, alquiler, inversión, beneficio P10 y P50 (con empleados y con el dueño dentro),
+probabilidad de perder dinero y años de retorno, con una frase que dice cuál aguanta mejor y por
+cuántos euros. Se calcula con las mismas fórmulas que el ranking, así que las cifras cuadran con él
+al euro. Enlace directo con el estado dentro: `#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
+
 ## Cómo se decide entre dos locales (caso real)
 
 Supón que quieres montar la **tienda gourmet con degustación y eventos** y dudas entre cuatro calles:

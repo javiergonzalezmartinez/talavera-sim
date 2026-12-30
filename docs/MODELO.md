@@ -350,3 +350,29 @@ de barrio, y sale viable en **131 de las 140 calles** con dos sueldos pagados, 1
 trabajando dentro. Es el negocio menos dependiente de la ubicación de todo el catálogo: el local importa
 por imagen y acceso, no por paso. El coworking, en cambio, no aguanta a los precios y metros de hoy
 (200 m², 18 puestos): sale negativo en todas las calles.
+
+## 21. Comparar dos calles: la misma cuenta, dos sitios
+
+La pestaña «Comparar dos calles» no tiene modelo propio: usa exactamente las mismas fórmulas,
+la misma calibración por gasto de los hogares y el mismo alquiler por tipo de calle que el ranking
+de «Qué abrir y dónde». Eso es deliberado, porque una comparación que no cuadre con el ranking
+no sirve para decidir. Se comprobó fila por fila: para las 60 combinaciones del ranking, las 60 del
+ranking con el dueño dentro y el mejor sitio de los 21 tipos, el P10 calculado en el navegador
+coincide con el calculado en Python al euro (tolerancia 2%, desviación real 0-1 €).
+
+Qué enseña cada fila:
+
+- **Peatones/día y habitantes a 10 min**: el paso de la calle y su mercado de proximidad.
+- **Clientes/día**: la demanda que sale del modelo de atracción, no del paso bruto.
+- **Alquiler €/m² y alquiler/mes**: el precio medio del tipo de calle; si el dueño trabaja dentro,
+  baja al cuarto más barato de los anuncios reales (4,5 €/m²).
+- **Inversión de partida**: obra (350 €/m²) más tres meses de alquiler.
+- **Beneficio P10 y P50**, en las dos formas de montarlo: con todo el personal en nómina y con el
+  dueño dentro sin sueldo.
+- **Probabilidad de perder dinero** y **retorno**, que es lo que de verdad ordena una decisión.
+
+El P10 se calcula como en el resto del simulador: P50 menos 1,28 desviaciones típicas, con una
+desviación del 30% del margen bruto. Es el escenario pesimista, no un desastre: un año flojo.
+
+Límite honesto: la calle se mide por su centro y su paso medio. Dos portales de la misma calle
+pueden diferir más que estas dos calles; para eso está la ficha del tramo en el mapa.
