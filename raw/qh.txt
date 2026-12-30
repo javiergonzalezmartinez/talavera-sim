@@ -1,6 +1,0 @@
-[out:json][timeout:180];
-area["name"="Talavera de la Reina"]["boundary"="administrative"]["admin_level"="8"]->.a;
-way(area.a)["highway"]["highway"!~"proposed|construction|raceway|platform"]->.w;
-.w out body;
->;
-out skel qt;
