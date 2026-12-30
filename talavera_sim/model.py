@@ -350,7 +350,7 @@ class City:
             cuantos[b.sector] += 1
             por_cat[b.category][0] += visitas
             por_cat[b.category][1] += b.visits
-        self.gasto_visita = {k: round(sectores.VENTAS[k] * cuantos[k] / v, 3) for k, v in del_ano.items() if v}
+        self.gasto_visita = {k: round(sectores.VENTAS[k] * min(cuantos[k], sectores.mercado(k, cuantos[k])) / v, 3) for k, v in del_ano.items() if v}
         self.dias_ano = {k: round(a / b, 1) for k, (a, b) in por_cat.items() if b}
         for b in self.businesses:
             b.revenue = b.visits * self.gasto_visita.get(b.sector, 0.0)

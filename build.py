@@ -23,12 +23,12 @@ def main(raw: str = RAW, out: str = "docs/data.json") -> dict:
 
     print("· sábado…")
     weekend = cargar(raw)
-    weekend.run(rates=export.WEEKEND_RATES)
+    weekend.run(rates=export.WEEKEND_RATES, visitor_share=export.FUERA["sabado"])
     print(f"  {time.time()-t0:.0f}s")
 
     print("· domingo…")
     sunday = cargar(raw)
-    sunday.run(rates=export.SUNDAY_RATES)
+    sunday.run(rates=export.SUNDAY_RATES, visitor_share=export.FUERA["domingo"])
     print(f"  {time.time()-t0:.0f}s")
 
     city.calibra_ventas(weekend, sunday)

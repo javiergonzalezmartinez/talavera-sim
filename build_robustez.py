@@ -1,7 +1,7 @@
 """¿Aguanta el ranking si cambian los supuestos?
 
 Los datos del INE no se tocan. Se mueven los supuestos que no tienen fuente (hasta dónde camina el
-cliente, cuánto ayuda el paso, cuánta gente va en coche) y se mira si las mejores calles de cada
+cliente, cuánto ayuda el paso, cuánta gente va en coche, cómo de grandes son las cadenas) y se mira si las mejores calles de cada
 negocio siguen siéndolo y si los que daban un sueldo lo siguen dando.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 import statistics
 
 from talavera_sim import catalog as cat_mod
-from talavera_sim import datos
+from talavera_sim import datos, locales
 from talavera_sim import mercado as mer
 from talavera_sim.dataset import cargar
 from talavera_sim.recomendador import recomendador
@@ -21,6 +21,7 @@ VARIANTES = {
     "base": {}, "caminan_menos": {"beta": 0.7}, "caminan_mas": {"beta": 1.3},
     "paso_mitad": {"paso": 0.5}, "paso_doble": {"paso": 2.0},
     "mas_coche": {"a_pie": 0.30}, "menos_coche": {"a_pie": 0.65},
+    "cadenas_mas": {"cadenas": 1.5}, "cadenas_menos": {"cadenas": 0.67},
 }
 
 
@@ -28,7 +29,13 @@ def corre(city, cambios: dict) -> list[dict]:
     """Ranking completo (dueño dentro) con esos supuestos cambiados."""
     betas = {t["id"]: t.get("beta") for t in cat_mod.CATALOG}
     paso, pie = dict(cat_mod.EFECTO_PASO), datos.A_PIE
+    plantillas = [b.employees for b in city.businesses]
     try:
+        if "cadenas" in cambios:        # las cadenas crecen o encogen y los demás se reparten lo que queda
+            for b in city.businesses:
+                if locales.es_cadena(b):
+                    b.employees *= cambios["cadenas"]
+            locales.ajusta_plantillas(city.businesses)
         for t in cat_mod.CATALOG:
             if t.get("beta"):
                 t["beta"] *= cambios.get("beta", 1.0)
@@ -37,6 +44,8 @@ def corre(city, cambios: dict) -> list[dict]:
         datos.A_PIE = cambios.get("a_pie", pie)
         return recomendador(city, dentro=True, mercado=mer.Mercado(city))
     finally:
+        for b, e in zip(city.businesses, plantillas):
+            b.employees = e
         for t in cat_mod.CATALOG:
             if t.get("beta"):
                 t["beta"] = betas[t["id"]]

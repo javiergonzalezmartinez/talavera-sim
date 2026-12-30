@@ -10,10 +10,11 @@ import statistics
 from collections import Counter, defaultdict
 
 from . import catalog as cat_mod
-from . import datos, sectores
+from . import censo, datos, export, sectores
 from . import economics as eco
 from .dataset import cargar
 from .geo import polygon_area
+from .mercado import Mercado
 from .model import City, zone_key
 
 
@@ -31,6 +32,13 @@ def _sector(x: float, y: float) -> str:
              (225, "Suroeste"), (270, "Oeste"), (315, "Noroeste")]
     best = min(names, key=lambda s: abs(((ang - s[0] + 180) % 360) - 180))
     return f"{best[1]} {'interior' if d < 1600 else 'exterior'}"
+
+
+def ventas(city: City) -> dict[str, float]:
+    """Lo que vende al año cada local, por su tamaño, su sitio y su competencia (a pie y en coche)."""
+    if not hasattr(city, "_ventas"):
+        city._ventas = Mercado(city).ventas_actuales(city)
+    return city._ventas
 
 
 def miles(n: float) -> str:
@@ -140,9 +148,9 @@ def nuevo_centro_comercial(x: float | None = None, y: float | None = None) -> di
     if x is None:
         x, y = _industrial_point(city)
     def mutate(c):
-        for cat, emp, sector in [("supermercado", 40, "supermercado"), ("moda", 12, "ropa"), ("hogar", 10, "muebles"),
-                                 ("hosteleria", 14, "restaurante"), ("ocio_cultura", 8, "gimnasio"),
-                                 ("otros_comercio", 6, "otro_comercio")]:
+        for cat, emp, sector in [("supermercado", 150, "supermercado"), ("moda", 100, "ropa"), ("hogar", 30, "muebles"),
+                                 ("hosteleria", 60, "restaurante"), ("ocio_cultura", 12, "gimnasio"),
+                                 ("otros_comercio", 20, "otro_comercio")]:
             b = eco.Business(id=f"nuevo-{cat}", name=f"Centro comercial · {cat}", category=cat,
                              osm_kind="shop", osm_value=cat, lat=0, lon=0, x=x, y=y,
                              employees=float(emp), sector=sector)
@@ -151,7 +159,7 @@ def nuevo_centro_comercial(x: float | None = None, y: float | None = None) -> di
             _zone_at(c, x, y).businesses.append(len(c.businesses) - 1)
         for z in c.zones.values():
             z.jobs = sum(c.businesses[i].employees for i in z.businesses)
-    return scenario(city, "Nuevo centro comercial con hipermercado en el polígono", mutate)
+    return scenario(city, "Otro centro comercial como Los Alfares, en el polígono", mutate)
 
 
 def nuevo_barrio(x: float, y: float, habitantes: int = 5000) -> dict:
@@ -168,9 +176,9 @@ def dia_de_lluvia() -> dict:
 
 def domingo_comercial() -> dict:
     city = _fresh()
-    rates = dict(eco.TRIP_RATES)
-    rates.update({"compra_ocio": 0.30, "servicios": 0.10, "hosteleria": 0.42, "paseo": 0.42})
-    return scenario(city, "Domingo con comercio abierto", rates=rates)
+    # un domingo normal, pero comprando como un sábado
+    rates = {**export.SUNDAY_RATES, **{k: export.WEEKEND_RATES[k] for k in ("compra_diaria", "compra_ocio", "servicios")}}
+    return scenario(city, "Domingo con comercio abierto", rates=rates, visitor_share=export.FUERA["sabado"])
 
 
 def sin_turismo() -> dict:
@@ -178,10 +186,10 @@ def sin_turismo() -> dict:
 
 
 def mas_comarca() -> dict:
-    """La comarca viene el doble: dos días por semana en vez de uno."""
-    eq = datos.COMPRADORES_COMARCA
-    return scenario(_fresh(), f"La comarca viene el doble ({miles(eq / 7)} compradores más al día)",
-                    visitor_share=eco.ASSUMPTIONS["visitor_share"] + eq / 7 / eco.POP_CITY_2025)
+    """Viene el doble de gente de los pueblos."""
+    n = datos.VIENEN["laborable"]
+    return scenario(_fresh(), f"La comarca viene el doble ({miles(n)} visitas más al día)",
+                    visitor_share=eco.ASSUMPTIONS["visitor_share"] + n * datos.A_PIE / eco.POP_CITY_2025)
 
 
 def _parque_grande(city: City) -> tuple[float, float]:
@@ -307,7 +315,7 @@ def analisis_categorias(city: City) -> dict:
         a = agg[b.category]
         a["n"] += 1
         a["visitas"] += b.visits
-        a["fact"] += city.ventas_ano(b)
+        a["fact"] += ventas(city).get(b.id, 0.0)
         a["con"] += bool(b.sector)
         a["empleo"] += b.employees
     pop = sum(z.residents for z in city.zones.values()) or 1
@@ -328,13 +336,13 @@ def analisis_categorias(city: City) -> dict:
     total = sum(r["facturacion"] for r in rows)
     return {"id": "categorias", "titulo": "El mapa comercial: qué hay y cuánto mueve",
             "resumen": f"{miles(sum(r['locales'] for r in rows))} locales de {len(rows)} categorías venden "
-                       f"{round(total / 1e6)} M€ al año sin IVA. Cada uno vende de media lo que dice el INE para su "
-                       f"actividad en Castilla-La Mancha; las visitas reparten quién vende más y quién menos.",
+                       f"{round(total / 1e6)} M€ al año sin IVA. Lo que se gasta en cada actividad sale del INE; el tamaño de "
+                       f"cada local, su sitio y los que tiene cerca reparten quién vende más y quién menos.",
             "tabla": rows}
 
 
 def analisis_censo_locales(city: City) -> dict:
-    """Locales dibujados en OSM frente a los que tocan a Talavera según el INE."""
+    """Locales del mapa (OSM y Overture) frente a los que tocan a Talavera según el INE."""
     hay = Counter(b.sector for b in city.businesses if b.sector)
     filas = [{"actividad": datos.INE["ventas_local"][k]["actividad"], "clave": k, "dibujados": hay.get(k, 0),
               "tocan": round(v), "ventas_local": round(sectores.VENTAS[k])} for k, v in sectores.LOCALES.items()]
@@ -342,9 +350,9 @@ def analisis_censo_locales(city: City) -> dict:
     tocan, dib = sum(f["tocan"] for f in filas), sum(f["dibujados"] for f in filas)
     bar = next(f for f in filas if f["clave"] == "bar")
     return {"id": "censo_locales", "titulo": "Los locales que faltan en el mapa",
-            "resumen": (f"OpenStreetMap tiene dibujados {miles(dib)} locales de estas actividades y a una ciudad como "
-                        f"Talavera le tocan unos {miles(tocan)}. Los que faltan también compiten: el simulador los "
-                        f"reparte entre las calles comerciales y los barrios."),
+            "resumen": (f"En el mapa hay {miles(dib)} locales de estas actividades, sumando OpenStreetMap y Overture Maps, y a "
+                        f"una ciudad como Talavera le tocan unos {miles(tocan)}. Los que faltan también compiten: el "
+                        f"simulador los reparte entre las calles comerciales y los barrios."),
             "ejemplo": (f"Ejemplo: de bares hay {bar['dibujados']} en el mapa. En Castilla-La Mancha hay "
                         f"{miles(datos.INE['ventas_local']['bar']['locales_clm'])} para {miles(datos.POB_CLM)} "
                         f"habitantes, así que a los {miles(datos.POB_MUNICIPIO)} de Talavera les tocan "
@@ -454,7 +462,9 @@ def analisis_turismo(city: City) -> dict:
         "resumen": (f"En 2025 durmieron en Talavera {miles(dormidos)} turistas, unos {miles(datos.TURISTAS_DIA)} al día. "
                     f"Pesa más la comarca: compra aquí lo mismo que {miles(c['equivalentes'])} vecinos más. El mes con más "
                     f"turistas es {MESES_LARGOS[alto]} ({miles(meses[alto])}) y el que menos, {MESES_LARGOS[bajo]} "
-                    f"({miles(meses[bajo])})."),
+                    f"({miles(meses[bajo])}). Medido con móviles, un laborable vienen {miles(datos.VIENEN['laborable'])} "
+                    f"personas de otros municipios a algo que no es trabajar; un domingo, {miles(datos.VIENEN['domingo'])}."),
+        "vienen": datos.MOVILIDAD["origenes"][:8],
         "ejemplo": (f"Ejemplo: {pep['municipio']} tiene {miles(pep['habitantes'])} vecinos a {pep['km']} km. Por las tiendas "
                     f"que hay en Talavera y en los demás pueblos, hace aquí el {round(pep['cuota'] * 100)}% de sus compras: "
                     f"cuenta como {miles(pep['habitantes'] * pep['cuota'])} clientes más."),
@@ -539,6 +549,18 @@ def analisis_validacion(city: City, dentro: list[dict] | None = None) -> dict:
         checks.append({"control": "Ventas de bares y restaurantes, con IVA (M€ al año)",
                        "valor": round(hos["sector_completo"] * 1.1 / 1e6), "referencia": round(hos["gasto_vecinos"] / 1e6),
                        "fuente": "lo que dicen gastar los vecinos, otra encuesta del INE", "independiente": True})
+    fuera = datos.POB_MUNICIPIO - eco.POP_CITY_2025 + datos.COMPRADORES_COMARCA
+    checks.append({"control": "Compras que hace la gente de fuera (%)", "valor": round(100 * fuera / (fuera + eco.POP_CITY_2025)),
+                   "referencia": round(datos.MOVILIDAD["peso_fuera"] * 100),
+                   "fuente": "visitas de fuera medidas con móviles, basado en datos abiertos MITMA", "independiente": True})
+    vende = defaultdict(float)
+    for b in city.businesses:
+        vende[censo.distrito(b.x, b.y)] += ventas(city).get(b.id, 0.0)
+    for cod, nombre in (("02", "centro y este"), ("01", "sur"), ("03", "norte"), ("04", "oeste")):
+        checks.append({"control": f"Parte de las ventas en el distrito {int(cod)}, {nombre} (%)",
+                       "valor": round(100 * vende[cod] / sum(vende.values())),
+                       "referencia": round(100 * datos.MOVILIDAD["distritos"][cod]),
+                       "fuente": "visitas que no son por trabajo, basado en datos abiertos MITMA", "independiente": True})
     if dentro:
         caf = [r["prob_perdida"] for r in dentro if r["id"] == "cafeteria"]
         tienda = [r["prob_perdida"] for r in dentro if r["id"] == "libreria"]
@@ -558,8 +580,25 @@ def analisis_validacion(city: City, dentro: list[dict] | None = None) -> dict:
                        "fuente": "excedente de las microempresas de bares, INE", "independiente": True})
     return {"id": "validacion", "titulo": "Qué se puede contrastar y qué no",
             "resumen": ("Las filas independientes comparan un resultado del modelo con un dato que no se usó para calcularlo. "
-                        "El paso de cada calle no se puede contrastar: no hay aforos públicos de peatones."),
+                        "El paso de cada calle no se puede contrastar: no hay aforos públicos de peatones. En «Contar gente» "
+                        "puedes hacerlo tú."),
             "tabla": checks}
+
+
+def analisis_empresas() -> dict:
+    """Sociedades nuevas del último año, según el registro mercantil."""
+    e = datos.EMPRESAS
+    top = [a for a in e["actividades"] if a["actividad"] != "Otras"]
+    tienda = next((t for t in e["tiendas"] if t["calle"]), None)
+    return {"id": "empresas", "titulo": "Empresas que han nacido este año",
+            "resumen": (f"En doce meses se han creado {miles(e['nacen'])} sociedades con domicilio en Talavera. Lo que más, "
+                        f"{top[0]['actividad'].lower()} ({top[0]['nacen']}) y {top[1]['actividad'].lower()} ({top[1]['nacen']}). "
+                        f"Faltan los autónomos, que no pasan por el registro, y los cierres, porque el boletín no dice dónde "
+                        f"estaba la empresa."),
+            "ejemplo": (f"Ejemplo: la última de cara al público con calle conocida es de {tienda['actividad'].lower()}, en "
+                        f"{tienda['calle']}." if tienda else ""),
+            "tabla": e["actividades"], "calles": e["calles"], "tiendas": [t for t in e["tiendas"] if t["calle"]][:12],
+            "fuente": "BORME"}
 
 
 def analisis_anclas(city: City, n: int = 15) -> dict:
@@ -635,14 +674,14 @@ def analisis_estacionalidad(city: City) -> dict:
     """Ventas de cada mes sobre la media del año: índices del INE de 2023 a 2025 para la región."""
     por_cat = defaultdict(float)
     for b in city.businesses:
-        por_cat[b.category] += city.ventas_ano(b)
+        por_cat[b.category] += ventas(city).get(b.id, 0.0)
     filas = []
-    for cat, ventas in sorted(por_cat.items(), key=lambda kv: -kv[1]):
-        if cat not in SERIE or not ventas:
+    for cat, vende in sorted(por_cat.items(), key=lambda kv: -kv[1]):
+        if cat not in SERIE or not vende:
             continue
         serie = datos.estacionalidad(SERIE[cat])
         filas.append({
-            "categoria": eco.CATEGORY_LABEL.get(cat, cat), "clave": cat, "ventas_mes": round(ventas / 12),
+            "categoria": eco.CATEGORY_LABEL.get(cat, cat), "clave": cat, "ventas_mes": round(vende / 12),
             "meses": {MESES[i]: serie[i] for i in range(12)},
             "mejor_mes": MESES[max(range(12), key=lambda i: serie[i])], "mejor": max(serie),
             "peor_mes": MESES[min(range(12), key=lambda i: serie[i])], "peor": min(serie),
@@ -798,6 +837,23 @@ def analisis_horarios(city: City) -> dict:
     }
 
 
+def _vacantes_catastro(catastro: dict, anuncios: Counter, abiertos: Counter, flujos: dict) -> dict:
+    """Con el Catastro se sabe cuántos locales hay de verdad en cada calle, abiertos o no."""
+    filas = []
+    for c in catastro["calles"]:
+        hay = abiertos.get(c["calle"], 0)
+        if c["locales"] >= 5:
+            filas.append({"calle": c["calle"], "locales": c["locales"], "anuncios": anuncios.get(c["calle"], 0),
+                          "locales_abiertos": hay, "vacancia_pct": round(max(0.0, 1 - hay / c["locales"]) * 100, 1),
+                          "peatones": round(flujos.get(c["calle"], 0))})
+    filas.sort(key=lambda f: -f["locales"])
+    total, usados = sum(f["locales"] for f in filas), sum(min(f["locales"], f["locales_abiertos"]) for f in filas)
+    return {"id": "vacantes", "titulo": "Dónde hay locales vacíos",
+            "resumen": (f"El Catastro tiene {miles(total)} locales a pie de calle en estas {len(filas)} calles y en el mapa hay "
+                        f"{miles(usados)} abiertos. El resto está vacío, sirve de almacén o le falta al mapa."),
+            "tabla": filas[:40]}
+
+
 def analisis_vacantes(city: City) -> dict:
     """Locales anunciados en alquiler frente a locales abiertos, calle a calle."""
     import json as _json
@@ -810,6 +866,9 @@ def analisis_vacantes(city: City) -> dict:
     anuncios = Counter(l["calle_modelo"] for l in anuncios["locales"] if l.get("calle_modelo"))
     abiertos = Counter(b.street for b in city.businesses if b.street)
     flujos = {r["name"]: r["footfall"] for r in city.street_table()}
+    if datos.CATASTRO:
+        return _vacantes_catastro(datos.CATASTRO, anuncios, Counter(b.street for b in city.businesses if b.street and b.sector),
+                                  flujos)
     filas = []
     for calle, n in anuncios.items():
         total = n + abiertos.get(calle, 0)
@@ -918,31 +977,31 @@ def analisis_fuga(city: City) -> dict:
     categoria = {}
     for b in city.businesses:
         if b.sector:
-            v = city.ventas_ano(b)
+            v = ventas(city)[b.id]
             ventas_zona[zone_key(b.x, b.y)] += v
             dibujado[b.category] += v
             categoria.setdefault(b.sector, Counter())[b.category] += 1
     hay = Counter(b.sector for b in city.businesses if b.sector)
     for sector, cats in categoria.items():
         # los locales que faltan en el mapa van a la categoría más común de su sector
-        tocan[cats.most_common(1)[0][0]] += sectores.VENTAS[sector] * max(sectores.LOCALES[sector], hay[sector])
+        tocan[cats.most_common(1)[0][0]] += sectores.VENTAS[sector] * sectores.mercado(sector, hay[sector])
     total_persona = sum(gasto_por_persona(c) for c in GASTO_PERSONA)
     filas = []
     for z in zonas:
         pot = z.residents * total_persona * z.renta / renta
-        ventas = ventas_zona.get(z.key, 0.0)
+        vende = ventas_zona.get(z.key, 0.0)
         filas.append({"zona": _sector(z.x, z.y), "residentes": round(z.residents), "renta": round(z.renta),
-                      "gasto_potencial": round(pot), "facturacion_local": round(ventas),
-                      "cobertura_pct": round(ventas / pot * 100, 1), "fuga": round(max(0.0, pot - ventas))})
+                      "gasto_potencial": round(pot), "facturacion_local": round(vende),
+                      "cobertura_pct": round(vende / pot * 100, 1), "fuga": round(max(0.0, pot - vende))})
     filas.sort(key=lambda f: -f["fuga"])
     cats = []
     for clave in GASTO_PERSONA:
         nombre, grupo = GRUPOS.get(clave, (eco.CATEGORY_LABEL.get(clave, clave), (clave,)))
         pot = habitantes * gasto_por_persona(clave)
-        ventas, reales = sum(dibujado[c] for c in grupo), sum(tocan[c] for c in grupo)
+        venden, reales = sum(dibujado[c] for c in grupo), sum(tocan[c] for c in grupo)
         cats.append({"categoria": nombre, "clave": clave,
                      "gasto_persona": round(gasto_por_persona(clave)), "gasto_vecinos": round(pot),
-                     "facturacion": round(ventas), "sector_completo": round(reales),
+                     "facturacion": round(venden), "sector_completo": round(reales),
                      "cobertura_pct": round(reales / pot * 100)})
     cats.sort(key=lambda c: -c["gasto_vecinos"])
     pot_com, reales = sum(c["gasto_vecinos"] for c in cats), sum(c["sector_completo"] for c in cats)
@@ -1069,6 +1128,7 @@ def build_all(city: City) -> dict:
         "cobertura": analisis_cobertura(city),
         "empleo": analisis_empleo(city),
         "turismo": analisis_turismo(city),
+        "empresas": analisis_empresas(),
         "canibalizacion": analisis_canibalizacion(city),
         "anclas": analisis_anclas(city),
         "aglomeracion": analisis_aglomeracion(city),

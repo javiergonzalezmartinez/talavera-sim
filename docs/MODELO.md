@@ -14,13 +14,28 @@ la Reina y se recorta a un radio de 4 km desde la Plaza del Pan, que es donde es
 | Calles con nombre | 663 |
 | Cruces (nodos de la red) | 14.257 |
 | Edificios | 6.538 |
-| Locales con nombre | 1.121 |
+| Locales de OpenStreetMap | 1.121 |
+| Locales añadidos de Overture Maps | 1.057 |
 
 La red peatonal incluye aceras, calles peatonales, residenciales, de servicio, travesías y caminos
 urbanos; se excluyen autovías y pistas rurales. Cada tramo lleva un coste = longitud × penalización
 por tipo de calle (una acera es más cómoda que una travesía con tráfico), y ese coste es lo que
 después usan las rutas. Los sentidos únicos son para los coches: a pie se anda en las dos direcciones, salvo
 que OpenStreetMap diga lo contrario para peatones (`oneway:foot`).
+
+### Los locales que faltaban
+
+A OpenStreetMap le faltaba la mitad de los comercios, entre ellos el centro comercial Los Alfares, con Carrefour y Primark, El
+Corte Inglés, Lidl y varios Mercadona. `scripts/locales_overture.py` los toma de Overture Maps Places, un catálogo abierto que
+sale cada mes. De 4.684 fichas quedan 1.057: se quitan las que no son una tienda (1.817), las que solo vienen de un registro de
+empresas, porque su dirección es la fiscal (1.128), las dudosas (233), las que ya estaban (283), las repetidas (76) y las que no
+están donde dicen (85). De las que dan una calle conocida, el 91% cae a menos de 60 m de ella.
+
+Dos fuentes independientes se acercan así: hay 259 bares en el mapa y el INE diría 292; 88 supermercados y 102; 41 dentistas y 46.
+
+**El tamaño.** El INE dice cuánta gente trabaja en un local medio de cada actividad. A las cadenas grandes se les pone una cifra
+de trabajo (un Mercadona, 45; el Carrefour, 120) y el resto de la plantilla se reparte entre los demás, con 1,5 personas como
+mínimo.
 
 ## 2. La población
 
@@ -54,8 +69,13 @@ Suman 1,64, unos **130.000 viajes al día**: el 48% de los viajes internos, fren
 trabajo sale de datos: trabaja el 38,1% de los vecinos (56,75% de actividad y 21,06% de paro), el 26% va andando (INE,
 2021), ida y vuelta, y un 15% no va ese día. El reparto del resto entre motivos es un supuesto.
 
-Entran además **2.640 personas de fuera al día**: 498 turistas (181.917 al año, medidos con móviles) y 2.142 compradores
-de la comarca (14.993 habitantes equivalentes, una vez por semana).
+Entran además **18.907 personas de otros municipios un laborable** a algo que no es trabajar; 16.616 un sábado y 9.240 un
+domingo. Lo mide el Ministerio de Transportes con móviles (28 días de 2024). Se supone que el 47% aparca y anda, como los
+vecinos, y el resto va en coche hasta la puerta. Con los 498 turistas que duermen aquí, son 9.447 personas andando.
+Antes se suponía que la comarca venía una vez por semana, y salían 2.640.
+
+De los móviles salen también **cuánto baja el fin de semana** (el sábado hay el 85% de los viajes de un laborable y el domingo,
+el 71%) y **a qué hora se mueve la gente**, con el pico de 14:00 a 15:00 y otro de 19:00 a 21:00.
 
 De cada viaje solo cuenta como visita la ida. La encuesta de movilidad de Madrid dice que el 91,8% de los viajes tiene la
 casa en un extremo, así que 46 de cada 100 son la vuelta.
@@ -85,7 +105,7 @@ de cada tramo antes de enrutar: son preferencias distintas (el que va al colegio
 calle que el que va de compras), y eso reparte el flujo como en la realidad.
 
 El paso de cada calle se da en **peatones por día**, y se reparte por horas con perfiles horarios por
-motivo (el pico de la compra es a media mañana; el del paseo y la hostelería, a media tarde). Los
+motivo. Qué horas prefiere cada motivo es un supuesto; la suma de todos se ajusta a la curva medida con móviles. Los
 perfiles de las calles se agrupan en 8 formas típicas con k-medias, para que la app pueda enseñar la
 curva de cada calle sin guardar 24 números por tramo.
 
@@ -93,8 +113,9 @@ curva de cada calle sin guardar 24 números por tramo.
 
 Las ventas no salen de los viajes: salen del INE. Es un modelo de Huff anclado en euros.
 
-1. **El mercado.** Para cada tipo se suman los locales con los que compite, dibujados o no, por lo que vende uno medio
-   de su actividad en Castilla-La Mancha. Cuántos tocan a Talavera sale de los que hay en la región por habitante.
+1. **El mercado.** Lo que vende un local medio de su actividad en Castilla-La Mancha por los que tocan a Talavera según su
+   población. Si en el mapa hay más de los que tocan, la ciudad atrae a gente de fuera, pero no tanta como para que todos
+   vendan la media: se toma el punto medio (`√(tocan × hay)`). **Ejemplo:** tocan 77 tiendas de ropa y hay 112; el mercado da para 93.
 2. **De dónde sale el dinero.** De cada celda, según sus vecinos y su renta: `vecinos × (renta / media)^ε`. La `ε` sale
    de comparar los hogares del quintil que más gasta con los del que menos (0,70 en comida, 1,34 en restaurantes). Se suman
    la comarca y los turistas, que entran por los aparcamientos y la estación.
@@ -103,11 +124,12 @@ Las ventas no salen de los viajes: salen del INE. Es un modelo de Huff anclado e
 ```
 parte del nuevo = A · e^(−d/β) / (Σ A_k · e^(−d_k/β) + A · e^(−d/β))
 A (tirón, en €) = ventas por persona del sector × personas × tirón × efecto del paso
-efecto del paso = (peatones / 1.086)^γ     γ: 0,05 si van a propósito, 0,15 mixto, 0,25 si vive del que pasa
+efecto del paso = (peatones / 816)^γ     γ: 0,05 si van a propósito, 0,15 mixto, 0,25 si vive del que pasa
 ```
 
-`β` va de 450 a 1.200 m andando y es de 2.500 m en coche. Un negocio corriente en un sitio corriente vende justo la
-media de su sector; `docs/motor.js` y los tests lo comprueban.
+`β` va de 450 a 1.200 m andando y es de 2.500 m en coche. En las 140 calles con más
+vecinos cerca, un negocio corriente vende entre un 10% menos y un 26% más que la media de su sector, porque son las mejores
+situadas.
 
 La comarca se mide con la ley de Reilly: cada pueblo reparte sus compras entre los municipios de alrededor según sus
 tiendas y el cuadrado de la distancia. **Ejemplo:** Pepino, 3.497 vecinos a 8 km, hace en Talavera el 50%.
@@ -119,23 +141,24 @@ Cafetería de 70 m² con dos personas, una de ellas tú, en Calle Trinidad. Euro
 | Paso | Cuenta | € |
 | --- | --- | --- |
 | Lo que vende una normal | 52.953 € al año por jornada (INE) × 2 ÷ 12 | 8.826 |
-| El sitio | × 1,51 (vecinos, renta, competencia y 8.532 peatones) | **13.353** |
-| Compras | 47,7% de las ventas (INE) | −6.369 |
+| El sitio | × 1,73 (vecinos, renta, competencia y 9.972 peatones) | 15.283 |
+| Lo que atienden 2,5 personas | contratar a otra costaría más de lo que deja | **13.790** |
+| Compras | 47,7% de las ventas (INE) | −6.578 |
 | Sueldos | 1,5 jornadas × 1.983 € (con esas ventas hacen falta 2,5 personas) | −2.975 |
-| Alquiler | 70 m² × 9,94 €/m² | −696 |
-| Luz, seguro, gestoría | 8,7% en el sector; la mitad es fija | −965 |
+| Alquiler | 70 m² × 10,34 €/m² | −724 |
+| Luz, seguro, gestoría | 8,7% en el sector; la mitad es fija | −984 |
 | Cuota de autónomos | tramo de 2027 | −429 |
-| **Te queda** | antes de impuestos | **1.919** |
-| En un año malo | −1,28 × 30% del margen bruto | −762 |
+| **Te queda** | antes de impuestos | **2.101** |
+| En un año malo | −1,28 × 30% del margen bruto | −669 |
 
 - **Sueldos.** El coste real por jornada de cada sector (INE), llevado a Castilla-La Mancha y a 2026, nunca por debajo
   del salario mínimo de 2027: 18.004 € × 1,322 = 23.801 € al año.
 - **Plantilla.** Una persona atiende hasta un 25% más que la media de su sector. A partir de ahí se contrata por medias
   jornadas o se dejan pasar clientes: lo que deje más dinero.
-- **Alquiler.** Ajuste sobre 27 anuncios: `6,50 × (m²/120)^−0,436 × (peatones/2.000)^0,131` (R² = 0,48).
+- **Alquiler.** Ajuste sobre 27 anuncios: `6,45 × (m²/120)^−0,452 × (peatones/2.000)^0,142` (R² = 0,50). Lo recalcula `scripts/alquiler.py`.
 - **Dinero para abrir.** Obra (650 €/m² en una cafetería), equipo, primer género, dos meses de fianza y uno por adelantado.
 - **Riesgo.** El margen bruto varía un 30% de un año a otro. Es un supuesto; en hostelería da un riesgo parecido a los
-  cierres reales (19% y 18% al año).
+  cierres reales (16% y 18% al año).
 
 ## 7. Los escenarios
 
@@ -143,32 +166,39 @@ Cada escenario se ejecuta sobre una ciudad recién cargada y se compara con el d
 
 | Escenario | Qué cambia | Paso | Visitas | Ventas |
 | --- | --- | --- | --- | --- |
-| Día de lluvia | viajes a pie × 0,72 | −23,7% | −26,8% | −26,7% |
-| Domingo con comercio abierto | tasas de ocio de fin de semana | +22,1% | +26,1% | +30,2% |
-| Sin visitantes de fuera | solo residentes | −4,8% | −5,3% | −6,2% |
-| La comarca viene el doble | 2.142 compradores más al día | +4,3% | +4,3% | +5,1% |
-| Barrio nuevo | 5.000 vecinos al norte | +14,8% | +6,1% | +6,4% |
-| Centro comercial | hipermercado y tiendas en el polígono | −2,3% | 0,0% | −0,7% |
+| Día de lluvia | viajes a pie × 0,72 | −20,0% | −23,7% | −23,5% |
+| Domingo con comercio abierto | un domingo comprando como un sábado | −18,2% | +0,8% | +1,4% |
+| Sin visitantes de fuera | solo residentes | −20,0% | −16,9% | −17,9% |
+| La comarca viene el doble | 18.907 visitas más al día | +19,3% | +16,0% | +17,0% |
+| Barrio nuevo | 5.000 vecinos al norte | +12,6% | +5,4% | +5,5% |
+| Otro centro comercial | como Los Alfares, en el polígono | −1,0% | +0,1% | −2,8% |
 | Peatonalizar Sol y Trinidad | +18% de atractivo en sus locales | 0,0% | 0,0% | −0,1% |
 | 250 empleos en Noblejas | 87 vecinos más | +0,1% | +0,1% | +0,1% |
-| Mercadillo semanal | 40 puestos en el parque | 0,0% | 0,0% | −0,2% |
-| Línea de bus | +8% de accesibilidad a 300 m | +1,7% | +1,9% | +1,8% |
+| Mercadillo semanal | 40 puestos en el parque | +0,1% | 0,0% | −0,2% |
+| Línea de bus | +8% de accesibilidad a 300 m | +1,5% | +1,7% | +1,6% |
 
-El centro comercial, el mercadillo y la peatonalización mueven las compras de sitio, no las crean.
+El centro comercial, el mercadillo y la peatonalización mueven las compras de sitio, no las crean. Todo se compara con un
+laborable: el domingo con comercio abierto tiene menos paso que un martes, pero las mismas ventas.
 
 ## 8. Qué se puede contrastar
 
 | Qué | Simulador | Real | Fuente |
 | --- | --- | --- | --- |
-| Riesgo anual de una cafetería | 19% | 18% | Cierres en hostelería, INE |
+| Riesgo anual de una cafetería | 16% | 18% | Cierres en hostelería, INE |
 | Riesgo anual de una librería | 9% | 18% | Cierres en comercio, INE |
-| Lo que deja al año una cafetería corriente | 15.168 € | 11.650 € | Excedente de los bares de 2 a 9 personas, INE |
-| Ventas de la hostelería, con IVA | 88 M€ | 80 M€ | Lo que dicen gastar los vecinos, INE |
+| Lo que deja al año una cafetería corriente | 20.244 € | 11.650 € | Excedente de los bares de 2 a 9 personas, INE |
+| Ventas de la hostelería, con IVA | 93 M€ | 80 M€ | Lo que dicen gastar los vecinos, INE |
+| Compras de la gente de fuera | 21% | 23% | Visitas medidas con móviles, basado en datos abiertos MITMA |
+| Ventas en el distrito 2, centro y este | 43% | 45% | Lo mismo |
+| Ventas en el distrito 1, sur | 12% | 11% | Lo mismo |
+| Ventas en el distrito 3, norte | 35% | 24% | Lo mismo |
+| Ventas en el distrito 4, oeste | 9% | 20% | Lo mismo |
 | Viajes al trabajo andando | 26% | 26% | INE; es un dato de entrada |
 | Viajes internos a pie | 48% | 47% | PMUS; es un dato de entrada |
 
 El análisis «La cuenta del simulador contra la del INE» lo hace para 21 negocios: en 17, lo que queda de cada 100 €
-vendidos se aparta 8 € o menos. El paso de cada calle no se puede contrastar: no hay aforos públicos.
+vendidos se aparta 8 € o menos. El paso de cada calle no se puede contrastar: no hay aforos públicos. Las visitas
+por distrito incluyen ir al médico, a ver a la familia o al polígono, así que no tienen por qué coincidir del todo con las compras.
 
 ## 9. Los supuestos, todos juntos
 
@@ -179,12 +209,13 @@ todos los negocios y el equipo y el primer género de cada tipo.
 ## 10. ¿Aguanta si cambian los supuestos?
 
 `build_robustez.py` deja quietos los datos del INE y mueve lo que no tiene fuente: la gente camina un 30% menos o más, el
-paso cuenta la mitad o el doble, y va en coche el 70% o el 35%. De las 1.808 combinaciones que dan un sueldo, 1.612 lo
-dan en los siete casos. De las diez mejores calles de cada negocio se mantienen 3,1. Quedarse con la primera cuesta como
-mucho 59 € al mes en el negocio mediano: hay muchas calles casi iguales.
+paso cuenta la mitad o el doble, va en coche el 70% o el 35%, y las cadenas son un 50% más grandes o un 33% más pequeñas. De
+las 1.992 combinaciones que dan un sueldo, 1.678 lo dan en los nueve casos. De las diez mejores calles de cada negocio se
+mantienen 1,5, pero quedarse con la primera cuesta como mucho 142 € al mes en el negocio mediano: hay muchas calles casi
+iguales. El que menos aguanta es el supermercado de barrio: de 122 calles que dan un sueldo quedan 10.
 
-`build_sensibilidad.py` hace lo mismo con la ciudad entera: caminar un 30% menos quita un 12,2% de paso y un 30% más
-suma un 8,1%; con un 20% más o menos de viajes, el paso cambia un 19,6%.
+`build_sensibilidad.py` hace lo mismo con la ciudad entera: caminar un 30% menos quita un 11,4% de paso y un 30% más
+suma un 8,1%; con un 20% más o menos de viajes, el paso cambia un 16,7%.
 
 ## 11. Estacionalidad
 
@@ -200,8 +231,8 @@ ocupados (18 al 60%, supuesto) por la cuota.
 
 ## 13. Los locales que ya existen
 
-Cada local de OpenStreetMap se asocia a una actividad del INE (`sectores.py`). La media de los de un mismo sector vende lo
-que dice el INE; las visitas del modelo reparten quién más y quién menos. Los que no venden al público no llevan ventas.
+Cada local se asocia a una actividad del INE (`sectores.py`). El gasto de cada actividad se reparte entre los que hay, y los
+que faltan, por su tamaño, su sitio y su competencia, a pie y en coche. Los que no venden al público no llevan ventas.
 
 ## 14. Comparar dos sitios y el mapa
 
@@ -222,7 +253,7 @@ Dos cuentas al revés, con el objetivo de llegar al salario mínimo si trabajas 
 - **Cobrar más o menos.** Con los mismos clientes y las mismas compras, `subida = lo que falta ÷ (ventas × (1 − gastos
   variables))`.
 
-**Ejemplo:** una peluquería en Calle Trinidad deja 592 €. Vender más no basta, porque obliga a contratar. Cobrar 32,3 € en
+**Ejemplo:** una peluquería en Calle Trinidad deja 652 €. Vender más no basta, porque obliga a contratar. Cobrar 31,6 € en
 vez de 24 €, sí.
 
 ## 16. Los tres primeros años
@@ -231,8 +262,8 @@ La cuenta empieza en lo que cuesta abrir. El primer mes se vende la mitad de lo 
 mes que tú digas (6 si no lo cambias). Cada mes lleva su índice del INE, los sueldos y el alquiler enteros, la tarifa plana
 de autónomos los 12 primeros meses y lo que sacas para vivir. Sin préstamo ni impuestos.
 
-**Ejemplo:** una panadería en Calle Trinidad que abre en enero, tarda seis meses y saca 1.000 € al mes necesita 56.814 €:
-54.952 para abrir y 1.861 para el bache. Recupera lo puesto en el mes 23.
+**Ejemplo:** una panadería en Calle Trinidad que abre en enero, tarda seis meses y saca 1.000 € al mes necesita 56.949 €:
+55.033 para abrir y 1.915 para el bache. Recupera lo puesto en el mes 23.
 
 ## 17. Cuántos llegarían a cinco años
 
@@ -252,11 +283,41 @@ El paso de cada hora es el de la calle, repartido con los perfiles por motivo de
 cae dentro del horario y cuál es la mejor hora. Abrir una hora más suma, como mucho, ventas en proporción a la gente que
 pasa en ella, y cuesta el sueldo de una persona: su coste anual entre 1.780 horas, por los días que se abre.
 
-**Ejemplo:** la panadería de Calle Trinidad abre de 7:00 a 20:00 y pilla el 85% del paso. Cerrar a las 21:00 suma hasta
-1.278 € de ventas y deja 159 €. Abrir a las 6:00 pierde 182 €.
+**Ejemplo:** la panadería de Calle Trinidad abre de 7:00 a 20:00 y pilla el 67% del paso. Cerrar a las 21:00 suma hasta
+2.387 € de ventas y deja 599 €. Abrir a las 6:00 pierde 86 €.
 
 ## 19. Los locales que se alquilan
 
 Para cada anuncio situado se prueban los negocios cuyos metros encajan (entre 0,6 y 1,8 veces los suyos), con el precio y los
 metros del anuncio. Fuera quedan la farmacia, que necesita licencia, y los que viven de empresas. No sabe si el local sirve
 para ese uso.
+
+## 20. Las ayudas
+
+Para quien está apuntado en el paro y se da de alta como autónomo: 960 € de cuota el primer año y otros 960 el segundo, 3.000 €
+para empezar (Junta, Decreto 25/2025) y 2.000 € del Ayuntamiento (IPETA). Mujeres, jóvenes y zonas rurales tienen 2.000 € más
+el segundo año. En la caja entran de golpe a los nueve meses las del primer año y a los 21 las del segundo; cuándo pagan de
+verdad es un supuesto. No cuentan como ventas ni cambian lo que deja el negocio.
+
+## 21. Contar gente
+
+Un conteo son las personas que pasan por una calle en un rato. El modelo sabe cuántas esperaba en esos minutos, con el perfil de
+la calle y el tipo de día:
+
+```
+error de la calle = contadas / esperadas
+nivel             = mediana de los errores            (si en toda la ciudad pasa más o menos gente)
+corrección        = (error / nivel)^peso              peso = 0,36 / (0,36 + 1/contadas + 0,09/veces)
+```
+
+Hacen falta tres calles para separar el nivel de lo propio de cada una. El nivel no se aplica, porque las cuentas comparan calles
+entre sí. El peso hace que un conteo corto corrija poco: 10 personas una vez corrigen el 65% de lo que se ve; 200 personas en
+tres días, el 91%. Los 0,09 son cuánto cambia el paso de un día a otro (un 30%) y los 0,36, cuánto se puede equivocar el modelo
+en una calle (un 60%); los dos son supuestos.
+
+## 22. Empresas nuevas
+
+`scripts/borme.py` lee doce meses del Registro Mercantil y cuenta las sociedades que se constituyen con domicilio en Talavera, por
+actividad y calle. No guarda nombres. Faltan los autónomos y los cierres: al disolverse una empresa, el boletín no dice dónde
+estaba. Comparar dos ediciones de Overture no sirve para esto: de noviembre a diciembre de 2026 aparecieron más de 300 fichas,
+casi todas por un cambio del catálogo.

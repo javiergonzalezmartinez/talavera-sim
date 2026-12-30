@@ -13,11 +13,20 @@ from .geo import haversine, simplify
 from .mercado import Mercado
 from .model import City, kmeans_profiles
 
-WEEKEND_RATES = {p: r * eco.WEEKEND_RATES.get(p, 1.0) for p, r in eco.TRIP_RATES.items()}
-SUNDAY_RATES = {
+
+
+def _al_total(tasas: dict[str, float], dia: str) -> dict[str, float]:
+    """El reparto entre motivos es un supuesto; cuánto baja el total frente a un laborable está medido."""
+    k = datos.MOVILIDAD["finde"][dia] * sum(eco.TRIP_RATES.values()) / sum(tasas.values())
+    return {p: round(r * k, 4) for p, r in tasas.items()}
+
+
+WEEKEND_RATES = _al_total({p: r * eco.WEEKEND_RATES.get(p, 1.0) for p, r in eco.TRIP_RATES.items()}, "sabado")
+SUNDAY_RATES = _al_total({
     "trabajo": 0.02, "colegio": 0.01, "compra_diaria": 0.18, "compra_ocio": 0.30,
-    "hosteleria": 0.42, "servicios": 0.05, "salud": 0.03, "paseo": 0.42,
-}
+    "hosteleria": 0.42, "servicios": 0.05, "salud": 0.03, "paseo": 0.42}, "domingo")
+#: Gente de fuera que anda por la calle cada tipo de día, por vecino.
+FUERA = {dia: n / eco.POP_CITY_2025 for dia, n in datos.VISITANTES.items()}
 
 CLASSES = ["footway", "pedestrian", "living_street", "steps", "residential", "service",
            "unclassified", "cycleway", "tertiary", "tertiary_link", "secondary",
@@ -79,6 +88,8 @@ def build(city: City, weekend_city: City, sunday_city: City,
         ])
 
     # businesses
+    mercado = Mercado(city)
+    ventas = mercado.ventas_actuales(city)
     wk = {b.id: b for b in weekend_city.businesses}
     sd = {b.id: b for b in sunday_city.businesses}
     biz = []
@@ -91,9 +102,9 @@ def build(city: City, weekend_city: City, sunday_city: City,
             "vw": _flow_int(wk[b.id].visits) if b.id in wk else 0,
             "vs": _flow_int(sd[b.id].visits) if b.id in sd else 0,
             "r": _flow_int(b.revenue),
-            "a": _flow_int(city.ventas_ano(b)),
+            "a": _flow_int(ventas.get(b.id, 0.0)),
             "p": _flow_int(b.passing),
-            "e": int(b.employees), "k": b.sector,
+            "e": round(b.employees, 1), "k": b.sector,
             "t": b.osm_value,
         })
 
@@ -176,7 +187,8 @@ def build(city: City, weekend_city: City, sunday_city: City,
             "pases_dia": round(sum(city.seg_daily.values())),
             "esquinas": len(city.graph.nodes),
             "radio_m": city.radius,
-            "fuente": "OpenStreetMap (Overpass, 30-dic-2026) + INE padrón 2026",
+            "centro": eco.CENTER,
+            "fuente": f"OpenStreetMap (Overpass, 30-dic-2026), Overture Maps ({datos.LOCALES['edicion'][:10]}) e INE",
             "supuestos": eco.ASSUMPTIONS,
             "categorias": {k: eco.CATEGORY_LABEL.get(k, k) for k in
                            {b.category for b in city.businesses}},
@@ -193,7 +205,7 @@ def build(city: City, weekend_city: City, sunday_city: City,
         "zonas": [[round(z.x, 1), round(z.y, 1), round(z.residents, 1), round(z.edificios, 2)]
                   for z in city.zones.values() if z.residents > 0 or z.edificios > 0],
         "censo": city.control_censo,
-        "mercado": Mercado(city).exporta(),
+        "mercado": mercado.exporta(),
         "reparto": {"beta": {p: eco.BETA[p] for p in eco.PURPOSE_CATEGORIES},
                     "pesos": eco.PURPOSE_CATEGORIES, "tasas": eco.TRIP_RATES, "ida": round(datos.IDA, 3)},
         "gasto_visita": city.gasto_visita,
@@ -204,13 +216,16 @@ def build(city: City, weekend_city: City, sunday_city: City,
         "margen": cat_mod.MARGEN,
         "econ": {k: {"emp": v[0], "m2": v[1]} for k, v in eco.ECONOMICS.items()},
         "sectores": {k: {"ventas": round(sectores.VENTAS[k]), "tocan": round(sectores.LOCALES[k]),
-                         "actividad": v["actividad"]} for k, v in datos.INE["ventas_local"].items()},
+                         "ocupados": v["ocupados"], "actividad": v["actividad"]} for k, v in datos.INE["ventas_local"].items()},
         "fuentes": datos.fuentes(),
         "supuestos": datos.SUPUESTOS,
+        "ayudas": datos.AYUDAS,
+        "aforos": datos.aforos(),
+        "empresas_nuevas": datos.EMPRESAS,
         "ciudad_ine": {
             "renta": datos.RENTA, "smi_mes": round(datos.SMI_MES), "sueldo_clm": datos.INE["salarios"]["clm_media"],
             "comarca": datos.COMARCA, "turistas_dia": round(datos.TURISTAS_DIA),
-            "visitantes_dia": round(datos.VISITANTES_DIA), "turismo": datos.TURISMO,
+            "visitantes_dia": round(datos.VISITANTES_DIA), "movilidad": datos.MOVILIDAD, "turismo": datos.TURISMO,
             "supervivencia": datos.INE["supervivencia"]["total"], "gasto_clm": datos.INE["gasto"]["grupos_clm"]},
         "perfiles": {"laborable": eco.TRIP_RATES,
                      "sabado": {k: round(v, 4) for k, v in WEEKEND_RATES.items()},

@@ -5,6 +5,7 @@ nada: usan un extracto mínimo de OSM guardado en `tests/fixtures_mini_osm.json`
 """
 from __future__ import annotations
 
+import collections
 import json
 import math
 import os
@@ -758,6 +759,123 @@ class TestAnuncios(unittest.TestCase):
         self.assertIn("Object.assign(p, {m2:l.m2, rentOverride:l.precio/l.m2})", self.html)
 
 
+class TestLocalesDeOverture(unittest.TestCase):
+    """Los locales que OSM no tiene, y el tamaño de cada uno."""
+
+    def test_limpia_y_reconoce_el_mismo_local(self):
+        from scripts import locales_overture as lo
+        self.assertTrue(lo.mismo_nombre("Bar La Plaza de Talavera", "Cafetería la plaza"))
+        self.assertFalse(lo.mismo_nombre("Farmacia Ruiz", "Farmacia Moreno"))
+        self.assertTrue(lo.mismo_nombre("Supermercados Dia", "DIA España"))
+        self.assertEqual(lo.etiqueta("restaurant", "La Taberna"), "amenity:restaurant")
+        self.assertEqual(lo.etiqueta("clothing_store", "Joyería Villarreal"), "shop:jewelry")
+        self.assertIsNone(lo.etiqueta("church", "San Francisco"))
+
+    def test_no_guarda_nombres_de_particulares(self):
+        from scripts import locales_overture as lo
+        self.assertTrue(lo.es_persona("Pilar Domínguez Navarro"))
+        self.assertFalse(lo.es_persona("Moda Mujer Trinidad"))
+        profesionales = {"lawyer", "architect", "psychotherapist", "doctors", "tax_advisor"}
+        for l in datos.LOCALES["nuevos"]:
+            self.assertFalse(lo.es_persona(l["n"]), l["n"])
+            if l["t"] in profesionales:
+                self.assertEqual(l["n"], lo.SIN_NOMBRE[l["t"]])
+
+    def test_estan_los_grandes_y_una_sola_vez(self):
+        from talavera_sim import locales
+        nombres = [c[0] for l in datos.LOCALES["nuevos"] if (c := locales.cadena(l["n"])) and c[1] == l["t"]]
+        for unico in ("carrefour", "primark", "el corte ingles", "h&m"):
+            self.assertEqual(nombres.count(unico), 1, unico)
+        self.assertGreater(nombres.count("mercadona"), 2)
+
+    def test_un_hipermercado_no_es_la_tienda_de_la_esquina(self):
+        from talavera_sim import locales
+        grande = locales.personas("Carrefour", "supermercado", "supermarket", "supermercado")
+        corriente = locales.personas("Alimentación Paqui", "supermercado", "convenience", "supermercado")
+        self.assertEqual(corriente, datos.INE["ventas_local"]["supermercado"]["ocupados"])
+        self.assertGreater(grande, corriente * 10)
+        # la agencia de viajes de El Corte Inglés no tiene la plantilla de los grandes almacenes
+        self.assertLess(locales.personas("El Corte Inglés", "otros_comercio", "travel_agency", "viajes"), 5)
+
+    def test_el_mapa_se_acerca_a_lo_que_dice_el_ine(self):
+        with open("docs/data.json", encoding="utf-8") as fh:
+            hay = collections.Counter(b["k"] for b in json.load(fh)["biz"])
+        for sector in ("bar", "supermercado", "dentista", "ferreteria", "muebles"):
+            self.assertGreater(hay[sector] / sectores.LOCALES[sector], 0.8, sector)
+
+
+class TestMovilidad(unittest.TestCase):
+    """Lo que se mide con móviles manda sobre lo que se suponía."""
+
+    def test_las_horas_suman_la_curva_medida(self):
+        total = sum(eco.TRIP_RATES.values())
+        for h, real in enumerate(datos.MOVILIDAD["horas"]):
+            modelo = sum(eco.TRIP_RATES[m] * eco.HOURLY[m][h] for m in eco.HOURLY) / total
+            self.assertAlmostEqual(modelo, real, delta=0.15, msg=f"a las {h}")
+
+    def test_el_fin_de_semana_baja_lo_medido(self):
+        laborable = sum(eco.TRIP_RATES.values())
+        self.assertAlmostEqual(sum(export.WEEKEND_RATES.values()) / laborable, datos.MOVILIDAD["finde"]["sabado"], delta=0.01)
+        self.assertAlmostEqual(sum(export.SUNDAY_RATES.values()) / laborable, datos.MOVILIDAD["finde"]["domingo"], delta=0.01)
+
+    def test_el_peso_de_la_comarca_cuadra_con_los_moviles(self):
+        fuera = datos.POB_MUNICIPIO - eco.POP_CITY_2025 + datos.COMPRADORES_COMARCA
+        self.assertAlmostEqual(fuera / (fuera + eco.POP_CITY_2025), datos.MOVILIDAD["peso_fuera"], delta=0.05)
+
+
+class TestReparteElGasto(unittest.TestCase):
+    """Lo que venden los locales que hay sale de lo que se gasta, ni más ni menos."""
+
+    def test_si_sobran_locales_el_gasto_no_crece_igual(self):
+        tocan = sectores.LOCALES["ropa"]
+        self.assertEqual(sectores.mercado("ropa", int(tocan) - 5), tocan)
+        doble = sectores.mercado("ropa", round(tocan * 2))
+        self.assertGreater(doble, tocan * 1.3)
+        self.assertLess(doble, tocan * 1.5)
+
+    def test_las_ventas_de_cada_sector_no_pasan_de_su_gasto(self):
+        with open("docs/data.json", encoding="utf-8") as fh:
+            biz = json.load(fh)["biz"]
+        for s in ("ropa", "supermercado", "bar", "farmacia"):
+            suyos = [b["a"] for b in biz if b["k"] == s]
+            gasto = sectores.VENTAS[s] * sectores.mercado(s, len(suyos))
+            self.assertLessEqual(sum(suyos), gasto * 1.001)
+            self.assertGreater(sum(suyos), gasto * 0.4)
+
+
+class TestFicherosPublicos(unittest.TestCase):
+    """Los lectores del Catastro y del registro mercantil, con líneas inventadas."""
+
+    @staticmethod
+    def linea(**campos):
+        f = [" "] * 1000
+        for pos, valor in campos.items():
+            i = int(pos[1:]) - 1
+            f[i:i + len(valor)] = valor
+        return "".join(f)
+
+    def test_catastro_cuenta_los_locales_a_pie_de_calle(self):
+        from scripts import catastro
+        ref = "1234567UK4213S"
+        filas = [self.linea(p1="14", p31=ref, p65="00", p71="C  ", p84="0000080"),       # tienda en el bajo
+                 self.linea(p1="14", p31=ref, p65="01", p71="C  ", p84="0000080"),       # en el primero
+                 self.linea(p1="14", p31=ref, p65="00", p71="V  ", p84="0000090"),       # una vivienda
+                 self.linea(p1="14", p31=ref, p65="BJ", p71="G  ", p84="0000120"),       # un bar
+                 self.linea(p1="11", p31=ref, p81="165", p159="CL", p161="PRADO")]
+        locales = catastro.lee(filas)["PRADO"]
+        self.assertEqual([(l["uso"], l["m2"]) for l in locales], [("comercio", 80), ("hostelería", 120)])
+
+    def test_registro_mercantil(self):
+        from scripts import borme
+        acto = ("Constitución. Comienzo de operaciones: 1.12.26. Objeto social: CNAE 4771. Comercio de ropa. "
+                "Domicilio: C/ TRINIDAD, 4 (TALAVERA DE LA REINA). Capital: 3.000,00 Euros.")
+        self.assertEqual(borme.actividad(acto), "Comercio")
+        self.assertEqual(borme.calle(acto, {"trinidad": "Calle Trinidad"}), "Calle Trinidad")
+
+    def test_el_registro_no_guarda_nombres(self):
+        self.assertEqual({k for t in datos.EMPRESAS["tiendas"] for k in t}, {"mes", "actividad", "calle"})
+
+
 class TestTaller(unittest.TestCase):
     def test_la_automocion_se_puede_probar(self):
         t = next(t for t in catalog.CATALOG if t["id"] == "taller")
@@ -828,16 +946,21 @@ class TestCiudadDesdeElDataset(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import tempfile
-        ciudad = mini_city()
-        ciudad.run()
-        cls.original = ciudad
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
-            json.dump(export.build(ciudad, ciudad, ciudad, places_path=None), fh)
-        try:
-            cls.copia = ciudad_desde_dataset(fh.name)
-        finally:
-            os.unlink(fh.name)
-        cls.copia.run()
+        from unittest import mock
+        from talavera_sim import locales
+        # la ciudad de prueba no es Talavera: sin los locales de Overture
+        with mock.patch.object(datos, "LOCALES", {**datos.LOCALES, "nuevos": [], "osm_cerrados": []}):
+            ciudad = mini_city()
+            locales.completa(ciudad)
+            ciudad.run()
+            cls.original = ciudad
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+                json.dump(export.build(ciudad, ciudad, ciudad, places_path=None), fh)
+            try:
+                cls.copia = ciudad_desde_dataset(fh.name)
+            finally:
+                os.unlink(fh.name)
+            cls.copia.run()
 
     def test_mismos_cruces_locales_y_habitantes(self):
         self.assertEqual(len(self.copia.graph.nodes), len(self.original.graph.nodes))
@@ -857,8 +980,10 @@ class TestRobustez(unittest.TestCase):
         ciudad = mini_city()
         ciudad.run()
         antes = ([t.get("beta") for t in catalog.CATALOG], dict(catalog.EFECTO_PASO), datos.A_PIE)
+        plantillas = [b.employees for b in ciudad.businesses]
         for cambios in VARIANTES.values():
             corre(ciudad, cambios)
+        self.assertEqual(plantillas, [b.employees for b in ciudad.businesses])
         self.assertEqual(antes, ([t.get("beta") for t in catalog.CATALOG], dict(catalog.EFECTO_PASO), datos.A_PIE))
 
 

@@ -1,0 +1,53 @@
+# Una vez al mes pone al día los locales (Overture Maps) y las empresas nuevas (BORME), rehace los
+# cálculos y deja el cambio en un pull request. No publica nada por su cuenta.
+name: Datos del mes
+
+on:
+  schedule:
+    - cron: "17 5 22 * *"     # Overture saca su edición a mediados de mes
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install duckdb
+      - name: Locales y empresas nuevas
+        run: |
+          python scripts/locales_overture.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/borme.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Rehacer los cálculos
+        run: python build_todo.py
+      - name: Tests
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/motor.test.js
+      - name: Pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- datos docs && { echo "Sin cambios este mes."; exit 0; }
+          rama="datos-$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$rama"
+          git add datos docs
+          git commit -m "Datos de $(date +%m/%Y): locales y empresas nuevas"
+          git push --force origin "$rama"
+          gh pr create --head "$rama" --title "Datos de $(date +%m/%Y)" \
+            --body "Locales de Overture Maps, empresas nuevas del BORME y todos los cálculos rehechos. Los tests han pasado." \
+            || echo "::warning::No se ha podido abrir el pull request; la rama $rama ya está subida."

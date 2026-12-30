@@ -3,7 +3,8 @@
 Prueba **cualquier tipo de negocio en cualquier calle** de Talavera y mira cuánto vendería, cuánto te quedaría y
 qué riesgo tiene, con la cuenta explicada paso a paso.
 
-La ciudad sale de OpenStreetMap y el dinero, del INE: cuánto vende un local medio de cada actividad en Castilla-La
+Las calles salen de OpenStreetMap; los locales, de OpenStreetMap y Overture Maps; quién se mueve y a qué hora, de los viajes
+que el Ministerio de Transportes mide con móviles, y el dinero, del INE: cuánto vende un local medio de cada actividad en Castilla-La
 Mancha, qué compra, cuánto paga, cuánto gasta cada vecino, qué renta tiene cada sección censal y cuántas empresas
 siguen vivas a los cinco años. El simulador reparte esas ventas entre las 663 calles con nombre.
 
@@ -20,6 +21,9 @@ de planta farmacéutica: mismo espíritu, otra escala.
   puede torcerse.
 - **Los tres primeros años**: el dinero de la cuenta mes a mes desde que abres, el bache del principio y cuánto hace
   falta de verdad.
+- **Ayudas**: si vienes del paro, suma las de la Junta y el Ayuntamiento (hasta 6.920 €) en el mes en que llegarían y dice
+  qué pide cada una.
+- **Contar gente**: un contador para el móvil. Con tres calles contadas, el simulador corrige su paso y lo usa en las cuentas.
 - **A qué hora pasa la gente**: qué parte del paso pilla tu horario y si compensa abrir una hora más, contando el sueldo
   de esa hora.
 - **Qué abrir y dónde**: 3.080 combinaciones de negocio y calle, trabajando tú dentro y con todo el personal en nómina.
@@ -30,12 +34,12 @@ de planta farmacéutica: mismo espíritu, otra escala.
   gráficos del año, de la caja y del horario. Se imprime en dos páginas.
 - **Ejemplos**: uno calculado para cada negocio, cada concepto y cada análisis.
 - **Fuentes**: todos los datos reales con su valor, su año y su enlace, y la lista de lo que es un supuesto.
-- **Análisis**: 25, entre ellos lo que vende un negocio medio, cuántos aguantan de verdad, la cuenta del simulador
+- **Análisis**: 26, entre ellos las empresas nuevas del último año, lo que vende un negocio medio, cuántos aguantan de verdad, la cuenta del simulador
   contra la del INE, quién vive en cada barrio, la gente de fuera y los locales que faltan en el mapa.
 - **Escenarios**: diez, cada uno con la ciudad simulada otra vez (peatonalizar, centro comercial, barrio nuevo,
   lluvia, mercadillo…).
-- **Lo que falta**: qué actividades hay de menos en cada zona para sus vecinos, y qué parte de los 1.121 locales del mapa
-  es de una categoría que se puede probar (1.076; el resto son bancos, oficinas públicas y dos alojamientos).
+- **Lo que falta**: qué actividades hay de menos en cada zona para sus vecinos, y qué parte de los 2.178 locales del mapa
+  es de una categoría que se puede probar.
 
 ## Lo que sale
 
@@ -43,15 +47,18 @@ Al mes, en una calle corriente de las 140 con más vecinos cerca y trabajando t�
 
 | Negocio | Año normal | Calles donde da el salario mínimo (1.500 €) |
 | --- | --- | --- |
-| Restaurante | 4.447 € | 121 de 140 |
-| Tienda de ropa | 4.136 € | 117 |
-| Taller mecánico | 2.482 € | 117 |
-| Panadería | 2.232 € | 92 |
-| Cafetería | 1.264 € | 44 |
-| Librería | 1.122 € | 3 |
-| Peluquería | 422 € | 0 |
+| Restaurante | 6.645 € | 139 de 140 |
+| Tienda de ropa | 4.737 € | 118 |
+| Taller mecánico | 3.528 € | 125 |
+| Panadería | 2.529 € | 100 |
+| Cafetería | 1.687 € | 86 |
+| Librería | 1.151 € | 6 |
+| Peluquería | 462 € | 0 |
 
 Con todo el personal en nómina, solo la farmacia aguanta un mal año, y su cuenta no incluye la licencia.
+
+Un supermercado de barrio da para vivir en 122 calles, pero solo en 10 si se cambian los supuestos: depende de cuánto pesen
+los Mercadona. Es el resultado menos firme de todos.
 
 ## Comparar
 
@@ -70,12 +77,12 @@ supuestos en todas: 120 m² y 1,5 personas a jornada completa.
 
 | Calle | Peatones/día | El sitio | Ventas/mes | Alquiler/mes | Tú dentro | Tú dentro, año malo | Todo en nómina |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Corredera del Cristo | 8.298 | ×1,47 | 29.487 € | 940 € | 2.900 € | 81 € | 1.093 € |
-| Calle del Prado | 7.720 | ×1,47 | 29.375 € | 931 € | 2.883 € | 75 € | 1.076 € |
-| Puente Nuevo | 5.610 | ×1,42 | 28.506 € | 893 € | 2.724 € | −2 € | 920 € |
-| Plaza de Aravaca | 2.381 | ×1,23 | 23.390 € | 798 € | 2.673 € | 436 € | 875 € |
+| Corredera del Cristo | 8.322 | ×1,53 | 30.522 € | 948 € | 3.127 € | 209 € | 1.321 € |
+| Calle del Prado | 9.053 | ×1,58 | 31.186 € | 959 € | 3.242 € | 260 € | 1.403 € |
+| Puente Nuevo | 5.971 | ×1,49 | 29.740 € | 904 € | 2.994 € | 150 € | 1.187 € |
+| Plaza de Aravaca | 2.495 | ×1,28 | 23.390 € | 799 € | 2.671 € | 435 € | 874 € |
 
-**Vender más no es ganar más.** Corredera vende 6.097 € más al mes que Aravaca y deja solo 227 € más, porque para
+**Vender más no es ganar más.** Corredera vende 7.132 € más al mes que Aravaca y deja solo 456 € más, porque para
 atender esas ventas hay que contratar. Y en un año malo Aravaca aguanta mejor.
 
 Cómo se hace en la app, en dos minutos:
@@ -117,7 +124,21 @@ Las estadísticas ya vienen en `datos/`. Para ponerlas al día:
 python3 scripts/estadisticas_ine.py          # empresas, gasto, precios, salarios, supervivencia
 python3 -m pip install pyshp pyproj openpyxl
 python3 scripts/territorio_ine.py            # secciones censales, comarca y turistas
+python3 -m pip install duckdb
+PYTHONPATH=. python3 scripts/locales_overture.py   # locales que OpenStreetMap no tiene
+PYTHONPATH=. python3 scripts/borme.py              # empresas nuevas de los últimos doce meses
+python3 scripts/movilidad.py                       # viajes medidos con móviles (lee 2 GB)
 ```
+
+Los locales y las empresas nuevas se ponen al día solos: `.github/workflows/datos.yml` corre el día 22 de cada mes, rehace los
+cálculos, pasa los tests y deja el cambio en un pull request. Si GitHub no le deja abrirlo, sube la rama; el permiso está en
+*Settings → Actions → General → Allow GitHub Actions to create pull requests*.
+
+**Tus conteos de peatones** sirven para todos si se pegan en `datos/aforos.csv` tal como los copia la app y se corre `build.py`.
+
+**Locales vacíos.** Con el fichero CAT de Talavera (gratis en la sede del Catastro) se sabe cuántos locales hay en cada calle,
+abiertos o no: `PYTHONPATH=. python3 scripts/catastro.py fichero.CAT` y `build_analisis.py`. El lector sigue la especificación
+oficial, pero no se ha probado con un fichero real.
 
 ## Tests
 
@@ -140,7 +161,8 @@ talavera_sim/
   network.py      grafo peatonal, nodo más cercano, Dijkstra
   datos.py        los datos reales, las normas de 2027, las fuentes y los supuestos
   censo.py        vecinos, renta y edad de cada celda según la sección censal
-  sectores.py     qué actividad del INE le toca a cada local de OpenStreetMap
+  sectores.py     qué actividad del INE le toca a cada local y cuánto mercado hay
+  locales.py      los locales de Overture y cuánta gente trabaja en cada uno
   economics.py    población, viajes a pie, horarios y alquiler
   model.py        zonas, reparto de población, demanda, elección de destino, asignación a calles
   dataset.py      reconstruye la ciudad desde docs/data.json, sin descargar OpenStreetMap
@@ -150,7 +172,8 @@ talavera_sim/
   recomendador.py captación de cada calle y ranking negocio × calle
   analytics.py    análisis y escenarios (todo sale del modelo, nada escrito a mano)
   export.py       dataset compacto para la web
-datos/            estadísticas descargadas (INE)
+datos/            estadísticas, locales, viajes y conteos
+scripts/          de dónde se baja cada cosa
 build_todo.py     rehace todos los datos de la app
 docs/index.html   la app (una página, sin dependencias)
 docs/motor.js     las cuentas de la app, las mismas que mercado.py y negocio.py
@@ -170,9 +193,13 @@ docs/MODELO.md    el modelo explicado y sus límites
 | Turistas | INE, medición con móviles, 2025 |
 | Paro, actividad y viajes al trabajo | INE, Indicadores Urbanos |
 | Viajes a pie | PMUS de Talavera, 2024 |
+| Horas, fin de semana y gente de fuera | Basado en datos abiertos [MITMA](https://movilidad-opendata.mitma.es), 28 días de 2024 |
+| Locales que faltaban en OpenStreetMap | [Overture Maps Places](https://docs.overturemaps.org/guides/places/), dic. 2026 |
+| Empresas nuevas | Boletín Oficial del Registro Mercantil, 2026 |
+| Ayudas a autónomos | Decreto 25/2025 de Castilla-La Mancha y Ayuntamiento de Talavera |
 | Salario mínimo y cuota de autónomos | Normas de 2027 |
 | Alquileres | 27 anuncios de idealista situados en su calle |
-| Calles, edificios y locales | OpenStreetMap vía Overpass, 30-12-2026 |
+| Calles, edificios y la mitad de los locales | OpenStreetMap vía Overpass, 30-12-2026 |
 
 La lista completa, con enlaces, está en la pestaña **Fuentes** y en `talavera_sim/datos.py`, junto a los supuestos.
 
@@ -182,27 +209,39 @@ Comparaciones con datos que el modelo no usa para calcular el resultado:
 
 | Qué | Simulador | Real |
 | --- | --- | --- |
-| Riesgo de un año en pérdidas de una cafetería, y cierres anuales en hostelería | 19% | 18% |
+| Riesgo de un año en pérdidas de una cafetería, y cierres anuales en hostelería | 16% | 18% |
 | Lo mismo en una librería, y cierres anuales en comercio | 9% | 18% |
-| Lo que deja al año una cafetería corriente, y excedente de un bar pequeño | 15.168 € | 11.650 € |
-| Lo que venden los bares y restaurantes, y lo que dicen gastar los vecinos | 88 M€ | 80 M€ |
+| Lo que deja al año una cafetería corriente, y excedente de un bar pequeño | 20.244 € | 11.650 € |
+| Lo que venden los bares y restaurantes, y lo que dicen gastar los vecinos | 93 M€ | 80 M€ |
+| Compras que hace la gente de fuera, y visitas de fuera medidas con móviles | 21% | 23% |
+| Ventas en el distrito centro y este, y visitas medidas con móviles | 43% | 45% |
+| Lo mismo en el distrito sur | 12% | 11% |
+| Lo mismo en el distrito norte | 35% | 24% |
+| Lo mismo en el distrito oeste | 9% | 20% |
 
-En hostelería cuadra. En tiendas el simulador ve menos riesgo del que hay.
+El peso de la gente de fuera cuadra, y el del centro y el sur también. Entre el norte y el oeste, no. En una cafetería el
+simulador es optimista, en parte porque mira las 140 calles con más vecinos. En tiendas ve menos riesgo del que hay.
 
 ## Lo que este simulador no sabe
 
-- **El paso de las calles no está contrastado.** No hay aforos públicos de peatones en Talavera.
+- **El paso de las calles no está contrastado.** No hay aforos públicos de peatones en Talavera. La pestaña **Contar gente**
+  es para eso.
 - **Es más firme el negocio que la calle.** Al cambiar los supuestos sin fuente (hasta dónde camina la gente, cuánto
-  ayuda el paso, cuántos van en coche), de las diez mejores calles de cada negocio se mantienen 3,1.
+  ayuda el paso, cuántos van en coche, cómo de grandes son las cadenas), de las diez mejores calles de cada negocio se
+  mantienen 1,5. Elegir la primera cuesta como mucho 142 € al mes en el negocio mediano.
 - **La media no eres tú.** El INE dice lo que vende un negocio corriente. Lo que tú vendas de más o de menos es el
   «tirón», y lo pones a mano.
-- **Faltan locales en el mapa.** Hay 860 de las actividades con datos y a la ciudad le tocan unos 2.280. Los que faltan
-  compiten igual, pero repartidos por zonas y sin nombre.
+- **Faltan locales en el mapa.** Hay 1.818 de las actividades con datos y a la ciudad le tocan unos 2.280. Los que faltan
+  compiten igual, pero repartidos por zonas y sin nombre. Y alguno de los que hay puede haber cerrado.
+- **El tamaño de las cadenas es a ojo**: de 4 a 120 personas por tienda.
 - **No ve el portal**: aparcamiento, salida de humos, escaparate, obras.
 - **Supone que abre uno solo.**
-- **Las horas son un perfil de ciudad**, no un aforo de cada calle.
+- **Las horas son las de la ciudad**, medidas con móviles, no las de cada calle.
+- **Las ayudas hay que pedirlas** y pueden agotarse. Los importes de la Junta para 2027 salen de la prensa.
 - **La caja no cuenta préstamos ni impuestos**, y lo que se tarda en vender lo normal lo pones tú.
 
 ## Licencia
 
-MIT. Los datos de OpenStreetMap son © colaboradores de OpenStreetMap y se usan bajo ODbL.
+MIT. Los datos de OpenStreetMap son © colaboradores de OpenStreetMap y se usan bajo ODbL. Los de Overture Maps Places, bajo
+CDLA Permissive 2.0 y Apache 2.0. Los viajes están basados en datos abiertos MITMA. Los nombres de profesionales y
+particulares se han quitado de la lista de locales.

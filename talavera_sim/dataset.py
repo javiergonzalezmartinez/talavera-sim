@@ -11,8 +11,9 @@ import json
 import math
 import os
 
+from . import datos
 from . import economics as eco
-from . import sectores
+from . import locales, sectores
 from .geo import Projection
 from .model import City
 from .network import Graph
@@ -50,17 +51,15 @@ def ciudad_desde_dataset(path: str = DATASET) -> City:
     for t in d["layers"]["parking"]:
         lat, lon = city.proj.to_latlon(t["x"], t["y"])
         city.transit.append({"kind": "parking", "name": t["n"], "lat": lat, "lon": lon})
-    for i, b in enumerate(d["biz"]):
+    for b in d["biz"] + datos.LOCALES["osm_cerrados"]:
+        if b["id"].startswith("v"):     # los de Overture se ponen de nuevo desde su lista
+            continue
         lat, lon = city.proj.to_latlon(b["x"], b["y"])
-        city._zone(b["x"], b["y"]).businesses.append(i)
         city.businesses.append(eco.Business(
             id=b["id"], name=b["n"], category=b["c"], osm_kind="", osm_value=b["t"],
             lat=lat, lon=lon, x=b["x"], y=b["y"], employees=float(b["e"]),
             sector=sectores.sector_de(b["c"], b["t"])))
-    city._assign_business_streets()
-    for z in city.zones.values():
-        z.jobs = sum(city.businesses[i].employees for i in z.businesses)
-    city._attach_nodes()
+    locales.completa(city)
     return city
 
 
@@ -69,6 +68,7 @@ def cargar(raw: str = RAW, dataset: str = DATASET) -> City:
     if not os.path.exists(raw):
         return ciudad_desde_dataset(dataset)
     city = City(raw)
+    locales.completa(city)
     if os.path.exists(dataset):
         with open(dataset, encoding="utf-8") as fh:
             d = json.load(fh)
