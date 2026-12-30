@@ -315,3 +315,7 @@ un deseo.
 
 Implementación: `talavera_sim/analytics.py:analisis_contraste` (por categoría, no por tipo, porque OSM
 no distingue un colmado de una tienda gourmet) y `build_avanzado.recomendador(..., familiar=True)`.
+
+En la app, la pestaña **Probar un negocio** tiene la casilla *Yo trabajo en el negocio*: descuenta una
+nómina y pone el alquiler del cuarto más barato de los anuncios. Y la tabla de **Qué abrir y dónde**
+enseña, para cada tipo, en cuántas de las 140 calles sale viable de una forma y de la otra.

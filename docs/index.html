@@ -175,6 +175,13 @@
         <label class="muted">Personas contratadas<input id="pStaff" type="number" step="1" style="width:100%;margin-top:3px"></label>
         <label class="muted">Margen bruto (%)<input id="pMargin" type="number" step="1" style="width:100%;margin-top:3px"></label>
       </div>
+      <label class="muted" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px">
+        <input id="pDentro" type="checkbox" style="margin-top:3px">
+        <span><b>Yo trabajo en el negocio</b><br>
+        <span style="font-size:12px">Descuenta una nómina (la tuya) y pone el alquiler del cuarto más barato de los
+        anuncios reales (4,5 €/m²). Es como aguantan de verdad media ciudad; súbelo si vas a poner
+        a alguien al frente.</span></span>
+      </label>
     </div>
     <div class="card">
       <h2>2. Dónde ponerlo</h2>
@@ -668,7 +675,7 @@ function resetParams(){
   state.params = {
     rentOverride: null,
     ticket: t.ticket, conv: t.conversion, attr: t.atraccion, m2: t.m2,
-    staff: t.personal, margin: (D.margen[t.id] ?? COSTES.margen_defecto)
+    staff: t.personal, margin: (D.margen[t.id] ?? COSTES.margen_defecto), dentro: state.params?.dentro || false
   };
   document.getElementById("bizNote").textContent = t.nota || "";
   syncParams();
@@ -681,7 +688,12 @@ function syncParams(){
   document.getElementById("pM2").value = p.m2;
   document.getElementById("pStaff").value = p.staff;
   document.getElementById("pMargin").value = Math.round(p.margin*100);
+  document.getElementById("pDentro").checked = !!p.dentro;
 }
+document.getElementById("pDentro").addEventListener("change", e=>{
+  state.params.dentro = e.target.checked;
+  if(state.loc) renderBizResult();
+});
 ["pTicket","pConv","pAttr","pM2","pStaff","pMargin"].forEach(id=>{
   document.getElementById(id).addEventListener("input", e=>{
     const v = parseFloat(e.target.value)||0;
@@ -761,13 +773,15 @@ function evaluate(type, params, loc, day){
 }
 
 function costsOf(params, loc, monthlyRevenue){
-  const rentM2 = params.rentOverride || D.alquiler[loc.cls] || D.alquiler.barrio;
+  let rentM2 = params.rentOverride || D.alquiler[loc.cls] || D.alquiler.barrio;
+  if(params.dentro && !params.rentOverride) rentM2 = Math.min(rentM2, 4.5);
   const rent = params.m2 * rentM2;
   const needed = Math.max(params.staff, Math.ceil((monthlyRevenue||0)/(COSTES.ingresos_por_persona||9000)));
-  const staff = needed * COSTES.personal_mes;
+  const pagados = params.dentro ? Math.max(0, needed-1) : needed;
+  const staff = pagados * COSTES.personal_mes;
   const other = params.m2*COSTES.otros_m2_mes + COSTES.otros_fijo_mes;
   const variable = (monthlyRevenue||0)*(COSTES.variables_pct||0.08);
-  return {rent, staff, other, variable, total: rent+staff+other+variable, rentM2, needed};
+  return {rent, staff, other, variable, total: rent+staff+other+variable, rentM2, needed, pagados};
 }
 
 function renderBizResult(){
@@ -807,7 +821,7 @@ function renderBizResult(){
     <div class="row"><span>Ingresos</span><b>${eur(ev.monthlyRevenue)}</b></div>
     <div class="row"><span>Margen bruto (${pct(p.margin)})</span><b>${eur(gross)}</b></div>
     <div class="row"><span>Alquiler (${fmt(p.m2)} m² × ${fmt(costs.rentM2,1)} €/m²${p.rentOverride?" (anuncio real)":""})</span><b>−${eur(costs.rent)}</b></div>
-    <div class="row"><span>Personal (${fmt(costs.needed)} personas × ${eur(COSTES.personal_mes)})</span><b>−${eur(costs.staff)}</b></div>
+    <div class="row"><span>Personal (${fmt(costs.pagados)} en nómina × ${eur(COSTES.personal_mes)}${p.dentro&&costs.needed>costs.pagados?"; tú, sin sueldo":""})</span><b>−${eur(costs.staff)}</b></div>
     <div class="row"><span>Suministros fijos, seguro y gestoría</span><b>−${eur(costs.other)}</b></div>
     <div class="row"><span>Variables (${pct(COSTES.variables_pct||0.08)} de ingresos: comisiones, mermas, energía)</span><b>−${eur(costs.variable)}</b></div>
     <div class="row"><span><b>Beneficio</b></span><b style="color:${profit>0?"var(--accent)":"var(--bad)"}">${eur(profit)}</b></div>
@@ -1349,22 +1363,20 @@ function renderReco(){
         <div class="kpi"><b>${fmt(r.viables_p10)}</b><span>combinaciones viables en el peor caso</span></div>
         <div class="kpi"><b>${eur(r.mejor_p10)}</b><span>mejor beneficio pesimista al mes</span></div>
         <div class="kpi"><b>${fmt(r.mediana_poblacion_10min)}</b><span>habitantes a 10 min (mediana)</span></div>
+        <div class="kpi"><b>${A.tipos_viables ?? "–"} → ${A.resumen_familiar?.tipos_viables ?? "–"}</b><span>tipos viables con empleados → con el dueño dentro</span></div>
       </div>
     </div>
 
     <div class="card">
       <h2>El mejor sitio para cada tipo de negocio</h2>
-      <table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th>
-      <th class="num">P50</th><th class="num">Inversión</th><th class="num">Retorno</th>
-      <th class="num">Calles viables</th></tr></thead><tbody>
+      <div class="scroll"><table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th>
+      <th class="num">Calles viables<br><span style="font-weight:400">empleados → dueño</span></th></tr></thead><tbody>
       ${filas.map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
         <td>${x.tipo}</td><td>${x.calle}</td>
-        <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td>
-        <td class="num">${eur(x.inversion)}</td>
-        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td>
-        <td class="num">${(A.viables_por_tipo||{})[x.id] ?? 0}</td></tr>`).join("")}
-      </tbody></table>
-      <div class="muted" style="margin-top:8px">Inversión = obra estimada (350 €/m²) + 3 meses de alquiler. Última columna: en cuántas calles sale viable en el peor caso. Toca una fila para probarlo en el simulador.</div>
+        <td class="num">${eur(x.p10)}</td>
+        <td class="num">${(A.viables_por_tipo||{})[x.id] ?? 0} → ${(A.viables_por_tipo_familiar||{})[x.id] ?? 0}</td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="muted" style="margin-top:8px">La última columna cuenta en cuántas de las 140 calles sale viable en el peor caso: primero con todos los empleados en nómina, después con el dueño trabajando dentro. Inversión y retorno, en la tabla de abajo. Toca una fila para probarlo en el simulador.</div>
     </div>
 
     <div class="card">
@@ -1574,6 +1586,7 @@ function applyHash(){
   if(h.get("hour")) { state.hour = +h.get("hour"); document.getElementById("hourRange").value = state.hour;
     document.getElementById("hourLbl").textContent = state.hour<0?"día completo":String(state.hour).padStart(2,"0")+":00"; }
   if(h.get("biz")) { state.bizType = h.get("biz"); document.getElementById("bizSel").value = state.bizType; resetParams(); }
+  if(h.get("dentro")) { state.params.dentro = h.get("dentro")==="1"; syncParams(); }
   if(h.get("tab")) showTab(h.get("tab"));
   if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer; }
   if(h.get("seg")) setLocation(+h.get("seg"));
