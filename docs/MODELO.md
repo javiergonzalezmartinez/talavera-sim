@@ -376,3 +376,25 @@ desviación del 30% del margen bruto. Es el escenario pesimista, no un desastre:
 
 Límite honesto: la calle se mide por su centro y su paso medio. Dos portales de la misma calle
 pueden diferir más que estas dos calles; para eso está la ficha del tramo en el mapa.
+
+## 22. El mapa de «dónde sale bien»
+
+La capa nueva del mapa colorea cada calle por el beneficio pesimista (P10) del negocio elegido en esa
+calle: verde si con mala suerte sigue ganando dinero, rojo si lo pierde, y la intensidad crece con la
+distancia a cero. Es el ranking convertido en mapa, con las mismas cuentas de la pestaña «Comparar dos
+calles», y con dos decisiones que conviene entender:
+
+- **Escala robusta**: el color se satura al percentil 90 de los valores absolutos, no al máximo. Si se
+  escalara al máximo, las cuatro calles extremas apagarían las otras 659.
+- **Todas las calles, no las 140 del ranking**: aquí se pintan las 663 calles con nombre. El ranking
+  ordena solo las 140 con más población a 10 minutos, que son las que compiten por el mismo cliente.
+  Por eso una calle pequeña puede salir verde en el mapa y no aparecer en la tabla: en el mapa se ve
+  que el negocio aguanta, en el ranking se ve cuál de las calles grandes es la mejor.
+
+Lo que enseña de un vistazo, con los datos de hoy: la consultoría sale bien en 652 de las 663 calles
+(el negocio menos dependiente del sitio de todo el catálogo), el restaurante en 506, el gimnasio en 26,
+y la panadería, la farmacia, la librería y la tienda gourmet en ninguna. El centro histórico aparece
+verde en casi todos los tipos: es donde el alquiler alto se compensa con el paso.
+
+Aviso de lectura: que una calle salga verde no significa que haya un local libre, ni que el local sea
+bueno. Significa que las cuentas del modelo aguantan ahí con los supuestos a la vista.

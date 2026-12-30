@@ -152,11 +152,12 @@
             <option value="biz">Negocios por categoría</option>
             <option value="res">Residentes</option>
             <option value="alq">Locales en alquiler</option>
+            <option value="viable">Dónde sale bien el negocio elegido</option>
           </select>
         </label>
       </div>
     </div>
-    <div class="legend">
+    <div class="legend" id="legend">
       <span><i style="background:#1b2430"></i>poco paso</span>
       <span><i style="background:#2f6f8f"></i>1.000</span>
       <span><i style="background:#4fb06d"></i>4.000</span>
@@ -341,6 +342,49 @@ function fit(){
 const toScreen = (x,y) => [x*view.s+view.ox, -y*view.s+view.oy];
 const toWorld = (px,py) => [(px-view.ox)/view.s, -(py-view.oy)/view.s];
 
+// --- dónde sale bien cada negocio: P10 por calle, con caché por tipo y día
+const p10cache = {};
+function p10PorCalle(typeId, day){
+  const k = typeId + "|" + (day||"wd");
+  if(p10cache[k]) return p10cache[k];
+  const cap = (window.AVANZADO && window.AVANZADO.captacion) || [];
+  const out = {};
+  for(const c of cap){
+    const r = cuentaCalle(typeId, c.calle, false, day);
+    if(r) out[c.calle] = r.p10;
+  }
+  p10cache[k] = out;
+  return out;
+}
+function rampP10(t){
+  const x = clamp(t, -1, 1);
+  const a = 0.38 + 0.62*Math.pow(Math.abs(x), 0.45);   // siempre se ve el color, aunque el valor sea pequeño
+  const fin = x >= 0 ? [90,209,160] : [255,107,107];
+  const medio = [42,54,68];
+  const c = i => Math.round(medio[i] + (fin[i]-medio[i])*a);
+  return `rgb(${c(0)},${c(1)},${c(2)})`;
+}
+const LEGEND_FLOW = document.getElementById("legend").innerHTML;
+function actualizaLeyenda(){
+  const el = document.getElementById("legend");
+  if(!el) return;
+  if(state.layer !== "viable"){ el.innerHTML = LEGEND_FLOW; return; }
+  const vals = p10PorCalle(state.bizType, state.day);
+  const total = Object.keys(vals).length;
+  const bien = Object.values(vals).filter(v=>v>0).length;
+  const t = currentType();
+  el.innerHTML = `
+    <span><i style="background:#ff6b6b"></i>pierde dinero</span>
+    <span><i style="background:#2a3644"></i>en tablas</span>
+    <span><i style="background:#5ad1a0"></i>sale bien</span>
+    <span style="width:100%;margin-top:4px">${t.nombre}: con todo el personal en nómina salen las
+    cuentas en <b style="color:var(--txt)">${fmt(bien)}</b> de ${fmt(total)} calles, en el peor caso (P10).
+    Gris: calle sin datos de captación.</span>
+    <span style="width:100%;color:var(--dim)">Aquí están las 663 calles con nombre; el ranking de
+    «Qué abrir y dónde» solo ordena las 140 con más población a 10 minutos, que son las que compiten
+    entre sí por el mismo cliente.</span>`;
+}
+
 function draw(){
   const r = cv.getBoundingClientRect();
   ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -382,12 +426,21 @@ function draw(){
   // calles: una pasada por cubo de color
   const buckets = new Map();
   const maxFlow = 18000;
+  let p10calle = null, p10max = 1;
+  if(state.layer==="viable"){
+    p10calle = p10PorCalle(state.bizType, state.day);
+    const abs = Object.values(p10calle).map(Math.abs).sort((a,b)=>a-b);
+    p10max = Math.max(1, abs[Math.floor(abs.length*0.9)] || 1);   // escala robusta: el 10% extremo se satura
+  }
   for(const s of SEG){
     const f = flowOf(s, state.day, state.hour);
     let key;
     if(state.layer==="flow"){
       const t = Math.min(1, Math.pow(f/maxFlow, 0.55));
       key = ramp(t);
+    } else if(state.layer==="viable"){
+      const v = s[4]>=0 ? p10calle[NAMES[s[4]]] : undefined;
+      key = v===undefined || v===null ? "#1c2836" : rampP10(v/p10max);
     } else key = "#1c2836";
     let arr = buckets.get(key); if(!arr){arr=[]; buckets.set(key,arr);}
     arr.push(s);
@@ -701,6 +754,9 @@ function resetParams(){
     staff: t.personal, margin: (D.margen[t.id] ?? COSTES.margen_defecto), dentro: state.params?.dentro || false
   };
   document.getElementById("bizNote").textContent = t.nota || "";
+  const op = document.querySelector('#layerSel option[value="viable"]');
+  if(op) op.textContent = "Dónde sale bien: " + t.nombre;
+  if(state.layer === "viable"){ actualizaLeyenda(); draw(); }
   syncParams();
 }
 function syncParams(){
@@ -1834,14 +1890,14 @@ document.getElementById("tabs").addEventListener("click", e=>{
   if(b.dataset.tab==="oport") renderOport();
   if(b.dataset.tab==="modelo") renderModelo();
 });
-document.getElementById("daySel").onchange = e=>{ state.day = e.target.value; draw();
+document.getElementById("daySel").onchange = e=>{ state.day = e.target.value; actualizaLeyenda(); draw();
   if(state.tab==="negocio" && state.loc) renderBizResult(); renderSelection(); };
 document.getElementById("hourRange").oninput = e=>{
   state.hour = +e.target.value;
   document.getElementById("hourLbl").textContent = state.hour<0 ? "día completo" : String(state.hour).padStart(2,"0")+":00";
   draw();
 };
-document.getElementById("layerSel").onchange = e=>{ state.layer = e.target.value; draw(); };
+document.getElementById("layerSel").onchange = e=>{ state.layer = e.target.value; actualizaLeyenda(); draw(); };
 document.getElementById("btnPick").onclick = ()=>{
   state.pick = true; showTab("mapa");
   document.getElementById("pickHint").textContent = "Toca la calle donde quieres poner el negocio.";
@@ -1868,7 +1924,8 @@ function applyHash(){
   if(h.get("a")) state.cmpA = h.get("a");
   if(h.get("b")) state.cmpB = h.get("b");
   if(h.get("tab")) showTab(h.get("tab"));
-  if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer; }
+  if(h.get("layer")){ state.layer = h.get("layer"); document.getElementById("layerSel").value = state.layer;
+    actualizaLeyenda(); }
   if(h.get("seg")) setLocation(+h.get("seg"));
   if(h.get("informe")){
     const idx = h.get("seg") ? +h.get("seg") : -1;
@@ -1912,6 +1969,7 @@ function applyHash(){
     if(b.dataset.go==="negocio"){ document.getElementById("bizResult").scrollIntoView({block:"start"}); }
   });
   initBizForm();
+  actualizaLeyenda();
   resize(); fit(); draw();
   renderResumen();
   applyHash();

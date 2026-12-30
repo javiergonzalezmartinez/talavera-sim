@@ -43,6 +43,14 @@ probabilidad de perder dinero y años de retorno, con una frase que dice cuál a
 cuántos euros. Se calcula con las mismas fórmulas que el ranking, así que las cifras cuadran con él
 al euro. Enlace directo con el estado dentro: `#tab=comparar&biz=gourmet&a=Calle%20del%20Prado&b=...`.
 
+## Dónde sale bien cada negocio, en el mapa
+
+La capa **Dónde sale bien** del mapa pinta las 663 calles según el beneficio pesimista del negocio
+elegido: verde si aguanta, rojo si pierde, con la intensidad marcando la distancia a cero. Es el
+ranking convertido en mapa y sirve para descartar zonas de un vistazo. Con los datos de hoy: la
+consultoría sale en 652 de 663 calles, el restaurante en 506, el gimnasio en 26, y la panadería, la
+farmacia, la librería y la gourmet en ninguna.
+
 ## Cómo se decide entre dos locales (caso real)
 
 Supón que quieres montar la **tienda gourmet con degustación y eventos** y dudas entre cuatro calles:

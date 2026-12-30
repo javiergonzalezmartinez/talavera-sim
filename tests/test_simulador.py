@@ -689,3 +689,25 @@ class TestWebComparador(unittest.TestCase):
 
     def test_enlace_compartible(self):
         self.assertIn("#tab=comparar&biz=", self.html)
+
+
+class TestMapaViable(unittest.TestCase):
+    """La capa «dónde sale bien» usa las mismas cuentas y no recalcula en cada dibujo."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_capa_conectada(self):
+        for trozo in ('<option value="viable">', 'function p10PorCalle(', 'function rampP10(',
+                      'function actualizaLeyenda(', 'if(state.layer==="viable"){'):
+            self.assertIn(trozo, self.html)
+
+    def test_cache_por_tipo_y_dia(self):
+        self.assertIn('const k = typeId + "|" + (day||"wd");', self.html)
+        self.assertIn("if(p10cache[k]) return p10cache[k];", self.html)
+
+    def test_escala_robusta(self):
+        # el color se satura en el percentil 90, no en el máximo
+        self.assertIn("abs[Math.floor(abs.length*0.9)]", self.html)
