@@ -2057,11 +2057,42 @@ function sitioDe(valor){
   const calle = String(valor||"").replace(/^calle:/,"");
   return MOT.lugarDeCalle(calle) ? {calle, local:null, nombre:calle} : null;
 }
-function cuentaSitio(typeId, sitio, dentro, params){
+function cuentaSitio(typeId, sitio, dentro, params, factor){
   const type = MOT.tipoDe(typeId), l = sitio.local, p = {...(params || MOT.parametros(type)), dentro:!!dentro, rentOverride:null};
   if(l) Object.assign(p, {m2:l.m2, rentOverride:l.precio/l.m2});
-  return {...MOT.cuenta(type, p, MOT.lugarDeCalle(sitio.calle)), type, m2:p.m2, nombre:sitio.nombre,
+  const loc = MOT.lugarDeCalle(sitio.calle);
+  let c = MOT.cuenta(type, p, loc);
+  // factor: el alquiler del sitio un 20% más caro (1,2) o más barato (0,8), con los mismos metros
+  if(factor && factor !== 1) c = MOT.cuenta(type, {...p, rentOverride: c.rentM2*factor}, loc);
+  return {...c, type, m2:p.m2, nombre:sitio.nombre,
           cap: window.AVANZADO.captacion.find(x=>x.calle===sitio.calle)};
+}
+
+// Cuánto aguanta un sitio: lo que tiene que vender para no perder y qué pasa si
+// el alquiler se mueve un 10% o un 20%. Sirve igual para una calle y para un anuncio.
+function bloqueAguante(sitio, con, tu, typeId, params, nom){
+  const type = con.type, loc = MOT.lugarDeCalle(sitio.calle), l = sitio.local;
+  const base = params || MOT.parametros(type);
+  const p = {...base, m2: l ? l.m2 : base.m2, rentOverride: l ? l.precio/l.m2 : null};
+  const meta = e => !e ? "no se llega" : e.clientes==null ? eur(e.ingresos)+"/mes de ventas"
+      : cuantosClientes(type, Math.ceil(e.clientes*10)/10);
+  const alq = d => `${eur(cuentaSitio(typeId, sitio, false, params, 1+d).p50)} · ${eur(cuentaSitio(typeId, sitio, true, params, 1+d).p50)}`;
+  const fila = (k, v) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`;
+  return `<div class="card" style="margin:10px 0 0;padding:12px">
+    <h3 style="margin-top:0">Cuánto aguanta ${nom}</h3>
+    <div class="muted">${eur(con.alquiler)}/mes de alquiler (${fmt(con.rentM2,2)} €/m² × ${fmt(con.m2)} m²).
+    Para no perder dinero hay que vender esto:</div>
+    <table><tbody>
+      ${fila("Todo el personal en nómina", meta(MOT.equilibrio(type, {...p, dentro:false}, loc)))}
+      ${fila("Tú dentro, sin sueldo", meta(MOT.equilibrio(type, {...p, dentro:true}, loc)))}
+      ${fila("Con el alquiler un 20% más barato ("+fmt(con.rentM2*0.8,2)+" €/m²)", alq(-0.2))}
+      ${fila("Con el alquiler un 10% más barato", alq(-0.1))}
+      ${fila("Con el alquiler un 10% más caro", alq(0.1))}
+      ${fila("Con el alquiler un 20% más caro ("+fmt(con.rentM2*1.2,2)+" €/m²)", alq(0.2))}
+    </tbody></table>
+    <div class="muted">En las cuatro filas del alquiler, el primer número es con todo el personal en nómina
+    y el segundo si trabajas tú dentro. ${l ? "El alquiler es el del anuncio: se paga igual trabajes dentro o no." : ""}</div>
+  </div>`;
 }
 // El sitio que hay en «Probar un negocio», tal como lo entiende el comparador
 function sitioActual(){
@@ -2185,6 +2216,8 @@ function renderComparar(){
         <tr><td>Tipo de calle</td><td class="num">${ea.cap.tipo}</td><td class="num">${eb.cap.tipo}</td></tr>
         ${filas.join("")}
       </tbody></table></div>
+      ${bloqueAguante(sa, ea, fa, typeId, params, nA)}
+      ${bloqueAguante(sb, eb, fb, typeId, params, nB)}
       <div class="botones"><button id="cmpEnlace" class="boton">Compartir enlace</button></div>
       <div class="muted" style="margin-top:8px">En verde, lo que gana en cada fila. ${anuncio?`Los anuncios van con su precio
       y sus metros. Más metros no traen más ventas en esta cuenta, y si tienen bastantes menos de ${fmt(t.m2)} m², puede que no quepan. `:""}La calle se mide por su centro y su paso peatonal medio,
