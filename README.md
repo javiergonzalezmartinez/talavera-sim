@@ -13,7 +13,7 @@ de planta farmacéutica: mismo espíritu, otra escala.
 
 ## Qué se puede hacer
 
-- **Mapa de afluencia**: paso peatonal estimado de las 664 calles con nombre, hora a hora (0-23 h) y
+- **Mapa de afluencia**: paso peatonal estimado de las 663 calles con nombre, hora a hora (0-23 h) y
   por tipo de día (laborable, sábado, domingo).
 - **Probar un negocio**: 22 arquetipos (cafetería, restaurante, gourmet con degustación y eventos,
   consultoría, coworking, farmacia, cerámica de Talavera, gimnasio, óptica, academia…) o números a
@@ -94,6 +94,8 @@ docs/MODELO.md    el modelo explicado y sus límites
 | --- | --- |
 | Población del municipio (84.757) | INE, padrón a 1-1-2026 |
 | Población de la ciudad (79.246) | Estimación municipal, 2025 |
+| Reparto modal (47% de viajes internos a pie, 10,23% al trabajo) | PMUS de Talavera, 2024 |
+| Gasto por hogar (34.044 €/año) | INE, Encuesta de Presupuestos Familiares 2024 |
 | Calles, edificios, locales, río y parques | OpenStreetMap vía Overpass, descarga del 30-12-2026 |
 | Costes, tickets, márgenes y alquileres | Supuestos de trabajo del autor, a la vista en `talavera_sim/catalog.py` |
 

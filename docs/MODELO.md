@@ -55,7 +55,7 @@ Cada residente genera, de media y en un día laborable, estos desplazamientos **
 | Salud | 0,06 | 1.200 m |
 | Paseo | 0,29 | 700 m |
 
-Total: unos **140.000 viajes peatonales al día** y **11,5 millones de pasos por tramo**, porque cada
+Total: unos **130.000 viajes peatonales al día** y **10,2 millones de pasos por tramo**, porque cada
 viaje recorre de media una decena de tramos.
 
 El sábado y el domingo cambian las tasas (el trabajo casi desaparece, la hostelería y el paseo
@@ -124,10 +124,10 @@ Cada escenario se ejecuta sobre una ciudad recién cargada y se compara con el d
 
 | Escenario | Qué cambia | Efecto medido |
 | --- | --- | --- |
-| Día de lluvia | los viajes a pie × 0,72 | −20,7% de paso, −24,8% de visitas |
-| Domingo comercial | tasas de fin de semana con tiendas abiertas | +15,3% de paso, +19,9% de visitas |
-| Sin turismo | sin visitantes de fuera | −10% de paso, −13,1% de facturación |
-| Barrio nuevo | +5.000 residentes al norte | +12% de paso, +5,6% de visitas |
+| Día de lluvia | los viajes a pie × 0,72 | −24,0% de paso, −24,9% de visitas |
+| Domingo comercial | tasas de fin de semana con tiendas abiertas | +18,0% de paso, +19,9% de visitas |
+| Sin turismo | sin visitantes de fuera | −11,3% de paso, −12,7% de visitas |
+| Barrio nuevo | +5.000 residentes al norte | +12,1% de paso, +5,6% de visitas |
 | Centro comercial | hipermercado y 30 locales en el polígono | no crea demanda neta: la mueve |
 | Peatonalizar Sol y Trinidad | +18% de atractivo en sus locales | efecto agregado pequeño, concentrado |
 | 250 empleos en Noblejas | +87 residentes en la ciudad | +0,1%: el empleo de la comarca no mueve el paso urbano |
@@ -172,9 +172,9 @@ Multiplicando ambas cosas sale **cuántos pases mete en la red**; sumando el nú
 
 | Local | Visitas/día | Pases inducidos | Locales a 150 m |
 | --- | --- | --- | --- |
-| Hospital Ntra. Sra. del Prado | 1.168 | ~101.700 | 0 |
-| El Prado (centro comercial) | 500 | ~16.400 | 54 |
-| Primaprix | 240 | ~7.800 | 119 |
+| Hospital Ntra. Sra. del Prado | 1.168 | ~105.600 | 0 |
+| El Prado (centro comercial) | 500 | ~16.200 | 54 |
+| Primaprix | 240 | ~9.100 | 119 |
 
 La **aglomeración** compara los locales de cada categoría que tienen vecinos de lo suyo a 300 m con
 los que están solos: bares +9,2% de visitas por local, moda +8,2%, banca +3,0%, automoción +1,5%.
@@ -261,26 +261,27 @@ Comparando esa capacidad con lo que factura el comercio simulado:
 | Categoría | Cobertura (facturación / gasto de los vecinos) |
 | --- | --- |
 | Otro comercio | 299% |
-| Supermercado y alimentación | 151% |
-| Bares y restaurantes | 150% |
+| Alimentación (súper, panadería, tienda) | 149% |
+| Bares y restaurantes | 185% |
 | Servicios personales | 99% |
 | Moda y complementos | 93% |
 | Automoción | 85% |
 | Ocio y cultura | 69% |
-| **Total comercial** | **109%** |
+| **Total comercial** | **129%** |
 
 Dos conclusiones:
 
-1. **El modelo es un 9% generoso en el total**, y bastante más en alimentación y hostelería. Es
-   coherente con lo que ya avisaba el tornado: la tasa de viajes manda, y en esas dos categorías está
-   por encima de la realidad.
+1. **El modelo es un 29% generoso en el total**, y bastante más en alimentación y hostelería. Puede
+   ser generosidad del modelo o que Talavera capture gasto de su comarca: el modelo solo mete un 3%
+   de visitantes de fuera, y la ciudad ejerce de capital de comarca. Con un 25% de demanda externa
+   cuadraría. Las dos explicaciones están vivas y no se pueden separar con los datos disponibles.
 2. Por eso el recomendador **descuenta cada categoría** con su cobertura antes de ordenar
    (supermercado ×0,66, hostelería ×0,67, otros comercio ×0,33). Nunca infla al alza.
 
 ## 18. Robustez del ranking
 
-Repitiendo el recomendador con los viajes a pie un 20% por debajo y por encima, **solo 1 de las 20
-mejores combinaciones sigue en el top-20 en las tres variantes** (Restaurante en Calle los Úbedas).
+Repitiendo el recomendador con los viajes a pie un 20% por debajo y por encima, **ninguna de las 20
+mejores combinaciones sigue en el top-20 en las tres variantes**.
 Traducido: con números calibrados, la calle concreta depende más del supuesto que del sitio. El
 simulador sirve para descartar zonas, comparar clusters y poner orden de magnitud a la inversión; no
 para elegir un portal sin pisar la calle.

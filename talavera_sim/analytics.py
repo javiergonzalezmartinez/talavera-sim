@@ -826,7 +826,7 @@ def gasto_por_persona(categoria: str) -> float:
 
 #: Categorías que compiten por el gasto de los hogares. El resto (sanidad pública,
 #: administración, educación, oficinas, banca, alojamiento) no se compara igual.
-CATEGORIAS_COMERCIALES = ("supermercado", "panaderia", "alimentacion_otros", "hosteleria",
+CATEGORIAS_COMERCIALES = ("alimentacion", "hosteleria",
                           "moda", "hogar", "otros_comercio", "ocio_cultura", "automocion",
                           "servicios_personales")
 #: Gasto anual por persona en servicios personales (grupo "otros bienes y servicios" del INE).
@@ -904,13 +904,24 @@ def analisis_fuga(city: City) -> dict:
     total_pot = sum(potencial.values())
     total_of = sum(oferta.values())
     habitantes = sum(z.residents for z in zonas)
+    # la alimentación se analiza junta: el reparto interno entre súper, panadería y tienda
+    # es una convención, no un dato, y separarlo da porcentajes sin sentido
+    ALIMENTACION = ("supermercado", "panaderia", "alimentacion_otros")
+    agrupada = {"alimentacion": sum(oferta_cat.get(c, 0.0) for c in ALIMENTACION)}
+    for cat, gasto in oferta_cat.items():
+        if cat not in ALIMENTACION:
+            agrupada[cat] = gasto
+    oferta_cat = agrupada
     cats = []
     for cat, gasto in oferta_cat.items():
         if cat == "servicios_personales":
             pot = habitantes * GASTO_SERVICIOS_PERSONALES
+        elif cat == "alimentacion":
+            pot = habitantes * sum(gasto_por_persona(c) for c in ALIMENTACION)
         else:
             pot = habitantes * gasto_por_persona(cat)
-        cats.append({"categoria": eco.CATEGORY_LABEL.get(cat, cat), "clave": cat,
+        cats.append({"categoria": "Alimentación (súper, panadería, tienda)" if cat == "alimentacion"
+                     else eco.CATEGORY_LABEL.get(cat, cat), "clave": cat,
                      "comercial": cat in CATEGORIAS_COMERCIALES,
                      "gasto_vecinos": round(pot), "facturacion": round(gasto),
                      "cobertura_pct": round(gasto / pot * 100, 1) if pot else None})
