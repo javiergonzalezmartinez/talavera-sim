@@ -218,6 +218,7 @@ def main() -> None:
         "factores": factores_calibracion(city),
         "captacion": cap,
         "recomendador": rec[:60],
+        "recomendador_familiar": rec_fam[:60],
         "resumen": {
             "calles": len(cap),
             "combinaciones": len(rec),

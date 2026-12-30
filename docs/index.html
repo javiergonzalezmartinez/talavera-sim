@@ -1406,6 +1406,8 @@ function renderReco(){
   const r = A.resumen;
   const top = A.recomendador;
   const filas = (A.por_tipo || []).slice().sort((a,b)=>b.p10-a.p10);
+  const famMap = {};
+  (A.recomendador_familiar || []).forEach(r=>{ famMap[r.id+"|"+r.calle] = r; });
   wrap.innerHTML = `
     <div class="card">
       <h2>Qué abrir y dónde: el ranking honesto</h2>
@@ -1441,12 +1443,12 @@ function renderReco(){
       <h2>Las 25 mejores combinaciones</h2>
       <button id="csvReco" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line);
         border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px">Descargar CSV completo</button>
-      <div class="scroll"><table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">Clientes/día</th>
-      <th class="num">Ingresos/mes</th><th class="num">P10</th><th class="num">P50</th><th class="num">P90</th><th class="num">Retorno</th></tr></thead><tbody>
+      <div class="scroll"><table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th>
+      <th class="num">P10 si<br>trabajas tú</th><th class="num">Retorno</th></tr></thead><tbody>
       ${top.slice(0,25).map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
-        <td>${x.tipo}</td><td>${x.calle}</td><td class="num">${fmt(x.visitas)}</td>
-        <td class="num">${eur(x.ingresos)}</td>
-        <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td><td class="num">${eur(x.p90)}</td>
+        <td>${x.tipo}</td><td>${x.calle}</td>
+        <td class="num">${eur(x.p10)}</td>
+        <td class="num">${eur((famMap[x.id+"|"+x.calle]||{}).p10)}</td>
         <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td></tr>`).join("")}
       </tbody></table></div>
     </div>
@@ -1470,8 +1472,9 @@ function renderReco(){
     </div>`;
   const btn = document.getElementById("csvReco");
   if(btn) btn.onclick = ()=>descargarCSV("recomendador_talavera.csv",
-    ["negocio","calle","tipo_calle","clientes_dia","ingresos_mes","p10","p50","p90","prob_perdida","inversion","poblacion_10min","peatones_dia"],
-    A.recomendador.map(x=>[x.tipo, x.calle, x.tipo_calle, x.visitas, x.ingresos, x.p10, x.p50, x.p90, x.prob_perdida, x.inversion, x.pob_10, x.peatones]));
+    ["negocio","calle","tipo_calle","clientes_dia","ingresos_mes","p10","p50","p90","p10_si_trabajas_tu","prob_perdida","inversion","poblacion_10min","peatones_dia"],
+    A.recomendador.map(x=>[x.tipo, x.calle, x.tipo_calle, x.visitas, x.ingresos, x.p10, x.p50, x.p90,
+      (famMap[x.id+"|"+x.calle]||{}).p10 ?? "", x.prob_perdida, x.inversion, x.pob_10, x.peatones]));
   const R = window.ROBUSTEZ;
   if(R && R.resumen){
     document.getElementById("robustezResumen").innerHTML =
