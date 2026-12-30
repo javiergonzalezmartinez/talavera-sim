@@ -11,6 +11,7 @@ import json
 import math
 import statistics
 
+from talavera_sim import analytics as an
 from talavera_sim import catalog as cat_mod
 from talavera_sim import economics as eco
 from talavera_sim.model import City, zone_key
@@ -52,8 +53,26 @@ def captaciones(city: City) -> list[dict]:
     return filas
 
 
+def factores_calibracion(city: City) -> dict[str, float]:
+    """Corrige la generosidad del modelo por categoría con el gasto real de los hogares.
+
+    Si el comercio simulado de una categoría factura más que la capacidad de gasto de
+    los vecinos (EPF del INE), se descuenta ese exceso. Nunca se infla al alza.
+    """
+    fuga = an.analisis_fuga(city)
+    factores = {}
+    for fila in fuga["categorias"]:
+        cob = fila["cobertura_pct"]
+        if cob and cob > 100:
+            factores[fila["clave"]] = round(100.0 / cob, 3)
+        else:
+            factores[fila["clave"]] = 1.0
+    return factores
+
+
 def recomendador(city: City, max_calles: int = 140) -> list[dict]:
     calles = captaciones(city)[:max_calles]
+    factores = factores_calibracion(city)
     zonas = [z for z in city.zones.values() if z.residents > 1]
     denom = {}
     for purpose in ("compra_diaria", "compra_ocio", "hosteleria", "servicios", "salud", "paseo"):
@@ -88,7 +107,8 @@ def recomendador(city: City, max_calles: int = 140) -> list[dict]:
             visitas = (c["peatones"] * t["captura"] if t["canal"] == "flujo"
                        else huff * vis + c["peatones"] * t["captura"] * 0.35 if t["canal"] == "mixto"
                        else huff * vis)
-            ingresos = visitas * t["conversion"] * t["ticket"] * cat_mod.COSTS["dias_mes"]
+            factor = (sum(factores.get(c, 1.0) for c in t["cats"]) / len(t["cats"]))
+            ingresos = visitas * t["conversion"] * t["ticket"] * cat_mod.COSTS["dias_mes"] * factor
             if t.get("eventos"):
                 ingresos += t["eventos"]["por_mes"] * t["eventos"]["personas"] * t["eventos"]["ticket"]
             margen = cat_mod.MARGEN.get(t["id"], 0.45)
@@ -109,6 +129,7 @@ def recomendador(city: City, max_calles: int = 140) -> list[dict]:
                 "prob_perdida": round(max(0.0, min(1.0, 0.5 - p50 / (2.563 * max(sigma, 1)))), 2),
                 "inversion": round(t["m2"] * 350 + rent * 3),   # obra + 3 meses de alquiler
                 "pob_10": c["pob_10"], "peatones": c["peatones"],
+                "calibracion": round(factor, 2),
             })
     salida.sort(key=lambda r: -r["p10"])
     return salida
@@ -120,6 +141,7 @@ def main() -> None:
     cap = captaciones(city)
     rec = recomendador(city)
     datos = {
+        "factores": factores_calibracion(city),
         "captacion": cap,
         "recomendador": rec[:60],
         "resumen": {

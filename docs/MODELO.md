@@ -228,3 +228,40 @@ El ranking va por **P10**: si sale con mala suerte, sale.
 - Horarios de apertura reales por local (el modelo usa un horario tipo por arquetipo).
 - Estacionalidad turística de la ciudad (solo el 3% de visitantes, constante todo el año).
 - Precios de venta y obra reales: la inversión es una horquilla de trabajo.
+
+## 17. ¿Se queda el dinero en el barrio? (calibración con el INE)
+
+El gasto de los hogares no es infinito. La Encuesta de Presupuestos Familiares de 2024 (INE) da un
+gasto medio de **34.044 € por hogar y año**, con estos grupos: alimentos 5.391 €, restaurantes y
+alojamiento 3.374 €, transporte 3.877 €, vivienda 11.029 €, menaje 1.274 €, vestido 1.432 €,
+sanidad 1.377 €, ocio 1.692 €. Con un hogar medio de 2,4 personas sale el gasto por persona, y de ahí
+la capacidad de gasto de cada zona según sus residentes.
+
+Comparando esa capacidad con lo que factura el comercio simulado:
+
+| Categoría | Cobertura (facturación / gasto de los vecinos) |
+| --- | --- |
+| Otro comercio | 299% |
+| Supermercado y alimentación | 151% |
+| Bares y restaurantes | 150% |
+| Servicios personales | 99% |
+| Moda y complementos | 93% |
+| Automoción | 85% |
+| Ocio y cultura | 69% |
+| **Total comercial** | **109%** |
+
+Dos conclusiones:
+
+1. **El modelo es un 9% generoso en el total**, y bastante más en alimentación y hostelería. Es
+   coherente con lo que ya avisaba el tornado: la tasa de viajes manda, y en esas dos categorías está
+   por encima de la realidad.
+2. Por eso el recomendador **descuenta cada categoría** con su cobertura antes de ordenar
+   (supermercado ×0,66, hostelería ×0,67, otros comercio ×0,33). Nunca infla al alza.
+
+## 18. Robustez del ranking
+
+Repitiendo el recomendador con los viajes a pie un 20% por debajo y por encima, **solo 1 de las 20
+mejores combinaciones sigue en el top-20 en las tres variantes** (Restaurante en Calle los Úbedas).
+Traducido: con números calibrados, la calle concreta depende más del supuesto que del sitio. El
+simulador sirve para descartar zonas, comparar clusters y poner orden de magnitud a la inversión; no
+para elegir un portal sin pisar la calle.

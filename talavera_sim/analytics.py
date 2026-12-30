@@ -731,6 +731,98 @@ def analisis_vacantes(city: City) -> dict:
             "tabla": filas}
 
 
+#: Gasto anual por hogar en España (INE, Encuesta de Presupuestos Familiares 2024,
+#: resultados definitivos, nota de prensa de 26-6-2025). Se pasa a gasto por persona
+#: con un hogar medio de 2,4 personas y se reparte por categorías comerciales.
+EPF_2024_HOGAR = {
+    "alimentos": 5391, "alcohol_tabaco": 447, "vestido": 1432, "vivienda": 11029,
+    "menaje": 1274, "sanidad": 1377, "transporte": 3877, "comunicaciones": 1101,
+    "ocio": 1692, "educacion": 553, "restaurantes": 3374, "seguros": 1270,
+}
+HOGAR_PERSONAS = 2.4
+
+#: Reparto del gasto familiar a categorías comerciales (qué parte acaba en un local).
+GASTO_POR_CATEGORIA = {
+    "supermercado": ("alimentos", 0.62), "panaderia": ("alimentos", 0.08),
+    "alimentacion_otros": ("alimentos", 0.10), "hosteleria": ("restaurantes", 0.80),
+    "moda": ("vestido", 0.85), "hogar": ("menaje", 0.90),
+    "otros_comercio": ("menaje", 0.10), "salud": ("sanidad", 0.40),
+    "ocio_cultura": ("ocio", 0.75), "automocion": ("transporte", 0.25),
+    "banca": ("seguros", 0.30), "servicios_personales": ("comunicaciones", 0.25),
+    "alojamiento": ("restaurantes", 0.20), "oficinas": (None, 0.0),
+    "administracion": (None, 0.0), "educacion": ("educacion", 0.15),
+}
+
+
+def gasto_por_persona(categoria: str) -> float:
+    grupo, parte = GASTO_POR_CATEGORIA.get(categoria, (None, 0.0))
+    if grupo is None:
+        return 0.0
+    return EPF_2024_HOGAR[grupo] * parte / HOGAR_PERSONAS
+
+
+#: Categorías que compiten por el gasto de los hogares. El resto (sanidad pública,
+#: administración, educación, oficinas, banca, alojamiento) no se compara igual.
+CATEGORIAS_COMERCIALES = ("supermercado", "panaderia", "alimentacion_otros", "hosteleria",
+                          "moda", "hogar", "otros_comercio", "ocio_cultura", "automocion",
+                          "servicios_personales")
+#: Gasto anual por persona en servicios personales (grupo "otros bienes y servicios" del INE).
+GASTO_SERVICIOS_PERSONALES = 420.0
+
+
+def analisis_fuga(city: City) -> dict:
+    """Gasto que pueden hacer los vecinos frente a lo que factura el comercio de su zona."""
+    zonas = [z for z in city.zones.values() if z.residents > 5]
+    potencial: dict[tuple[int, int], float] = defaultdict(float)
+    for z in zonas:
+        for cat in GASTO_POR_CATEGORIA:
+            potencial[z.key] += z.residents * gasto_por_persona(cat)
+    oferta = defaultdict(float)
+    oferta_cat = defaultdict(float)
+    for b in city.businesses:
+        oferta[zone_key(b.x, b.y)] += b.revenue * 365
+        oferta_cat[b.category] += b.revenue * 365
+    filas = []
+    for z in zonas:
+        pot = potencial[z.key]
+        of = oferta.get(z.key, 0.0)
+        if pot < 1000:
+            continue
+        filas.append({"zona": _sector(z.x, z.y), "residentes": round(z.residents),
+                      "gasto_potencial": round(pot), "facturacion_local": round(of),
+                      "cobertura_pct": round(of / pot * 100, 1),
+                      "fuga": round(max(0.0, pot - of))})
+    filas.sort(key=lambda f: -f["fuga"])
+    total_pot = sum(potencial.values())
+    total_of = sum(oferta.values())
+    habitantes = sum(z.residents for z in zonas)
+    cats = []
+    for cat, gasto in oferta_cat.items():
+        if cat == "servicios_personales":
+            pot = habitantes * GASTO_SERVICIOS_PERSONALES
+        else:
+            pot = habitantes * gasto_por_persona(cat)
+        cats.append({"categoria": eco.CATEGORY_LABEL.get(cat, cat), "clave": cat,
+                     "comercial": cat in CATEGORIAS_COMERCIALES,
+                     "gasto_vecinos": round(pot), "facturacion": round(gasto),
+                     "cobertura_pct": round(gasto / pot * 100, 1) if pot else None})
+    cats.sort(key=lambda c: -(c["cobertura_pct"] or 0))
+    pot_com = sum(c["gasto_vecinos"] for c in cats if c["comercial"])
+    of_com = sum(c["facturacion"] for c in cats if c["comercial"])
+    return {
+        "id": "fuga", "titulo": "¿Se queda el dinero en el barrio?",
+        "resumen": (f"Los vecinos pueden gastar {round(pot_com/1e6)} M€ al año en comercio y "
+                    f"hostelería; lo que hay mapeado factura {round(of_com/1e6)} M€, el "
+                    f"{round(of_com/pot_com*100)}% del potencial. Por encima del 100% el modelo es "
+                    f"generoso; muy por debajo, falta comercio o se va fuera."),
+        "potencial_comercial": round(pot_com), "facturacion_comercial": round(of_com),
+        "cobertura_comercial_pct": round(of_com / pot_com * 100, 1),
+        "tabla": filas[:25], "categorias": cats,
+        "total_potencial": round(total_pot), "total_facturacion": round(total_of),
+        "fuente": "INE, EPF 2024 (gasto medio por hogar 34.044 €/año)",
+    }
+
+
 def build_all(city: City) -> dict:
     """Ejecuta los análisis que no requieren reejecutar el modelo."""
     return {
@@ -750,6 +842,7 @@ def build_all(city: City) -> dict:
         "alquiler": analisis_validacion_alquiler(city),
         "horarios": analisis_horarios(city),
         "vacantes": analisis_vacantes(city),
+        "fuga": analisis_fuga(city),
         "matriz": matriz_oportunidades(city),
         "validacion": analisis_validacion(city),
     }

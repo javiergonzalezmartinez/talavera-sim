@@ -40,12 +40,12 @@ def main(nombres: list[str] | None = None) -> None:
         estables = []
         for clave in claves:
             apariciones = sum(
-                1 for v in datos.values()
-                if any(f"{r['tipo']} · {r['calle']}" == clave for r in v[:20]))
+                1 for k, v in datos.items()
+                if k != "resumen" and any(f"{r['tipo']} · {r['calle']}" == clave for r in v[:20]))
             estables.append({"combinacion": clave, "variantes_top20": apariciones})
         datos["resumen"] = {
-            "variantes": list(datos.keys() - {"resumen"}),
-            "estables_en_todas": sum(1 for e in estables if e["variantes_top20"] == len(datos) - 1),
+            "variantes": [k for k in datos if k != "resumen"],
+            "estables_en_todas": sum(1 for e in estables if e["variantes_top20"] == len([k for k in datos if k != "resumen"])),
             "detalle": estables,
         }
         print(f"  {datos['resumen']['estables_en_todas']} de 20 siguen en el top-20 en todas las variantes")

@@ -1099,6 +1099,10 @@ function renderReco(){
       <div class="muted">Se han probado ${fmt(r.combinaciones)} combinaciones de negocio y calle.
       Solo ${fmt(r.viables_p10)} aguantan el escenario pesimista (P10 &gt; 0). El orden es por ese
       pesimista, no por el número bonito: si sale con mala suerte, sale.</div>
+      <div class="muted" style="margin-top:6px">Antes de ordenar, cada categoría se descuenta con el gasto
+      real de los hogares (INE, EPF 2024): si el comercio simulado de esa categoría factura más de lo que
+      los vecinos pueden gastar, se corrige a la baja. Factores aplicados:
+      ${Object.entries(A.factores||{}).filter(([,v])=>v<1).map(([k,v])=>`<span class="pill">${CATNOM[k]||k}: ×${fmt(v,2)}</span>`).join("")}</div>
       <div class="kpis" style="margin-top:8px">
         <div class="kpi"><b>${fmt(r.calles)}</b><span>calles analizadas</span></div>
         <div class="kpi"><b>${fmt(r.viables_p10)}</b><span>combinaciones viables en el peor caso</span></div>
@@ -1159,8 +1163,9 @@ function renderReco(){
   if(R && R.resumen){
     document.getElementById("robustezResumen").innerHTML =
       `Se repitió el cálculo con los viajes a pie un 20% por debajo y por encima de la base. ` +
-      `<b>${R.resumen.estables_en_todas} de 20</b> combinaciones siguen en el top-20 en las tres variantes: ` +
-      `el resto del ranking depende del supuesto, no del sitio.`;
+      `<b>${R.resumen.estables_en_todas} de 20</b> combinaciones siguen en el top-20 en las tres variantes. ` +
+      `Es el aviso más serio de todo el simulador: con los números calibrados, la calle concreta depende ` +
+      `del supuesto más que del sitio. Sirve para descartar zonas y comparar clusters, no para elegir portal.`;
     document.getElementById("robustezTabla").innerHTML = tablaSimple(
       ["Combinación","Veces en el top-20 de 3"],
       R.resumen.detalle.map(d=>[d.combinacion, d.variantes_top20===3?"3 · estable":d.variantes_top20]));
