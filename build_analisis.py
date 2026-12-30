@@ -17,6 +17,8 @@ ESCENARIOS = {
     "domingo": an.domingo_comercial,
     "turismo": an.sin_turismo,
     "noblejas": an.consum_noblejas,
+    "mercado": an.mercado_ambulante,
+    "bus": lambda: an.linea_bus(-2100.0, 900.0),
 }
 
 

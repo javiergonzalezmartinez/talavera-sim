@@ -166,6 +166,68 @@ def sin_turismo() -> dict:
     return scenario(_fresh(), "Sin visitantes de fuera (solo residentes)", visitor_share=0.0)
 
 
+def _parque_grande(city: City) -> tuple[float, float]:
+    """Centro del parque urbano más grande: sitio natural para un mercadillo."""
+    import json as _json
+    try:
+        with open("raw/osm_water.json", encoding="utf-8") as fh:
+            datos = _json.load(fh)
+    except OSError:
+        return (0.0, 0.0)
+    mejor, mejor_area = None, 0.0
+    for el in datos["elements"]:
+        tags = el.get("tags") or {}
+        if tags.get("leisure") != "park":
+            continue
+        geom = el.get("geometry") or []
+        if len(geom) < 3:
+            continue
+        pts = [city.proj.to_xy(p["lat"], p["lon"]) for p in geom]
+        cx = sum(p[0] for p in pts) / len(pts)
+        cy = sum(p[1] for p in pts) / len(pts)
+        if math.hypot(cx, cy) > 1800:
+            continue
+        area = abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+                       for i in range(len(pts)))) / 2
+        if area > mejor_area:
+            mejor, mejor_area = (cx, cy), area
+    return mejor or (0.0, 0.0)
+
+
+def mercado_ambulante(puestos: int = 40) -> dict:
+    """Mercadillo semanal: cuarenta puestos que atraen viajes a un punto concreto."""
+    city = _fresh()
+    x, y = _parque_grande(city)
+
+    def mutate(c):
+        for i in range(puestos):
+            b = eco.Business(id=f"puesto-{i}", name=f"Puesto {i+1}", category="alimentacion_otros",
+                             osm_kind="shop", osm_value="marketplace", lat=0, lon=0,
+                             x=x + (i % 8) * 6, y=y + (i // 8) * 6, employees=2.0)
+            b.street = "Mercadillo semanal"
+            c.businesses.append(b)
+            _zone_at(c, b.x, b.y).businesses.append(len(c.businesses) - 1)
+        for z in c.zones.values():
+            z.jobs = sum(c.businesses[i].employees for i in z.businesses)
+    return scenario(city, f"Mercadillo semanal de {puestos} puestos en el parque", mutate)
+
+
+def linea_bus(x: float, y: float, paradas: int = 6, mejora: float = 0.08) -> dict:
+    """Línea de bus nueva: acerca el centro a un barrio y sube los viajes a pie de su entorno."""
+    city = _fresh()
+    puntos = []
+    for i in range(paradas + 1):
+        t = i / paradas
+        puntos.append((x * (1 - t), y * (1 - t)))
+
+    def mutate(c):
+        for px, py in puntos:
+            for z in c.zones.values():
+                if math.hypot(z.x - px, z.y - py) <= 300:
+                    z.residents *= (1 + mejora)
+    return scenario(city, f"Línea de bus nueva hasta el barrio (accesibilidad +{int(mejora*100)}% en 300 m)", mutate)
+
+
 def consum_noblejas(empleos: int = 250) -> dict:
     """Los 250 empleos de la plataforma logística de Noblejas atraen población a la comarca."""
     city = _fresh()
