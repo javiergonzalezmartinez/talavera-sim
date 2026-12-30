@@ -380,6 +380,11 @@ function draw(){
     ctx.strokeStyle="#fff"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(sx,sy,9,0,7); ctx.stroke();
   }
   if(state.loc){
+    for(const [radio,color] of [[400,"rgba(90,209,160,.35)"],[800,"rgba(90,209,160,.20)"],[1200,"rgba(90,209,160,.10)"]]){
+      const [cx,cy]=toScreen(state.loc.x,state.loc.y);
+      ctx.beginPath(); ctx.arc(cx,cy,radio*view.s,0,7);
+      ctx.fillStyle=color; ctx.fill();
+    }
     const [sx,sy]=toScreen(state.loc.x,state.loc.y);
     ctx.strokeStyle="#5ad1a0"; ctx.lineWidth=2.5;
     ctx.beginPath(); ctx.arc(sx,sy,11,0,7); ctx.stroke();
@@ -745,6 +750,7 @@ function renderBizResult(){
       <td class="muted">${CATNOM[b.c]||b.c}</td><td class="num">${fmt(b.v)}/día</td>
       <td class="num">${fmt(Math.hypot(b.x-state.loc.x,b.y-state.loc.y))} m</td></tr>`).join("")}</tbody></table>`
       : '<div class="muted">Ningún local de la misma categoría a menos de 450 m. Mercado libre… o aviso: puede que no haya mercado.</div>'}
+    ${anualHTML(type, p, state.loc, ev, costs)}
     ${sensibilidadHTML(type, p, state.loc, ev, costs)}
     <div class="muted" style="margin-top:10px">Estimación con los supuestos del modelo, no una cuenta auditada.
     Cambia ticket, conversión, metros o personal arriba y se recalcula al momento.</div>
@@ -752,6 +758,41 @@ function renderBizResult(){
   el.querySelectorAll("tr[data-biz]").forEach(tr=>tr.onclick=()=>{
     state.sel={kind:"biz", i:+tr.dataset.biz}; showTab("mapa"); renderSelection(); draw();
   });
+}
+
+function estacionalidadDe(type){
+  const A = window.ANALISIS;
+  if(!A || !A.estacionalidad) return null;
+  const filas = A.estacionalidad.tabla;
+  for(const c of type.cats){
+    const f = filas.find(x=>x.clave===c);
+    if(f) return f;
+  }
+  return filas[0] || null;
+}
+
+function anualHTML(type, p, loc, ev, costs){
+  const est = estacionalidadDe(type);
+  if(!est) return "";
+  const meses = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  const base = ev.monthlyRevenue*p.margin - costs.total;
+  const serie = meses.map(m=>base*est.meses[m]);
+  const anual = serie.reduce((a,b)=>a+b,0);
+  const peor = Math.min(...serie), mejor = Math.max(...serie);
+  const max = Math.max(...serie.map(Math.abs),1);
+  return `<h3>El año completo, no un mes medio</h3>
+    <div class="muted">Beneficio mes a mes con la estacionalidad de ${est.categoria} (índice sobre la media anual).</div>
+    <div style="display:flex;align-items:flex-end;gap:2px;height:64px;margin:6px 0">
+      ${serie.map((v,i)=>`<div title="${meses[i]}: ${eur(v)}" style="flex:1;height:${Math.max(1,Math.abs(v)/max*64)}px;
+        background:${v>=0?"#5ad1a0":"#ff6b6b"};border-radius:2px;align-self:${v>=0?"flex-end":"flex-start"}"></div>`).join("")}
+    </div>
+    <div class="muted" style="display:flex;justify-content:space-between"><span>ene</span><span>jun</span><span>dic</span></div>
+    <div class="kpis" style="margin-top:6px">
+      <div class="kpi"><b>${eur(anual)}</b><span>beneficio al año</span></div>
+      <div class="kpi"><b>${eur(peor)}</b><span>peor mes</span></div>
+      <div class="kpi"><b>${eur(mejor)}</b><span>mejor mes</span></div>
+      <div class="kpi"><b>${eur(Math.max(0,-peor))}</b><span>colchón para el bache</span></div>
+    </div>`;
 }
 
 function profitWith(type, params, loc, day){

@@ -562,6 +562,7 @@ def analisis_estacionalidad(city: City) -> dict:
         serie = ESTACIONALIDAD.get(cat, ESTACIONALIDAD["base"])
         filas.append({
             "categoria": eco.CATEGORY_LABEL.get(cat, cat),
+            "clave": cat,
             "ingreso_dia": round(ingreso),
             "meses": {MESES[i]: round(serie[i], 2) for i in range(12)},
             "mejor_mes": MESES[max(range(12), key=lambda i: serie[i])],
