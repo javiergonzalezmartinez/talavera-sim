@@ -335,3 +335,141 @@ class TestZonas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHorariosYSupuestos(unittest.TestCase):
+    def test_cada_perfil_horario_suma_cien(self):
+        for purpose, serie in eco.HOURLY.items():
+            self.assertAlmostEqual(sum(serie), 100.0, delta=0.5, msg=purpose)
+
+    def test_cada_motivo_tiene_tasa_y_tolerancia(self):
+        for purpose in eco.TRIP_RATES:
+            self.assertIn(purpose, eco.BETA, purpose)
+            self.assertGreater(eco.BETA[purpose], 0)
+
+    def test_los_pesos_de_categoria_apuntan_a_categorias_reales(self):
+        for purpose, pesos in eco.PURPOSE_CATEGORIES.items():
+            for cat in pesos:
+                self.assertIn(cat, eco.ECONOMICS, f"{purpose}:{cat}")
+
+    def test_el_fin_de_semana_baja_el_trabajo(self):
+        self.assertLess(eco.WEEKEND_RATES["trabajo"], 0.5)
+
+    def test_los_margenes_estan_entre_cero_y_uno(self):
+        for cat, m in eco.MARGIN.items():
+            self.assertGreaterEqual(m, 0)
+            self.assertLessEqual(m, 1, cat)
+
+    def test_los_alquileres_bajan_del_centro_a_la_periferia(self):
+        self.assertGreater(eco.RENT["centro"], eco.RENT["eje"])
+        self.assertGreater(eco.RENT["eje"], eco.RENT["barrio"])
+        self.assertGreater(eco.RENT["barrio"], eco.RENT["periferia"])
+
+
+class TestAnalisisNuevos(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.city = mini_city()
+        cls.city.run(rates={"compra_diaria": 0.5, "hosteleria": 0.3, "servicios": 0.2})
+
+    def test_estacionalidad_tiene_los_doce_meses(self):
+        r = analytics.analisis_estacionalidad(self.city)
+        for fila in r["tabla"]:
+            self.assertEqual(len(fila["meses"]), 12)
+            self.assertTrue(all(v > 0 for v in fila["meses"].values()))
+
+    def test_agosto_es_peor_que_diciembre(self):
+        for fila in analytics.analisis_estacionalidad(self.city)["tabla"]:
+            self.assertLess(fila["meses"]["ago"], fila["meses"]["dic"])
+
+    def test_diversidad_entre_cero_y_uno(self):
+        for fila in analytics.analisis_diversidad(self.city, minimo=1)["tabla"]:
+            self.assertGreaterEqual(fila["diversidad"], 0)
+            self.assertLess(fila["diversidad"], 1.0001)
+
+    def test_la_vitalidad_crece_con_el_paso(self):
+        filas = analytics.analisis_diversidad(self.city, minimo=1)["tabla"]
+        if len(filas) > 1:
+            self.assertEqual(filas, sorted(filas, key=lambda f: -f["vitalidad"]))
+
+    def test_capacidad_no_juzga_sanidad_ni_administracion(self):
+        r = analytics.analisis_capacidad(self.city)
+        for fila in r["tabla"]:
+            self.assertNotIn("Salud", fila["categoria"])
+
+    def test_anclas_ordenadas_por_indice(self):
+        r = analytics.analisis_anclas(self.city)
+        valores = [f["indice_ancla"] for f in r["tabla"]]
+        self.assertEqual(valores, sorted(valores, reverse=True))
+
+    def test_aglomeracion_devuelve_efecto_numerico(self):
+        for fila in analytics.analisis_aglomeracion(self.city)["tabla"]:
+            self.assertIsInstance(fila["efecto_pct"], (int, float))
+
+    def test_validacion_alquiler_no_revienta_sin_anuncios(self):
+        r = analytics.analisis_validacion_alquiler(self.city)
+        self.assertIn("tabla", r)
+
+
+class TestAlquileres(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib.util
+        ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "scripts", "alquiler.py")
+        spec = importlib.util.spec_from_file_location("alquiler", ruta)
+        cls.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.mod)
+
+    def test_normaliza_acentos_y_mayusculas(self):
+        self.assertEqual(self.mod.norm("Calle TRINIDAD, 4"), "calle trinidad 4")
+
+    def test_lee_un_anuncio_completo(self):
+        texto = ("Local en Calle Trinidad, 4, Centro - Corte Inglés, Talavera de la Reina \n"
+                 " 1.400€/mes \n 221 m² 6,33 €/m² A pie de calle ")
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "raw", "alquiler"))
+            with open(os.path.join(tmp, "raw", "alquiler", "pagina1.txt"), "w", encoding="utf-8") as fh:
+                fh.write(texto)
+            anterior = os.getcwd()
+            os.chdir(tmp)
+            try:
+                items = self.mod.parsear()
+            finally:
+                os.chdir(anterior)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["precio"], 1400)
+        self.assertEqual(items[0]["m2"], 221)
+        self.assertAlmostEqual(items[0]["eur_m2"], 6.33, places=2)
+        self.assertTrue(items[0]["pie_de_calle"])
+
+    def test_un_bloque_sin_precio_se_ignora(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "raw", "alquiler"))
+            with open(os.path.join(tmp, "raw", "alquiler", "pagina1.txt"), "w", encoding="utf-8") as fh:
+                fh.write("Local en Calle X, Talavera de la Reina \n 200 m² ")
+            anterior = os.getcwd()
+            os.chdir(tmp)
+            try:
+                items = self.mod.parsear()
+            finally:
+                os.chdir(anterior)
+        self.assertEqual(items, [])
+
+
+class TestSensibilidadDelModelo(unittest.TestCase):
+    def test_las_variantes_declaran_su_cambio(self):
+        import importlib.util
+        ruta = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "build_sensibilidad.py")
+        spec = importlib.util.spec_from_file_location("sens", ruta)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertIn("base", mod.VARIANTES)
+        self.assertEqual(mod.VARIANTES["base"], {})
+        for nombre, cambio in mod.VARIANTES.items():
+            if nombre == "base":
+                continue
+            self.assertTrue(set(cambio) & {"beta", "tasa", "ocupacion"}, nombre)

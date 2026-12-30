@@ -1,0 +1,146 @@
+"""Análisis avanzados: captación de cada calle y recomendador negocio × calle.
+
+Genera docs/avanzado.js con:
+· captación: población a 5, 10 y 15 minutos andando desde cada calle
+· recomendador: las mejores combinaciones negocio-calle ordenadas por el
+  beneficio pesimista (P10), no por el optimista
+"""
+from __future__ import annotations
+
+import json
+import math
+import statistics
+
+from talavera_sim import catalog as cat_mod
+from talavera_sim import economics as eco
+from talavera_sim.model import City, zone_key
+
+RAW = "raw/osm_urban.json"
+SALIDA = "docs/avanzado.js"
+
+
+def captaciones(city: City) -> list[dict]:
+    zonas = [z for z in city.zones.values() if z.residents > 1]
+    calles: dict[str, dict] = {}
+    for s in city.segments:
+        if not s["name"]:
+            continue
+        c = calles.setdefault(s["name"], {"x": 0.0, "y": 0.0, "n": 0})
+        c["x"] += (s["a"][0] + s["b"][0]) / 2
+        c["y"] += (s["a"][1] + s["b"][1]) / 2
+        c["n"] += 1
+    flujos = {r["name"]: r for r in city.street_table()}
+    filas = []
+    for nombre, c in calles.items():
+        c["x"] /= c["n"]
+        c["y"] /= c["n"]
+        pob = {400: 0.0, 800: 0.0, 1200: 0.0}
+        for z in zonas:
+            d = math.hypot(z.x - c["x"], z.y - c["y"]) * eco.ASSUMPTIONS["detour_factor"]
+            for radio in pob:
+                if d <= radio:
+                    pob[radio] += z.residents
+        info = flujos.get(nombre, {})
+        filas.append({
+            "calle": nombre, "x": round(c["x"], 1), "y": round(c["y"], 1),
+            "pob_5": round(pob[400]), "pob_10": round(pob[800]), "pob_15": round(pob[1200]),
+            "peatones": round(info.get("footfall", 0)),
+            "tipo": info.get("class", "barrio"),
+            "locales": info.get("businesses", 0),
+        })
+    filas.sort(key=lambda f: -f["pob_10"])
+    return filas
+
+
+def recomendador(city: City, max_calles: int = 140) -> list[dict]:
+    calles = captaciones(city)[:max_calles]
+    zonas = [z for z in city.zones.values() if z.residents > 1]
+    denom = {}
+    for purpose in ("compra_diaria", "compra_ocio", "hosteleria", "servicios", "salud", "paseo"):
+        beta = eco.BETA[purpose]
+        pesos = eco.PURPOSE_CATEGORIES[purpose]
+        dests = [(b, pesos.get(b.category, 0.0) * max(b.employees, 1.0))
+                 for b in city.businesses if pesos.get(b.category, 0.0) > 0]
+        denom[purpose] = [
+            sum(w * math.exp(-math.hypot(b.x - z.x, b.y - z.y)
+                             * eco.ASSUMPTIONS["detour_factor"] / beta) for b, w in dests)
+            for z in zonas
+        ]
+    salida = []
+    for t in cat_mod.CATALOG:
+        if t["canal"] == "b2b" or t["id"] == "custom":
+            continue
+        cw = {}
+        for purpose, pesos in eco.PURPOSE_CATEGORIES.items():
+            w = sum(pesos.get(c, 0.0) for c in t["cats"])
+            if w > 0:
+                cw[purpose] = w
+        for c in calles:
+            huff = 0.0
+            for purpose, w in cw.items():
+                beta = eco.BETA[purpose]
+                a = t["atraccion"] * w
+                for i, z in enumerate(zonas):
+                    d = math.hypot(z.x - c["x"], z.y - c["y"]) * eco.ASSUMPTIONS["detour_factor"]
+                    u = a * math.exp(-d / beta)
+                    huff += z.residents * eco.TRIP_RATES[purpose] * u / (denom[purpose][i] + u)
+            vis = 0.8 + 0.2 * min(1.0, c["peatones"] / 6000.0)
+            visitas = (c["peatones"] * t["captura"] if t["canal"] == "flujo"
+                       else huff * vis + c["peatones"] * t["captura"] * 0.35 if t["canal"] == "mixto"
+                       else huff * vis)
+            ingresos = visitas * t["conversion"] * t["ticket"] * cat_mod.COSTS["dias_mes"]
+            if t.get("eventos"):
+                ingresos += t["eventos"]["por_mes"] * t["eventos"]["personas"] * t["eventos"]["ticket"]
+            margen = cat_mod.MARGEN.get(t["id"], 0.45)
+            bruto = ingresos * margen
+            rent = t["m2"] * eco.RENT.get(c["tipo"], eco.RENT["barrio"])
+            staff = max(t["personal"], math.ceil(ingresos / cat_mod.COSTS["ingresos_por_persona"])) * cat_mod.COSTS["personal_mes"]
+            otros = t["m2"] * cat_mod.COSTS["otros_m2_mes"] + cat_mod.COSTS["otros_fijo_mes"]
+            variable = ingresos * cat_mod.COSTS["variables_pct"]
+            costes = rent + staff + otros + variable
+            p50 = bruto - costes
+            sigma = abs(bruto) * 0.30
+            p10 = p50 - 1.28 * sigma
+            p90 = p50 + 1.28 * sigma
+            salida.append({
+                "tipo": t["nombre"], "id": t["id"], "calle": c["calle"], "tipo_calle": c["tipo"],
+                "visitas": round(visitas), "ingresos": round(ingresos),
+                "p50": round(p50), "p10": round(p10), "p90": round(p90),
+                "prob_perdida": round(max(0.0, min(1.0, 0.5 - p50 / (2.563 * max(sigma, 1)))), 2),
+                "inversion": round(t["m2"] * 350 + rent * 3),   # obra + 3 meses de alquiler
+                "pob_10": c["pob_10"], "peatones": c["peatones"],
+            })
+    salida.sort(key=lambda r: -r["p10"])
+    return salida
+
+
+def main() -> None:
+    city = City(RAW)
+    city.run()
+    cap = captaciones(city)
+    rec = recomendador(city)
+    datos = {
+        "captacion": cap,
+        "recomendador": rec[:60],
+        "resumen": {
+            "calles": len(cap),
+            "combinaciones": len(rec),
+            "viables_p10": sum(1 for r in rec if r["p10"] > 0),
+            "mejor_p10": rec[0]["p10"] if rec else None,
+            "mediana_poblacion_10min": round(statistics.median(c["pob_10"] for c in cap)),
+        },
+        "fecha": "2026-12-30",
+    }
+    with open(SALIDA, "w", encoding="utf-8") as fh:
+        fh.write("window.AVANZADO=")
+        json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write(";\n")
+    print(f"{len(cap)} calles, {len(rec)} combinaciones, "
+          f"{datos['resumen']['viables_p10']} con P10 positivo")
+    for r in rec[:8]:
+        print(f"  {r['tipo'][:30]:32s} {r['calle'][:26]:28s} P10 {r['p10']:>7} €/mes  "
+              f"P50 {r['p50']:>7}  prob. perder {r['prob_perdida']:.0%}  inversión {r['inversion']} €")
+
+
+if __name__ == "__main__":
+    main()

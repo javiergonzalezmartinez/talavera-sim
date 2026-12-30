@@ -49,9 +49,9 @@ ASSUMPTIONS = {
 TRIP_RATES = {
     "trabajo": 0.30,
     "colegio": 0.16,
-    "compra_diaria": 0.34,
-    "compra_ocio": 0.24,
-    "hosteleria": 0.30,
+    "compra_diaria": 0.32,
+    "compra_ocio": 0.20,
+    "hosteleria": 0.20,
     "servicios": 0.18,
     "salud": 0.06,
     "paseo": 0.22,
@@ -94,6 +94,12 @@ HOURLY = {
     "paseo": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.0, 2.0, 3.0, 4.0, 5.0,
               6.0, 5.0, 4.0, 4.0, 5.0, 7.0, 9.0, 9.0, 10.0, 8.0, 4.0, 1.5],
 }
+
+#: Los perfiles se normalizan a 100 al cargar el módulo: así el reparto por horas
+#: siempre suma el total del día, aunque alguien edite la tabla a mano.
+for _motivo, _serie in list(HOURLY.items()):
+    _total = sum(_serie)
+    HOURLY[_motivo] = [round(v * 100.0 / _total, 4) for v in _serie]
 
 #: Weekend redistribution: multipliers applied to the weekday trip rates.
 WEEKEND_RATES = {
