@@ -24,15 +24,48 @@ de planta farmacéutica: mismo espíritu, otra escala.
   cobertura de servicios a 5/10/15 min andando, empleo, competencia puerta con puerta, matriz
   negocio × calle y validación contra datos oficiales.
 - **Escenarios**: peatonalización, centro comercial nuevo, barrio nuevo, lluvia, domingo comercial,
-  caída del turismo, empleo nuevo en la comarca, mercadillo semanal y línea de bus nueva. Cada uno
-  reejecuta el modelo entero.
-- **Qué abrir y dónde**: 2.660 combinaciones negocio × calle ordenadas por el beneficio pesimista
-  (P10), con inversión estimada y captación de habitantes a 5/10/15 min andando.
-- **Locales en alquiler reales**: 23 anuncios de idealista geolocalizados, con su €/m² y el paso
+  caída del turismo, la comarca comprando aquí, empleo nuevo en la comarca, mercadillo semanal y
+  línea de bus nueva. Cada uno reejecuta el modelo entero.
+- **Qué abrir y dónde**: 2.940 combinaciones negocio × calle (21 tipos, incluida la consultoría)
+  ordenadas por el beneficio pesimista (P10), con inversión estimada, captación de habitantes a
+  5/10/15 min andando y en cuántas calles sale viable con empleados y con el dueño trabajando dentro.
+- **Locales en alquiler reales**: 45 anuncios de idealista (27 geolocalizados), con su €/m² y el paso
   peatonal de su calle; se pueden probar negocios con el alquiler del anuncio.
 - **Análisis**: anclas (qué negocios meten pases en la red), aglomeración por categoría,
   estacionalidad, vitalidad y diversidad de calles, control de aforo, sensibilidad (tornado del
   negocio y de la ciudad entera) y Monte Carlo con probabilidad de perder dinero.
+
+## Cómo se decide entre dos locales (caso real)
+
+Supón que quieres montar la **tienda gourmet con degustación y eventos** y dudas entre cuatro calles:
+Corredera del Cristo, Puente Nuevo, calle del Prado y plaza de Aravaca. Los números salen del propio
+simulador, con los mismos supuestos para las cuatro (120 m², 2 personas, mismo ticket y conversión):
+
+| Calle | Clientes/día | Ingresos/mes | Beneficio con empleados | Beneficio si trabajas tú |
+| --- | --- | --- | --- | --- |
+| Corredera del Cristo (centro) | 129 | 27.738 € | 567 €/mes | 3.237 €/mes |
+| Calle del Prado (eje) | 116 | 25.169 € | 1.344 €/mes | 4.014 €/mes |
+| Plaza de Aravaca (eje) | 114 | 24.695 € | 1.602 €/mes | 3.852 €/mes |
+| Puente Nuevo (eje) | 107 | 23.477 € | 1.188 €/mes | 3.438 €/mes |
+
+La calle con más paso y más facturación **no es la que más deja**: Corredera del Cristo factura
+2.500 €/mes más que la plaza de Aravaca y gana 1.000 €/mes menos, porque el alquiler de centro
+(13 €/m²) se come el paso extra. Y si trabajas dentro, la mejor cambia otra vez: Prado adelanta a
+Aravaca, porque el margen que te ahorras de tu propia nómina pesa más en la calle con más ventas.
+
+Cómo se hace en la app, en dos minutos:
+
+1. Abre **Probar un negocio** y elige el tipo. Ajusta metros, personal, ticket y margen a tu idea.
+2. Pulsa **Ver las mejores calles**: ordena unas 140 calles para ese negocio por beneficio pesimista.
+3. Toca dos o tres candidatas en el mapa y compara la ficha de cada una: clientes, cuenta de
+   resultados, competencia a 450 m y punto de equilibrio.
+4. Marca o desmarca **Yo trabajo en el negocio** para ver las dos versiones del mismo plan.
+5. Descarga el **informe para imprimir** de cada finalista y decide con el papel delante, no con la
+   primera impresión del mapa.
+
+Lo que este ejercicio enseña y el mapa solo no enseña: el ranking de calles depende del régimen de
+explotación y del alquiler tanto como del paso peatonal. La pregunta correcta no es «qué calle tiene
+más gente», sino «qué calle aguanta mi estructura de costes».
 
 ## Cómo se abre
 
