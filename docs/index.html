@@ -480,6 +480,11 @@ function distSeg(px,py,x1,y1,x2,y2){
 function segStreetName(i){ const k = SEG[i][4]; return k>=0 ? NAMES[k] : "(sin nombre)"; }
 function streetInfo(name){ return STREETS.find(s=>s.name===name) || null; }
 
+function vacantesDe(calle){
+  if(!window.ALQUILER) return [];
+  return window.ALQUILER.locales.filter(l=>l.calle_modelo===calle);
+}
+
 function renderSelection(){
   const el = document.getElementById("selCard");
   if(!state.sel){ el.innerHTML = '<div class="muted">Toca una calle o un negocio del mapa para ver sus números.</div>'; return; }
@@ -497,6 +502,10 @@ function renderSelection(){
         <div class="kpi"><b>${st?st.class:"–"}</b><span>tipo de calle</span></div>
       </div>
       <canvas class="chart" id="chartSeg"></canvas>
+      ${vacantesDe(name).length?`<h3>Locales en alquiler en esta calle</h3>
+        <table><tbody>${vacantesDe(name).map(l=>`<tr><td>${l.numero||"local"}</td>
+        <td class="num">${eur(l.precio)}/mes</td><td class="num">${fmt(l.m2)} m²</td>
+        <td class="num">${fmt(l.eur_m2,2)} €/m²</td></tr>`).join("")}</tbody></table>`:""}
       <h3>Negocios con más clientes en esta calle</h3>
       ${nearby.length? `<table><tbody>${nearby.map(b=>`<tr class="click" data-biz="${BIZ.indexOf(b)}">
         <td>${b.n}</td><td class="muted">${CATNOM[b.c]||b.c}</td>
@@ -1085,11 +1094,12 @@ function renderReco(){
     <div class="card">
       <h2>El mejor sitio para cada tipo de negocio</h2>
       <table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">P10</th>
-      <th class="num">P50</th><th class="num">Inversión</th></tr></thead><tbody>
+      <th class="num">P50</th><th class="num">Inversión</th><th class="num">Retorno</th></tr></thead><tbody>
       ${filas.map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
         <td>${x.tipo}</td><td>${x.calle}</td>
         <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td>
-        <td class="num">${eur(x.inversion)}</td></tr>`).join("")}
+        <td class="num">${eur(x.inversion)}</td>
+        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td></tr>`).join("")}
       </tbody></table>
       <div class="muted" style="margin-top:8px">Inversión = obra estimada (350 €/m²) + 3 meses de alquiler. Toca una fila para probarlo en el simulador.</div>
     </div>
@@ -1099,11 +1109,12 @@ function renderReco(){
       <button id="csvReco" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line);
         border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px">Descargar CSV completo</button>
       <div class="scroll"><table><thead><tr><th>Negocio</th><th>Calle</th><th class="num">Clientes/día</th>
-      <th class="num">Ingresos/mes</th><th class="num">P10</th><th class="num">P50</th><th class="num">P90</th></tr></thead><tbody>
+      <th class="num">Ingresos/mes</th><th class="num">P10</th><th class="num">P50</th><th class="num">P90</th><th class="num">Retorno</th></tr></thead><tbody>
       ${top.slice(0,25).map(x=>`<tr class="click" data-calle="${x.calle}" data-tipo="${x.id}">
         <td>${x.tipo}</td><td>${x.calle}</td><td class="num">${fmt(x.visitas)}</td>
         <td class="num">${eur(x.ingresos)}</td>
-        <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td><td class="num">${eur(x.p90)}</td></tr>`).join("")}
+        <td class="num">${eur(x.p10)}</td><td class="num">${eur(x.p50)}</td><td class="num">${eur(x.p90)}</td>
+        <td class="num">${x.p50>0?fmt(x.inversion/x.p50,1)+" años":"nunca"}</td></tr>`).join("")}
       </tbody></table></div>
     </div>
 
