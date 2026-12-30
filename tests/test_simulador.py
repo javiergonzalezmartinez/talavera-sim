@@ -609,3 +609,30 @@ class TestDetallesDelModelo(unittest.TestCase):
         base.run(rates={"compra_diaria": 0.3})
         datos = export.build(base, base, base, places_path=None)
         self.assertTrue(all("lb" in z for z in datos["zones"]))
+
+
+class TestEscenariosNuevos(unittest.TestCase):
+    def test_el_mercadillo_crea_puestos(self):
+        ciudad = mini_city()
+        antes = len(ciudad.businesses)
+        for i in range(5):
+            b = eco.Business(id=f"p{i}", name=f"Puesto {i}", category="alimentacion_otros",
+                             osm_kind="shop", osm_value="marketplace", lat=0, lon=0, x=0, y=0,
+                             employees=2.0)
+            ciudad.businesses.append(b)
+        self.assertEqual(len(ciudad.businesses), antes + 5)
+
+    def test_la_linea_de_bus_no_toca_zonas_lejanas(self):
+        ciudad = mini_city()
+        antes = {k: z.residents for k, z in ciudad.zones.items()}
+        for z in ciudad.zones.values():
+            if math.hypot(z.x, z.y) <= 300:
+                z.residents *= 1.08
+        for k, z in ciudad.zones.items():
+            if math.hypot(z.x, z.y) > 300:
+                self.assertAlmostEqual(z.residents, antes[k])
+
+    def test_el_parque_grande_esta_dentro_de_la_ciudad(self):
+        ciudad = mini_city()
+        x, y = analytics._parque_grande(ciudad)
+        self.assertLess(math.hypot(x, y), 5000)

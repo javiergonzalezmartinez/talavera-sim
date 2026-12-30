@@ -24,7 +24,8 @@ de planta farmacéutica: mismo espíritu, otra escala.
   cobertura de servicios a 5/10/15 min andando, empleo, competencia puerta con puerta, matriz
   negocio × calle y validación contra datos oficiales.
 - **Escenarios**: peatonalización, centro comercial nuevo, barrio nuevo, lluvia, domingo comercial,
-  caída del turismo y empleo nuevo en la comarca. Cada uno reejecuta el modelo entero.
+  caída del turismo, empleo nuevo en la comarca, mercadillo semanal y línea de bus nueva. Cada uno
+  reejecuta el modelo entero.
 - **Qué abrir y dónde**: 2.660 combinaciones negocio × calle ordenadas por el beneficio pesimista
   (P10), con inversión estimada y captación de habitantes a 5/10/15 min andando.
 - **Locales en alquiler reales**: 23 anuncios de idealista geolocalizados, con su €/m² y el paso
@@ -64,7 +65,7 @@ python3 build_analisis.py merge              # escribe web/analysis.js
 python3 -m unittest discover -s tests
 ```
 
-62 pruebas sobre geometría, clasificación de locales, economía del local, red peatonal, reparto de
+104 pruebas sobre geometría, clasificación de locales, economía del local, red peatonal, reparto de
 población, coherencia del modelo (sin flujos negativos, la lluvia baja el paso, las visitas no
 superan la demanda, los perfiles horarios suman 1) y el contrato del dataset que consume la app.
 
@@ -83,7 +84,7 @@ talavera_sim/
 build.py          construye la ciudad y exporta la app
 build_analisis.py análisis y escenarios
 docs/index.html    la app (una página, sin dependencias)
-tests/            62 pruebas
+tests/            104 pruebas
 docs/MODELO.md    el modelo explicado y sus límites
 ```
 

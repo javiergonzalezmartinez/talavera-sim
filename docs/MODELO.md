@@ -131,6 +131,8 @@ Cada escenario se ejecuta sobre una ciudad recién cargada y se compara con el d
 | Centro comercial | hipermercado y 30 locales en el polígono | no crea demanda neta: la mueve |
 | Peatonalizar Sol y Trinidad | +18% de atractivo en sus locales | efecto agregado pequeño, concentrado |
 | 250 empleos en Noblejas | +87 residentes en la ciudad | +0,1%: el empleo de la comarca no mueve el paso urbano |
+| Mercadillo semanal (40 puestos) | 40 puestos nuevos en el parque grande | −0,2% global, pero −7,7% en Calle Don Aurelio y +5% en Plaza de San Jerónimo: mueve el paso, no lo crea |
+| Línea de bus nueva | +8% de accesibilidad en 300 m de la línea | +1,1% de paso y +1,3% de facturación; +9% en las calles del recorrido |
 
 ## 8. Qué se puede contrastar
 
