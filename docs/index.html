@@ -166,6 +166,7 @@
     <button data-tab="resumen" class="on">Resumen</button>
     <button data-tab="mapa">Mapa</button>
     <button data-tab="negocio">Probar un negocio</button>
+    <button data-tab="locales">Locales en alquiler</button>
     <button data-tab="reco">Qué abrir y dónde</button>
     <button data-tab="ejemplos">Ejemplos</button>
     <button data-tab="comparar">Comparar</button>
@@ -314,6 +315,10 @@
     </div>
   </section>
 
+  <section id="tab-locales" class="hidden">
+    <div id="localesWrap"></div>
+  </section>
+
   <section id="tab-oport" class="hidden">
     <div class="card">
       <h2>Dónde falta qué</h2>
@@ -362,6 +367,7 @@
 <script src="catastro.js"></script>
 <script src="sensibilidad.js"></script>
 <script src="avanzado.js"></script>
+<script src="locales.js"></script>
 <script src="robustez.js"></script>
 <script>
 "use strict";
@@ -1608,6 +1614,97 @@ function renderStreets(filter=""){
     <td class="num">${c?fmt(c.m2_total):"–"}</td><td class="num">${fmt(s.length_m)}</td></tr>`;}).join("");
   tb.querySelectorAll("tr[data-street]").forEach(tr=>tr.onclick=()=>verCalle(tr.dataset.street));
 }
+// Un local concreto que está en alquiler: sus metros, su alquiler real y el negocio que
+// mejor le va de los que caben en ese tamaño. Los números vienen de build_locales.py.
+let ORDEN_LOCALES = "queda";
+function renderLocales(){
+  const wrap = document.getElementById("localesWrap");
+  const L = window.LOCALES;
+  if(!L){ wrap.innerHTML = `<div class="card"><h2>Locales en alquiler</h2><div class="muted">No se han cargado los anuncios.</div></div>`; return; }
+  const r = L.resumen, filas = L.filas.slice(), fuera = L.fuera || [];
+  const orden = {
+    queda: (a,b)=>b.mejor.p50-a.mejor.p50,
+    eurm2: (a,b)=>a.eur_m2-b.eur_m2,
+    alquiler: (a,b)=>a.precio-b.precio,
+    paso: (a,b)=>b.peatones-a.peatones,
+  }[ORDEN_LOCALES] || ((a,b)=>b.mejor.p50-a.mejor.p50);
+  filas.sort(orden);
+  const boton = (k, t) => `<button class="${ORDEN_LOCALES===k?"on":""}" data-orden="${k}">${t}</button>`;
+  const fila = f => {
+    const m = f.mejor, cat = f.locales_calle ? `${fmt(f.locales_calle)} locales en la calle` : "";
+    return `<div class="click" data-local="${f.i}" style="padding:10px 0;border-top:1px solid #1e2833">
+      <div><b>${esc(f.calle)}${f.numero?", "+esc(f.numero):""}</b>
+        <span class="muted">${f.barrio?esc(f.barrio):""}</span></div>
+      <div class="muted">${fmt(f.m2)} m² · ${eur(f.precio)}/mes · ${fmt(f.eur_m2,2)} €/m² ·
+        ${fmt(f.peatones)} peatones/día${cat?" · "+cat:""}</div>
+      <div style="margin-top:4px">${esc(m.tipo)}: <b>${colorea(m.p50, SMI)}/mes</b>
+        <span class="muted">contigo dentro</span></div>
+      <div class="muted">En un año malo, ${eur(m.p10)}. Con todo el personal en nómina, ${eur(m.p50_nomina)}/mes.</div>
+    </div>`;
+  };
+  wrap.innerHTML = `
+    <div class="card">
+      <h2>Los ${fmt(r.anuncios)} locales en alquiler, uno por uno</h2>
+      <div class="muted">Son los anuncios reales de ${esc(L.fuente||"los portales")} del ${esc(L.fecha||"último día")}. De cada uno se cogen
+      los metros y el alquiler que pide, y se prueban los negocios que caben en ese tamaño, en esa calle. Lo que sale es el que
+      mejor le va, contigo dentro y sin pagarte sueldo. Toca uno para probarlo con sus números.</div>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><b>${r.sueldo} de ${r.colocados}</b><span>dan el salario mínimo con el mejor negocio que cabe</span></div>
+        <div class="kpi"><b>${eur(r.mediana_p50)}</b><span>al mes, la mediana de los ${r.colocados} colocados</span></div>
+        <div class="kpi"><b>${fmt(r.fuera)}</b><span>no están en una calle del modelo</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Los que se pueden colocar</h2>
+      <div class="tabs2" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+        ${boton("queda","Lo que más deja")}${boton("eurm2","€/m² más bajo")}${boton("alquiler","Alquiler más bajo")}${boton("paso","Más paso")}
+      </div>
+      ${filas.map(fila).join("")}
+    </div>
+    <div class="card">
+      <h2>La farmacia, aparte</h2>
+      <div class="muted">En casi todos estos locales la farmacia dejaría más que el negocio que se enseña (por ejemplo,
+      ${eur((filas[0]&&filas[0].licencia)?filas[0].licencia.p50:0)} en ${esc((filas[0]||{}).calle||"el mejor local")}), pero no se puede abrir donde uno
+      quiere: hace falta licencia y el traspaso no está en la cuenta. Por eso no entra en el ranking, aunque esté en los datos.</div>
+    </div>
+    ${fuera.length?`<div class="card">
+      <h2>Los ${fuera.length} que no se han podido colocar</h2>
+      <div class="muted">Su calle no está en el callejero del modelo o el nombre del anuncio no coincide con ninguna. Se quedan
+      fuera del cálculo antes que inventarles una calle.</div>
+      <table><thead><tr><th>Local</th><th class="num">m²</th><th class="num">€/mes</th><th class="num">€/m²</th></tr></thead>
+      <tbody>${fuera.map(f=>`<tr><td>${esc(f.calle)}${f.numero?", "+esc(f.numero):""}</td>
+        <td class="num">${fmt(f.m2)}</td><td class="num">${fmt(f.precio)}</td><td class="num">${fmt(f.eur_m2,2)}</td></tr>`).join("")}</tbody></table>
+    </div>`:""}
+    <div class="card">
+      <h2>Lo que esto no dice</h2>
+      <div class="muted">El anuncio puede estar ya alquilado, y el alquiler es el que pide, no el que se firma. Los metros son los del
+      anuncio. El negocio que sale es el mejor de los que caben en ese tamaño según el modelo: un local de menos de la mitad del
+      tamaño típico de un negocio se descarta, porque ese formato no existe tan pequeño. Y el paso de la calle es calculado, no
+      contado (en «Contar gente» se corrige).</div>
+      <div class="muted" style="margin-top:6px">Que los ${r.colocados} salgan con sueldo no significa que cualquier negocio lo consiga:
+      en cada local se enseña el mejor de los ${21} que caben, elegido después de ver los resultados. Si en un local concreto ya
+      tienes decidido el negocio, pruébalo en «Probar un negocio» con esos metros y ese alquiler.</div>
+    </div>`;
+  wrap.querySelectorAll("button[data-orden]").forEach(b=>{
+    b.onclick = ()=>{ ORDEN_LOCALES = b.dataset.orden; renderLocales(); };
+  });
+  wrap.querySelectorAll("[data-local]").forEach(d=>{
+    d.onclick = ()=>{ probarLocal(+d.dataset.local); };
+  });
+}
+
+// Abre «Probar un negocio» con ese anuncio puesto: sus metros y su alquiler.
+function probarLocal(i){
+  const L = window.LOCALES, f = (L.filas||[]).find(x=>x.i===i);
+  if(!f) return;
+  eligeNegocio(f.mejor.id);
+  state.params = {...state.params, m2:f.m2, rentOverride:f.eur_m2, dentro:true};
+  syncParams();
+  setLocation(MOT.lugarDeCalle(f.calle_modelo), {rentOverride:f.eur_m2, m2:f.m2});
+  showTab("negocio");
+  scrollTo(0,0);
+}
+
 function renderOport(){
   const tb = document.querySelector("#oportTable tbody"), o0 = D.opp[0];
   if(o0) document.getElementById("oportEjemplo").innerHTML = `Ejemplo: en ${o0.zona} vive el ${partes(o0.vecinos_pct/100)} de la ciudad. De los
@@ -2403,7 +2500,7 @@ function showTab(name){
       const n = b.parentNode; n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth-b.offsetWidth)/2; }
     else b.removeAttribute("aria-current");
   });
-  ["resumen","mapa","negocio","comparar","contar","calles","oport","analisis","reco","ejemplos","fuentes","modelo"].forEach(t=>{
+  ["resumen","mapa","negocio","comparar","contar","calles","oport","analisis","reco","ejemplos","fuentes","modelo","locales"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
   if(name==="resumen") renderResumen();
@@ -2414,6 +2511,7 @@ function showTab(name){
   if(name==="contar") renderContar();
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
   if(name==="oport"){ renderOport(); renderCubre(); }
+  if(name==="locales" && window.LOCALES) renderLocales();
   if(name==="ejemplos") renderEjemplos();
   if(name==="fuentes") renderFuentes();
   if(name==="modelo") renderModelo();

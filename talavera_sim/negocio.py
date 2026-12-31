@@ -59,25 +59,31 @@ def personas_necesarias(tipo: dict, ventas_mes: float, personas: float) -> float
     return max(personas, math.ceil(ventas_mes / tope_ventas(tipo, 1) * 2 - 1e-9) / 2)
 
 
-def cuenta(tipo: dict, ventas_mes: float, peatones: float, dentro: bool = False) -> dict:
+def cuenta(tipo: dict, ventas_mes: float, peatones: float, dentro: bool = False,
+           m2: float | None = None, rent_m2: float | None = None) -> dict:
     """Cuenta de resultados de un mes medio, con su escenario malo y lo que cuesta abrir.
 
     Si vendrían más clientes de los que se pueden atender, se contrata o se dejan pasar: lo que
     deje más dinero.
+
+    m2 y rent_m2 sirven para un local concreto que está en alquiler: se usan sus metros y el
+    alquiler real del anuncio en vez de los del negocio tipo. Sin ellos, todo sigue igual.
     """
     gente = personas_necesarias(tipo, ventas_mes, tipo["personal"])
-    mejor = _cuenta(tipo, ventas_mes, peatones, dentro, gente)
+    mejor = _cuenta(tipo, ventas_mes, peatones, dentro, gente, m2, rent_m2)
     while gente > tipo["personal"]:
         gente -= 0.5
-        otra = _cuenta(tipo, tope_ventas(tipo, gente), peatones, dentro, gente)
+        otra = _cuenta(tipo, tope_ventas(tipo, gente), peatones, dentro, gente, m2, rent_m2)
         if otra["p50"] > mejor["p50"]:
             mejor = otra
     return mejor
 
 
-def _cuenta(tipo: dict, ventas_mes: float, peatones: float, dentro: bool, gente: float) -> dict:
+def _cuenta(tipo: dict, ventas_mes: float, peatones: float, dentro: bool, gente: float,
+            m2: float | None = None, rent_m2: float | None = None) -> dict:
     c, r = cat_mod.COSTS, tipo["real"]
-    alquiler = tipo["m2"] * alquiler_m2(tipo["m2"], peatones)
+    metros = tipo["m2"] if m2 is None else float(m2)
+    alquiler = metros * (alquiler_m2(metros, peatones) if rent_m2 is None else float(rent_m2))
     nominas = max(0.0, gente - 1) if dentro else gente
     normales = r["ventas_jornada"] * tipo["personal"] / 12.0
     otros = r["otros_pct"] * (c["otros_fijos"] * normales + (1 - c["otros_fijos"]) * ventas_mes)
@@ -90,6 +96,6 @@ def _cuenta(tipo: dict, ventas_mes: float, peatones: float, dentro: bool, gente:
         "ingresos": round(ventas_mes), "p50": round(p50),
         "p10": round(p50 - Z10 * sigma), "p90": round(p50 + Z10 * sigma),
         "prob_perdida": round(prob_perdida(p50, sigma), 2), "personas": gente,
-        "inversion": round(tipo["m2"] * tipo["obra_m2"] + tipo["equipo"] + compras * tipo["stock_meses"]
+        "inversion": round(metros * tipo["obra_m2"] + tipo["equipo"] + compras * tipo["stock_meses"]
                            + alquiler * (c["meses_fianza"] + c["meses_adelantados"])),
     }

@@ -1349,3 +1349,89 @@ class TestPasoCreible(unittest.TestCase):
     def test_el_paso_por_tramo_no_es_de_autopista(self):
         self.assertLess(self.datos["pases_por_tramo"], 2000)
         self.assertGreater(self.datos["pases_por_tramo"], 100)
+
+
+class TestLocalEnAlquiler(unittest.TestCase):
+    """Un local concreto: manda su alquiler y sus metros, no los del negocio tipo."""
+
+    @classmethod
+    def setUpClass(cls):
+        from talavera_sim import catalog as cat_mod
+        from talavera_sim import negocio as neg
+        cls.neg, cls.cat = neg, cat_mod
+        cls.tipo = next(t for t in cat_mod.CATALOG if t["id"] == "cafeteria")
+
+    def test_un_alquiler_caro_deja_menos_dinero(self):
+        base = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True, m2=80, rent_m2=6.0)
+        caro = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True, m2=80, rent_m2=12.0)
+        # 6 €/m² más en 80 m² son 480 € al mes; lo que se pierde es algo menos porque la cuota
+        # de autónomos baja cuando ganas menos
+        golpe = base["p50"] - caro["p50"]
+        self.assertLessEqual(golpe, 480)
+        self.assertGreaterEqual(golpe, 480 * 0.85)
+
+    def test_los_metros_del_local_cambian_la_inversion(self):
+        pequeno = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True, m2=50, rent_m2=6.0)
+        grande = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True, m2=150, rent_m2=6.0)
+        self.assertLess(pequeno["inversion"], grande["inversion"])
+
+    def test_sin_metros_ni_alquiler_todo_sigue_igual(self):
+        # los valores por defecto no cambian el motor de siempre
+        a = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True)
+        b = self.neg.cuenta(self.tipo, 20000.0, 5000.0, True, m2=self.tipo["m2"])
+        self.assertEqual(a, b)
+
+
+class TestElegirNegocioParaUnLocal(unittest.TestCase):
+    """El negocio que se recomienda para un local: cabe, no pide licencia y deja más."""
+
+    def fila(self, pid, p50, cabe=True, licencia=False):
+        return {"id": pid, "tipo": pid, "p50": p50, "p10": 0, "p50_nomina": p50,
+                "p10_nomina": 0, "cabe": cabe, "licencia": licencia, "clientes": 1.0}
+
+    def test_la_farmacia_no_es_la_recomendacion_aunque_deje_mas(self):
+        import build_locales
+        mejor, lic = build_locales.elige([self.fila("farmacia", 15000, licencia=True),
+                                          self.fila("restaurante", 6000)])
+        self.assertEqual(mejor["id"], "restaurante")
+        self.assertEqual(lic["id"], "farmacia")
+
+    def test_un_negocio_que_no_cabe_no_se_recomienda(self):
+        import build_locales
+        mejor, _ = build_locales.elige([self.fila("super", 9000, cabe=False),
+                                        self.fila("cafeteria", 4000)])
+        self.assertEqual(mejor["id"], "cafeteria")
+
+    def test_si_nada_cabe_se_devuelve_el_que_mas_deja(self):
+        import build_locales
+        mejor, _ = build_locales.elige([self.fila("super", 9000, cabe=False),
+                                        self.fila("gimnasio", 1000, cabe=False)])
+        self.assertEqual(mejor["id"], "super")
+
+
+class TestLocalesPublicados(unittest.TestCase):
+    """docs/locales.js, lo que ve la pestaña «Locales en alquiler»."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        raiz = pathlib.Path(__file__).resolve().parents[1]
+        crudo = (raiz / "docs" / "locales.js").read_text(encoding="utf-8")
+        cls.datos = json.loads(crudo.split("window.LOCALES=", 1)[1].rstrip(";\n"))
+
+    def test_todos_los_anuncios_estan_o_colocados_o_fuera(self):
+        d = self.datos
+        self.assertEqual(d["resumen"]["colocados"] + d["resumen"]["fuera"], d["resumen"]["anuncios"])
+        self.assertEqual(len(d["filas"]) + len(d["fuera"]), d["resumen"]["anuncios"])
+
+    def test_ninguna_recomendacion_es_la_farmacia(self):
+        self.assertTrue(all(f["mejor"]["id"] != "farmacia" for f in self.datos["filas"]))
+
+    def test_cada_fila_lleva_sus_metros_y_su_alquiler(self):
+        for f in self.datos["filas"]:
+            self.assertGreater(f["m2"], 0)
+            self.assertAlmostEqual(f["eur_m2"], f["precio"] / f["m2"], places=2)
+
+    def test_las_filas_van_de_mas_a_menos_lo_que_dejan(self):
+        p50 = [f["mejor"]["p50"] for f in self.datos["filas"]]
+        self.assertEqual(p50, sorted(p50, reverse=True))

@@ -569,3 +569,36 @@ esto es lo que se ha cambiado:
 
 La regla que se ha seguido: si un número en pantalla necesita que alguien pregunte «¿y esto qué es?»,
 el fallo es de la pantalla, no de quien pregunta.
+
+## 37. Un local concreto, con su alquiler y sus metros
+
+Hasta ahora la app enseñaba el negocio que mejor le va a una calle, con el alquiler que el modelo
+calcula para ese negocio en esa calle. Faltaba lo que uno tiene delante cuando busca local: un anuncio
+con unos metros y un precio. La pestaña «Locales en alquiler» cruza las dos cosas.
+
+`build_locales.py` coge los 45 anuncios reales de local (`docs/alquiler.js`), y para cada uno:
+
+- usa **su** alquiler (precio del anuncio entre sus metros) y **sus** metros, no los del negocio tipo;
+- calcula el paso peatonal de su calle y la demanda de cada negocio ahí, con el mismo motor de siempre;
+- prueba los 21 negocios del catálogo con los dos escenarios (tú dentro y todo en nómina);
+- y se queda con el que deja más dinero.
+
+Dos reglas nuevas, y las dos son decisiones, no datos:
+
+- **El tamaño descarta negocios.** Un local de menos de la mitad del tamaño típico de un negocio no
+  puede ser ese negocio: un supermercado de 250 m² no cabe en 55. Se descartan y se dice cuántos.
+- **La farmacia no entra en la recomendación.** Dejaría más que nadie en casi todos los locales (en el
+  mejor de Calle Trinidad, 15.177 € al mes), pero no se puede abrir donde uno quiere: hace falta
+  licencia y el traspaso no está en la cuenta. Se enseña aparte, con su cifra, y se explica por qué no
+  es una opción.
+
+Lo que la pestaña dice de sí misma, porque es lo que más se puede malinterpretar: de los 27 locales que
+se pueden colocar en el callejero, los 27 llegan al salario mínimo **con el mejor de los 21 negocios**,
+elegido después de ver los resultados. Eso no significa que cualquier negocio lo consiga en cualquier
+local; si el negocio ya está decidido, se prueba en «Probar un negocio» con esos metros y ese alquiler
+(el botón de cada fila lo hace). Los otros 18 anuncios no están en el callejero del modelo y se quedan
+fuera del cálculo antes que inventarles una calle.
+
+El motor gana dos parámetros opcionales (`m2` y `rent_m2` en `negocio.cuenta`), con los valores de
+siempre por defecto: sin ellos, todos los números de la app son exactamente los de antes. Hay tests que
+lo fijan.
