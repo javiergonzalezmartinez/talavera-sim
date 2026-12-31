@@ -1547,3 +1547,59 @@ class TestRivalesEnLaApp(unittest.TestCase):
     def test_la_tabla_y_el_csv_llevan_la_columna(self):
         self.assertIn('<th class="num">Rivales</th>', self.html)
         self.assertIn("rivales_mismo_tipo_calle", self.html)
+
+
+class TestNegociosEnVenta(unittest.TestCase):
+    """docs/traspasos.js: los traspasos reales cruzados con el motor.
+
+    Un traspaso no se compara por lo que deja, sino por los meses que tarda en devolver lo que
+    pagas. Aquí se fija esa cuenta y las dos honestidades: nada sin calle se coloca, y lo que no
+    tiene un negocio equivalente en el catálogo no se valora.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        raiz = pathlib.Path(__file__).resolve().parents[1]
+        crudo = (raiz / "docs" / "traspasos.js").read_text(encoding="utf-8")
+        cls.datos = json.loads(crudo.split("window.TRASPASOS=", 1)[1].rstrip(";\n"))
+        cls.anuncios = json.loads((raiz / "raw" / "traspasos" / "anuncios.json").read_text(encoding="utf-8"))
+
+    def test_todos_los_anuncios_estan_valorados_o_fuera(self):
+        d = self.datos
+        self.assertEqual(len(d["filas"]) + len(d["fuera"]), d["resumen"]["anuncios"])
+        self.assertEqual(len(d["filas"]), d["resumen"]["valorables"])
+
+    def test_el_plazo_es_el_precio_entre_lo_que_deja_al_mes(self):
+        for f in self.datos["filas"]:
+            if f["plazo"] is None:
+                self.assertLessEqual(f["p50"], 0)
+                continue
+            self.assertAlmostEqual(f["plazo"], f["precio"] / f["p50"], places=6, msg=f["calle"])
+            self.assertGreater(f["p50"], 0)
+
+    def test_ordena_de_lo_que_antes_se_paga_solo(self):
+        plazos = [f["plazo"] for f in self.datos["filas"] if f["plazo"]]
+        self.assertEqual(plazos, sorted(plazos))
+        self.assertFalse(any(f["plazo"] for f in self.datos["filas"][len(plazos):]))
+
+    def test_lo_que_no_tiene_negocio_equivalente_no_se_valora(self):
+        fuera = self.datos["fuera"]
+        self.assertTrue(fuera)
+        for f in fuera:
+            self.assertIn("motivo", f)
+            self.assertNotIn("p50", f)
+
+    def test_los_precios_y_los_canones_son_los_del_anuncio(self):
+        por_id = {a["id"]: a for a in self.anuncios["anuncios"]}
+        for f in self.datos["filas"] + self.datos["fuera"]:
+            a = por_id[f["id"]]
+            self.assertEqual(f["precio"], a["precio"])
+            self.assertEqual(f["canon"], a["canon"])
+            self.assertEqual(f["m2"], a["m2"])
+
+    def test_un_precio_sin_beneficio_no_se_paga_nunca(self):
+        import build_traspasos
+        self.assertIsNone(build_traspasos.plazo(50000, 0))
+        self.assertIsNone(build_traspasos.plazo(50000, -100))
+        self.assertAlmostEqual(build_traspasos.plazo(12000, 1000), 12.0)

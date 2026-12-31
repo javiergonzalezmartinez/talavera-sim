@@ -31,6 +31,8 @@ de planta farmacéutica: mismo espíritu, otra escala.
 - **Qué abrir y dónde**: 3.080 combinaciones de negocio y calle, trabajando tú dentro y con todo el personal en nómina.
 - **Locales que se alquilan**: 42 anuncios de idealista; en los 36 que se han podido situar dice qué negocio dejaría más
   con sus metros y su precio, cuántos de ese mismo tipo tiene ya la calle y a qué distancia está el más cercano.
+- **Negocios en venta**: los traspasos reales de la ciudad, con lo que piden, el canon que heredas y **en cuántos meses se
+  paga solo** lo que pagas, que es lo que de verdad se compara al comprar un negocio en marcha.
 - **Candidatos**: guarda los que te gusten y compáralos en una tabla, aunque sean negocios distintos.
 - **Informe para el banco**: veredicto, las dos formas de montarlo, qué queda si te pagas un sueldo, cuenta, supuestos y
   gráficos del año, de la caja y del horario. Se imprime en dos páginas.

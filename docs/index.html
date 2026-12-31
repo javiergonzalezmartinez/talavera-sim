@@ -167,6 +167,7 @@
     <button data-tab="mapa">Mapa</button>
     <button data-tab="negocio">Probar un negocio</button>
     <button data-tab="locales">Locales en alquiler</button>
+    <button data-tab="venta">Negocios en venta</button>
     <button data-tab="reco">Qué abrir y dónde</button>
     <button data-tab="ejemplos">Ejemplos</button>
     <button data-tab="comparar">Comparar</button>
@@ -319,6 +320,10 @@
     <div id="localesWrap"></div>
   </section>
 
+  <section id="tab-venta" class="hidden">
+    <div id="ventaWrap"></div>
+  </section>
+
   <section id="tab-oport" class="hidden">
     <div class="card">
       <h2>Dónde falta qué</h2>
@@ -368,6 +373,7 @@
 <script src="sensibilidad.js"></script>
 <script src="avanzado.js"></script>
 <script src="locales.js"></script>
+<script src="traspasos.js"></script>
 <script src="robustez.js"></script>
 <script>
 "use strict";
@@ -1740,6 +1746,65 @@ function renderLocales(){
   });
 }
 
+// ---------------------------------------------------------------- negocios en venta
+// Un traspaso no se compara por lo que deja, sino por lo que tarda en devolver lo que pagas.
+// Los anuncios y su fecha vienen de build_traspasos.py.
+function renderVenta(){
+  const wrap = document.getElementById("ventaWrap"), T = window.TRASPASOS;
+  if(!T){ wrap.innerHTML = `<div class="card"><h2>Negocios en venta</h2><div class="muted">No se han cargado los traspasos.</div></div>`; return; }
+  const r = T.resumen, filas = T.filas || [], fuera = T.fuera || [];
+  const plazo = f => f.plazo == null ? "no se paga solo" : `${fmt(f.plazo, 0)} meses`;
+  const fila = f => `<div class="${f.tipo?"click":""}"${f.tipo?` data-venta="${f.i}"`:""} style="padding:10px 0;border-top:1px solid #1e2833">
+      <div><b>${esc(f.rotulo)}</b> <span class="muted">${esc(f.calle)}${f.numero?", "+esc(f.numero):""}${f.barrio?" · "+esc(f.barrio):""}</span></div>
+      <div class="muted">${eur(f.precio)} de traspaso${f.precio_antes?` <s>${eur(f.precio_antes)}</s>`:""} ·
+        canon ${eur(f.canon)}/mes · ${fmt(f.m2)} m²${f.exacta?"":" · ubicación aproximada"}</div>
+      ${f.tipo ? `<div style="margin-top:4px">Deja <b>${colorea(f.p50, SMI)}/mes</b> <span class="muted">contigo dentro, según el modelo</span></div>
+        <div class="muted">En un año malo, ${eur(f.p10)}. Con todo el personal en nómina, ${eur(f.p50_nomina)}/mes.</div>
+        <div style="margin-top:3px"><b>Se paga solo en ${plazo(f)}</b>
+          <span class="muted">— aquí ya está montado: el modelo pediría ${eur(f.montar)} para abrirlo desde cero.</span></div>`
+        : `<div class="muted" style="margin-top:4px">${esc(f.motivo || "no se puede valorar con el modelo")}.</div>`}
+    </div>`;
+  wrap.innerHTML = `
+    <div class="card">
+      <h2>Los ${fmt(r.anuncios)} negocios en venta de Talavera</h2>
+      <div class="muted">Son los traspasos reales de ${esc(T.fuente||"los portales")} del ${esc(T.fecha||"último día")}. Un traspaso no se
+      compara como un alquiler: pagas por la clientela y las instalaciones que ya están funcionando, y casi siempre heredas el alquiler del
+      local. Por eso lo que ordena la lista no es el precio ni lo que deja, sino <b>cuánto tarda en devolverte lo que pagas</b>: el
+      traspaso dividido entre lo que dejaría al mes según el modelo, con esos metros y ese canon. Toca uno para probarlo con sus números.</div>
+      <div class="kpis" style="margin-top:10px">
+        <div class="kpi"><b>${r.valorables} de ${r.anuncios}</b><span>se pueden valorar con el modelo</span></div>
+        <div class="kpi"><b>${r.mediana_plazo?fmt(r.mediana_plazo,0)+" meses":"–"}</b><span>la mediana para devolver el traspaso</span></div>
+        <div class="kpi"><b>${eur(r.mediana_precio||0)}</b><span>la mediana de lo que piden</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Lo que hay, de lo que antes se paga solo a lo que no</h2>
+      ${filas.map(fila).join("")}
+    </div>
+    ${fuera.length?`<div class="card">
+      <h2>${fuera.length===1?"El que no se puede valorar":"Los que no se pueden valorar"}</h2>
+      <div class="muted">Se quedan fuera antes que inventarles una cuenta:</div>
+      ${fuera.map(f=>`<div class="muted" style="margin-top:4px">${esc(f.rotulo)} en ${esc(f.calle)}: ${esc(f.motivo)}.</div>`).join("")}
+    </div>`:""}
+    <div class="card">
+      <h2>Lo que esto no dice</h2>
+      <div class="muted">Lo que deja es lo que dejaría <b>según el modelo</b>, no lo que factura hoy quien lo vende: el anuncio no lo dice
+      (solo las farmacias declaran facturación, y esas van aparte, por zonas). Lo que pagas es, en buena parte, una clientela que el modelo
+      no puede ver. El precio y el canon son los que piden y el anuncio puede estar ya vendido; el local casi siempre se hereda con su
+      contrato, cuyos años hay que mirar. Y el plazo supone que el negocio va como un negocio medio de su tipo en esa calle: si el que
+      vende tiene algo que lo hace distinto, ni bueno ni malo lo va a ver el modelo.</div>
+    </div>`;
+  wrap.querySelectorAll("[data-venta]").forEach(d=>{
+    d.onclick = ()=>{ const f = filas.find(x=>x.i===+d.dataset.venta);
+      if(!f || !f.tipo) return;
+      eligeNegocio(f.tipo);
+      state.params = {...state.params, m2:f.m2, rentOverride:f.canon/f.m2, dentro:true};
+      syncParams();
+      setLocation(MOT.lugarDeCalle(f.calle_modelo), {rentOverride:f.canon/f.m2, m2:f.m2});
+      showTab("negocio"); scrollTo(0,0); };
+  });
+}
+
 // Abre «Probar un negocio» con ese anuncio puesto: sus metros y su alquiler.
 function probarLocal(i){
   const L = window.LOCALES, f = (L.filas||[]).find(x=>x.i===i);
@@ -2554,7 +2619,7 @@ function showTab(name){
       const n = b.parentNode; n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth-b.offsetWidth)/2; }
     else b.removeAttribute("aria-current");
   });
-  ["resumen","mapa","negocio","comparar","contar","calles","oport","analisis","reco","ejemplos","fuentes","modelo","locales"].forEach(t=>{
+  ["resumen","mapa","negocio","comparar","contar","calles","oport","analisis","reco","ejemplos","fuentes","modelo","locales","venta"].forEach(t=>{
     document.getElementById("tab-"+t).classList.toggle("hidden", t!==name);
   });
   if(name==="resumen") renderResumen();
@@ -2566,6 +2631,7 @@ function showTab(name){
   if(name==="calles") renderStreets((document.getElementById("streetSearch")||{}).value || "");
   if(name==="oport"){ renderOport(); renderCubre(); }
   if(name==="locales" && window.LOCALES) renderLocales();
+  if(name==="venta" && window.TRASPASOS) renderVenta();
   if(name==="ejemplos") renderEjemplos();
   if(name==="fuentes") renderFuentes();
   if(name==="modelo") renderModelo();

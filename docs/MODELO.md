@@ -657,3 +657,35 @@ costar una lista nueva cada fila.
 El mapa no tiene todos los locales, y eso vale para las tres pantallas: el conteo es de los que están
 dibujados. Los que faltan siguen dentro de la cuenta —el motor reparte su gasto por donde vive la gente
 y donde ya hay comercio—, pero no se pueden señalar en un mapa que no los tiene.
+
+## 39. Los negocios en venta (traspasos)
+
+Un local en alquiler y un negocio en traspaso no son la misma decisión. En el alquiler compras un
+sitio vacío y lo montas; en el traspaso compras una clientela, unas instalaciones que ya funcionan y,
+casi siempre, el contrato de alquiler del local. Por eso la pestaña «Negocios en venta» no ordena por
+lo que deja, sino por **los meses que tarda lo que deja en devolver lo que pagas**: el traspaso
+dividido entre el beneficio mensual que el modelo calcula para ese negocio, con esos metros y ese
+canon (`build_traspasos.py`).
+
+- **El negocio ya está decidido.** No se buscan los 21 tipos: se valora el que el anuncio ya es
+  (cafetería, bar, restaurante…), con la cuenta de siempre y sin elegir el mejor. La tabla de
+  equivalencias está en el script, a la vista: el «bar» de Avenida Salvador Allende se valora como
+  restaurante porque el anuncio vende restaurante y espacio de eventos; la carnicería de Plaza del
+  Reloj no se valora porque el catálogo no tiene carnicería y no se inventa una.
+- **La calle se empareja con el mismo criterio que los alquileres** (`scripts/alquiler.py`), así que
+  «Avenida Pío XII» cae en «Avenida de Pío XII». Un anuncio con ubicación aproximada se dice
+  («ubicación aproximada») y no se le pone número.
+- **Lo que deja es del modelo, no del vendedor.** El anuncio no dice cuánto factura ese negocio; dice
+  lo que pide. Lo que se paga es, en buena parte, una clientela que el modelo no puede ver, y la
+  pestaña lo escribe tal cual. Solo las farmacias declaran facturación, y esas van aparte.
+- **Montar y comprar no se suman como si fueran lo mismo.** La fila enseña lo que el modelo pediría
+  para abrir ese negocio desde cero, y aclara que aquí ya está montado: lo que pagas es el traspaso.
+
+Los datos son los seis traspasos que idealista tenía en Talavera el 31 de diciembre de 2026, con su
+precio, su canon y sus metros (`raw/traspasos/anuncios.json`), y el séptimo anuncio de esa página se
+descarta porque no es un traspaso (alquila una sala de 16 m²). El precio y la fecha se enseñan tal
+cual: son anuncios públicos y el precio es el que piden, no el que se firma.
+
+Las farmacias no caben en esta tabla y no se fuerzan: su traspaso es la licencia, la dirección no se
+publica hasta contactar y el precio casi nunca está en el anuncio. Van en un bloque propio por zonas,
+con lo que el vendedor declara y sin inventarles una calle.

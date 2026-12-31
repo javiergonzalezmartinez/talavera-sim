@@ -1,0 +1,110 @@
+{
+ "fuente": "idealista",
+ "seccion": "traspasos",
+ "capturado": "2026-12-31",
+ "url": "https://www.idealista.com/traspasos/talavera-de-la-reina-toledo/",
+ "anuncios": [
+  {
+   "id": "112184604",
+   "tipo": "cafeteria",
+   "rotulo": "Cafetería",
+   "calle": "Avenida Pío XII",
+   "numero": "5",
+   "barrio": "Centro - Corte Inglés",
+   "precio": 55000,
+   "precio_antes": 75000,
+   "canon": 900,
+   "m2": 100,
+   "pie_de_calle": true,
+   "ubicacion_exacta": true,
+   "nota": "Equipada y funcionando, zona de mucho paso junto a instituto, colegio y SEPE."
+  },
+  {
+   "id": "112170113",
+   "tipo": "bar",
+   "rotulo": "Bar",
+   "calle": "Avenida Salvador Allende",
+   "numero": "3",
+   "barrio": "Casco Antiguo",
+   "precio": 80000,
+   "precio_antes": null,
+   "canon": 360,
+   "m2": 237,
+   "pie_de_calle": true,
+   "ubicacion_exacta": true,
+   "nota": "Restaurante y espacio de eventos dentro de los Jardines; el precio es el total del traspaso y el canon va aparte."
+  },
+  {
+   "id": "112932335",
+   "tipo": "restaurante",
+   "rotulo": "Negocio de restauración",
+   "calle": "Avenida Toledo",
+   "numero": null,
+   "barrio": "Centro - Corte Inglés",
+   "precio": 75000,
+   "precio_antes": null,
+   "canon": 860,
+   "m2": 105,
+   "pie_de_calle": true,
+   "ubicacion_exacta": false,
+   "nota": "Restaurante-cervecería en funcionamiento; el anuncio da ubicación aproximada, sin número."
+  },
+  {
+   "id": "113158269",
+   "tipo": "cafeteria",
+   "rotulo": "Cafetería",
+   "calle": "Calle Alfares",
+   "numero": "1",
+   "barrio": "Casco Antiguo",
+   "precio": 25000,
+   "precio_antes": 29999,
+   "canon": 890,
+   "m2": 150,
+   "pie_de_calle": true,
+   "ubicacion_exacta": true,
+   "nota": "Tres plantas útiles y sótano, reformado y en buen estado."
+  },
+  {
+   "id": "112709213",
+   "tipo": "carniceria",
+   "rotulo": "Carnicería",
+   "calle": "Plaza del Reloj",
+   "numero": "s/n",
+   "barrio": "Casco Antiguo",
+   "precio": 19900,
+   "precio_antes": null,
+   "canon": 800,
+   "m2": 120,
+   "pie_de_calle": true,
+   "ubicacion_exacta": true,
+   "nota": "Local de alimentación equipado; el anuncio dice clientela consolidada durante veinte años."
+  },
+  {
+   "id": "113178564",
+   "tipo": "restaurante",
+   "rotulo": "Restaurante",
+   "calle": "Calle de Murillo",
+   "numero": null,
+   "barrio": "Hospital - Nuevo Centro",
+   "precio": 25000,
+   "precio_antes": null,
+   "canon": 900,
+   "m2": 95,
+   "pie_de_calle": true,
+   "ubicacion_exacta": true,
+   "nota": "Restaurante-cervecería de diseño en activo, un año de uso, mobiliario y equipamiento incluidos."
+  }
+ ],
+ "descartados": [
+  {
+   "id": "106796538",
+   "motivo": "no es un traspaso: alquila una sala de 16 m² a un profesional sanitario (1 €)",
+   "rotulo": "Clínica de fisioterapia",
+   "calle": "Calle de Murillo",
+   "m2": 16,
+   "precio": 1,
+   "canon": 400
+  }
+ ],
+ "nota": "Campos copiados del anuncio el 31-dic-2026: precio del traspaso, canon mensual del local, metros y calle. Ninguno declara facturación. El precio y el canon son los que piden, y el anuncio puede estar ya vendido."
+}
