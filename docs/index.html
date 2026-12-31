@@ -1650,6 +1650,7 @@ function renderStreets(filter=""){
 // Un local concreto que está en alquiler: sus metros, su alquiler real y el negocio que
 // mejor le va de los que caben en ese tamaño. Los números vienen de build_locales.py.
 let ORDEN_LOCALES = "queda";
+let SOLO_SIN_RIVALES = false;   // en «Qué abrir y dónde»: ver solo las calles sin rivales del tipo elegido
 // Lo que ya hay del mismo tipo en esa calle y dónde está el rival más cercano. Los locales son los
 // del mapa (OpenStreetMap y Overture), los mismos con los que el modelo reparte el gasto.
 function textoYaHay(y, calle){
@@ -2407,16 +2408,25 @@ function renderReco(){
   const sel = document.getElementById("recoTipo");
   sel.onchange = ()=>{
     const cont = document.getElementById("recoCalles"), b2b = MOT.tipoDe(sel.value).canal==="b2b";
+    const todas = cuentas(sel.value);
+    const sinRivales = x => { const y = rivalesEn(sel.value, x.calle); return !y || y.b2b || !y.n_calle; };
+    const libres = todas.filter(sinRivales).length;
+    const lista = (SOLO_SIN_RIVALES && !b2b ? todas.filter(sinRivales) : todas).slice(0, 20);
     cont.innerHTML = `<div class="scroll"><table><thead><tr><th>Calle</th><th class="num">Rivales</th><th class="num">El sitio</th>
       <th class="num">Tú dentro<div class="muted">y año malo</div></th><th class="num">En nómina</th></tr></thead><tbody>
-      ${cuentas(sel.value).slice(0,20).map(x=>`<tr class="click" data-calle="${esc(x.calle)}" data-tipo="${sel.value}" data-dentro="1">
+      ${lista.map(x=>`<tr class="click" data-calle="${esc(x.calle)}" data-tipo="${sel.value}" data-dentro="1">
         <td>${esc(x.calle)}</td><td class="num">${celdaRivales(rivalesEn(sel.value, x.calle))}</td>
         <td class="num">${b2b?"–":veces(x.dentro.sitio)}</td>
         <td class="num">${colorea(x.dentro.p50, SMI)}<div class="muted">${colorea(x.dentro.p10)}</div></td>
         <td class="num">${colorea(x.con.p50)}</td></tr>`).join("")}</tbody></table></div>
       <div class="muted" style="margin-top:4px">${b2b?"No vive de la calle: ganan las más baratas de alquilar.":"«El sitio» es cuánto vende de más o de menos que uno normal."}
       «Rivales» son los locales del mismo tipo que ya hay en esa calle, y debajo, lo lejos que está el más cercano. Bajo cada
-      cifra de «Tú dentro» va lo que queda en un año malo.</div>`;
+      cifra de «Tú dentro» va lo que queda en un año malo.</div>
+      ${b2b?"":`<label class="muted" style="display:flex;gap:8px;align-items:center;margin-top:6px">
+        <input type="checkbox" id="recoSinRivales" ${SOLO_SIN_RIVALES?"checked":""} style="width:18px;height:18px">
+        Ver solo las calles sin ningún rival de este tipo (${fmt(libres)} de ${fmt(todas.length)})</label>`}`;
+    const chk = cont.querySelector("#recoSinRivales");
+    if(chk) chk.onchange = ()=>{ SOLO_SIN_RIVALES = chk.checked; sel.onchange(); };
     conectaFilas(cont);
   };
   sel.onchange();

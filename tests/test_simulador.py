@@ -1665,3 +1665,23 @@ class TestTraspasoEnLaFichaDeCalle(unittest.TestCase):
         self.assertIn("${eur(t.precio)}", self.html)
         self.assertIn("${eur(t.canon)}/mes", self.html)
         self.assertIn('"no se paga solo"', self.html)
+
+
+class TestFiltroSinRivales(unittest.TestCase):
+    """El filtro de «Qué abrir y dónde»: ver solo las calles sin rivales del tipo elegido."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_el_filtro_existe_y_cuenta_las_libres(self):
+        self.assertIn('id="recoSinRivales"', self.html)
+        self.assertIn("Ver solo las calles sin ningún rival de este tipo", self.html)
+
+    def test_filtra_por_la_calle_del_tipo_elegido(self):
+        self.assertIn("const sinRivales = x => { const y = rivalesEn(sel.value, x.calle); return !y || y.b2b || !y.n_calle; };", self.html)
+        self.assertIn("(SOLO_SIN_RIVALES && !b2b ? todas.filter(sinRivales) : todas)", self.html)
+
+    def test_los_que_venden_a_empresas_no_enseñan_el_filtro(self):
+        self.assertIn('${b2b?"":`<label class="muted"', self.html)
