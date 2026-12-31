@@ -20,7 +20,7 @@
 </nav>
 <main>
   <section id="escena" aria-label="La tienda en 3D">
-    <canvas id="lienzo" aria-label="Vista en 3D de la tienda. Arrastra para girar, pellizca para acercar y toca a alguien o algo para saber más."></canvas>
+    <canvas id="lienzo" aria-label="Vista en 3D de la tienda y de la plaza. Arrastra para girar, pellizca para acercar y toca a alguien o algo para saber más."></canvas>
     <div id="globos" aria-hidden="true"></div>
     <div id="vistas" class="tira" role="group" aria-label="Vistas"></div>
     <div id="ficha" hidden></div>
@@ -29,6 +29,7 @@
       <div class="fila">
         <button id="play" aria-label="Parar o seguir"></button>
         <div id="reloj"><b id="hora">10:00</b><span id="fecha"></span></div>
+        <button id="voz" aria-label="Sonido de la plaza" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 7h3l5-4v14l-5-4H3z"/><path d="M13.5 6.5a5 5 0 0 1 0 7M15.5 4a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div id="ritmo" role="group" aria-label="Velocidad"></div>
       </div>
       <div id="pista"><div id="abiertas"></div><input id="barra" type="range" min="28800" max="82800" step="10" aria-label="Hora del día"></div>
@@ -41,6 +42,6 @@
   </div>
 </main>
 <script src="js/datos.js"></script><script src="js/plaza.js"></script><script src="js/ajuste.js"></script><script src="js/resultados.js"></script>
-<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/escena.js"></script><script src="js/app.js"></script>
+<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/plano.js"></script><script src="js/plazareal.js"></script><script src="js/gente.js"></script><script src="js/sonido.js"></script><script src="js/escena.js"></script><script src="js/app.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   const T = TIENDA_DATOS, M = TIENDA_MOTOR, P = TIENDA_PLAZA, R = TIENDA_RESULTADOS, {ARTICULOS: A, POR_ID, FAMILIAS, PROVEEDORES} = T;
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const num = (v, d = 0) => { const [a, b] = Math.abs(v).toFixed(d).split("."); return (v < 0 && +Math.abs(v).toFixed(d) ? "−" : "") + a.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (b ? "," + b : ""); };
-  const eur = (v, d = 0) => num(v, d) + "\u00a0€", hhmm = t => String(Math.floor(t / 3600)).padStart(2, "0") + ":" + String(Math.floor(t % 3600 / 60)).padStart(2, "0"), min2 = s => s < 60 ? Math.round(s) + " s" : Math.floor(s / 60) + " min" + (s < 600 && Math.round(s % 60) ? " " + Math.round(s % 60) + " s" : "");
+  const eur = (v, d = 0) => num(v, d) + "\u00a0€", hhmm = t => String(Math.floor(t / 3600) % 24).padStart(2, "0") + ":" + String(Math.floor(t % 3600 / 60)).padStart(2, "0"), min2 = s => s < 60 ? Math.round(s) + " s" : Math.floor(s / 60) + " min" + (s < 600 && Math.round(s % 60) ? " " + Math.round(s % 60) + " s" : "");
   const pct = (v, d = 0) => num(v * 100, d) + "\u00a0%", suma = v => v.reduce((a, b) => a + b, 0), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), h1 = v => { const m = Math.round(v * 60); return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
   const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin memoria no pasa nada */ } };
   const respira = () => new Promise(r => setTimeout(r));
@@ -16,6 +16,7 @@
   const esBase = () => !Object.keys(cambios).length;
 
   // ------------------------------------------------------------ ir a un día: se simula desde el 1 de enero o desde la última foto
+  const finDia = () => dia === 364 ? 86640 : 82800;       // el 31 de diciembre sigue hasta después de las uvas
   async function irA(n, hora) {
     n = clamp(n, 0, 364); const mio = ++turno; let desde = -1; for (const k of fotos.keys()) if (k <= n && k > desde) desde = k;
     let e = desde >= 0 ? structuredClone(fotos.get(desde)) : M.abre(cambios), t0 = performance.now(); if (desde < 0) fotos.set(0, structuredClone(e));
@@ -24,7 +25,7 @@
     const d = M.dia(e, {detalle: true}); d.log.sort((a, b) => a.t - b.t); est = e; D = d; dia = n; if (hora != null) t = hora; else if (d.franjas.length && (t < d.franjas[0][0] * 3600 - 4000 || t > d.franjas[d.franjas.length - 1][1] * 3600 + 1800)) t = d.franjas[0][0] * 3600 - 120;
     sel = null; $("ficha").hidden = true; ultLog = -1; if (escena) { escena.sigueA(null); escena.ponDia(d); }
     $("fecha").textContent = d.fecha.texto + (d.evento ? " · " + d.evento : ""); $("saltar").value = ""; $("antes").disabled = n === 0; $("despues").disabled = n === 364;
-    $("abiertas").innerHTML = d.franjas.map(([a, b]) => `<i style="left:${(a - 8) / 15 * 100}%;width:${(b - a) / 15 * 100}%"></i>`).join(""); $("cargando").hidden = true; dibuja();
+    const largo = (finDia() / 3600 - 8); $("barra").max = finDia(); $("abiertas").innerHTML = d.franjas.map(([a, b]) => `<i style="left:${(a - 8) / largo * 100}%;width:${(b - a) / largo * 100}%"></i>`).join(""); $("cargando").hidden = true; dibuja();
   }
 
   // ------------------------------------------------------------ reloj y mandos
@@ -33,12 +34,14 @@
   $("play").onclick = () => { marcha = !marcha; pinPlay(); };
   const RITMOS = [1, 5, 20, 120]; $("ritmo").innerHTML = RITMOS.map(r => `<button data-r="${r}">×${r}</button>`).join(""); const pinRitmo = () => { for (const b of $("ritmo").children) { b.classList.toggle("si", +b.dataset.r === ritmo); b.setAttribute("aria-pressed", +b.dataset.r === ritmo); } };
   $("ritmo").onclick = e => { const r = e.target.dataset.r; if (r) { ritmo = +r; marcha = true; pinPlay(); pinRitmo(); } };
+  $("voz").onclick = () => { const v = TIENDA_SONIDO.pon(!TIENDA_SONIDO.si()); $("voz").setAttribute("aria-pressed", v); $("voz").classList.toggle("si", v); };
   $("barra").oninput = e => { t = +e.target.value; ultLog = -1; vivo(true); };
   $("antes").onclick = () => irA(dia - 1); $("despues").onclick = () => irA(dia + 1);
-  { const op = [["", "Ir a…"], ["01-04", "4 de enero: compras de Reyes"], ["02-03", "3 de febrero: un miércoles flojo"], ["04-24", "24 de abril: un sábado"], ["05-14", "14 de mayo: ferias de San Isidro"], ["07-15", "15 de julio: calor"], ["08-11", "11 de agosto: cerrado"], ["09-18", "18 de septiembre: ferias"], ["10-26", "26 de octubre: martes"], ["12-02", "2 de diciembre: hay cata"], ["12-23", "23 de diciembre: el día grande"]]; $("saltar").innerHTML = op.map(([v, n]) => `<option value="${v}">${n}</option>`).join("") + M.MESES.map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}-01">1 de ${m}</option>`).join(""); $("saltar").onchange = e => { if (e.target.value) irA(M.indice(e.target.value)); }; }
-  const VI = [["tienda", "Tienda"], ["mostrador", "Mostrador"], ["barra", "Barra"], ["vinos", "Baldas"], ["trastienda", "Trastienda"], ["plaza", "Plaza"], ["reloj", "Reloj"], ["planta", "Desde arriba"]]; let vistaYa = "tienda";
+  { const op = [["", "Ir a…"], ["01-04", "4 de enero: compras de Reyes"], ["02-03", "3 de febrero: un miércoles flojo"], ["04-24", "24 de abril: un sábado"], ["05-14", "14 de mayo: ferias de San Isidro"], ["07-15", "15 de julio: calor"], ["08-11", "11 de agosto: cerrado"], ["09-18", "18 de septiembre: ferias"], ["10-26", "26 de octubre: martes"], ["12-02", "2 de diciembre: hay cata"], ["12-23", "23 de diciembre: el día grande"], ["uvas", "31 de diciembre: las campanadas"]]; $("saltar").innerHTML = op.map(([v, n]) => `<option value="${v}">${n}</option>`).join("") + M.MESES.map((m, i) => `<option value="${String(i + 1).padStart(2, "0")}-01">1 de ${m}</option>`).join(""); $("saltar").onchange = e => { const v = e.target.value; if (v === "uvas") return campanadas(); if (v) irA(M.indice(v)); };
+    async function campanadas() { await irA(364, 23 * 3600 + 3570); vistaYa = null; if (escena) escena.vista("campanadas"); ritmo = 1; marcha = true; pinPlay(); pinRitmo(); pinVista(); } }
+  const VI = [["tienda", "Tienda"], ["paseo", "Dar un paseo"], ["mostrador", "Mostrador"], ["barra", "Barra"], ["vinos", "Baldas"], ["trastienda", "Trastienda"], ["plaza", "Fachada"], ["reloj", "Reloj"], ["aerea", "Plaza entera"], ["corredera", "Corredera"], ["sanfrancisco", "San Francisco"], ["planta", "Plano"]]; let vistaYa = "tienda";
   $("vistas").innerHTML = VI.map(([v, n]) => `<button data-v="${v}">${n}</button>`).join(""); const pinVista = () => { for (const b of $("vistas").children) b.classList.toggle("si", b.dataset.v === vistaYa); };
-  $("vistas").onclick = e => { const v = e.target.dataset.v; if (v && escena) { vistaYa = v; escena.vista(v); pinVista(); sel = null; $("ficha").hidden = true; } };
+  $("vistas").onclick = e => { const v = e.target.dataset.v; if (v && escena) { vistaYa = v; if (v === "paseo") { escena.pasea(); if (!marcha) { marcha = true; pinPlay(); } } else escena.vista(v); pinVista(); sel = null; $("ficha").hidden = true; } };
 
   // ------------------------------------------------------------ ficha de lo que se toca
   const HACE = {anda: "Va andando", mira: "Mira", coge: "Coge género", espera: "Espera", pide: "Pide en el mostrador", paga: "Paga", come: "Está tomando algo", corta: "Corta", cobra: "Cobra", sirve: "Sirve la barra", trabaja: "Trabaja", repone: "Repone", recibe: "Recibe género", entrega: "Entrega", habla: "Dirige la cata", para: "Está parado"};
@@ -46,6 +49,7 @@
   const linTxt = l => `${l.u === "g" ? l.q + " g de " : l.q > 1 ? l.q + " × " : ""}${l.n}`;
   // junta las líneas repetidas de un tique: cuatro vermuts, dos cuñas del mismo queso
   const junta = ls => { const m = new Map(); for (const l of ls) { const k = l.n + l.u, y = m.get(k); if (y) { y.q += l.q; y.pvp += l.pvp; } else m.set(k, {...l}); } return [...m.values()]; };
+  const lista = v => v.length < 2 ? v.join("") : v.slice(0, -1).join(", ") + " y " + v[v.length - 1];
   function ficha() {
     const f = $("ficha"); if (!sel || !D) { f.hidden = true; return; } let h = "";
     if (sel.persona) {
@@ -59,6 +63,7 @@
       const x = D.temps && D.temps[clamp(Math.floor(t / 300), 0, 287)], n = {caja: "La caja", barra: "La barra", cortadora: "La cortadora", camara: "La cámara"}[sel.mueble] || (T.LOCAL.muebles[sel.mueble] || {}).n, ex = {vitrina: x && `Está a ${num(x[1], 1)} °C.`, camara: x && `Está a ${num(x[2], 1)} °C.`, caja: `Lleva cobrados ${eur(suma(D.tickets.filter(q => q.t <= t).map(q => q.bruto)), 2)}.`, cortadora: "Se desmonta y se desinfecta cada noche. Tarda unos 9 minutos."}[sel.mueble]; if (!n) { f.hidden = true; return; }
       const as = A.filter(a => a.mueble === sel.mueble && (!a.corte || sel.mueble === "vitrina")); h = `<h3>${esc(n)}</h3>${ex ? `<p>${ex}</p>` : ""}${as.length ? `<p>${as.length} artículos simulados: ${esc(as.slice(0, 4).map(a => a.n).join("; "))}${as.length > 4 ? "…" : ""}</p>` : ""}`;
     }
+    else if (sel.edificio) { const e = sel.edificio; h = `<h3>${esc(e.titulo)}</h3>${e.sabe ? `<p>${esc(e.sabe)}</p>` : ""}${e.negocios && e.negocios.length ? `<p>En el mapa figura${e.negocios.length > 1 ? "n" : ""} ${esc(lista(e.negocios))}.</p>` : ""}<dl>${e.m2 ? `<dt>Planta en el mapa</dt><dd>${num(e.m2)} m²</dd>` : ""}${e.plantas ? `<dt>Plantas</dt><dd>${e.plantas}</dd>` : e.supuestas ? `<dt>Plantas, supuestas</dt><dd>${e.supuestas}</dd>` : ""}</dl>${e.supuestas ? '<p class="sup">Color, balcones y ventanas son supuestos.</p>' : ""}`; }
     f.innerHTML = h + '<button class="x" aria-label="Cerrar">×</button>'; f.hidden = false;
   }
   $("ficha").onclick = e => { if (e.target.closest(".x")) { sel = null; escena.sigueA(null); ficha(); } };
@@ -81,7 +86,7 @@
   }
   $("p-tienda").onclick = e => { const f = e.target.dataset.f; if (f) { filtro = f; vivo(true); } };
   const LUGAR = {venta: [6, 1.7, 3.2], barra: [6, 1.8, 9], corte: [6.4, 1.9, 5.6], cola: [5, 2, 5.4], falta: [4, 2, 5], genero: [2, 1.8, 6]};
-  function globo(l) { if (!escena || !["venta", "cola", "falta"].includes(l.tipo) || $("globos").children.length > 4) return; const p = escena.enPantalla(...(LUGAR[l.tipo])); if (!p) return; const b = document.createElement("b"); b.textContent = l.tipo === "venta" ? "+" + eur(l.eur, 2) : l.tipo === "cola" ? "Se va sin comprar" : "No queda"; if (l.tipo !== "venta") b.className = "mal"; b.style.left = clamp(p[0], 70, $("globos").parentNode.clientWidth - 70) + "px"; b.style.top = clamp(p[1], 80, 900) - Math.random() * 24 + "px"; $("globos").append(b); setTimeout(() => { b.style.opacity = 0; }, 1500); setTimeout(() => b.remove(), 2000); }
+  function globo(l) { if (l.tipo === "venta") TIENDA_SONIDO.venta(); if (!escena || !["venta", "cola", "falta"].includes(l.tipo) || $("globos").children.length > 4) return; const p = escena.enPantalla(...(LUGAR[l.tipo])); if (!p) return; const b = document.createElement("b"); b.textContent = l.tipo === "venta" ? "+" + eur(l.eur, 2) : l.tipo === "cola" ? "Se va sin comprar" : "No queda"; if (l.tipo !== "venta") b.className = "mal"; b.style.left = clamp(p[0], 70, $("globos").parentNode.clientWidth - 70) + "px"; b.style.top = clamp(p[1], 80, 900) - Math.random() * 24 + "px"; $("globos").append(b); setTimeout(() => { b.style.opacity = 0; }, 1500); setTimeout(() => b.remove(), 2000); }
 
   // ------------------------------------------------------------ dibujitos
   const ancho = el => Math.max(280, Math.min(760, (el.clientWidth || 400)));
@@ -160,7 +165,7 @@
   async function aplica() { if (simulando) await simulando; cambios = {...borrador}; guarda("despensa.cfg", cambios); fotos = new Map(); anoMio = null; caja().scrollTop = 0; await irA(dia); if (!esBase()) { const p = $("prog2"), h = $("p-decide").querySelector("h2"); if (p) { p.hidden = false; $("va").disabled = true; h.textContent = "Simulando tu año"; h.after(p); } await simula(v => { if (p) p.value = v; }); } dibuja(); caja().scrollTop = 0; }
 
   // ------------------------------------------------------------ fuentes
-  function pFuentes() { const gs = [...new Set(T.FUENTES.map(f => f[0]))]; $("p-fuentes").innerHTML = `<h2>Qué es real y qué me he inventado</h2><p>El alquiler, los impuestos, los sueldos y la luz tienen fuente. La gente que pasa la calcula el simulador de negocios: nadie la ha contado en la plaza. El reparto del local, los clientes y los precios de cada artículo son supuestos, y están aquí abajo.</p><h3>Cómo funciona</h3><p>Cada cliente, cada empleado y cada furgoneta es un proceso que anda, espera, pide y cobra. Cada botella y cada pieza de queso tiene su lote, su coste y su caducidad. Un año son unos ${num(R.base.entran)} clientes que entran y ${num(R.base.tickets)} tiques. Con la misma semilla sale siempre lo mismo, así que al comparar dos ideas entra la misma gente.</p><h3>Lo que es supuesto</h3><ul class="src">${T.SUPUESTOS.map(s => `<li>${esc(s)}</li>`).join("")}</ul>${gs.map(g => `<h3>${g}</h3><ul class="src">${T.FUENTES.filter(f => f[0] === g).map(f => `<li><b>${esc(f[1])}</b>${f[2] ? ": " + esc(f[2]) : ""}. <a href="${esc(f[4])}">${esc(f[3])}</a></li>`).join("")}</ul>`).join("")}<h3>Cerca de la plaza</h3><p>Las tiendas de alimentación parecidas más próximas, según OpenStreetMap y Overture Maps: ${P.rivales.slice(0, 5).map(r => esc(r.n) + " (" + r.m + " m)").join(", ")}. En la plaza misma no figura ninguna.</p><p class="nota">Datos de OpenStreetMap © sus colaboradores, bajo ODbL. Hecho con <a href="https://threejs.org">three.js</a>. Código en <a href="https://github.com/javiergonzalezmartinez/talavera-sim">talavera-sim</a>.</p>`; }
+  function pFuentes() { const gs = [...new Set(T.FUENTES.map(f => f[0]))]; $("p-fuentes").innerHTML = `<h2>Qué es real y qué me he inventado</h2><p>El alquiler, los impuestos, los sueldos y la luz tienen fuente. La gente que pasa la calcula el simulador de negocios: nadie la ha contado en la plaza. El reparto del local, los clientes y los precios de cada artículo son supuestos, y están aquí abajo.</p><h3>Cómo funciona</h3><p>Cada cliente, cada empleado y cada furgoneta es un proceso que anda, espera, pide y cobra. Cada botella y cada pieza de queso tiene su lote, su coste y su caducidad. Un año son unos ${num(R.base.entran)} clientes que entran y ${num(R.base.tickets)} tiques. Con la misma semilla sale siempre lo mismo, así que al comparar dos ideas entra la misma gente.</p><h3>Lo que es supuesto</h3><ul class="src">${T.SUPUESTOS.map(s => `<li>${esc(s)}</li>`).join("")}</ul>${gs.map(g => `<h3>${g}</h3><ul class="src">${T.FUENTES.filter(f => f[0] === g).map(f => `<li><b>${esc(f[1])}</b>${f[2] ? ": " + esc(f[2]) : ""}. <a href="${esc(f[4])}">${esc(f[3])}</a></li>`).join("")}</ul>`).join("")}<h3>Cerca de la plaza</h3><p>Las tiendas de alimentación parecidas más próximas, según OpenStreetMap y Overture Maps: ${P.rivales.slice(0, 5).map(r => esc(r.n) + " (" + r.m + " m)").join(", ")}. En la plaza misma no figura ninguna.</p><p class="nota">Plano de la plaza: OpenStreetMap © sus colaboradores, bajo ODbL, a través de Overture Maps. Hecho con <a href="https://threejs.org">three.js</a>. Código en <a href="https://github.com/javiergonzalezmartinez/talavera-sim">talavera-sim</a>.</p>`; }
 
   // ------------------------------------------------------------ secciones
   const SEC = {tienda: () => vivo(true), dia: pDia, genero: pGenero, cuentas: pCuentas, decide: pDecide, fuentes: pFuentes}; let ver = "tienda";
@@ -169,7 +174,7 @@
   addEventListener("hashchange", ruta); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (escena) escena.mide(); if (ver !== "tienda" && ver !== "decide") dibuja(); }, 150); });
 
   // ------------------------------------------------------------ en marcha
-  let ant = 0, saltos = 0; function bucle(ahora) { requestAnimationFrame(bucle); const dt = Math.min(.1, (ahora - ant) / 1000 || 0); ant = ahora; if (!D || document.hidden) return; if (marcha) { t += dt * ritmo; if (t > 23 * 3600) { t = 23 * 3600; marcha = false; pinPlay(); } } vivo(); if (escena && $("escena").offsetParent) { if (vistaYa && escena.siguiendo()) { vistaYa = null; pinVista(); } if (!simulando || ++saltos % 6 === 0) escena.pinta(t, dt); } }
+  let ant = 0, saltos = 0; function bucle(ahora) { requestAnimationFrame(bucle); const dt = Math.min(.1, (ahora - ant) / 1000 || 0); ant = ahora; if (!D || document.hidden) return; if (marcha) { t += dt * ritmo; if (t > finDia()) { t = finDia(); marcha = false; pinPlay(); } } vivo(); if (escena) TIENDA_SONIDO.paso(t, marcha ? ritmo : 0, {gente: clamp(D.pasan[clamp(Math.floor(t / 3600), 0, 23)] / 600 + (dia === 364 && t > 84600 ? 1 : 0), 0, 1), llueve: !!D.tiempo.lluvia[Math.floor(t / 3600)], dentro: escena.dentroCam(), dia: escena.dia(), fiesta: dia === 364}); if (escena && $("escena").offsetParent) { if (vistaYa && (escena.siguiendo() || vistaYa === "paseo" && !escena.paseando())) { vistaYa = null; pinVista(); } if (!simulando || ++saltos % 6 === 0) escena.pinta(t, dt); } }
   pinPlay(); pinRitmo(); pinVista();
   (async () => {
     $("cargatxt").textContent = "Montando las baldas"; await respira();
@@ -177,5 +182,5 @@
     try { escena = TIENDA_ESCENA.crea($("lienzo"), {alTocar: x => { sel = x; ficha(); }}); } catch (e) { $("lienzo").replaceWith(Object.assign(document.createElement("p"), {textContent: "Este navegador no puede dibujar en 3D. Lo demás funciona igual.", style: "padding:80px 20px;color:#14213d"})); console.error(e); }
     document.body.dataset.ver = "tienda"; ruta(); await irA(dia, t); if (escena) escena.mide(); requestAnimationFrame(bucle);
   })();
-  window.DESPENSA = {ir: irA, hora: v => { t = v * 3600; ultLog = -1; }, para: () => { marcha = false; pinPlay(); }, dia: () => D, escena: () => escena};
+  window.DESPENSA = {ir: irA, cam: () => vistaYa, hora: v => { t = v * 3600; ultLog = -1; }, para: () => { marcha = false; pinPlay(); }, dia: () => D, escena: () => escena};
 })();

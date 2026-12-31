@@ -270,6 +270,10 @@
     ["El sitio", "Gente que pasa por la Plaza del Reloj", "11.054 un laborable, 9.142 un sábado y 7.457 un domingo", "Simulador de negocios de Talavera (estimado, sin aforo real)", "../index.html#tab=negocio&biz=gourmet&en=Plaza%20del%20Reloj"],
     ["El sitio", "Local de 120 m² en la plaza", "800 € al mes y 19.900 € de traspaso", "Anuncio de idealista de una carnicería, dic. 2026", "https://javiergonzalezmartinez.github.io/talavera-sim/"],
     ["El sitio", "La torre del reloj se derribó en 1934 y el edificio actual lleva otro reloj", "", "Archivo Histórico Provincial de Toledo", "https://ahpto.wordpress.com/2018/03/14/la-plaza-del-reloj-de-talavera-de-la-reina/"],
+    ["El sitio", "Plano de la plaza", "111 edificios, 5 árboles, 3 setos, el quiosco, la parada y los negocios", "OpenStreetMap y Overture Maps, dic. 2026", "https://overturemaps.org/"],
+    ["El sitio", "Edificios art déco", "los de los números 1, 3 y 12, y el de Arco de San Pedro 1", "Cultura Diversa", "https://culturadiversa.es/2017/08/edificios-art-deco-de-castilla-la-mancha.html"],
+    ["El sitio", "El suelo: piezas de granito sobre hormigón negro, más juntas cerca de las fachadas", "proyecto de 2014", "Hombre de Palo", "https://hombredepalo.com/talavera-reconfiguracion-plaza-reloj-corredera-del-cristo"],
+    ["El sitio", "Las campanadas de Nochevieja volvieron a la plaza", "31 de diciembre de 2018", "La Única FM", "https://launicafm.com/vuelven-las-campanadas-a-la-plaza-del-reloj/"],
     ["La gente", "Entran y compran", "40–60 % en alimentación, 10–20 % en tiendas de regalo", "TruRating, con datos de Dor de 2026; muestra no publicada", "https://trurating.com/blog/what-is-retail-conversion-rate/"],
     ["La gente", "Pago principal en comercios", "57 % efectivo, 27 % tarjeta, 15 % móvil", "Banco de España", "https://clientebancario.bde.es/pcb/es/blog/el-efectivo-sigue-siendo-el-medio-de-pago-principal-en-los-establecimientos-fisicos.html"],
     ["La gente", "Cuánto baja la calle con lluvia", "un 28 %", "Supuesto del simulador de negocios", "https://javiergonzalezmartinez.github.io/talavera-sim/"],
@@ -291,7 +295,11 @@
     ["El tiempo", "Temperaturas y días de lluvia", "normales de Toledo, 1982–2010", "AEMET", "https://www.aemet.es/es/serviciosclimaticos/datosclimatologicos/valoresclimatologicos?l=3260B&k=clm"],
   ];
   const SUPUESTOS = [
-    "El reparto por dentro es inventado: sé los metros y el precio del local, no su planta. Tampoco sé en qué lado de la plaza está, y las fachadas son un decorado.",
+    "El reparto por dentro es inventado: sé los metros y el precio del local, no su planta. Tampoco sé en qué lado de la plaza está: lo he puesto en el edificio de los números 5 a 7, enfrente del reloj.",
+    "De la plaza son reales la planta de los edificios, las calles, los árboles, los setos, el quiosco, la parada y los negocios que figuran en el mapa. No he podido ver fotos: los colores, los balcones, las ventanas, la torre del reloj, los bancos, las farolas y la terraza son supuestos.",
+    "De los 111 edificios, el mapa solo dice las plantas de unos pocos. Las demás alturas están puestas a ojo.",
+    "Los rótulos de los comercios son inventados en letra y color, y su puerta exacta no se sabe. El autobús cada media hora y los coches también son supuestos.",
+    "En Nochevieja se da por hecho que hay campanadas en la plaza y que se llena. Los fuegos son adorno.",
     "Se simulan 60 artículos. Una tienda así tendría 200 o más: el resto, de poca salida, solo cuenta como 9.000 € de género parado al abrir.",
     "Los precios concretos, los costes, los pesos y las caducidades de cada artículo son cifras de trabajo dentro de lo que se ve en el mercado. Los proveedores no son empresas reales.",
     "Cuánta gente entra sale de ajustar la tienda, abierta de 10 a 22, a las ventas que calcula el simulador de negocios. De ahí en adelante, el horario, las colas y el género mandan.",

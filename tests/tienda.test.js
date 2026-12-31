@@ -74,3 +74,38 @@ test("plaza.js sigue diciendo lo mismo que el simulador", () => {
   const c = m.cuenta(t, {...m.parametros(t, true), m2: 120, rentOverride: 800 / 120}, m.lugarDeCalle("Plaza del Reloj"));
   cerca(c.ingresos, P.cuenta.ingresos, 1, "repetir scripts/tienda_plaza.js");
 });
+
+// ------------------------------------------------------------ la plaza
+const PL = require(JS + "plano.js");
+const dentro = (p, x, z) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < (p[j][0] - p[i][0]) * (z - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
+
+test("la tienda cabe en su edificio y su fachada da a la plaza", () => {
+  const casa = PL.edificios.find(e => e.dir.includes("Calle Cereria 2"));
+  for (const [x, z] of [[.3, .6], [7.7, .6], [4, 7]]) assert.ok(dentro(casa.p, x, z), `(${x}, ${z}) está dentro`);
+  for (const [x, z] of [[1, -1], [4, -3], [7, -1]]) assert.ok(!PL.edificios.some(e => dentro(e.p, x, z)), `(${x}, ${z}) está en la calle`);
+});
+
+test("el plano trae lo que se enseña como real", () => {
+  assert.equal(PL.arboles.length, 5);
+  assert.equal(PL.setos.length, 3);
+  assert.equal(PL.edificios.length, 111);
+  assert.ok(PL.edificios.some(e => e.dir.some(d => /Plaza Reloj 12$/.test(d))));
+  assert.ok(T.SUPUESTOS.some(s => s.includes("111 edificios")) && T.FUENTES.some(f => f[2].includes("111 edificios")));
+});
+
+test("la gente y los coches van por la calle, no por dentro de las casas ni de los setos", () => {
+  global.self = globalThis; require("node:vm").runInThisContext(fs.readFileSync(path.join(__dirname, JS, "three.js"), "utf8")); global.TIENDA_PLANO = PL; global.TIENDA_MOTOR = M;
+  require(JS + "plazareal.js"); const Z = global.TIENDA_PLAZA3D || globalThis.TIENDA_PLAZA3D;
+  const malos = []; const mira = (q, x, z) => { if (PL.edificios.some(e => dentro(e.p, x, z)) || PL.setos.some(s => dentro(s, x, z))) malos.push(`${q}: ${x.toFixed(1)}, ${z.toFixed(1)}`); };
+  for (const a of Z.FUERA) for (const b of Z.FUERA) if (a !== b) { const r = Z.ruta(a, b); assert.ok(r.l > 10); for (let s = 0; s < r.l; s += .5) for (const l of [-.55, .55]) { const [x, z] = Z.enRuta(r, s, l); mira(a + "-" + b, x, z); } }
+  for (const [x, z] of Z.COCHES.p) mira("coches", x, z);
+  assert.deepEqual([...new Set(malos)].slice(0, 12), []);
+});
+
+test("las campanas dan la hora y, en Nochevieja, cuatro cuartos y doce campanadas", () => {
+  const S = require(JS + "sonido.js"), H = 3600;
+  assert.equal(S.golpes(12 * H - 1, 12 * H + 60, false).length, 12);
+  assert.equal(S.golpes(17 * H - 1, 17 * H + 60, false).length, 5);
+  assert.equal(S.golpes(3 * H, 4 * H, false).length, 0, "de noche no suena");
+  const g = S.golpes(24 * H - 30, 24 * H + 60, true); assert.equal(g.filter(x => x[0] >= 24 * H).length, 12); assert.equal(g.filter(x => x[0] < 24 * H).length, 8);
+});

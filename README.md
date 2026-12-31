@@ -71,6 +71,10 @@ Cada cliente entra, mira, espera, pide y paga; cada pieza de queso y cada botell
 puede tocar a cualquiera, saltar a cualquier día del año y cambiar horario, plantilla, precios, barra o catas para ver el año
 entero.
 
+Alrededor está la plaza, levantada sobre su plano: 111 edificios, árboles, setos, quiosco, parada y comercios de OpenStreetMap y
+Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Los colores, los
+balcones y casi todas las alturas son supuestos, porque se ha hecho sin fotos. El 31 de diciembre hay campanadas.
+
 Abierta de 10 a 22 vende lo que este simulador calcula para esa plaza; a partir de ahí mandan el horario, las colas y el género.
 El reparto del local, los clientes y los precios son supuestos, y la página los lista. Si cambian los datos o las cuentas de
 `docs/`, hay que volver a escribir sus cifras:
@@ -78,6 +82,7 @@ El reparto del local, los clientes y los precios son supuestos, y la página los
 ```bash
 node scripts/tienda_plaza.js     # paso por la plaza y cuenta del simulador
 node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo más de un minuto)
+python scripts/tienda_plano.py   # el plano de la plaza (necesita pyarrow y red)
 node --test tests/tienda.test.js
 ```
 
