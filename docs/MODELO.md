@@ -480,3 +480,45 @@ por qué.
 
 Los tests fijan las dos cosas: que el comercio cuadre con el INE dentro de 8 puntos y que los servicios de
 personal sigan siendo los más pesimistas (si alguien los "arregla" subiendo el margen, el test lo caza).
+
+## 34. La demanda de cada tipo, contra la oferta que hay
+
+El tirón de un negocio es lo único que el modelo deja en manos del usuario: por defecto vale 1, que quiere
+decir «vende lo normal de su sector». Lo que sí se puede comprobar es si el reparto de gasto que el motor le
+da a cada tipo está en paz con lo que hoy factura ese sector en la ciudad. `scripts/coherencia_oferta.py`
+compara la masa de gasto que el modelo reparte para un tipo con los locales que declara el INE para su
+actividad multiplicados por su facturación media. Cociente 1: el modelo da al tipo justo el dinero que el
+sector se lleva hoy. Cociente 3: le da tres veces más.
+
+Solo vale para los 14 tipos que tienen una actividad del INE para ellos solos. Los que comparten actividad
+(heladería, restaurante, cafetería y copas viven todos de la hostelería; óptica y cerámica del mismo
+comercio especializado) no se pueden comparar así, porque cada ficha declara todos los locales del sector.
+
+| Tipo | Demanda | Locales | Oferta | Cociente |
+| --- | --- | --- | --- | --- |
+| Gourmet | 27,5 M€ | 30 | 5,5 M€ | 4,97 |
+| Panadería | 21,3 M€ | 40 | 6,4 M€ | 3,32 |
+| Librería | 3,7 M€ | 20 | 1,9 M€ | 1,97 |
+| Moda | 37,9 M€ | 77 | 26,8 M€ | 1,41 |
+| Mascotas | 4,4 M€ | 26 | 3,3 M€ | 1,32 |
+| Gimnasio | 1,0 M€ | 24 | 0,8 M€ | 1,27 |
+| Ferretería | 20,5 M€ | 48 | 17,4 M€ | 1,18 |
+| Supermercado | 185,5 M€ | 102 | 170,8 M€ | 1,09 |
+| Farmacia | 28,6 M€ | 46 | 27,5 M€ | 1,04 |
+| Floristería | 3,5 M€ | 26 | 3,4 M€ | 1,01 |
+| Peluquería | 7,2 M€ | 226 | 7,2 M€ | 1,00 |
+| Academia | 4,3 M€ | 135 | 4,3 M€ | 1,00 |
+| Taller | 32,7 M€ | 125 | 32,6 M€ | 1,00 |
+| Dental | 8,2 M€ | 46 | 8,3 M€ | 0,99 |
+
+Mediana 1,18. Once de los catorce están entre 0,99 y 1,41, que es lo que se puede pedir a un modelo que
+reparte gasto por barrios con la renta del INE.
+
+Los tres que se pasan son de comida y libros, y no es casualidad: son justo los que el análisis de fuga ya
+señalaba como categorías donde el gasto de los vecinos supera lo que factura el comercio mapeado
+(alimentación al 148%, otros comercios al 298%). El modelo está diciendo que hay dinero que hoy no se gasta
+en Talavera, se va fuera o se queda sin atender. Puede ser verdad o puede ser que el INE no vea parte de ese
+comercio; el simulador no lo puede decidir, pero al menos los dos análisis cuentan la misma historia.
+
+Tres tests nuevos (183): la mediana de los catorce tiene que estar entre 1,0 y 1,3, al menos ocho tipos
+dentro del ±20%, y los que se pasan de 1,9 tienen que ser exactamente gourmet, panadería y librería.

@@ -1,0 +1,195 @@
+{
+ "fuente": "masa de gasto del modelo frente a locales y facturación del INE",
+ "fecha": "2026-12-31",
+ "tipos": [
+  {
+   "tipo": "gourmet",
+   "demanda": 27457592,
+   "locales": 30,
+   "ventas_local": 183988,
+   "oferta": 5519640,
+   "cociente": 4.97,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "panaderia",
+   "demanda": 21331105,
+   "locales": 40,
+   "ventas_local": 160864,
+   "oferta": 6434560,
+   "cociente": 3.32,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "libreria",
+   "demanda": 3726519,
+   "locales": 20,
+   "ventas_local": 94622,
+   "oferta": 1892440,
+   "cociente": 1.97,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "cafeteria",
+   "demanda": 45691897,
+   "locales": 292,
+   "ventas_local": 107053,
+   "oferta": 31259476,
+   "cociente": 1.46,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "moda",
+   "demanda": 37924742,
+   "locales": 77,
+   "ventas_local": 348538,
+   "oferta": 26837426,
+   "cociente": 1.41,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "mascotas",
+   "demanda": 4345321,
+   "locales": 26,
+   "ventas_local": 126971,
+   "oferta": 3301246,
+   "cociente": 1.32,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "custom",
+   "demanda": 8969318,
+   "locales": 51,
+   "ventas_local": 137444,
+   "oferta": 7009644,
+   "cociente": 1.28,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "gimnasio",
+   "demanda": 1016283,
+   "locales": 24,
+   "ventas_local": 33337,
+   "oferta": 800088,
+   "cociente": 1.27,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "restaurante",
+   "demanda": 61173535,
+   "locales": 139,
+   "ventas_local": 350553,
+   "oferta": 48726867,
+   "cociente": 1.26,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "ferreteria",
+   "demanda": 20475845,
+   "locales": 48,
+   "ventas_local": 362923,
+   "oferta": 17420304,
+   "cociente": 1.18,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "super_proximidad",
+   "demanda": 185501109,
+   "locales": 102,
+   "ventas_local": 1674492,
+   "oferta": 170798184,
+   "cociente": 1.09,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "farmacia",
+   "demanda": 28577804,
+   "locales": 46,
+   "ventas_local": 597019,
+   "oferta": 27462874,
+   "cociente": 1.04,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "floristeria",
+   "demanda": 3445560,
+   "locales": 26,
+   "ventas_local": 131705,
+   "oferta": 3424330,
+   "cociente": 1.01,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "peluqueria",
+   "demanda": 7198663,
+   "locales": 226,
+   "ventas_local": 31872,
+   "oferta": 7203072,
+   "cociente": 1.0,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "academia",
+   "demanda": 4299964,
+   "locales": 135,
+   "ventas_local": 31878,
+   "oferta": 4303530,
+   "cociente": 1.0,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "taller",
+   "demanda": 32708475,
+   "locales": 125,
+   "ventas_local": 260966,
+   "oferta": 32620750,
+   "cociente": 1.0,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "dental",
+   "demanda": 8163649,
+   "locales": 46,
+   "ventas_local": 179402,
+   "oferta": 8252492,
+   "cociente": 0.99,
+   "uno_a_uno": true
+  },
+  {
+   "tipo": "copas",
+   "demanda": 18909350,
+   "locales": 292,
+   "ventas_local": 107053,
+   "oferta": 31259476,
+   "cociente": 0.6,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "ceramica",
+   "demanda": 3803810,
+   "locales": 51,
+   "ventas_local": 137444,
+   "oferta": 7009644,
+   "cociente": 0.54,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "optica",
+   "demanda": 3298666,
+   "locales": 51,
+   "ventas_local": 137444,
+   "oferta": 7009644,
+   "cociente": 0.47,
+   "uno_a_uno": false
+  },
+  {
+   "tipo": "heladeria",
+   "demanda": 16143501,
+   "locales": 139,
+   "ventas_local": 350553,
+   "oferta": 48726867,
+   "cociente": 0.33,
+   "uno_a_uno": false
+  }
+ ]
+}

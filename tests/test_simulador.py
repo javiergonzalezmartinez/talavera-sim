@@ -1299,3 +1299,30 @@ class TestMargenContraElINE(unittest.TestCase):
         for tid in ("peluqueria", "academia", "gimnasio"):
             d = self.resto(tid)
             self.assertLess(d, -0.1, f"{tid}: {d:+.3f}")
+
+
+class TestOfertaYDemanda(unittest.TestCase):
+    """La demanda que el modelo reparte a cada tipo tiene que parecerse a lo que factura su sector."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.raiz = pathlib.Path(__file__).resolve().parents[1]
+        cls.datos = json.loads((cls.raiz / "datos" / "oferta_demanda.json").read_text(encoding="utf-8"))
+
+    def propios(self):
+        return [f for f in self.datos["tipos"] if f["uno_a_uno"]]
+
+    def test_la_mediana_cuadra(self):
+        cs = sorted(f["cociente"] for f in self.propios())
+        mediana = cs[len(cs) // 2]
+        self.assertGreaterEqual(mediana, 1.0)
+        self.assertLessEqual(mediana, 1.3)
+
+    def test_casi_todos_estan_dentro_del_veinte_por_ciento(self):
+        cerca = [f for f in self.propios() if 0.8 <= f["cociente"] <= 1.2]
+        self.assertGreaterEqual(len(cerca), 8)
+
+    def test_los_que_se_pasan_son_los_de_comida_y_libros(self):
+        altos = {f["tipo"] for f in self.propios() if f["cociente"] > 1.9}
+        self.assertEqual(altos, {"gourmet", "panaderia", "libreria"})
