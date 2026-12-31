@@ -360,3 +360,22 @@ comercio, y esa diferencia tiene tres causas que este fichero no separa: el uso 
 cuando un local pasa a almacén, garaje o vivienda; ni OpenStreetMap ni Overture mapean todos los negocios;
 y una parte sí está vacía. El número que se enseña es un techo de locales libres, y así está escrito en la
 página. Lo único que consta como libre de verdad son los 45 anuncios de alquiler.
+
+## 30. Los metros comerciales no entran en el motor, y por qué
+
+El Catastro da los metros comerciales de cada calle y están en la tabla de calles y en la ficha del tramo.
+No entran en la cuenta del negocio, y es una decisión, no un olvido.
+
+El motor reparte el gasto de cada barrio entre los locales que ya hay con un Huff: cada local pesa por su
+tirón (lo que vende uno normal de su tamaño y sector) y por la distancia. La calibración está anclada al
+INE: un negocio corriente en un sitio corriente vende la media de su sector, y el reparto por barrios usa
+la renta y el gasto de cada zona. Meter los metros como medida de oferta obligaría a repartir ese gasto por
+superficie en vez de por local, y a reajustar cada sector contra una serie que no existe: el INE da
+facturación por empresa y por ocupado, no por metro cuadrado de local. Sin esa serie, cambiar el
+denominador es mover todos los números a la vez sin saber hacia dónde.
+
+Así que los metros se usan para lo que sí sirven: enseñar cuánto sitio hay. En la tabla de calles y en la
+ficha del tramo aparecen los locales dados de alta, los metros comerciales y los metros por negocio
+abierto. Una calle con 73 locales y 27 negocios (Banderas de Castilla) compite distinto que una con 27 y
+27, y eso se ve en la ficha aunque la cuenta del negocio no lo cobre: el modelo ya cobra la competencia por
+los locales mapeados, que es la que se puede medir con una fuente independiente.

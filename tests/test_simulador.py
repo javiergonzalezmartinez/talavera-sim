@@ -1157,3 +1157,33 @@ class TestAguanteDelSitio(unittest.TestCase):
         self.assertIn("if(factor && factor !== 1) c = MOT.cuenta(type, {...p, rentOverride: c.rentM2*factor}, loc);", self.html)
         self.assertIn("alq(-0.2)", self.html)
         self.assertIn("alq(0.2)", self.html)
+
+
+class TestCatastroEnLaApp(unittest.TestCase):
+    """El Catastro entra como oferta visible, no como calibración del motor."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.raiz = pathlib.Path(__file__).resolve().parents[1]
+        cls.cat = json.loads((cls.raiz / "datos" / "catastro.json").read_text(encoding="utf-8"))
+
+    def test_los_totales_cuadran(self):
+        suma = sum(c["locales"] for c in self.cat["calles"])
+        self.assertEqual(suma, self.cat["total"])
+        self.assertGreater(self.cat["total"], 3000)
+        self.assertGreater(self.cat["total_m2"], 400_000)
+        for c in self.cat["calles"]:
+            self.assertGreaterEqual(c["m2_total"], c["locales"] * 15)
+
+    def test_la_app_lee_el_fichero_del_catastro(self):
+        html = (self.raiz / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<script src="catastro.js"></script>', html)
+        self.assertIn("window.CATASTRO", html)
+        js = (self.raiz / "docs" / "catastro.js").read_text(encoding="utf-8")
+        self.assertIn('"total"', js)
+
+    def test_el_motor_no_usa_los_metros_para_calibrar(self):
+        # la calibración va anclada al INE (facturación por empresa y ocupado); los metros solo se enseñan
+        for f in ("talavera_sim/mercado.py", "docs/motor.js"):
+            self.assertNotIn("catastro", (self.raiz / f).read_text(encoding="utf-8").lower())

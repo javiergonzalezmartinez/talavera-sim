@@ -806,6 +806,11 @@ function renderSelection(){
         <div class="kpi"><b>${cap?fmt(cap.pob_10):"–"}</b><span>habitantes a 10 min</span></div>
       </div>
       ${cap?`<div class="muted">Captación: ${fmt(cap.pob_5)} hab. a 5 min · ${fmt(cap.pob_10)} a 10 min · ${fmt(cap.pob_15)} a 15 min andando.</div>`:""}
+      ${(()=>{ const c = ((window.CATASTRO||{}).calles||{})[name];
+        if(!c) return "";
+        const porNegocio = st && st.businesses ? Math.round(c.m2_total/st.businesses) : null;
+        return `<div class="muted">Catastro: <b>${fmt(c.locales)} locales</b> dados de alta y ${fmt(c.m2_total)} m² comerciales${porNegocio?` · ${fmt(porNegocio)} m² por negocio abierto`:""}.
+        Los locales incluyen los cerrados y los que se usan de almacén; los negocios son los que hay mapeados.</div>`; })()}
       ${relojHTML(Array.from({length:24}, (_,h)=>flowOf(s, state.day, h)))}
       ${topCats.length?`<h3>Qué hay en esta calle</h3><div>${topCats.map(([c,n])=>`<span class="pill">${CATNOM[c]||c}: ${n}</span>`).join("")}</div>`:""}
       ${mejores.length?`<h3>Qué negocio encajaría aquí</h3>
