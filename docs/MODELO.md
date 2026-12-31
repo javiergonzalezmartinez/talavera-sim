@@ -444,3 +444,39 @@ lo que da la media, no lo que da un bar bueno.
 
 Lo que sí se ha arreglado con esto es la vigilancia: si alguien cambia un ticket o unos días abiertos y el
 tipo empieza a pedir 500 clientes al día, el test lo caza antes de publicarlo.
+
+## 33. El margen, cuadrado con las cuentas del INE
+
+El margen bruto de cada tipo no es un supuesto: sale de las compras que declara el INE para esa actividad,
+`1 − compras_pct`. Lo que sí es decisión del modelo es qué se resta después: otros gastos (una parte
+proporcional a las ventas y otra fija), personal y alquiler. La prueba de que esa estructura es razonable es
+que, al quitarle al margen los otros gastos y el personal, lo que sobra se parezca al excedente de
+explotación que publica el INE. La diferencia debería ser el alquiler, que el motor cobra aparte y el INE
+lleva dentro de los servicios exteriores (por eso se descuenta del margen al construir `compras_pct`).
+
+Lo que sale, con el coste de personal de 2024 (el de las cuentas del INE, no el salario mínimo de 2027):
+
+| Tipo | Margen | Otros | Personal | Queda | INE | Diferencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Restaurante | 0,596 | 0,124 | 0,374 | 0,098 | 0,085 | +0,013 |
+| Panadería | 0,418 | 0,043 | 0,263 | 0,112 | 0,065 | +0,047 |
+| Supermercado | 0,257 | 0,059 | 0,090 | 0,107 | 0,065 | +0,042 |
+| Farmacia | 0,399 | 0,093 | 0,119 | 0,187 | 0,135 | +0,052 |
+| Ferretería | 0,382 | 0,090 | 0,200 | 0,092 | 0,069 | +0,023 |
+| Taller | 0,452 | 0,091 | 0,287 | 0,074 | 0,080 | −0,006 |
+| Moda | 0,398 | 0,093 | 0,200 | 0,105 | 0,135 | −0,030 |
+| Cafetería / bar | 0,523 | 0,087 | 0,401 | 0,035 | 0,110 | −0,075 |
+| Peluquería | 0,836 | 0,146 | 0,911 | −0,221 | 0,171 | −0,392 |
+| Academia | 0,833 | 0,258 | 0,757 | −0,182 | 0,227 | −0,409 |
+| Gimnasio | 0,718 | 0,232 | 0,557 | −0,071 | 0,172 | −0,243 |
+
+En el comercio y la hostelería la estructura cuadra: la diferencia está entre −3 y +5 puntos, que es el
+orden de un alquiler sobre ventas. En los tres servicios de personal la diferencia es enorme y negativa, y
+no es un fallo del margen: es que la ocupación que declara el INE (1,49 personas en una peluquería) a un
+coste laboral legal se come la facturación que declara el mismo INE (31.872 € al año). O el INE cuenta
+personas que trabajan pocas horas, o la facturación declarada va por debajo de la real. El simulador no
+puede resolver esa contradicción; lo que hace es no esconderla: esos tres tipos salen malos y la app dice
+por qué.
+
+Los tests fijan las dos cosas: que el comercio cuadre con el INE dentro de 8 puntos y que los servicios de
+personal sigan siendo los más pesimistas (si alguien los "arregla" subiendo el margen, el test lo caza).

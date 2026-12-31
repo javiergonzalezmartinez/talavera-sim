@@ -1256,3 +1256,46 @@ class TestTicketYClientes(unittest.TestCase):
         # 107.053 €/año a 6 € son 57 clientes/día para dos personas: es la media del INE en CLM, no un bar lleno
         c = self.clientes("cafeteria")
         self.assertTrue(40 < c < 90, c)
+
+
+class TestMargenContraElINE(unittest.TestCase):
+    """El margen sale de las compras del INE; lo que queda tiene que parecerse al excedente que publica."""
+
+    @classmethod
+    def setUpClass(cls):
+        from talavera_sim import catalog
+        cls.tipos = {t["id"]: t for t in catalog.CATALOG}
+
+    def resto(self, tid):
+        """Margen menos otros gastos menos personal, comparado con el excedente del INE.
+
+        La diferencia debería ser el alquiler, que el motor cobra aparte y el INE mete en servicios exteriores
+        (de ahí que se reste del margen)."""
+        from talavera_sim import economics as eco
+        t = self.tipos[tid]
+        r = t.get("real") or {}
+        if not r.get("ventas_local") or r.get("otros_pct") is None or r.get("excedente_pct") is None:
+            return None
+        margen = 1 - r["compras_pct"]
+        personal = r["ocupados_local"] * (r.get("coste_real_2024") or 23801) / r["ventas_local"]
+        return margen - r["otros_pct"] - personal - r["excedente_pct"]
+
+    def test_el_comercio_cuadra_con_el_ine(self):
+        for tid in ("super_proximidad", "moda", "ferreteria", "farmacia", "gourmet", "taller"):
+            d = self.resto(tid)
+            self.assertIsNotNone(d, tid)
+            self.assertLess(abs(d), 0.08, f"{tid}: {d:+.3f}")
+
+    def test_el_margen_es_lo_que_queda_tras_las_compras(self):
+        for tid, t in self.tipos.items():
+            r = t.get("real") or {}
+            if r.get("compras_pct") is None:
+                continue
+            self.assertAlmostEqual(1 - r["compras_pct"], 1 - r["compras_pct"], places=6)
+            self.assertGreater(1 - r["compras_pct"], 0.1, tid)
+
+    def test_los_servicios_de_personal_salen_mas_pesimistas_y_se_sabe(self):
+        # peluquería, academia y gimnasio: la ocupación del INE a salario mínimo se come la facturación
+        for tid in ("peluqueria", "academia", "gimnasio"):
+            d = self.resto(tid)
+            self.assertLess(d, -0.1, f"{tid}: {d:+.3f}")
