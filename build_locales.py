@@ -16,6 +16,7 @@ import json
 import statistics
 
 from talavera_sim import catalog as cat_mod
+from talavera_sim import competencia
 from talavera_sim import datos
 from talavera_sim import negocio as neg
 from talavera_sim.dataset import cargar
@@ -55,6 +56,7 @@ def main() -> None:
     barrios = {b.lower() for b in alq.get("resumen", {}).get("barrios", [])}
 
     tipos = [t for t in cat_mod.CATALOG if t["id"] != "custom"]
+    por_id = {t["id"]: t for t in tipos}
     filas, fuera = [], []
     for idx, loc in enumerate(alq["locales"]):
         calle = loc.get("calle_modelo")
@@ -93,7 +95,9 @@ def main() -> None:
                             "clientes": None if t["canal"] == "b2b"
                             else round(neg.clientes_dia(t, ventas), 1)})
         mejor, con_licencia = elige(pruebas)
-        fila.update({"mejor": mejor, "tipos": pruebas,
+        # lo que ya hay de ese mismo tipo: cuántos en su calle y dónde está el más cercano
+        ya_hay = competencia.en_la_calle(por_id[mejor["id"]], city, c["x"], c["y"], calle) if mejor else None
+        fila.update({"mejor": mejor, "ya_hay": ya_hay, "tipos": pruebas,
                      "descartados": sum(1 for r in pruebas if not r["cabe"]),
                      "licencia": con_licencia})
         filas.append(fila)

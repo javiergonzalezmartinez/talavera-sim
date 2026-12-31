@@ -14,7 +14,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from talavera_sim import analytics, catalog, censo, datos, economics as eco, export, negocio, osm, sectores
+from talavera_sim import (analytics, catalog, censo, competencia, datos, economics as eco, export,
+                             negocio, osm, sectores)
 from talavera_sim.dataset import ciudad_desde_dataset
 from talavera_sim.geo import (Projection, centroid, haversine, point_in_polygon,
                               polygon_area, polyline_length, simplify)
@@ -1440,8 +1441,79 @@ class TestLocalesPublicados(unittest.TestCase):
             self.assertGreater(f["m2"], 0)
             self.assertAlmostEqual(f["eur_m2"], f["precio"] / f["m2"], places=2)
 
+    def test_cada_fila_dice_lo_que_ya_hay_en_su_calle(self):
+        for f in self.datos["filas"]:
+            if not f["mejor"]:
+                self.assertIsNone(f.get("ya_hay"))
+                continue
+            y = f["ya_hay"]
+            if y.get("b2b"):
+                self.assertIn(f["mejor"]["id"], ("consultoria", "coworking"))
+                continue
+            self.assertLessEqual(y["n_calle"], y["n_ciudad"])
+            if not y["n_ciudad"]:
+                self.assertIsNone(y["cerca"])
+                continue
+            self.assertGreaterEqual(y["cerca"]["m"], 10)
+            self.assertEqual(y["cerca"]["m"] % 10, 0)
+
     def test_las_filas_van_de_mas_a_menos_lo_que_dejan(self):
         p50 = [f["mejor"]["p50"] for f in self.datos["filas"] if f["mejor"]]
         self.assertEqual(p50, sorted(p50, reverse=True))
         # los locales donde no cabe ningún negocio van al final
         self.assertFalse(any(f["mejor"] for f in self.datos["filas"][len(p50):]))
+
+
+class TestLoQueYaHayEnLaCalle(unittest.TestCase):
+    """Cuántos locales del mismo tipo tiene ya una calle y dónde está el rival más cercano.
+
+    Es lo que la pestaña «Locales en alquiler» pone al lado de lo que deja cada anuncio
+    (``talavera_sim.competencia``): los locales del mapa, los mismos con los que el modelo reparte
+    el gasto de la ciudad.
+    """
+
+    def tipo(self, pid):
+        return next(t for t in catalog.CATALOG if t["id"] == pid)
+
+    def local(self, i, x, y, sector, etiqueta, calle):
+        return eco.Business(id=f"b{i}", name=f"Local {i}", category="", osm_kind="", osm_value=etiqueta,
+                            lat=0.0, lon=0.0, x=x, y=y, sector=sector, street=calle)
+
+    def ciudad(self, locales):
+        return type("Ciudad", (), {"businesses": locales})()
+
+    def test_el_bar_no_cuenta_como_restaurante(self):
+        # el bar es competencia del restaurante, pero no es «del mismo tipo»
+        city = self.ciudad([self.local(1, 0, 0, "bar", "bar", "Calle A")])
+        self.assertEqual(competencia.rivales(self.tipo("restaurante"), city), [])
+        self.assertEqual(len(competencia.rivales(self.tipo("cafeteria"), city)), 1)
+
+    def test_la_cocteleria_solo_cuenta_pubs_y_discotecas(self):
+        city = self.ciudad([self.local(1, 0, 0, "bar", "pub", "Calle A"),
+                            self.local(2, 50, 0, "bar", "bar", "Calle A")])
+        self.assertEqual([b.id for b in competencia.rivales(self.tipo("copas"), city)], ["b1"])
+
+    def test_cuenta_los_de_su_calle_y_no_los_de_la_de_al_lado(self):
+        city = self.ciudad([self.local(1, 100, 0, "panaderia", "bakery", "Calle A"),
+                            self.local(2, 130, 0, "panaderia", "bakery", "Calle A"),
+                            self.local(3, 900, 0, "panaderia", "bakery", "Calle B")])
+        y = competencia.en_la_calle(self.tipo("panaderia"), city, 100.0, 0.0, "Calle A")
+        self.assertEqual(y["n_calle"], 2)
+        self.assertEqual(y["n_ciudad"], 3)
+
+    def test_la_distancia_es_la_del_mas_cercano_y_va_redondeada(self):
+        city = self.ciudad([self.local(1, 306, 408, "panaderia", "bakery", "Calle A"),   # 510 m
+                            self.local(2, 2000, 0, "panaderia", "bakery", "Calle B")])
+        y = competencia.en_la_calle(self.tipo("panaderia"), city, 0.0, 0.0, "Calle A")
+        self.assertEqual(y["cerca"]["m"], 510)
+        self.assertEqual(y["cerca"]["calle"], "Calle A")
+
+    def test_sin_rivales_en_el_mapa_no_hay_distancia(self):
+        y = competencia.en_la_calle(self.tipo("panaderia"), self.ciudad([]), 0.0, 0.0, "Calle A")
+        self.assertEqual((y["n_calle"], y["n_ciudad"], y["cerca"]), (0, 0, None))
+
+    def test_un_tipo_que_vende_a_empresas_no_tiene_rivales_de_calle(self):
+        city = self.ciudad([self.local(1, 0, 0, "oficinas", "consulting", "Calle A")])
+        y = competencia.en_la_calle(self.tipo("consultoria"), city, 0.0, 0.0, "Calle A")
+        self.assertTrue(y["b2b"])
+        self.assertIsNone(y["cerca"])

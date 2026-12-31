@@ -385,6 +385,8 @@ function fmt(n, d=0){
   return (neg?"−":"") + withDots + (dp ? ","+dp : "");
 }
 const eur = n => fmt(Math.round(n), 0) + " €";
+// las distancias del mapa, en metros hasta 1 km y en kilómetros a partir de ahí
+const metros = m => m < 1000 ? fmt(m) + " m" : fmt(m/1000, 1) + " km";
 const pct = n => fmt(n*100, 0) + "%";
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 // los nombres vienen de OpenStreetMap y algunos llevan comillas: «Calle Fernando III "El Santo"»
@@ -1617,6 +1619,20 @@ function renderStreets(filter=""){
 // Un local concreto que está en alquiler: sus metros, su alquiler real y el negocio que
 // mejor le va de los que caben en ese tamaño. Los números vienen de build_locales.py.
 let ORDEN_LOCALES = "queda";
+// Lo que ya hay del mismo tipo en esa calle y dónde está el rival más cercano. Los locales son los
+// del mapa (OpenStreetMap y Overture), los mismos con los que el modelo reparte el gasto.
+function loQueYaHay(f){
+  const y = f.ya_hay;
+  if(!y) return "";
+  if(y.b2b) return `<div class="muted" style="margin-top:2px">Vende a empresas, no al que pasa: el modelo no le cuenta rivales de calle.</div>`;
+  const donde = !y.n_ciudad ? "De este tipo no hay ninguno en el mapa"
+    : y.n_calle ? `Del mismo tipo ya hay ${fmt(y.n_calle)} en esta calle`
+    : `Del mismo tipo no hay ninguno en esta calle, de los ${fmt(y.n_ciudad)} del mapa`;
+  const cerca = y.cerca
+    ? `; el más cerca, a ${metros(y.cerca.m)}${y.cerca.calle && y.cerca.calle !== f.calle_modelo ? `, en ${esc(y.cerca.calle)}` : ""}`
+    : "";
+  return `<div class="muted" style="margin-top:2px">${donde}${cerca}.</div>`;
+}
 function renderLocales(){
   const wrap = document.getElementById("localesWrap");
   const L = window.LOCALES;
@@ -1629,6 +1645,12 @@ function renderLocales(){
     eurm2: (a,b)=>a.eur_m2-b.eur_m2,
     alquiler: (a,b)=>a.precio-b.precio,
     paso: (a,b)=>b.peatones-a.peatones,
+    // los que menos rivales tienen ya en su calle; a igualdad, el rival más lejano primero
+    competencia: (a,b)=>{
+      const x = a.ya_hay && !a.ya_hay.b2b ? a.ya_hay : null, y = b.ya_hay && !b.ya_hay.b2b ? b.ya_hay : null;
+      if(!x || !y) return (x?0:1)-(y?0:1);
+      return (x.n_calle-y.n_calle) || ((y.cerca?y.cerca.m:0)-(x.cerca?x.cerca.m:0));
+    },
   }[ORDEN_LOCALES] || ((a,b)=>deja(b)-deja(a));
   filas.sort(orden);
   const boton = (k, t) => `<button class="${ORDEN_LOCALES===k?"on":""}" data-orden="${k}">${t}</button>`;
@@ -1645,6 +1667,7 @@ function renderLocales(){
       <div class="muted">${fmt(f.m2)} m² · ${eur(f.precio)}/mes · ${fmt(f.eur_m2,2)} €/m² ·
         ${fmt(f.peatones)} peatones/día${cat?" · "+cat:""}</div>
       ${cuerpo}
+      ${loQueYaHay(f)}
     </div>`;
   };
   wrap.innerHTML = `
@@ -1652,7 +1675,9 @@ function renderLocales(){
       <h2>Los ${fmt(r.anuncios)} locales en alquiler, uno por uno</h2>
       <div class="muted">Son los anuncios reales de ${esc(L.fuente||"los portales")} del ${esc(L.fecha||"último día")}. De cada uno se cogen
       los metros y el alquiler que pide, y se prueban los negocios que caben en ese tamaño, en esa calle. Lo que sale es el que
-      mejor le va, contigo dentro y sin pagarte sueldo. Toca uno para probarlo con sus números.</div>
+      mejor le va, contigo dentro y sin pagarte sueldo. Toca uno para probarlo con sus números. Debajo de cada uno, lo que ya
+      hay en esa calle: cuántos negocios del mismo tipo tiene y a qué distancia está el más cercano, con los locales del mapa
+      (OpenStreetMap y Overture), los mismos con los que el modelo reparte el gasto.</div>
       <div class="kpis" style="margin-top:10px">
         <div class="kpi"><b>${r.sueldo} de ${r.colocados - (r.sin_negocio||0)}</b><span>dan el salario mínimo con el mejor negocio que cabe</span></div>
         <div class="kpi"><b>${eur(r.mediana_p50)}</b><span>al mes, la mediana de los ${r.colocados} colocados</span></div>
@@ -1662,7 +1687,7 @@ function renderLocales(){
     <div class="card">
       <h2>Los que se pueden colocar</h2>
       <div class="tabs2" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
-        ${boton("queda","Lo que más deja")}${boton("eurm2","€/m² más bajo")}${boton("alquiler","Alquiler más bajo")}${boton("paso","Más paso")}
+        ${boton("queda","Lo que más deja")}${boton("eurm2","€/m² más bajo")}${boton("alquiler","Alquiler más bajo")}${boton("paso","Más paso")}${boton("competencia","Menos competencia")}
       </div>
       ${filas.map(fila).join("")}
     </div>
@@ -1685,7 +1710,9 @@ function renderLocales(){
       <div class="muted">El anuncio puede estar ya alquilado, y el alquiler es el que pide, no el que se firma. Los metros son los del
       anuncio. El negocio que sale es el mejor de los que caben en ese tamaño según el modelo: un local de menos de la mitad del
       tamaño típico de un negocio se descarta, porque ese formato no existe tan pequeño. Y el paso de la calle es calculado, no
-      contado (en «Contar gente» se corrige).</div>
+      contado (en «Contar gente» se corrige). El mapa tampoco tiene todos los locales de la ciudad: el conteo de rivales es de
+      los que están dibujados, y la distancia es en línea recta desde el punto de la calle que usa el modelo, no desde el portal
+      del anuncio (redondeada a 10 m).</div>
       <div class="muted" style="margin-top:6px">Que casi todos salgan con sueldo no significa que cualquier negocio lo consiga:
       en cada local se enseña el mejor de los ${21} que caben, elegido después de ver los resultados. Si en un local concreto ya
       tienes decidido el negocio, pruébalo en «Probar un negocio» con esos metros y ese alquiler.</div>

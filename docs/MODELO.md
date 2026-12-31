@@ -602,3 +602,37 @@ fuera del cálculo antes que inventarles una calle.
 El motor gana dos parámetros opcionales (`m2` y `rent_m2` en `negocio.cuenta`), con los valores de
 siempre por defecto: sin ellos, todos los números de la app son exactamente los de antes. Hay tests que
 lo fijan.
+
+## 38. Lo que ya hay en la calle
+
+Decidir un local no es solo cuánto deja: es cuánto deja con lo que ya hay al lado. Cada fila de
+«Locales en alquiler» dice ahora, debajo de la cuenta, cuántos negocios del mismo tipo tiene ya esa
+calle y a qué distancia está el más cercano (`talavera_sim/competencia.py`, que escribe
+`build_locales.py` en `ya_hay`).
+
+Cuatro decisiones, y las cuatro se pueden discutir:
+
+- **«Del mismo tipo» es lo que el catálogo marca como rival directo** (peso 1 en `compite`). Un
+  restaurante no cuenta como cafetería aunque le quite clientes (peso 0,25), y un pub no cuenta como
+  bar de copas cualquiera. Eso ya está dentro de la cuenta: el modelo descuenta a todos los rivales,
+  directos y parciales, cuando reparte el gasto (`mercado.competidores`). La lista de aquí sale del
+  mismo `compite`, así que lo que se enseña y lo que se calcula no pueden contradecirse.
+- **Los locales son los del mapa**: OpenStreetMap más los de Overture que OSM no tiene, menos los que
+  han cerrado. El mapa no tiene todos los locales de la ciudad. Los que faltan también compiten —el
+  motor los reparte por donde vive la gente y donde ya hay comercio—, pero por calle no se pueden
+  contar, y por eso el número es un mínimo, no un censo.
+- **La calle de cada local es la que le asigna el modelo**: el tramo con nombre más cercano, a menos
+  de 60 m. Un local lejos de toda calle con nombre no suma a ninguna.
+- **La distancia es en línea recta** desde el punto de la calle que usa el motor para el paso (el
+  centro del tramo), no desde el portal del anuncio, y va redondeada a 10 m: las coordenadas de un
+  local del mapa no dan para más. En la ciudad hay 167 restaurantes, 88 supermercados de proximidad y
+  8 heladerías; en Calle Trinidad, por ejemplo, el supermercado de proximidad que mejor deja tiene ya
+  un rival en la calle y el más cercano está a 70 m.
+
+Consultoría y coworking no llevan conteo: venden a empresas, el modelo no les reparte el gasto por el
+que pasa y el catálogo no les declara rivales de calle. La fila lo dice en vez de enseñar un cero que
+parecería un dato.
+
+La pestaña gana además el orden «Menos competencia»: primero los locales cuya calle no tiene todavía
+ninguno de ese tipo y, a igualdad, el rival más lejano. Hay tests del conteo por calle, del redondeo de
+la distancia y de que cada fila publicada lleva su bloque.
