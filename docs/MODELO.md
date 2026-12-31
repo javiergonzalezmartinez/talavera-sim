@@ -145,17 +145,17 @@ Cafetería de 70 m² con dos personas, una de ellas tú, en Calle Trinidad. Euro
 | Lo que atienden 2,5 personas | contratar a otra costaría más de lo que deja | **13.790** |
 | Compras | 47,7% de las ventas (INE) | −6.578 |
 | Sueldos | 1,5 jornadas × 1.983 € (con esas ventas hacen falta 2,5 personas) | −2.975 |
-| Alquiler | 70 m² × 10,34 €/m² | −724 |
+| Alquiler | 70 m² × 10,06 €/m² | −704 |
 | Luz, seguro, gestoría | 8,7% en el sector; la mitad es fija | −984 |
 | Cuota de autónomos | tramo de 2027 | −429 |
-| **Te queda** | antes de impuestos | **2.101** |
-| En un año malo | −1,28 × 30% del margen bruto | −669 |
+| **Te queda** | antes de impuestos | **2.120** |
+| En un año malo | −1,28 × 30% del margen bruto | −649 |
 
 - **Sueldos.** El coste real por jornada de cada sector (INE), llevado a Castilla-La Mancha y a 2026, nunca por debajo
   del salario mínimo de 2027: 18.004 € × 1,322 = 23.801 € al año.
 - **Plantilla.** Una persona atiende hasta un 25% más que la media de su sector. A partir de ahí se contrata por medias
   jornadas o se dejan pasar clientes: lo que deje más dinero.
-- **Alquiler.** Ajuste sobre 27 anuncios: `6,45 × (m²/120)^−0,452 × (peatones/2.000)^0,142` (R² = 0,50). Lo recalcula `scripts/alquiler.py`.
+- **Alquiler.** Ajuste sobre 36 anuncios: `6,82 × (m²/120)^−0,507 × (peatones/2.000)^0,072` (R² = 0,61). Lo recalcula `scripts/alquiler.py`.
 - **Dinero para abrir.** Obra (650 €/m² en una cafetería), equipo, primer género, dos meses de fianza y uno por adelantado.
 - **Riesgo.** El margen bruto varía un 30% de un año a otro. Es un supuesto; en hostelería da un riesgo parecido a los
   cierres reales (16% y 18% al año).
@@ -210,7 +210,7 @@ todos los negocios y el equipo y el primer género de cada tipo.
 
 `build_robustez.py` deja quietos los datos del INE y mueve lo que no tiene fuente: la gente camina un 30% menos o más, el
 paso cuenta la mitad o el doble, va en coche el 70% o el 35%, y las cadenas son un 50% más grandes o un 33% más pequeñas. De
-las 1.992 combinaciones que dan un sueldo, 1.678 lo dan en los nueve casos. De las diez mejores calles de cada negocio se
+las 1.958 combinaciones que dan un sueldo, 1.658 lo dan en los nueve casos. De las diez mejores calles de cada negocio se
 mantienen 1,5, pero quedarse con la primera cuesta como mucho 142 € al mes en el negocio mediano: hay muchas calles casi
 iguales. El que menos aguanta es el supermercado de barrio: de 122 calles que dan un sueldo quedan 10.
 
@@ -238,7 +238,7 @@ que faltan, por su tamaño, su sitio y su competencia, a pie y en coche. Los que
 
 Usan la misma cuenta que todo lo demás, con los ajustes que tengas puestos. Un sitio puede ser una calle o un local
 anunciado. El anuncio va con su precio y sus metros; los metros cambian el alquiler, la obra y la fianza, no las ventas. El
-€/m² es siempre `precio ÷ metros`: en dos de los 45 anuncios el del portal no cuadraba con sus propias cifras (6,36 donde
+€/m² es siempre `precio ÷ metros`: en dos de los 42 anuncios el del portal no cuadraba con sus propias cifras (6,36 donde
 salen 3,91, y 9,47 donde salen 12,00) y se guarda aparte.
 
 En el mapa, verde es que deja al menos el
@@ -359,7 +359,7 @@ La resta no se llama vacancia a propósito. Por cada negocio mapeado hay cuatro 
 comercio, y esa diferencia tiene tres causas que este fichero no separa: el uso catastral se queda viejo
 cuando un local pasa a almacén, garaje o vivienda; ni OpenStreetMap ni Overture mapean todos los negocios;
 y una parte sí está vacía. El número que se enseña es un techo de locales libres, y así está escrito en la
-página. Lo único que consta como libre de verdad son los 45 anuncios de alquiler.
+página. Lo único que consta como libre de verdad son los 42 anuncios de alquiler.
 
 ## 30. Los metros comerciales no entran en el motor, y por qué
 
@@ -576,7 +576,7 @@ Hasta ahora la app enseñaba el negocio que mejor le va a una calle, con el alqu
 calcula para ese negocio en esa calle. Faltaba lo que uno tiene delante cuando busca local: un anuncio
 con unos metros y un precio. La pestaña «Locales en alquiler» cruza las dos cosas.
 
-`build_locales.py` coge los 45 anuncios reales de local (`docs/alquiler.js`), y para cada uno:
+`build_locales.py` coge los 42 anuncios reales de local (`docs/alquiler.js`), y para cada uno:
 
 - usa **su** alquiler (precio del anuncio entre sus metros) y **sus** metros, no los del negocio tipo;
 - calcula el paso peatonal de su calle y la demanda de cada negocio ahí, con el mismo motor de siempre;
@@ -592,11 +592,11 @@ Dos reglas nuevas, y las dos son decisiones, no datos:
   licencia y el traspaso no está en la cuenta. Se enseña aparte, con su cifra, y se explica por qué no
   es una opción.
 
-Lo que la pestaña dice de sí misma, porque es lo que más se puede malinterpretar: de los 27 locales que
-se pueden colocar en el callejero, los 27 llegan al salario mínimo **con el mejor de los 21 negocios**,
+Lo que la pestaña dice de sí misma, porque es lo que más se puede malinterpretar: de los 36 locales que
+se pueden colocar en el callejero, 34 llegan al salario mínimo **con el mejor de los 21 negocios**,
 elegido después de ver los resultados. Eso no significa que cualquier negocio lo consiga en cualquier
 local; si el negocio ya está decidido, se prueba en «Probar un negocio» con esos metros y ese alquiler
-(el botón de cada fila lo hace). Los otros 18 anuncios no están en el callejero del modelo y se quedan
+(el botón de cada fila lo hace). Los otros 6 anuncios no están en el callejero del modelo y se quedan
 fuera del cálculo antes que inventarles una calle.
 
 El motor gana dos parámetros opcionales (`m2` y `rent_m2` en `negocio.cuenta`), con los valores de

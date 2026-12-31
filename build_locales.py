@@ -52,13 +52,18 @@ def main() -> None:
     with open("datos/catastro.json", encoding="utf-8") as fh:
         catastro = {c["calle"]: c for c in json.load(fh)["calles"]}
     alq = leer_json_js("docs/alquiler.js", "window.ALQUILER=")
+    barrios = {b.lower() for b in alq.get("resumen", {}).get("barrios", [])}
 
     tipos = [t for t in cat_mod.CATALOG if t["id"] != "custom"]
     filas, fuera = [], []
     for idx, loc in enumerate(alq["locales"]):
         calle = loc.get("calle_modelo")
-        base = {"i": idx, "calle": loc["calle"], "numero": loc.get("numero"), "precio": loc["precio"],
-                "m2": loc["m2"], "eur_m2": loc["eur_m2"], "barrio": loc.get("barrio") or "",
+        # algunos anuncios llegan con el barrio en el sitio de la calle: se dice tal cual
+        nombre, barrio = loc["calle"], loc.get("barrio") or ""
+        if nombre.lower() in barrios:
+            barrio, nombre = nombre, None
+        base = {"i": idx, "calle": nombre, "numero": loc.get("numero"), "precio": loc["precio"],
+                "m2": loc["m2"], "eur_m2": loc["eur_m2"], "barrio": barrio,
                 "pie_de_calle": bool(loc.get("pie_de_calle"))}
         if not calle or calle not in cap:
             fuera.append(base)

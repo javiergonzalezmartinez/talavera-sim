@@ -1677,7 +1677,7 @@ function renderLocales(){
       <div class="muted">Su calle no está en el callejero del modelo o el nombre del anuncio no coincide con ninguna. Se quedan
       fuera del cálculo antes que inventarles una calle.</div>
       <div class="scroll"><table><thead><tr><th>Local</th><th class="num">m²</th><th class="num">€/mes</th><th class="num">€/m²</th></tr></thead>
-      <tbody>${fuera.map(f=>`<tr><td>${esc(f.calle)}${f.numero?", "+esc(f.numero):""}</td>
+      <tbody>${fuera.map(f=>`<tr><td>${f.calle?esc(f.calle)+(f.numero?", "+esc(f.numero):""):"Sin calle"}${!f.calle&&f.barrio?`<div class="muted">${esc(f.barrio)}</div>`:""}</td>
         <td class="num">${fmt(f.m2)}</td><td class="num">${fmt(f.precio)}</td><td class="num">${fmt(f.eur_m2,2)}</td></tr>`).join("")}</tbody></table></div>
     </div>`:""}
     <div class="card">
@@ -2147,7 +2147,7 @@ function construirInforme(type, p, loc){
     <h2>Con qué está hecho</h2>
     <div class="muted">Ventas, compras, sueldos, gasto de los hogares, renta, supervivencia y estacionalidad: INE (2023 a 2025), en euros de
     noviembre de 2026. Salario mínimo y cuota de autónomos de 2027. Callejero: OpenStreetMap, 30-12-2026. Locales: OpenStreetMap y Overture Maps. Viajes: basado en datos abiertos MITMA.
-    ${p.rentOverride?"El alquiler y los metros son los de un anuncio de ese día.":"Alquiler: ajustado a 27 anuncios de Talavera."}
+    ${p.rentOverride?"El alquiler y los metros son los de un anuncio de ese día.":"Alquiler: ajustado a 36 anuncios de Talavera."}
     El reparto entre calles y el paso de peatones son un cálculo, no un aforo. Antes de impuestos. Es una estimación para descartar y
     priorizar, no un estudio de mercado ni una contabilidad.</div>`;
 }
