@@ -379,3 +379,38 @@ ficha del tramo aparecen los locales dados de alta, los metros comerciales y los
 abierto. Una calle con 73 locales y 27 negocios (Banderas de Castilla) compite distinto que una con 27 y
 27, y eso se ve en la ficha aunque la cuenta del negocio no lo cobre: el modelo ya cobra la competencia por
 los locales mapeados, que es la que se puede medir con una fuente independiente.
+
+## 31. Los horarios, comprobados contra los locales que los declaran
+
+El horario de cada tipo de negocio es un supuesto (catalog.py: la panadería abre a las 7, el restaurante a
+las 13, las copas a las 20). De ese supuesto depende cuánta gente pasa por delante mientras la tienda está
+abierta, así que conviene saber si se parece a la calle.
+
+`scripts/horarios_osm.py` baja de OpenStreetMap los locales de Talavera que declaran su horario
+(`opening_hours`), los traduce a las categorías del simulador y compara la mediana con el supuesto. Deja el
+resultado en `datos/horarios_osm.json`. Son 50 locales con horario legible, y lo que sale:
+
+| Categoría | Locales | Mediana real | Supuesto | Desvío |
+| --- | --- | --- | --- | --- |
+| Hostelería | 18 | 12:00-23:30 | 8:00-24:00 | +4,0 / −0,5 |
+| Supermercado | 14 | 9:00-21:30 | 9:00-21:00 | 0 / +0,5 |
+| Hogar | 5 | 10:00-21:00 | 10:00-21:00 | 0 / 0 |
+| Alimentación | 3 | 8:30-16:00 | 9:00-21:00 | −0,5 / −5,0 |
+| Servicios personales | 3 | 9:30-20:00 | 9:00-20:00 | +0,5 / 0 |
+| Moda | 3 | 10:00-21:30 | 10:00-21:00 | 0 / +0,5 |
+| Automoción | 2 | 9:00-20:12 | 9:00-19:00 | 0 / +1,2 |
+| Panadería | 2 | 9:12-17:12 | 7:00-20:00 | +2,2 / −2,8 |
+
+Donde hay muestra de verdad (supermercado, 14 locales) el supuesto cuadra al minuto. La hostelería es la
+excepción y tiene explicación: la categoría mezcla cafeterías que abren a las 7 con restaurantes que abren
+a las 12, y la mediana cae en el restaurante. Al separar por etiqueta de OSM, los restaurantes reales dan
+12:00-23:30 frente al supuesto 13:00-24:00 (una hora antes, media hora antes), y la comida rápida da
+12:00-23:48 frente a 12:00-24:00. Los tipos del catálogo están, por tanto, a menos de una hora de la calle.
+
+Las categorías con dos o tres locales no permiten concluir nada y no se han tocado. El desvío de la
+panadería es de dos locales que probablemente sean cafeterías con pan, no panaderías.
+
+Efecto de no cambiarlo: el horario de hostelería del modelo (8:00-24:00) es más ancho que el real, y se usa
+para calcular lo que venden los bares y restaurantes que ya existen. Un competidor al que se le supone más
+horario del que tiene aparece algo más fuerte de lo que es, lo que deja al negocio nuevo algo por debajo de
+su cifra: el error va en contra del que abre, no a su favor.

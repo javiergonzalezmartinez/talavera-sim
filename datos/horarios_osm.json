@@ -1,0 +1,95 @@
+{
+ "fuente": "OpenStreetMap, opening_hours de Talavera de la Reina",
+ "fecha": "2026-12-31",
+ "locales_con_horario": 50,
+ "categorias": {
+  "hosteleria": {
+   "n": 18,
+   "abre": 12.0,
+   "cierra": 23.5,
+   "plantilla": [
+    8,
+    24
+   ],
+   "desvio_abre": 4.0,
+   "desvio_cierra": -0.5
+  },
+  "supermercado": {
+   "n": 14,
+   "abre": 9.0,
+   "cierra": 21.5,
+   "plantilla": [
+    9,
+    21
+   ],
+   "desvio_abre": 0.0,
+   "desvio_cierra": 0.5
+  },
+  "hogar": {
+   "n": 5,
+   "abre": 10.0,
+   "cierra": 21.0,
+   "plantilla": [
+    10,
+    21
+   ],
+   "desvio_abre": 0.0,
+   "desvio_cierra": 0.0
+  },
+  "alimentacion_otros": {
+   "n": 3,
+   "abre": 8.5,
+   "cierra": 16.0,
+   "plantilla": [
+    9,
+    21
+   ],
+   "desvio_abre": -0.5,
+   "desvio_cierra": -5.0
+  },
+  "servicios_personales": {
+   "n": 3,
+   "abre": 9.5,
+   "cierra": 20.0,
+   "plantilla": [
+    9,
+    20
+   ],
+   "desvio_abre": 0.5,
+   "desvio_cierra": 0.0
+  },
+  "moda": {
+   "n": 3,
+   "abre": 10.0,
+   "cierra": 21.5,
+   "plantilla": [
+    10,
+    21
+   ],
+   "desvio_abre": 0.0,
+   "desvio_cierra": 0.5
+  },
+  "automocion": {
+   "n": 2,
+   "abre": 9.0,
+   "cierra": 20.25,
+   "plantilla": [
+    9,
+    19
+   ],
+   "desvio_abre": 0.0,
+   "desvio_cierra": 1.25
+  },
+  "panaderia": {
+   "n": 2,
+   "abre": 9.25,
+   "cierra": 17.25,
+   "plantilla": [
+    7,
+    20
+   ],
+   "desvio_abre": 2.25,
+   "desvio_cierra": -2.75
+  }
+ }
+}

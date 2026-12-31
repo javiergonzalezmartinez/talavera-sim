@@ -1187,3 +1187,32 @@ class TestCatastroEnLaApp(unittest.TestCase):
         # la calibración va anclada al INE (facturación por empresa y ocupado); los metros solo se enseñan
         for f in ("talavera_sim/mercado.py", "docs/motor.js"):
             self.assertNotIn("catastro", (self.raiz / f).read_text(encoding="utf-8").lower())
+
+
+class TestHorariosContraLaCalle(unittest.TestCase):
+    """El horario que el modelo le pone a cada tipo, comprobado contra los locales que lo declaran en OSM."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.raiz = pathlib.Path(__file__).resolve().parents[1]
+        cls.datos = json.loads((cls.raiz / "datos" / "horarios_osm.json").read_text(encoding="utf-8"))
+
+    def test_hay_muestra_suficiente(self):
+        self.assertGreaterEqual(self.datos["locales_con_horario"], 40)
+        self.assertGreaterEqual(self.datos["categorias"]["supermercado"]["n"], 8)
+
+    def test_el_supermercado_cuadra(self):
+        s = self.datos["categorias"]["supermercado"]
+        self.assertLessEqual(abs(s["desvio_abre"]), 1.0)
+        self.assertLessEqual(abs(s["desvio_cierra"]), 1.0)
+
+    def test_los_horarios_del_catalogo_son_razonables(self):
+        from talavera_sim import catalog
+        horas = {t["id"]: t.get("horario") for t in catalog.CATALOG}
+        # un restaurante abre a mediodía y cierra por la noche; una panadería, de mañana
+        self.assertTrue(11 <= horas["restaurante"][0] <= 14, horas["restaurante"])
+        self.assertTrue(horas["restaurante"][1] >= 22, horas["restaurante"])
+        self.assertTrue(6 <= horas["panaderia"][0] <= 9, horas["panaderia"])
+        # el cierre puede pasar de medianoche (copas cierra a las 26, o sea las 2 de la mañana)
+        self.assertTrue(all(0 <= h[0] < h[1] <= 28 for h in horas.values() if h), horas)
