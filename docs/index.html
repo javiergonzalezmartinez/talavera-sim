@@ -1233,7 +1233,8 @@ function renderCandidatos(){
   const el = document.getElementById("candidatos"), filas = CAND.lista.map(leeClave).filter(Boolean).sort((a,b)=>b.c.p50-a.c.p50);
   el.innerHTML = `<h2>Tus candidatos</h2>` + (filas.length ? `<div class="muted">Los que has guardado, de mejor a peor. Se quedan en este navegador.</div>
     <table><thead><tr><th>Negocio</th><th class="num">Te queda</th><th class="num">Año malo</th><th></th></tr></thead><tbody>
-    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"}${otroHorario(f.type, f.p)?" · "+horarioTxt(f.p.abre, f.p.cierra, f.p.partido):""} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div></td>
+    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"}${otroHorario(f.type, f.p)?" · "+horarioTxt(f.p.abre, f.p.cierra, f.p.partido):""} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div>
+      <div class="muted">${textoYaHay(rivalesEn(f.type.id, f.loc.street), f.loc.street)}</div></td>
       <td class="num">${colorea(f.c.p50, f.p.dentro?SMI:0)}</td><td class="num">${colorea(f.c.p10)}</td>
       <td><button class="quitar" aria-label="Quitar">✕</button></td></tr>`).join("")}</tbody></table>`
     : `<div class="muted">Pulsa «Guardar» en la cuenta de un negocio y aparecerá aquí, para comparar varios a la vez aunque sean distintos.</div>`);
@@ -2591,6 +2592,8 @@ function renderComparar(){
     anuncio ? filaCmp("Metros del local", fa.m2, fb.m2, v=>fmt(v)+" m²", "igual") : "",
     filaCmp("Alquiler €/m²", fa.rentM2, fb.rentM2, v=>fmt(v,2)+" €", false),
     filaCmp("Alquiler/mes", fa.alquiler, fb.alquiler, v=>eur(v), false),
+    esB2B ? "" : filaCmp("Rivales del mismo tipo en la calle",
+      (rivalesEn(typeId, sa.calle)||{}).n_calle, (rivalesEn(typeId, sb.calle)||{}).n_calle, v=>fmt(v), false),
     filaCmp("Dinero para abrir", invA, invB, v=>eur(v), false),
     filaCmp("Año normal · tú dentro", fa.p50, fb.p50, v=>eur(v)),
     filaCmp("Año malo · tú dentro", fa.p10, fb.p10, v=>eur(v)),

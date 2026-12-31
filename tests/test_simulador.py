@@ -1685,3 +1685,24 @@ class TestFiltroSinRivales(unittest.TestCase):
 
     def test_los_que_venden_a_empresas_no_enseñan_el_filtro(self):
         self.assertIn('${b2b?"":`<label class="muted"', self.html)
+
+
+class TestRivalesEnCandidatos(unittest.TestCase):
+    """Los rivales del mismo tipo llegan también a «Candidatos» y al comparador de dos sitios."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_cada_candidato_lleva_su_frase_de_rivales(self):
+        self.assertIn("textoYaHay(rivalesEn(f.type.id, f.loc.street), f.loc.street)", self.html)
+
+    def test_el_comparador_tiene_la_fila_de_rivales(self):
+        self.assertIn('filaCmp("Rivales del mismo tipo en la calle"', self.html)
+        self.assertIn("(rivalesEn(typeId, sa.calle)||{}).n_calle", self.html)
+        self.assertIn("(rivalesEn(typeId, sb.calle)||{}).n_calle", self.html)
+
+    def test_la_fila_no_sale_en_los_que_venden_a_empresas(self):
+        marca = 'esB2B ? "" : filaCmp("Rivales del mismo tipo en la calle"'
+        self.assertIn(marca, self.html)
