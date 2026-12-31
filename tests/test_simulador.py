@@ -1216,3 +1216,43 @@ class TestHorariosContraLaCalle(unittest.TestCase):
         self.assertTrue(6 <= horas["panaderia"][0] <= 9, horas["panaderia"])
         # el cierre puede pasar de medianoche (copas cierra a las 26, o sea las 2 de la mañana)
         self.assertTrue(all(0 <= h[0] < h[1] <= 28 for h in horas.values() if h), horas)
+
+
+class TestTicketYClientes(unittest.TestCase):
+    """El ticket y los días abiertos tienen que dar clientes/día creíbles para cada tipo.
+
+    La facturación no sale del ticket (sale del INE), así que un ticket mal puesto no descuadra el dinero:
+    descuadra los clientes que se enseñan y el punto muerto. Esto vigila esa coherencia."""
+
+    @classmethod
+    def setUpClass(cls):
+        from talavera_sim import catalog
+        cls.tipos = {t["id"]: t for t in catalog.CATALOG}
+
+    def clientes(self, tid):
+        t = self.tipos[tid]
+        real = t.get("real") or {}
+        ventas = real.get("ventas_local")
+        if not ventas:
+            return None
+        return ventas / 12 / t["ticket"] / t["dias"]
+
+    def test_ningun_tipo_pide_clientes_imposibles(self):
+        for tid in self.tipos:
+            c = self.clientes(tid)
+            if c is None:
+                continue
+            self.assertLess(c, 400, f"{tid} pide {c:.0f} clientes al día")
+            self.assertGreater(c, 0.05, f"{tid} pide {c:.2f} clientes al día")
+
+    def test_los_tickets_estan_en_su_orden_de_magnitud(self):
+        t = lambda tid: self.tipos[tid]["ticket"]
+        self.assertLess(t("panaderia"), t("cafeteria"))
+        self.assertLess(t("cafeteria"), t("restaurante"))
+        self.assertLess(t("restaurante"), t("optica"))
+        self.assertLess(t("moda"), t("taller"))
+
+    def test_el_bar_sale_bajo_y_se_sabe(self):
+        # 107.053 €/año a 6 € son 57 clientes/día para dos personas: es la media del INE en CLM, no un bar lleno
+        c = self.clientes("cafeteria")
+        self.assertTrue(40 < c < 90, c)

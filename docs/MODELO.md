@@ -414,3 +414,33 @@ Efecto de no cambiarlo: el horario de hostelería del modelo (8:00-24:00) es má
 para calcular lo que venden los bares y restaurantes que ya existen. Un competidor al que se le supone más
 horario del que tiene aparece algo más fuerte de lo que es, lo que deja al negocio nuevo algo por debajo de
 su cifra: el error va en contra del que abre, no a su favor.
+
+## 32. El ticket, comprobado por lo que implica
+
+En este motor la facturación no sale del ticket: sale de la cifra de negocios del INE por sector y por
+ocupado, repartida con el Huff. El ticket y los días abiertos se usan para lo contrario, para traducir esas
+ventas a clientes: los que enseña la app, el punto muerto y la capacidad del local. Por eso un ticket mal
+puesto no descuadra el dinero, pero sí puede dar una clientela imposible.
+
+La comprobación es sencilla y está en un test: para cada tipo, ventas anuales del INE / 12 / ticket / días
+abiertos tiene que dar una cifra de clientes al día que se pueda creer. Lo que sale:
+
+| Tipo | Ticket | Clientes/día | Personal | Lectura |
+| --- | --- | --- | --- | --- |
+| Supermercado de proximidad | 19,4 € | 277 | 6 | creíble para 250 m² |
+| Heladería | 4,5 € | 250 | 1,5 | alta, pero solo abre temporada |
+| Panadería | 4,0 € | 129 | 2 | creíble |
+| Farmacia | 17,0 € | 117 | 3 | creíble |
+| Restaurante | 19,0 € | 59 | 5 | baja para 140 m² con cinco personas |
+| Cafetería / bar | 6,0 € | 57 | 2 | baja: son 5 € por hora y persona |
+| Peluquería | 24,0 € | 5 | 1,5 | 110 clientes al mes, bajo |
+| Gimnasio | 35,0 € | 3,6 | 1 | 79 socios: muy bajo |
+
+Las tres últimas filas no son un error del ticket: son la media del INE en Castilla-La Mancha, que incluye
+locales que abren pocas horas, negocios de temporada y titulares que trabajan solos. Un bar de Talavera lleno
+no vende 107.053 € al año, pero la media de los bares de la región sí. El simulador ya lo dice en «Lo que no
+sabe» y ahora también está medido: el test fija que la cafetería quede entre 40 y 90 clientes al día, que es
+lo que da la media, no lo que da un bar bueno.
+
+Lo que sí se ha arreglado con esto es la vigilancia: si alguien cambia un ticket o unos días abiertos y el
+tipo empieza a pedir 500 clientes al día, el test lo caza antes de publicarlo.
