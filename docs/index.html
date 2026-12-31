@@ -1679,7 +1679,11 @@ function renderResumen(){
       <div class="muted">
         <p>· <b>Lo que vende cada negocio sale de datos.</b> Ventas, compras, sueldos y gasto de los vecinos son del INE. Están todos en
         <a href="#" data-ir="fuentes">Fuentes</a>, con su año y su enlace.</p>
-        <p>· <b>El paso de las calles es calculado.</b> No hay aforos públicos de peatones en Talavera con los que comprobarlo.</p>
+        <p>· <b>El paso de las calles es calculado.</b> No hay aforos públicos de peatones en Talavera con los que
+      comprobarlo calle a calle (el PMUS solo publica aforos de coches). Lo que sí cuadra es el total: los
+      ${fmt(D.meta.viajes_peatones_dia)} pases al día son ${fmt(Math.round(D.meta.viajes_peatones_dia*22.4/1000))} km andados,
+      o sea 2,4 km por vecino y día, que es lo que anda la gente en una ciudad así. Si tienes un conteo de tu
+      calle, en «Contar gente» se corrige.</p>
         ${ROB?`<p>· <b>Fíate más del negocio que de la calle.</b> Cambiando lo que no tiene fuente, ${fmt(ROB.sueldo_todas)} de
         ${fmt(ROB.sueldo.base)} combinaciones siguen dando un sueldo, pero de las ${ROB.top} mejores calles de cada negocio solo se mantienen ${fmt(ROB.fijas_media,1)}.</p>`:""}
         <p>· <b>La media engaña.</b> ${eur(redondea(caf.p50_medio_dentro))} al mes es lo que deja una cafetería corriente. Una muy buena gana bastante más

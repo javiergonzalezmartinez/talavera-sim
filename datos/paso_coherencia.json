@@ -1,0 +1,14 @@
+{
+ "fuente": "el propio modelo: pases peatonales por tramo y largo de cada tramo",
+ "fecha": "2026-12-31",
+ "poblacion": 79246,
+ "tramos": 16150,
+ "largo_total_km": 361.9,
+ "tramo_medio_m": 22.4,
+ "pases_dia": 8424314,
+ "pases_por_vecino": 106.3,
+ "km_dia": 188785,
+ "km_por_vecino": 2.38,
+ "pases_por_tramo": 522,
+ "contraste": "sin aforos públicos de peatones en Talavera; se comprueba el agregado"
+}

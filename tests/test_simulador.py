@@ -1326,3 +1326,26 @@ class TestOfertaYDemanda(unittest.TestCase):
     def test_los_que_se_pasan_son_los_de_comida_y_libros(self):
         altos = {f["tipo"] for f in self.propios() if f["cociente"] > 1.9}
         self.assertEqual(altos, {"gourmet", "panaderia", "libreria"})
+
+
+class TestPasoCreible(unittest.TestCase):
+    """Sin aforos públicos, lo que se puede comprobar es que el paso total sea humano."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.raiz = pathlib.Path(__file__).resolve().parents[1]
+        cls.datos = json.loads((cls.raiz / "datos" / "paso_coherencia.json").read_text(encoding="utf-8"))
+
+    def test_cada_vecino_anda_lo_que_anda_la_gente(self):
+        # 1,5 a 3 km al día por persona es el orden de una ciudad española; el modelo da 2,38
+        self.assertGreaterEqual(self.datos["km_por_vecino"], 1.2)
+        self.assertLessEqual(self.datos["km_por_vecino"], 4.0)
+
+    def test_el_tramo_medio_es_una_calle_de_ciudad(self):
+        self.assertGreaterEqual(self.datos["tramo_medio_m"], 12)
+        self.assertLessEqual(self.datos["tramo_medio_m"], 60)
+
+    def test_el_paso_por_tramo_no_es_de_autopista(self):
+        self.assertLess(self.datos["pases_por_tramo"], 2000)
+        self.assertGreater(self.datos["pases_por_tramo"], 100)

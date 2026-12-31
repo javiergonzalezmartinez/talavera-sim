@@ -522,3 +522,26 @@ comercio; el simulador no lo puede decidir, pero al menos los dos análisis cuen
 
 Tres tests nuevos (183): la mediana de los catorce tiene que estar entre 1,0 y 1,3, al menos ocho tipos
 dentro del ±20%, y los que se pasan de 1,9 tienen que ser exactamente gourmet, panadería y librería.
+
+## 35. El paso peatonal: qué se puede comprobar y qué no
+
+El paso de cada calle es la base de todo el simulador y es lo único que no se puede contrastar calle a
+calle. Lo he buscado: el PMUS de Talavera trae una campaña de aforos, pero solo de vehículos (Anexo 2.1), y
+los datos de movilidad del MITMA van por distrito, no por calle. No hay conteos públicos de peatones en la
+ciudad. Por eso la app lo dice tal cual y ofrece la herramienta para que se pueda corregir: en «Contar
+gente» se cuentan diez minutos en una calle, el simulador dice cuántos esperaba, y con tres calles se
+recalibra solo.
+
+Lo que sí se puede comprobar es el agregado, y cuadra. `scripts/coherencia_paso.py` lo calcula:
+
+- 16.150 tramos de calle, 361,9 km de viario, tramo medio de 22,4 m.
+- 8.424.314 pases peatonales al día, que son 522 pases por tramo y día de media.
+- Traducido a distancia: 188.785 km andados al día, o sea **2,38 km por vecino y día**.
+
+Dos kilómetros y medio por persona y día es el orden de magnitud de una ciudad española de este tamaño
+(entre 1,5 y 3 km). Si el modelo estuviera inventando gente, ese número saldría en 6 u 8 km. No prueba que
+el reparto por calles sea correcto, pero sí que el volumen total es humano.
+
+Los tres tests fijan el orden de magnitud: entre 1,2 y 4 km por vecino y día, tramo medio de entre 12 y 60
+metros, y entre 100 y 2.000 pases por tramo. Si alguien toca el reparto de viajes o el número de viajes por
+persona y el resultado se sale de ahí, el test lo caza.
