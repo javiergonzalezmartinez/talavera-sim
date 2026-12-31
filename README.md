@@ -64,6 +64,23 @@ Con todo el personal en nómina, solo la farmacia aguanta un mal año, y su cuen
 Un supermercado de barrio da para vivir en 122 calles, pero solo en 10 si se cambian los supuestos: depende de cuánto pesen
 los Mercadona. Es el resultado menos firme de todos.
 
+## La Despensa del Reloj
+
+[`docs/tienda/`](docs/tienda/) es una tienda gourmet de 120 m² en la Plaza del Reloj, simulada segundo a segundo y dibujada en 3D.
+Cada cliente entra, mira, espera, pide y paga; cada pieza de queso y cada botella tiene su lote, su coste y su caducidad. Se
+puede tocar a cualquiera, saltar a cualquier día del año y cambiar horario, plantilla, precios, barra o catas para ver el año
+entero.
+
+Abierta de 10 a 22 vende lo que este simulador calcula para esa plaza; a partir de ahí mandan el horario, las colas y el género.
+El reparto del local, los clientes y los precios son supuestos, y la página los lista. Si cambian los datos o las cuentas de
+`docs/`, hay que volver a escribir sus cifras:
+
+```bash
+node scripts/tienda_plaza.js     # paso por la plaza y cuenta del simulador
+node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo más de un minuto)
+node --test tests/tienda.test.js
+```
+
 ## Comparar
 
 La pestaña **Comparar** pone la misma cuenta en dos sitios y dice cuál deja más y por qué. Un sitio es una calle o uno de
