@@ -68,12 +68,16 @@ def main(ruta: str) -> None:
             calles[nombre] += locales
         else:
             fuera += len(locales)
-    salida = {"calles": [{"calle": c, "locales": len(ls), "m2": round(statistics.median(x["m2"] for x in ls))}
+    salida = {"calles": [{"calle": c, "locales": len(ls), "m2": round(statistics.median(x["m2"] for x in ls)),
+                          "m2_total": sum(x["m2"] for x in ls)}
                          for c, ls in sorted(calles.items(), key=lambda kv: -len(kv[1]))],
-              "total": sum(map(len, calles.values())), "sin_calle": fuera}
+              "total": sum(map(len, calles.values())),
+              "total_m2": sum(x["m2"] for ls in calles.values() for x in ls),
+              "sin_calle": fuera}
     with open("datos/catastro.json", "w", encoding="utf-8") as fh:
         json.dump(salida, fh, ensure_ascii=False, indent=1)
-    print(f"{salida['total']} locales a pie de calle en {len(calles)} calles; {fuera} en calles que el mapa no tiene")
+    print(f"{salida['total']} locales a pie de calle en {len(calles)} calles "
+          f"({salida['total_m2']:,} m²); {fuera} en calles que el mapa no tiene".replace(",", "."))
 
 
 if __name__ == "__main__":

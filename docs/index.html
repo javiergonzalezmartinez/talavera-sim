@@ -1776,8 +1776,16 @@ function renderAnalisis(){
       A.diversidad.tabla.slice(0,15).map(r=>[r.calle, r.locales, r.categorias, fmt(r.diversidad,2), fmt(r.peatones)])))}
     ${tarjeta(A.capacidad, tablaSimple(["Local","Categoría","Clientes/día","Caben","Lleno al"],
       A.capacidad.tabla.map(r=>[r.local, r.categoria, fmt(r.visitas), fmt(r.capacidad), pct(r.ocupacion)])))}
-    ${tarjeta(A.vacantes, tablaSimple(["Calle","Anuncios","Abiertos","Vacíos","Peatones/día"],
-      A.vacantes.tabla.map(f=>[f.calle, f.anuncios, f.locales_abiertos, pc(f.vacancia_pct), fmt(f.peatones)])))}
+    ${tarjeta(A.vacantes,
+      tablaSimple(["Calle","Locales (Catastro)","m² medio","Abiertos en el mapa","Sin negocio","Anuncios","Peatones/día"],
+        A.vacantes.tabla.map(f=>[f.calle, fmt(f.locales), fmt(f.m2), fmt(f.locales_abiertos),
+                                 pc(f.sin_negocio_pct), fmt(f.anuncios), fmt(f.peatones)])),
+      `Cómo leerlo: <b>locales</b> son los que el Catastro tiene dados de alta como comercio a pie de calle,
+      estén abiertos o no. <b>Abiertos en el mapa</b> son los negocios que hay mapeados en esa calle.
+      <b>Sin negocio</b> es la resta, y es un techo, no un recuento: parte de esos locales son almacén, garaje
+      o vivienda que el Catastro no ha actualizado, y parte son negocios que el mapa no tiene. Los anuncios de
+      alquiler son los únicos locales de los que consta que están libres. Para saber cuántos hay de verdad
+      vacíos en una calle hay que preguntar local a local.`)}
 
     <h3 class="tramo">Qué pasaría si…</h3>
     <div class="card">

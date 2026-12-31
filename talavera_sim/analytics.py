@@ -827,19 +827,30 @@ def analisis_horarios(city: City) -> dict:
 
 
 def _vacantes_catastro(catastro: dict, anuncios: Counter, abiertos: Counter, flujos: dict) -> dict:
-    """Con el Catastro se sabe cuántos locales hay de verdad en cada calle, abiertos o no."""
+    """Cuántos locales hay dados de alta en el Catastro y cuántos negocios abiertos hay en el mapa.
+
+    La diferencia no es la vacancia: el uso catastral se queda viejo (un local pasa a almacén, garaje o
+    vivienda y nadie lo actualiza) y ni OpenStreetMap ni Overture mapean todos los negocios. Por eso la
+    tabla se llama «sin negocio abierto» y el resumen dice que es un techo, no un recuento de vacíos."""
     filas = []
     for c in catastro["calles"]:
         hay = abiertos.get(c["calle"], 0)
         if c["locales"] >= 5:
-            filas.append({"calle": c["calle"], "locales": c["locales"], "anuncios": anuncios.get(c["calle"], 0),
-                          "locales_abiertos": hay, "vacancia_pct": round(max(0.0, 1 - hay / c["locales"]) * 100, 1),
+            filas.append({"calle": c["calle"], "locales": c["locales"], "m2": c.get("m2"),
+                          "anuncios": anuncios.get(c["calle"], 0), "locales_abiertos": hay,
+                          "sin_negocio": max(0, c["locales"] - hay),
+                          "sin_negocio_pct": round(max(0.0, 1 - hay / c["locales"]) * 100, 1),
                           "peatones": round(flujos.get(c["calle"], 0))})
     filas.sort(key=lambda f: -f["locales"])
-    total, usados = sum(f["locales"] for f in filas), sum(min(f["locales"], f["locales_abiertos"]) for f in filas)
-    return {"id": "vacantes", "titulo": "Dónde hay locales vacíos",
-            "resumen": (f"El Catastro tiene {miles(total)} locales a pie de calle en estas {len(filas)} calles y en el mapa hay "
-                        f"{miles(usados)} abiertos. El resto está vacío, sirve de almacén o le falta al mapa."),
+    total = sum(f["locales"] for f in filas)
+    abiertos_tot = sum(min(f["locales"], f["locales_abiertos"]) for f in filas)
+    m2 = sum(c.get("m2_total") or 0 for c in catastro["calles"])
+    return {"id": "vacantes", "titulo": "Locales dados de alta y negocios abiertos, calle a calle",
+            "resumen": (f"El Catastro da {miles(total)} locales a pie de calle en estas {len(filas)} calles, "
+                        f"unos {miles(round(m2 / 1000))} mil m² de local. En el mapa hay {miles(abiertos_tot)} negocios "
+                        f"abiertos en esas mismas calles. La diferencia no es toda vacancia: el uso del Catastro se "
+                        f"queda viejo cuando un local pasa a almacén, garaje o vivienda, y ni OpenStreetMap ni Overture "
+                        f"mapean todos los negocios. Léela como el techo de locales libres, no como los que están vacíos."),
             "tabla": filas[:40]}
 
 

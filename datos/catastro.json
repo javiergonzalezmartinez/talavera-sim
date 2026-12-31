@@ -1,0 +1,1777 @@
+{
+ "calles": [
+  {
+   "calle": "Avenida Francisco Aguirre",
+   "locales": 193,
+   "m2": 98,
+   "m2_total": 41481
+  },
+  {
+   "calle": "Avenida de Pío XII",
+   "locales": 150,
+   "m2": 74,
+   "m2_total": 18090
+  },
+  {
+   "calle": "Avenida del Príncipe Felipe",
+   "locales": 116,
+   "m2": 76,
+   "m2_total": 11324
+  },
+  {
+   "calle": "Calle Joaquina Santander",
+   "locales": 88,
+   "m2": 108,
+   "m2_total": 10001
+  },
+  {
+   "calle": "Calle Santa Teresa de Jesús",
+   "locales": 86,
+   "m2": 78,
+   "m2_total": 8951
+  },
+  {
+   "calle": "Avenida Juan Carlos I",
+   "locales": 86,
+   "m2": 70,
+   "m2_total": 8197
+  },
+  {
+   "calle": "Calle Banderas de Castilla",
+   "locales": 73,
+   "m2": 104,
+   "m2_total": 9663
+  },
+  {
+   "calle": "Paseo de la Estación",
+   "locales": 70,
+   "m2": 96,
+   "m2_total": 8803
+  },
+  {
+   "calle": "Calle Miguel Ángel",
+   "locales": 61,
+   "m2": 62,
+   "m2_total": 3660
+  },
+  {
+   "calle": "Avenida de Portugal",
+   "locales": 58,
+   "m2": 281,
+   "m2_total": 28801
+  },
+  {
+   "calle": "Calle de Morenito de Talavera",
+   "locales": 58,
+   "m2": 60,
+   "m2_total": 4106
+  },
+  {
+   "calle": "Calle del Cristo",
+   "locales": 54,
+   "m2": 74,
+   "m2_total": 6319
+  },
+  {
+   "calle": "Calle Trinidad",
+   "locales": 51,
+   "m2": 100,
+   "m2_total": 7672
+  },
+  {
+   "calle": "Calle Capitán Cortés",
+   "locales": 50,
+   "m2": 81,
+   "m2_total": 4833
+  },
+  {
+   "calle": "Calle Ciudad de Bron",
+   "locales": 49,
+   "m2": 41,
+   "m2_total": 2213
+  },
+  {
+   "calle": "Callejón de San Francisco",
+   "locales": 48,
+   "m2": 74,
+   "m2_total": 5447
+  },
+  {
+   "calle": "Paseo del Prado",
+   "locales": 48,
+   "m2": 98,
+   "m2_total": 6093
+  },
+  {
+   "calle": "Calle Pablo Picasso",
+   "locales": 48,
+   "m2": 62,
+   "m2_total": 4169
+  },
+  {
+   "calle": "Calle Alférez Provisional",
+   "locales": 46,
+   "m2": 94,
+   "m2_total": 6386
+  },
+  {
+   "calle": "Calle Ángel del Alcázar",
+   "locales": 46,
+   "m2": 104,
+   "m2_total": 5857
+  },
+  {
+   "calle": "Calle Portiña de San Miguel",
+   "locales": 44,
+   "m2": 98,
+   "m2_total": 5936
+  },
+  {
+   "calle": "Paseo del Muelle",
+   "locales": 44,
+   "m2": 118,
+   "m2_total": 9423
+  },
+  {
+   "calle": "Avenida de la Constitución",
+   "locales": 44,
+   "m2": 106,
+   "m2_total": 7091
+  },
+  {
+   "calle": "Calle Eusebio Rubalcaba",
+   "locales": 44,
+   "m2": 66,
+   "m2_total": 3716
+  },
+  {
+   "calle": "Calle Cañada de la Sierra",
+   "locales": 39,
+   "m2": 109,
+   "m2_total": 5343
+  },
+  {
+   "calle": "Calle Comuneros de Castilla",
+   "locales": 38,
+   "m2": 90,
+   "m2_total": 4479
+  },
+  {
+   "calle": "Ronda del Cañillo",
+   "locales": 37,
+   "m2": 134,
+   "m2_total": 5460
+  },
+  {
+   "calle": "Camino de Segurilla",
+   "locales": 37,
+   "m2": 73,
+   "m2_total": 4607
+  },
+  {
+   "calle": "Callejón de la Cerería",
+   "locales": 36,
+   "m2": 80,
+   "m2_total": 3816
+  },
+  {
+   "calle": "Calle de los Olivares",
+   "locales": 35,
+   "m2": 130,
+   "m2_total": 6228
+  },
+  {
+   "calle": "Calle Mesones",
+   "locales": 34,
+   "m2": 109,
+   "m2_total": 4090
+  },
+  {
+   "calle": "Plaza de Goya",
+   "locales": 33,
+   "m2": 91,
+   "m2_total": 3059
+  },
+  {
+   "calle": "Avenida de Toledo",
+   "locales": 32,
+   "m2": 96,
+   "m2_total": 6637
+  },
+  {
+   "calle": "Calle Marqués de Mirasol",
+   "locales": 32,
+   "m2": 68,
+   "m2_total": 2800
+  },
+  {
+   "calle": "Calle de San Juan de Dios",
+   "locales": 30,
+   "m2": 64,
+   "m2_total": 3173
+  },
+  {
+   "calle": "Calle Calera",
+   "locales": 29,
+   "m2": 137,
+   "m2_total": 5202
+  },
+  {
+   "calle": "Travesía de San Isidro",
+   "locales": 29,
+   "m2": 94,
+   "m2_total": 3461
+  },
+  {
+   "calle": "Calle Antonio Machado",
+   "locales": 29,
+   "m2": 50,
+   "m2_total": 1347
+  },
+  {
+   "calle": "Calle San Clemente",
+   "locales": 28,
+   "m2": 116,
+   "m2_total": 4244
+  },
+  {
+   "calle": "Camino del Pilar",
+   "locales": 28,
+   "m2": 82,
+   "m2_total": 2631
+  },
+  {
+   "calle": "Calle Cervantes",
+   "locales": 28,
+   "m2": 83,
+   "m2_total": 2966
+  },
+  {
+   "calle": "Calle Alfares",
+   "locales": 28,
+   "m2": 90,
+   "m2_total": 4930
+  },
+  {
+   "calle": "Travesía Barrio Nuevo",
+   "locales": 27,
+   "m2": 63,
+   "m2_total": 3283
+  },
+  {
+   "calle": "Calle Sol",
+   "locales": 26,
+   "m2": 134,
+   "m2_total": 4142
+  },
+  {
+   "calle": "Calle Entretorres",
+   "locales": 26,
+   "m2": 102,
+   "m2_total": 5889
+  },
+  {
+   "calle": "Avenida Doctor Muñoz Urra",
+   "locales": 25,
+   "m2": 112,
+   "m2_total": 3556
+  },
+  {
+   "calle": "Calle Matadero",
+   "locales": 25,
+   "m2": 61,
+   "m2_total": 2244
+  },
+  {
+   "calle": "Calle Carretas",
+   "locales": 25,
+   "m2": 93,
+   "m2_total": 2987
+  },
+  {
+   "calle": "Calle Portiña del Salvador",
+   "locales": 24,
+   "m2": 84,
+   "m2_total": 2662
+  },
+  {
+   "calle": "Calle Cabeza del Moro",
+   "locales": 24,
+   "m2": 56,
+   "m2_total": 2242
+  },
+  {
+   "calle": "Calle de San Vicente",
+   "locales": 24,
+   "m2": 52,
+   "m2_total": 2481
+  },
+  {
+   "calle": "Callejón de Santo Domingo",
+   "locales": 24,
+   "m2": 80,
+   "m2_total": 2716
+  },
+  {
+   "calle": "Calle Santos Mártires",
+   "locales": 22,
+   "m2": 165,
+   "m2_total": 4976
+  },
+  {
+   "calle": "Calle Alvarado",
+   "locales": 22,
+   "m2": 122,
+   "m2_total": 4007
+  },
+  {
+   "calle": "Calle Ciudad de Faenza",
+   "locales": 22,
+   "m2": 61,
+   "m2_total": 1342
+  },
+  {
+   "calle": "Calle del General Cuesta",
+   "locales": 21,
+   "m2": 60,
+   "m2_total": 1812
+  },
+  {
+   "calle": "Calle del Ferrocarril",
+   "locales": 21,
+   "m2": 58,
+   "m2_total": 1753
+  },
+  {
+   "calle": "Calle Cervera",
+   "locales": 20,
+   "m2": 70,
+   "m2_total": 1704
+  },
+  {
+   "calle": "Calle de Santa Cristeta",
+   "locales": 20,
+   "m2": 75,
+   "m2_total": 1753
+  },
+  {
+   "calle": "Calle de Ramón y Cajal",
+   "locales": 20,
+   "m2": 98,
+   "m2_total": 2246
+  },
+  {
+   "calle": "Calle Velada",
+   "locales": 20,
+   "m2": 125,
+   "m2_total": 2757
+  },
+  {
+   "calle": "Plaza de Santa Leocadia",
+   "locales": 20,
+   "m2": 78,
+   "m2_total": 1683
+  },
+  {
+   "calle": "Callejón de San Marcos",
+   "locales": 20,
+   "m2": 81,
+   "m2_total": 1995
+  },
+  {
+   "calle": "Plaza de Santa Lucía",
+   "locales": 19,
+   "m2": 92,
+   "m2_total": 2183
+  },
+  {
+   "calle": "Calle Puente Nuevo",
+   "locales": 19,
+   "m2": 65,
+   "m2_total": 1465
+  },
+  {
+   "calle": "Carretera de Extremadura",
+   "locales": 19,
+   "m2": 86,
+   "m2_total": 3407
+  },
+  {
+   "calle": "Avenida Gregorio Ruiz",
+   "locales": 18,
+   "m2": 60,
+   "m2_total": 1496
+  },
+  {
+   "calle": "Calle de Santa Sabina",
+   "locales": 18,
+   "m2": 64,
+   "m2_total": 1422
+  },
+  {
+   "calle": "Calle Cardenal Gil de Albornoz",
+   "locales": 18,
+   "m2": 113,
+   "m2_total": 3410
+  },
+  {
+   "calle": "Travesía de la Zona",
+   "locales": 18,
+   "m2": 23,
+   "m2_total": 722
+  },
+  {
+   "calle": "Calle Lepanto",
+   "locales": 18,
+   "m2": 91,
+   "m2_total": 1460
+  },
+  {
+   "calle": "Calle Castillo",
+   "locales": 17,
+   "m2": 131,
+   "m2_total": 3043
+  },
+  {
+   "calle": "Calle de Juan Ruiz de Luna",
+   "locales": 17,
+   "m2": 110,
+   "m2_total": 1825
+  },
+  {
+   "calle": "Plaza del Cardenal Loaisa",
+   "locales": 17,
+   "m2": 52,
+   "m2_total": 959
+  },
+  {
+   "calle": "Calle de Tamujar",
+   "locales": 17,
+   "m2": 113,
+   "m2_total": 3021
+  },
+  {
+   "calle": "Calle del Alberche",
+   "locales": 17,
+   "m2": 46,
+   "m2_total": 928
+  },
+  {
+   "calle": "Avenida Reyes Católicos",
+   "locales": 17,
+   "m2": 140,
+   "m2_total": 2545
+  },
+  {
+   "calle": "Plaza Miguel Hernández",
+   "locales": 17,
+   "m2": 103,
+   "m2_total": 1948
+  },
+  {
+   "calle": "Calle Sombrerería",
+   "locales": 16,
+   "m2": 114,
+   "m2_total": 2292
+  },
+  {
+   "calle": "Avenida de Antonio Torres",
+   "locales": 16,
+   "m2": 90,
+   "m2_total": 2202
+  },
+  {
+   "calle": "Calle de San Juan de la Cruz",
+   "locales": 16,
+   "m2": 56,
+   "m2_total": 1552
+  },
+  {
+   "calle": "Calle de Medellín",
+   "locales": 16,
+   "m2": 72,
+   "m2_total": 1983
+  },
+  {
+   "calle": "Calle de Gregorio de los Ríos",
+   "locales": 16,
+   "m2": 232,
+   "m2_total": 5707
+  },
+  {
+   "calle": "Calle de la Fraternidad",
+   "locales": 16,
+   "m2": 71,
+   "m2_total": 1044
+  },
+  {
+   "calle": "Calle de Valencia",
+   "locales": 15,
+   "m2": 92,
+   "m2_total": 1746
+  },
+  {
+   "calle": "Calle Valle-Inclán",
+   "locales": 15,
+   "m2": 88,
+   "m2_total": 1447
+  },
+  {
+   "calle": "Calle de Juventino Nieto Blanco",
+   "locales": 15,
+   "m2": 75,
+   "m2_total": 1264
+  },
+  {
+   "calle": "Carretera de Alcaudete",
+   "locales": 15,
+   "m2": 88,
+   "m2_total": 1666
+  },
+  {
+   "calle": "Calle del Duque de Wellington",
+   "locales": 14,
+   "m2": 94,
+   "m2_total": 1596
+  },
+  {
+   "calle": "Calle Isaac Peral",
+   "locales": 14,
+   "m2": 37,
+   "m2_total": 1068
+  },
+  {
+   "calle": "Calle de Mariano Ortega",
+   "locales": 14,
+   "m2": 70,
+   "m2_total": 777
+  },
+  {
+   "calle": "Calle Vicente Leyva",
+   "locales": 14,
+   "m2": 391,
+   "m2_total": 6243
+  },
+  {
+   "calle": "Plaza Leonardo Da Vinci",
+   "locales": 14,
+   "m2": 59,
+   "m2_total": 906
+  },
+  {
+   "calle": "Calle Carnicerías",
+   "locales": 14,
+   "m2": 142,
+   "m2_total": 2118
+  },
+  {
+   "calle": "Calle del Greco",
+   "locales": 14,
+   "m2": 87,
+   "m2_total": 1741
+  },
+  {
+   "calle": "Calle Luis Jiménez",
+   "locales": 13,
+   "m2": 129,
+   "m2_total": 2026
+  },
+  {
+   "calle": "Calle Mejorada",
+   "locales": 13,
+   "m2": 162,
+   "m2_total": 2077
+  },
+  {
+   "calle": "Calle Cristo de la Guía",
+   "locales": 13,
+   "m2": 112,
+   "m2_total": 1547
+  },
+  {
+   "calle": "Calle de Oropesa",
+   "locales": 13,
+   "m2": 58,
+   "m2_total": 753
+  },
+  {
+   "calle": "Calle Poeta Rafael Morales",
+   "locales": 12,
+   "m2": 66,
+   "m2_total": 925
+  },
+  {
+   "calle": "Travesía de San Esteban",
+   "locales": 12,
+   "m2": 84,
+   "m2_total": 2969
+  },
+  {
+   "calle": "Calle Navalcán",
+   "locales": 12,
+   "m2": 363,
+   "m2_total": 4227
+  },
+  {
+   "calle": "Plaza de San Andres",
+   "locales": 12,
+   "m2": 102,
+   "m2_total": 1430
+  },
+  {
+   "calle": "Paseo de Filipinas",
+   "locales": 12,
+   "m2": 84,
+   "m2_total": 974
+  },
+  {
+   "calle": "Calle Santiago del Estero",
+   "locales": 12,
+   "m2": 223,
+   "m2_total": 3479
+  },
+  {
+   "calle": "Calle Juan Suárez Carvajal",
+   "locales": 11,
+   "m2": 110,
+   "m2_total": 1119
+  },
+  {
+   "calle": "Calle Cruzados de la Eucaristía",
+   "locales": 11,
+   "m2": 70,
+   "m2_total": 864
+  },
+  {
+   "calle": "Calle Pedro de Valdivia",
+   "locales": 11,
+   "m2": 93,
+   "m2_total": 1301
+  },
+  {
+   "calle": "Calle Arco de San Pedro",
+   "locales": 11,
+   "m2": 83,
+   "m2_total": 2692
+  },
+  {
+   "calle": "Calle Charcón",
+   "locales": 11,
+   "m2": 71,
+   "m2_total": 792
+  },
+  {
+   "calle": "Calle Postiguillo",
+   "locales": 10,
+   "m2": 90,
+   "m2_total": 1240
+  },
+  {
+   "calle": "Calle Capitán Velarde",
+   "locales": 10,
+   "m2": 116,
+   "m2_total": 1254
+  },
+  {
+   "calle": "Calle del Parque",
+   "locales": 10,
+   "m2": 110,
+   "m2_total": 1295
+  },
+  {
+   "calle": "Plaza Padre Juan de Mariana",
+   "locales": 10,
+   "m2": 59,
+   "m2_total": 1147
+  },
+  {
+   "calle": "Calle de Jacinto Guerrero",
+   "locales": 10,
+   "m2": 62,
+   "m2_total": 643
+  },
+  {
+   "calle": "Calle Pablo Neruda",
+   "locales": 10,
+   "m2": 58,
+   "m2_total": 566
+  },
+  {
+   "calle": "Calle San Ginés",
+   "locales": 9,
+   "m2": 69,
+   "m2_total": 1066
+  },
+  {
+   "calle": "Calle del Carmen",
+   "locales": 9,
+   "m2": 108,
+   "m2_total": 1053
+  },
+  {
+   "calle": "Avenida Salvador Allende",
+   "locales": 9,
+   "m2": 106,
+   "m2_total": 1098
+  },
+  {
+   "calle": "Calle Francisco Pizarro",
+   "locales": 9,
+   "m2": 68,
+   "m2_total": 649
+  },
+  {
+   "calle": "Calle Pepino",
+   "locales": 9,
+   "m2": 180,
+   "m2_total": 1478
+  },
+  {
+   "calle": "Calle Juan Sebastián Elcano",
+   "locales": 9,
+   "m2": 247,
+   "m2_total": 1901
+  },
+  {
+   "calle": "Avenida de Talavera de Perú",
+   "locales": 9,
+   "m2": 61,
+   "m2_total": 2818
+  },
+  {
+   "calle": "Paseo del Cementerio",
+   "locales": 9,
+   "m2": 92,
+   "m2_total": 1118
+  },
+  {
+   "calle": "Travesía de Los Templarios",
+   "locales": 9,
+   "m2": 83,
+   "m2_total": 1600
+  },
+  {
+   "calle": "Calle del Oro",
+   "locales": 9,
+   "m2": 54,
+   "m2_total": 810
+  },
+  {
+   "calle": "Plaza de la Alameda",
+   "locales": 9,
+   "m2": 131,
+   "m2_total": 1224
+  },
+  {
+   "calle": "Calle del Baño",
+   "locales": 9,
+   "m2": 94,
+   "m2_total": 954
+  },
+  {
+   "calle": "Calle Santa Águeda",
+   "locales": 9,
+   "m2": 63,
+   "m2_total": 825
+  },
+  {
+   "calle": "Calle Lagartera",
+   "locales": 8,
+   "m2": 122,
+   "m2_total": 1042
+  },
+  {
+   "calle": "Calle de las Moreras",
+   "locales": 8,
+   "m2": 178,
+   "m2_total": 1194
+  },
+  {
+   "calle": "Calle San Mateo",
+   "locales": 8,
+   "m2": 76,
+   "m2_total": 681
+  },
+  {
+   "calle": "Calle de las Marquesitas",
+   "locales": 8,
+   "m2": 76,
+   "m2_total": 789
+  },
+  {
+   "calle": "Calle Don Aurelio de León",
+   "locales": 8,
+   "m2": 66,
+   "m2_total": 749
+  },
+  {
+   "calle": "Calle Benita Hormigos",
+   "locales": 8,
+   "m2": 90,
+   "m2_total": 848
+  },
+  {
+   "calle": "Calle de José Bárcena",
+   "locales": 8,
+   "m2": 65,
+   "m2_total": 469
+  },
+  {
+   "calle": "Calle Santa María",
+   "locales": 8,
+   "m2": 101,
+   "m2_total": 767
+  },
+  {
+   "calle": "Avenida Real Fábrica de Sedas",
+   "locales": 8,
+   "m2": 214,
+   "m2_total": 2095
+  },
+  {
+   "calle": "Calle María de Portugal",
+   "locales": 8,
+   "m2": 98,
+   "m2_total": 994
+  },
+  {
+   "calle": "Calle de Isaac Gabaldón",
+   "locales": 8,
+   "m2": 56,
+   "m2_total": 870
+  },
+  {
+   "calle": "Calle de la Victoria",
+   "locales": 8,
+   "m2": 113,
+   "m2_total": 1251
+  },
+  {
+   "calle": "Calle Gredos",
+   "locales": 8,
+   "m2": 214,
+   "m2_total": 1877
+  },
+  {
+   "calle": "Calle Conde de Peromoro",
+   "locales": 8,
+   "m2": 74,
+   "m2_total": 694
+  },
+  {
+   "calle": "Calle Tercios del Alcázar",
+   "locales": 8,
+   "m2": 134,
+   "m2_total": 1081
+  },
+  {
+   "calle": "Calle Ramón Corrochano",
+   "locales": 7,
+   "m2": 88,
+   "m2_total": 569
+  },
+  {
+   "calle": "Plaza de San Miguel",
+   "locales": 7,
+   "m2": 54,
+   "m2_total": 409
+  },
+  {
+   "calle": "Calle del Alamillo",
+   "locales": 7,
+   "m2": 35,
+   "m2_total": 422
+  },
+  {
+   "calle": "Calle de Montesclaros",
+   "locales": 7,
+   "m2": 83,
+   "m2_total": 575
+  },
+  {
+   "calle": "Plaza de Juan de Herrera",
+   "locales": 7,
+   "m2": 101,
+   "m2_total": 836
+  },
+  {
+   "calle": "Calle Arias Maldonado",
+   "locales": 7,
+   "m2": 31,
+   "m2_total": 374
+  },
+  {
+   "calle": "Calle de los Claveles",
+   "locales": 7,
+   "m2": 97,
+   "m2_total": 621
+  },
+  {
+   "calle": "Calle Hernán Cortés",
+   "locales": 7,
+   "m2": 63,
+   "m2_total": 427
+  },
+  {
+   "calle": "Calle de la Cerrajería",
+   "locales": 7,
+   "m2": 295,
+   "m2_total": 1733
+  },
+  {
+   "calle": "Calle Buenaventura",
+   "locales": 7,
+   "m2": 40,
+   "m2_total": 302
+  },
+  {
+   "calle": "Calle de San Antón",
+   "locales": 6,
+   "m2": 80,
+   "m2_total": 490
+  },
+  {
+   "calle": "Calle del Piélago",
+   "locales": 6,
+   "m2": 116,
+   "m2_total": 829
+  },
+  {
+   "calle": "Calle de los Panaderos",
+   "locales": 6,
+   "m2": 200,
+   "m2_total": 1179
+  },
+  {
+   "calle": "Calle de Carlos Barral",
+   "locales": 6,
+   "m2": 103,
+   "m2_total": 589
+  },
+  {
+   "calle": "Calle los Úbedas",
+   "locales": 6,
+   "m2": 156,
+   "m2_total": 1097
+  },
+  {
+   "calle": "Calle San Joaquín",
+   "locales": 6,
+   "m2": 121,
+   "m2_total": 1192
+  },
+  {
+   "calle": "Calle San Dámaso",
+   "locales": 6,
+   "m2": 74,
+   "m2_total": 427
+  },
+  {
+   "calle": "Calle de San Lorenzo",
+   "locales": 6,
+   "m2": 100,
+   "m2_total": 744
+  },
+  {
+   "calle": "Calle Lechuga",
+   "locales": 6,
+   "m2": 114,
+   "m2_total": 1539
+  },
+  {
+   "calle": "Calle del Hospital",
+   "locales": 6,
+   "m2": 74,
+   "m2_total": 516
+  },
+  {
+   "calle": "Calle de la Madera",
+   "locales": 6,
+   "m2": 91,
+   "m2_total": 513
+  },
+  {
+   "calle": "Avenida de Madrid",
+   "locales": 6,
+   "m2": 199,
+   "m2_total": 1216
+  },
+  {
+   "calle": "Calle Bruselas",
+   "locales": 6,
+   "m2": 106,
+   "m2_total": 673
+  },
+  {
+   "calle": "Calle Palenque",
+   "locales": 5,
+   "m2": 153,
+   "m2_total": 1582
+  },
+  {
+   "calle": "Callejón Ideal",
+   "locales": 5,
+   "m2": 59,
+   "m2_total": 344
+  },
+  {
+   "calle": "Plaza de la Cruz Verde",
+   "locales": 5,
+   "m2": 57,
+   "m2_total": 377
+  },
+  {
+   "calle": "Calle Roma",
+   "locales": 5,
+   "m2": 75,
+   "m2_total": 958
+  },
+  {
+   "calle": "Calle de San Donato",
+   "locales": 5,
+   "m2": 109,
+   "m2_total": 509
+  },
+  {
+   "calle": "Plaza de los Descalzos",
+   "locales": 5,
+   "m2": 45,
+   "m2_total": 326
+  },
+  {
+   "calle": "Calle Bachiller Hernando Alonso",
+   "locales": 5,
+   "m2": 134,
+   "m2_total": 647
+  },
+  {
+   "calle": "Calle Santa Marta",
+   "locales": 5,
+   "m2": 117,
+   "m2_total": 416
+  },
+  {
+   "calle": "Calle Padre Salmerón",
+   "locales": 5,
+   "m2": 187,
+   "m2_total": 893
+  },
+  {
+   "calle": "Calle de Miguel de Unamuno",
+   "locales": 5,
+   "m2": 53,
+   "m2_total": 268
+  },
+  {
+   "calle": "Calle de San Silvestre",
+   "locales": 5,
+   "m2": 90,
+   "m2_total": 487
+  },
+  {
+   "calle": "Calle Belvís de la Jara",
+   "locales": 5,
+   "m2": 104,
+   "m2_total": 680
+  },
+  {
+   "calle": "Calle Gabriel Alonso de Herrera",
+   "locales": 5,
+   "m2": 99,
+   "m2_total": 477
+  },
+  {
+   "calle": "Plaza del Reloj",
+   "locales": 5,
+   "m2": 61,
+   "m2_total": 583
+  },
+  {
+   "calle": "Calle de Delgadillo",
+   "locales": 5,
+   "m2": 122,
+   "m2_total": 707
+  },
+  {
+   "calle": "Calle Santa Isabel",
+   "locales": 5,
+   "m2": 19,
+   "m2_total": 165
+  },
+  {
+   "calle": "Callejón de la Caridad",
+   "locales": 5,
+   "m2": 113,
+   "m2_total": 719
+  },
+  {
+   "calle": "Calle Vicente Aleixandre",
+   "locales": 5,
+   "m2": 97,
+   "m2_total": 510
+  },
+  {
+   "calle": "Calle Jardines",
+   "locales": 5,
+   "m2": 94,
+   "m2_total": 561
+  },
+  {
+   "calle": "Calle de Santa Eugenia",
+   "locales": 4,
+   "m2": 92,
+   "m2_total": 370
+  },
+  {
+   "calle": "Calle de San Hilario",
+   "locales": 4,
+   "m2": 102,
+   "m2_total": 336
+  },
+  {
+   "calle": "Calle Emilio Planchuelo",
+   "locales": 4,
+   "m2": 83,
+   "m2_total": 332
+  },
+  {
+   "calle": "Carretera del Canal",
+   "locales": 4,
+   "m2": 108,
+   "m2_total": 574
+  },
+  {
+   "calle": "Calle Luis Braille",
+   "locales": 4,
+   "m2": 535,
+   "m2_total": 2195
+  },
+  {
+   "calle": "Calle de Nicaragua",
+   "locales": 4,
+   "m2": 54,
+   "m2_total": 218
+  },
+  {
+   "calle": "Calle Marrupe",
+   "locales": 4,
+   "m2": 96,
+   "m2_total": 346
+  },
+  {
+   "calle": "Calle Paralela",
+   "locales": 4,
+   "m2": 132,
+   "m2_total": 510
+  },
+  {
+   "calle": "Calle Dos de Mayo",
+   "locales": 4,
+   "m2": 41,
+   "m2_total": 172
+  },
+  {
+   "calle": "Calle de la Atalaya",
+   "locales": 4,
+   "m2": 132,
+   "m2_total": 584
+  },
+  {
+   "calle": "Avenida Ciudad de Plasencia",
+   "locales": 4,
+   "m2": 160,
+   "m2_total": 638
+  },
+  {
+   "calle": "Calle de las Nieves",
+   "locales": 4,
+   "m2": 51,
+   "m2_total": 239
+  },
+  {
+   "calle": "Calle de Espinoso del Rey",
+   "locales": 4,
+   "m2": 69,
+   "m2_total": 283
+  },
+  {
+   "calle": "Calle San Martín",
+   "locales": 3,
+   "m2": 58,
+   "m2_total": 141
+  },
+  {
+   "calle": "Calle Progreso",
+   "locales": 3,
+   "m2": 163,
+   "m2_total": 573
+  },
+  {
+   "calle": "Calle de Cosme Gómez de Tejada",
+   "locales": 3,
+   "m2": 728,
+   "m2_total": 4079
+  },
+  {
+   "calle": "Calle San Pablo",
+   "locales": 3,
+   "m2": 45,
+   "m2_total": 178
+  },
+  {
+   "calle": "Calle Antonio Soria",
+   "locales": 3,
+   "m2": 41,
+   "m2_total": 106
+  },
+  {
+   "calle": "Callejón del Teatro",
+   "locales": 3,
+   "m2": 193,
+   "m2_total": 664
+  },
+  {
+   "calle": "Calle del Alba",
+   "locales": 3,
+   "m2": 198,
+   "m2_total": 531
+  },
+  {
+   "calle": "Calle de la Solana",
+   "locales": 3,
+   "m2": 60,
+   "m2_total": 272
+  },
+  {
+   "calle": "Calle de la Enramada",
+   "locales": 3,
+   "m2": 303,
+   "m2_total": 779
+  },
+  {
+   "calle": "Calle de San Juan Bosco",
+   "locales": 3,
+   "m2": 49,
+   "m2_total": 316
+  },
+  {
+   "calle": "Calle del Almendro",
+   "locales": 3,
+   "m2": 46,
+   "m2_total": 156
+  },
+  {
+   "calle": "Calle de Jacinto Aguirre",
+   "locales": 3,
+   "m2": 133,
+   "m2_total": 498
+  },
+  {
+   "calle": "Calle Caronte",
+   "locales": 3,
+   "m2": 311,
+   "m2_total": 1050
+  },
+  {
+   "calle": "Calle Santa Bárbara",
+   "locales": 3,
+   "m2": 114,
+   "m2_total": 396
+  },
+  {
+   "calle": "Calle San Agustín el Viejo",
+   "locales": 3,
+   "m2": 65,
+   "m2_total": 311
+  },
+  {
+   "calle": "Calle de Navamorcuende",
+   "locales": 3,
+   "m2": 74,
+   "m2_total": 420
+  },
+  {
+   "calle": "Calle Almanzor",
+   "locales": 3,
+   "m2": 190,
+   "m2_total": 529
+  },
+  {
+   "calle": "Calle de San Alfonso",
+   "locales": 3,
+   "m2": 77,
+   "m2_total": 260
+  },
+  {
+   "calle": "Plaza de los Tinajones",
+   "locales": 3,
+   "m2": 104,
+   "m2_total": 1411
+  },
+  {
+   "calle": "Travesía de San Benito",
+   "locales": 2,
+   "m2": 176,
+   "m2_total": 353
+  },
+  {
+   "calle": "Calle de San Rufino",
+   "locales": 2,
+   "m2": 120,
+   "m2_total": 240
+  },
+  {
+   "calle": "Calle de Santo Tomás",
+   "locales": 2,
+   "m2": 103,
+   "m2_total": 206
+  },
+  {
+   "calle": "Calle de la Independencia",
+   "locales": 2,
+   "m2": 342,
+   "m2_total": 684
+  },
+  {
+   "calle": "Calle Aragón",
+   "locales": 2,
+   "m2": 32,
+   "m2_total": 65
+  },
+  {
+   "calle": "Calle Parrillas",
+   "locales": 2,
+   "m2": 257,
+   "m2_total": 514
+  },
+  {
+   "calle": "Calle San Blas",
+   "locales": 2,
+   "m2": 74,
+   "m2_total": 148
+  },
+  {
+   "calle": "Calle de San Valeriano",
+   "locales": 2,
+   "m2": 125,
+   "m2_total": 250
+  },
+  {
+   "calle": "Calle San Feliciano",
+   "locales": 2,
+   "m2": 75,
+   "m2_total": 150
+  },
+  {
+   "calle": "Avenida Juan Pablo II",
+   "locales": 2,
+   "m2": 160,
+   "m2_total": 319
+  },
+  {
+   "calle": "Calle Pescaderías",
+   "locales": 2,
+   "m2": 71,
+   "m2_total": 142
+  },
+  {
+   "calle": "Calle de Doña Úrsula",
+   "locales": 2,
+   "m2": 48,
+   "m2_total": 97
+  },
+  {
+   "calle": "Plaza Puente Moris",
+   "locales": 2,
+   "m2": 142,
+   "m2_total": 284
+  },
+  {
+   "calle": "Calle Comercio",
+   "locales": 2,
+   "m2": 1460,
+   "m2_total": 2919
+  },
+  {
+   "calle": "Calle de San Cristóbal",
+   "locales": 2,
+   "m2": 94,
+   "m2_total": 189
+  },
+  {
+   "calle": "Calle Julio Gómez Gómez",
+   "locales": 2,
+   "m2": 80,
+   "m2_total": 159
+  },
+  {
+   "calle": "Calle Antonio de Nebrija",
+   "locales": 2,
+   "m2": 322,
+   "m2_total": 643
+  },
+  {
+   "calle": "Calle San Valentín",
+   "locales": 2,
+   "m2": 153,
+   "m2_total": 306
+  },
+  {
+   "calle": "Calle Toro Encohetado",
+   "locales": 2,
+   "m2": 50,
+   "m2_total": 99
+  },
+  {
+   "calle": "Calle Federica Montseny",
+   "locales": 2,
+   "m2": 424,
+   "m2_total": 847
+  },
+  {
+   "calle": "Calle de San Julio",
+   "locales": 2,
+   "m2": 32,
+   "m2_total": 64
+  },
+  {
+   "calle": "Calle de Calixto y Melibea",
+   "locales": 2,
+   "m2": 101,
+   "m2_total": 202
+  },
+  {
+   "calle": "Calle Tomillo",
+   "locales": 2,
+   "m2": 182,
+   "m2_total": 365
+  },
+  {
+   "calle": "Avenida Alcalde Gonzalo Lago",
+   "locales": 2,
+   "m2": 40,
+   "m2_total": 80
+  },
+  {
+   "calle": "Calle Fernando de Rojas",
+   "locales": 2,
+   "m2": 84,
+   "m2_total": 168
+  },
+  {
+   "calle": "Calle Domingo 'El Sabio'",
+   "locales": 2,
+   "m2": 176,
+   "m2_total": 353
+  },
+  {
+   "calle": "Calle de la Nava",
+   "locales": 2,
+   "m2": 166,
+   "m2_total": 332
+  },
+  {
+   "calle": "Calle San Leopoldo",
+   "locales": 2,
+   "m2": 74,
+   "m2_total": 149
+  },
+  {
+   "calle": "Calle Herrerías",
+   "locales": 1,
+   "m2": 161,
+   "m2_total": 161
+  },
+  {
+   "calle": "Calle del Perdon",
+   "locales": 1,
+   "m2": 86,
+   "m2_total": 86
+  },
+  {
+   "calle": "Plaza Alférez Rojas",
+   "locales": 1,
+   "m2": 280,
+   "m2_total": 280
+  },
+  {
+   "calle": "Calle Fundidores",
+   "locales": 1,
+   "m2": 94,
+   "m2_total": 94
+  },
+  {
+   "calle": "Calle Maestro Simón González",
+   "locales": 1,
+   "m2": 117,
+   "m2_total": 117
+  },
+  {
+   "calle": "Callejón de Mérida",
+   "locales": 1,
+   "m2": 100,
+   "m2_total": 100
+  },
+  {
+   "calle": "Calle Puente Arzobispo",
+   "locales": 1,
+   "m2": 447,
+   "m2_total": 447
+  },
+  {
+   "calle": "Calle Victoriano Medrano Paadin",
+   "locales": 1,
+   "m2": 146,
+   "m2_total": 146
+  },
+  {
+   "calle": "Calle Puebla de México",
+   "locales": 1,
+   "m2": 318,
+   "m2_total": 318
+  },
+  {
+   "calle": "Calle de San Antonio",
+   "locales": 1,
+   "m2": 25,
+   "m2_total": 25
+  },
+  {
+   "calle": "Calle de San Fernando",
+   "locales": 1,
+   "m2": 55,
+   "m2_total": 55
+  },
+  {
+   "calle": "Calle de la Mula",
+   "locales": 1,
+   "m2": 68,
+   "m2_total": 68
+  },
+  {
+   "calle": "Calle Gomecitos",
+   "locales": 1,
+   "m2": 24,
+   "m2_total": 24
+  },
+  {
+   "calle": "Calle de los Castillejos",
+   "locales": 1,
+   "m2": 21,
+   "m2_total": 21
+  },
+  {
+   "calle": "Plaza de España",
+   "locales": 1,
+   "m2": 406,
+   "m2_total": 406
+  },
+  {
+   "calle": "Calle Barrio de San Juan",
+   "locales": 1,
+   "m2": 71,
+   "m2_total": 71
+  },
+  {
+   "calle": "Calle Capitán Daoíz",
+   "locales": 1,
+   "m2": 157,
+   "m2_total": 157
+  },
+  {
+   "calle": "Calle Voluntarios de Aragón",
+   "locales": 1,
+   "m2": 56,
+   "m2_total": 56
+  },
+  {
+   "calle": "Calle Sancho IV",
+   "locales": 1,
+   "m2": 56,
+   "m2_total": 56
+  },
+  {
+   "calle": "Plaza del Pan",
+   "locales": 1,
+   "m2": 513,
+   "m2_total": 513
+  },
+  {
+   "calle": "Calle Río Tajo",
+   "locales": 1,
+   "m2": 126,
+   "m2_total": 126
+  },
+  {
+   "calle": "Calle del Codo",
+   "locales": 1,
+   "m2": 67,
+   "m2_total": 67
+  },
+  {
+   "calle": "Calle Alfonso XI",
+   "locales": 1,
+   "m2": 267,
+   "m2_total": 267
+  },
+  {
+   "calle": "Calle San Justo",
+   "locales": 1,
+   "m2": 137,
+   "m2_total": 137
+  },
+  {
+   "calle": "Calle Santa Juana",
+   "locales": 1,
+   "m2": 78,
+   "m2_total": 78
+  },
+  {
+   "calle": "Calle Recinto de Blanca de Aragón",
+   "locales": 1,
+   "m2": 190,
+   "m2_total": 190
+  },
+  {
+   "calle": "Callejón de la Albahaca",
+   "locales": 1,
+   "m2": 256,
+   "m2_total": 256
+  },
+  {
+   "calle": "Calle Lavanda",
+   "locales": 1,
+   "m2": 265,
+   "m2_total": 265
+  },
+  {
+   "calle": "Calle de San Eugenio",
+   "locales": 1,
+   "m2": 29,
+   "m2_total": 29
+  },
+  {
+   "calle": "Calle del Paredón",
+   "locales": 1,
+   "m2": 115,
+   "m2_total": 115
+  },
+  {
+   "calle": "Calle de los Molinos",
+   "locales": 1,
+   "m2": 103,
+   "m2_total": 103
+  },
+  {
+   "calle": "Calle del Tinte",
+   "locales": 1,
+   "m2": 65,
+   "m2_total": 65
+  },
+  {
+   "calle": "Calle Romero",
+   "locales": 1,
+   "m2": 118,
+   "m2_total": 118
+  },
+  {
+   "calle": "Calle del Carmelo",
+   "locales": 1,
+   "m2": 43,
+   "m2_total": 43
+  },
+  {
+   "calle": "Ronda del Tajo",
+   "locales": 1,
+   "m2": 70,
+   "m2_total": 70
+  },
+  {
+   "calle": "Calle de Baladiel",
+   "locales": 1,
+   "m2": 142,
+   "m2_total": 142
+  },
+  {
+   "calle": "Camino Viejo de Oropesa",
+   "locales": 1,
+   "m2": 889,
+   "m2_total": 889
+  },
+  {
+   "calle": "Calle San Néstor",
+   "locales": 1,
+   "m2": 140,
+   "m2_total": 140
+  },
+  {
+   "calle": "Calle San Javier",
+   "locales": 1,
+   "m2": 496,
+   "m2_total": 496
+  },
+  {
+   "calle": "Calle Santa Mónica",
+   "locales": 1,
+   "m2": 50,
+   "m2_total": 50
+  },
+  {
+   "calle": "Calle de la Vicaría Vieja",
+   "locales": 1,
+   "m2": 131,
+   "m2_total": 131
+  },
+  {
+   "calle": "Calle del Horno",
+   "locales": 1,
+   "m2": 15,
+   "m2_total": 15
+  },
+  {
+   "calle": "Calle Victoria Kent",
+   "locales": 1,
+   "m2": 426,
+   "m2_total": 426
+  },
+  {
+   "calle": "Calle 7",
+   "locales": 1,
+   "m2": 823,
+   "m2_total": 823
+  },
+  {
+   "calle": "Plaza San Pedro",
+   "locales": 1,
+   "m2": 102,
+   "m2_total": 102
+  },
+  {
+   "calle": "Calle de Leonor de Guzmán",
+   "locales": 1,
+   "m2": 165,
+   "m2_total": 165
+  },
+  {
+   "calle": "Calle Carpinteros",
+   "locales": 1,
+   "m2": 338,
+   "m2_total": 338
+  },
+  {
+   "calle": "Calle San Lucas",
+   "locales": 1,
+   "m2": 15,
+   "m2_total": 15
+  },
+  {
+   "calle": "Calle de San Marcial",
+   "locales": 1,
+   "m2": 168,
+   "m2_total": 168
+  }
+ ],
+ "total": 4168,
+ "total_m2": 558741,
+ "sin_calle": 537
+}

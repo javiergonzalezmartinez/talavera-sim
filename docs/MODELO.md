@@ -339,3 +339,24 @@ en una calle (un 60%); los dos son supuestos.
 actividad y calle. No guarda nombres. Faltan los autónomos y los cierres: al disolverse una empresa, el boletín no dice dónde
 estaba. Comparar dos ediciones de Overture no sirve para esto: de noviembre a diciembre de 2026 aparecieron más de 300 fichas,
 casi todas por un cambio del catálogo.
+
+## 29. Los locales, del Catastro
+
+Hasta ahora la oferta de locales se contaba con los negocios mapeados en OpenStreetMap, que es la oferta
+visible pero no la real: faltan los cerrados. Desde el 31 de diciembre de 2026 el simulador lee el fichero
+CAT oficial del Catastro (descarga de la Sede Electrónica, actualización del 14 de agosto de 2026,
+municipio 45166) con `scripts/catastro.py`, que deja `datos/catastro.json`: locales dados de alta como
+comercio a pie de calle en cada vía, con sus metros.
+
+Qué cuenta y qué no: se toman las construcciones con destino de comercio u hostelería (primera letra del
+código de destino C o G) en planta baja o entresuelo y con 15 m² o más. Salen 4.168 locales en 295 calles,
+558.741 m², y 537 locales más en vías que el mapa de calles no tiene (urbanizaciones y caminos del
+extrarradio).
+
+Con eso, la tabla «locales dados de alta y negocios abiertos» del análisis compara tres cosas por calle:
+los locales que el Catastro tiene dados de alta, los negocios que hay mapeados y los anuncios de alquiler.
+La resta no se llama vacancia a propósito. Por cada negocio mapeado hay cuatro locales dados de alta como
+comercio, y esa diferencia tiene tres causas que este fichero no separa: el uso catastral se queda viejo
+cuando un local pasa a almacén, garaje o vivienda; ni OpenStreetMap ni Overture mapean todos los negocios;
+y una parte sí está vacía. El número que se enseña es un techo de locales libres, y así está escrito en la
+página. Lo único que consta como libre de verdad son los 45 anuncios de alquiler.
