@@ -109,3 +109,39 @@ test("las campanas dan la hora y, en Nochevieja, cuatro cuartos y doce campanada
   assert.equal(S.golpes(3 * H, 4 * H, false).length, 0, "de noche no suena");
   const g = S.golpes(24 * H - 30, 24 * H + 60, true); assert.equal(g.filter(x => x[0] >= 24 * H).length, 12); assert.equal(g.filter(x => x[0] < 24 * H).length, 8);
 });
+
+// ------------------------------------------------------------ mover los muebles, pedir a mano, la ciudad y los otros negocios
+test("mover los muebles: lo imposible se rechaza y la tienda de siempre queda intacta", () => {
+  assert.equal(M.repartoMal(""), null);
+  assert.match(M.repartoMal("isla1:5.2,4"), /choca|cabe/);
+  assert.match(M.repartoMal("isla1:4.4,2.3"), /No se llega|paso/);
+  assert.match(M.repartoMal("vinos:0,8"), /choca|cabe/);
+  const r = "vinos:0,6;aceites:0,1.3;conservas:0,3.3"; assert.equal(M.repartoMal(r), null);
+  assert.equal(M.escribeReparto(M.leeReparto(r)), r);
+  const a = M.abre({reparto: r}), d = [1, 2, 3, 4, 5, 6].map(() => M.dia(a).r.entran); assert.ok(d[1] > 0 && suma(d) > 100, d.join());
+  const [, x] = hasta("02-10"), [, y] = hasta("02-10"); assert.equal(JSON.stringify(x.tickets), JSON.stringify(y.tickets));
+  M.ponReparto(""); assert.deepEqual(T.LOCAL.muebles.vinos.cliente, [1.0, 3.2]);
+});
+
+test("pedir a mano: sin pedidos se vacía la tienda y con los que propone aguanta el año", () => {
+  const corre = pide => { const e = M.abre({pedido: "mano", rampa: true}); while (e.n < 120) { if (pide) for (const p of M.propone(e)) if (p.imp >= p.min || p.rotos) M.encarga(e, p.prov, p.lineas); M.dia(e); } return e; };
+  const con = corre(true), sin = corre(false), vacios = e => T.ARTICULOS.filter(a => a.pvp && a.fam !== "pan" && a.fam !== "barra" && M.hayDe(e, a) <= 0).length;
+  assert.ok(vacios(sin) > 15 && vacios(con) < 8, `${vacios(sin)} y ${vacios(con)}`); assert.ok(con.fama > sin.fama);
+  const e = M.abre({pedido: "mano"}), copia = JSON.parse(JSON.stringify(e, (k, v) => v instanceof Set ? {$set: [...v]} : v), (k, v) => v && v.$set ? new Set(v.$set) : v);
+  for (let i = 0; i < 12; i++) assert.equal(JSON.stringify(M.dia(e).r), JSON.stringify(M.dia(copia).r), "la partida guardada sigue igual");
+});
+
+test("la ciudad: los destinos se pueden pisar y las procesiones no cruzan casas", () => {
+  global.TIENDA_CIUDAD = require(JS + "ciudad.js"); global.TIENDA_NEGOCIOS = require(JS + "negocios.js"); for (const f of ["gente", "ciudad3d", "fiestas", "kits"]) require(JS + f + ".js");
+  const C = globalThis.TIENDA_CIUDAD3D, F = globalThis.TIENDA_FIESTAS, Z = globalThis.TIENDA_PLAZA3D;
+  assert.ok(C.EDI.length > 400 && C.hitos["Basílica Nuestra Señora del Prado"]);
+  for (const n in C.hitos) { const [x, z] = C.delante(n); assert.ok(!C.choca(x, z, .28), n); }
+  const p = C.PUENTES.find(b => /Catalina/.test(b.n)).p; for (let i = 1; i < p.length; i++) for (let k = 0; k <= 1; k += .1) { const x = p[i - 1][0] + (p[i][0] - p[i - 1][0]) * k, z = p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k; if (Math.hypot(x, z) < 900) assert.ok(!C.choca(x, z, .28), `el puente se puede cruzar en ${x}, ${z}`); }
+  for (const f of F.LISTA) { assert.ok(M.indice(f.clave) >= 0); if (!f.de) continue; const r = F.recorrido(f.de); for (let s = 0; s < r.l; s++) { const [x, z] = Z.enRuta(r, s); assert.ok(!PL.edificios.some(e => dentro(e.p, x, z)), f.id); } }
+});
+
+test("los otros negocios: cada uno tiene interior y la gourmet da lo mismo que en plaza.js", () => {
+  const N = require(JS + "negocios.js").lista, K = globalThis.TIENDA_KITS.KITS; assert.equal(N.length, 12);
+  for (const n of N) if (n.id !== "gourmet") { assert.ok(K[n.id], n.id); cerca(suma(n.horas), 1, .01, n.id); for (const [x, z] of K[n.id].c) assert.ok(x > 0 && x < 8 && z > .5 && z < 10.4, n.id); }
+  const g = N.find(n => n.id === "gourmet"); cerca(g.vende, P.cuenta.ingresos, 1, "repetir scripts/tienda_negocios.js"); cerca(g.queda, P.cuenta.queda, 1, "repetir scripts/tienda_negocios.js");
+});

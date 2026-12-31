@@ -94,7 +94,7 @@
   }
 
   // ------------------------------------------------------------ andar por la tienda sin atravesar los muebles
-  const RUTAS = (() => {
+  const hazRutas = () => {
     const paso = .2, x0 = -10, z0 = -14, nx = 142, nz = 146, muro = new Uint8Array(nx * nz), cache = new Map();
     const tapa = (x, z, w, d, e = .16) => {
       for (let i = Math.max(0, Math.ceil((x - e - x0) / paso)); i <= (x + w + e - x0) / paso && i < nx; i++)
@@ -141,13 +141,37 @@
       while (i < v.length - 1) { let j = v.length - 1; while (j > i + 1 && !recto(v[i], v[j])) j--; s.push(v[j]); i = j; }
       return s;
     }
-    return (a, b) => {
+    const ir = (a, b) => {
       const k = a[0].toFixed(1) + "," + a[1].toFixed(1) + ">" + b[0].toFixed(1) + "," + b[1].toFixed(1);
       let r = cache.get(k);
       if (!r) { const v = busca(a, b); let l = 0; for (let i = 1; i < v.length; i++) l += Math.hypot(v[i][0] - v[i - 1][0], v[i][1] - v[i - 1][1]); cache.set(k, r = {v, l}); }
       return r;
     };
-  })();
+    // ¿se puede ir andando? Se pinta de una vez todo lo que alcanza quien entra por la puerta.
+    let visto = null; const alcanza = p => { if (!visto) { visto = new Uint8Array(nx * nz); const c = [celda(L.puntos.dentro)]; visto[c[0]] = 1; while (c.length) { const k = c.pop(), i = k % nx, j = (k / nx) | 0; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + u, b = j + v, s = b * nx + a; if (a >= 0 && b >= 0 && a < nx && b < nz && !muro[s] && !visto[s]) { visto[s] = 1; c.push(s); } } } } return !!visto[celda(p)] && libre(p[0], p[1]); };
+    return Object.assign(ir, {libre, alcanza});
+  };
+  /* El reparto de la tienda: "vinos:0,1.3;isla1:2.3,2.3". Vacío es el de siempre. Los muebles se mueven dentro de LOCAL, y con ellos el sitio desde el que se mira. */
+  const SUELTOS = ["vinos", "aceites", "conservas", "isla1", "isla2", "nevera", "ceramica", "mesa1", "mesa2"], PARED = {vinos: 1, aceites: 1, conservas: 1, nevera: 1}, FONDO = {ceramica: 1};
+  const ORIGEN = Object.fromEntries(SUELTOS.map(k => { const m = k.startsWith("mesa") ? LOCAL.mesas[+k[4] - 1] : LOCAL.muebles[k]; return [k, JSON.parse(JSON.stringify(m))]; }));
+  let puesto = "", RUTAS = hazRutas(), vistoso = null; const hechas = new Map([["", [RUTAS, null]]]);
+  const leeReparto = txt => { const o = {}; for (const t of String(txt || "").split(";")) { const m = /^(\w+):(-?[\d.]+),(-?[\d.]+)$/.exec(t); if (m && ORIGEN[m[1]]) o[m[1]] = [+m[2], +m[3]]; } return o; };
+  const escribeReparto = o => SUELTOS.filter(k => o[k] && (Math.abs(o[k][0] - ORIGEN[k].x) > .01 || Math.abs(o[k][1] - ORIGEN[k].z) > .01)).map(k => k + ":" + +o[k][0].toFixed(2) + "," + +o[k][1].toFixed(2)).join(";");
+  function ponReparto(txt) {
+    txt = txt || ""; if (txt === puesto) return RUTAS; const o = leeReparto(txt); puesto = txt;
+    for (const k of SUELTOS) { const b = ORIGEN[k], [x, z] = o[k] || [b.x, b.z], dx = x - b.x, dz = z - b.z; if (k.startsWith("mesa")) Object.assign(LOCAL.mesas[+k[4] - 1], {x, z, p: b.p.map(p => [p[0] + dx, p[1] + dz])}); else Object.assign(LOCAL.muebles[k], {x, z, cliente: [b.cliente[0] + dx, b.cliente[1] + dz]}); }
+    if (!hechas.has(txt)) { if (hechas.size > 24) hechas.delete([...hechas.keys()][1]); const ru = hazRutas(); hechas.set(txt, [ru, null]); RUTAS = ru; const base = hechas.get("")[0], v = {}; for (const k in LOCAL.muebles) { const b = ORIGEN[k], c = LOCAL.muebles[k].cliente; v[k] = b ? clamp(Math.pow(Math.max(1, base(LOCAL.puntos.dentro, b.cliente).l) / Math.max(1, ru(LOCAL.puntos.dentro, c).l), .25), .85, 1.15) : 1; } hechas.get(txt)[1] = v; }
+    [RUTAS, vistoso] = hechas.get(txt); return RUTAS;
+  }
+  /* Por qué no vale un reparto, o null si vale. */
+  function repartoMal(txt) {
+    const antes = puesto, ru = ponReparto(txt); let mal = null; const L = LOCAL, cs = SUELTOS.map(k => k.startsWith("mesa") ? [k, {x: L.mesas[+k[4] - 1].x - .3, z: L.mesas[+k[4] - 1].z - .3, w: .6, d: .6}] : [k, L.muebles[k]]), fijos = [["la caja", L.caja], ["la vitrina", L.muebles.vitrina], ["la barra", L.barra], ["la panera", L.muebles.panera], ["los taburetes", {x: 5.0, z: 8, w: .4, d: 1.9}]], choca = (a, b) => a.x < b.x + b.w - .01 && b.x < a.x + a.w - .01 && a.z < b.z + b.d - .01 && b.z < a.z + a.d - .01;
+    const nom = k => k.startsWith("mesa") ? "Una mesa" : L.muebles[k].n;
+    for (const [k, m] of cs) { if (mal) break; if (m.x < -.01 || m.x + m.w > 8.01 || m.z < .85 || m.z + m.d > L.tabique + .01) mal = nom(k) + " no cabe ahí"; for (const [n, o] of fijos) if (!mal && choca(m, o)) mal = nom(k) + " choca con " + n; for (const [j, o] of cs) if (!mal && j > k && choca(m, o)) mal = nom(k) + " choca con otro mueble"; }
+    if (!mal) for (const k in L.muebles) if (k !== "panera" && !ru.alcanza(L.muebles[k].cliente)) { mal = "No se llega a: " + L.muebles[k].n.toLowerCase(); break; }
+    if (!mal) for (const p of [L.puntos.caja, L.puntos.almacen, ...L.mesas.flatMap(m => m.p)]) if (!ru.alcanza(p)) { mal = "Queda tapado el paso"; break; }
+    ponReparto(antes); return mal;
+  }
   const PUNTO = n => LOCAL.puntos[n] || LOCAL.muebles[n].cliente;
 
   // ------------------------------------------------------------ reloj de sucesos
@@ -231,8 +255,38 @@
             pasan: P.paso[dt].map((q, h) => q * mes * (ev ? ev[3] : 1) * moja(h))};
   }
 
+  /* Al mover los muebles: lo que queda más cerca de la puerta se vende algo más, y lo del fondo algo menos (supuesto). */
+  const deFam = {}; for (const a of A) if (a.mueble) (deFam[a.fam] = deFam[a.fam] || []).push(a.mueble);
+  const aLaVista = fam => { const m = deFam[fam]; return m ? suma(m.map(k => vistoso[k] || 1)) / m.length : 1; };
+
+  // ------------------------------------------------------------ qué pedir a un proveedor para ``H0`` días
+  const factorMesDe = n => { const x = fecha(n), ev = eventoDe(x); return P.meses[x.m - 1] * (ev ? ev[3] : 1); };
+  function hacenFalta(e, pid, H0) {
+    const cfg = e.cfg, stock = e.stock, f = fecha(e.n), pv = PROVEEDORES[pid], ls = []; let imp = 0;
+    for (const a of A) {
+      if (a.prov !== pid || (!vende(cfg, a) && a.fam !== "barra") || (a.fam === "barra" && !cfg.barra)) continue;
+      const s = stock[a.i], ojo = cfg.pedido === "ojo", rj = azar(cfg.semilla, e.n, a.i, 5);
+      let k = temporada(a, fecha(e.n + pv.plazo + 4)) * factorMesDe(e.n + pv.plazo + 4) / (temporada(a, f) * factorMesDe(e.n));
+      if (ojo) k = Math.min(1.6, Math.max(.85, k)) * rj.log(1.12, .3);
+      const espera = e.prev[a.i] * k * H0, viene = suma(e.enCamino.filter(x => x.prov === pid).flatMap(x => x.lineas).filter(l => l[0] === a.i).map(l => l[1])), tasa = a.corte ? a.pieza * a.util * 1000 : 1;
+      const cestas = T.CESTA.lleva.includes(a.id) && f.clave >= "11-22" && f.clave <= "12-20" ? cfg.cestas - e.cestasHechas : 0;
+      const hay = a.corte ? s.g / tasa + enAlm(s) : enSala(s) + enAlm(s), necesita = espera / tasa + (ojo ? 0 : 1.1 * Math.sqrt(espera / tasa)) + cestas;
+      const minimo = a.corte ? 1.25 : a.mueble ? a.cara * .6 : 1, falta = Math.max(necesita, minimo) - hay - viene;
+      const tope = a.vida && a.vida < 60 ? Math.max(1, Math.floor(e.prev[a.i] * a.vida * .8 / a.caja)) * a.caja : 1e9;
+      if (falta > (a.corte ? .15 : 0)) { const n = Math.min(Math.ceil(falta / a.caja) * a.caja, tope); if (n > 0) { ls.push([a.i, n]); imp += n * a.coste; } }
+    }
+    return [ls, imp];
+  }
+  /* El pedido que haría hoy el simulador a cada proveedor: [{prov, lineas, imp, min, portes, llega}] */
+  function propone(e) {
+    const o = []; for (const pid in PROVEEDORES) { if (pid === "obrador") continue; const pv = PROVEEDORES[pid]; let [ls, imp] = hacenFalta(e, pid, 7 + pv.plazo + 3); if (!ls.length) continue; if (imp < pv.min) [ls, imp] = hacenFalta(e, pid, 17); o.push({prov: pid, lineas: ls, imp: red(imp), min: pv.min, portes: pv.portes + (imp < pv.min ? 15 : 0), llega: cuandoLlega(e, pid), rotos: ls.filter(l => hayDe(e, A[l[0]]) <= 0).length}); } return o.sort((a, b) => b.rotos - a.rotos || b.imp - a.imp);
+  }
+  const cuandoLlega = (e, pid) => { let n = e.n + 1, q = PROVEEDORES[pid].plazo; for (;; n++) { if (franjas(e.cfg, fecha(n)).length && fecha(n).sem !== 0 && fecha(n).sem !== 6) q--; if (q <= 0) break; if (n > e.n + 40) break; } return n; };
+  function encarga(e, pid, lineas) { const pv = PROVEEDORES[pid], ls = lineas.filter(l => l[1] > 0), imp = suma(ls.map(([i, n]) => n * A[i].coste)); if (!ls.length) return null; const p = {prov: pid, n: cuandoLlega(e, pid), lineas: ls, portes: pv.portes + (imp < pv.min ? 15 : 0), pedido: e.n}; e.enCamino.push(p); return p; }
+
   // ------------------------------------------------------------ un día
   function dia(e, {detalle = false} = {}) {
+    ponReparto(e.cfg.reparto);
     const cfg = e.cfg, f = fecha(e.n), fr = franjas(cfg, f), tm = tiempo(cfg, f), dem = demanda(e, f, tm), r = NADA(), rr = azar(cfg.semilla, e.n, 1);
     const D = {fecha: f, franjas: fr, tiempo: tm, evento: dem.ev ? dem.ev[2] : null, pasan: dem.pasan, r, log: [], clientes: [], personal: [], mov: [], temps: null, recibido: [], pedidos: [], tickets: []};
     const log = (tipo, txt, x) => { if (detalle) D.log.push({t: R.t, tipo, txt, ...x}); };
@@ -368,7 +422,7 @@
       if (quiere) {
         const nav = f.clave >= "12-10" && f.clave <= "12-24", kp = Math.pow(cfg.precio, -1.2) * (cfg.surtido === "corto" ? .95 : 1);
         for (const fam in t.fam) {
-          if (q() >= t.fam[fam] * kp * (nav && fam === "dulce" ? 2 : nav && fam === "vino" ? 1.35 : 1)) continue;
+          if (q() >= t.fam[fam] * kp * (vistoso ? aLaVista(fam) : 1) * (nav && fam === "dulce" ? 2 : nav && fam === "vino" ? 1.35 : 1)) continue;
           const veces = q() < (fam === "queso" || fam === "iberico" ? .22 : .10) ? 2 : 1;
           for (let k = 0; k < veces; k++) { const a = elige(c, fam); if (a) (a.corte ? corte : estante).push([a, a.corte ? Math.max(80, Math.round(q.log(t.cuanto, .35) / 10) * 10) : q() < .16 ? 2 : 1]); }
         }
@@ -510,33 +564,19 @@
           const ls = A.filter(a => a.prov === pid).map(a => [a.i, Math.max(2, Math.round(e.prev[a.i] * factorDia(fm) * (cfg.pedido === "ojo" ? 1.3 * (.85 + rr() * .4) : 1.12)))]);
           e.enCamino.push({prov: pid, n: nx, lineas: ls, portes: 0}); continue;
         }
+        if (cfg.pedido === "mano") continue;
         if (!pv.pide.includes(f.sem) && !(pv.pide.includes((f.sem + 1) % 7) && !franjas(cfg, man).length && f.sem !== 6)) continue;
         if (e.enCamino.some(x => x.prov === pid && x.pedido === e.n)) continue;
-        const hace1 = (H0) => {
-          const ls = []; let imp = 0;
-          for (const a of A) {
-            if (a.prov !== pid || (!vende(cfg, a) && a.fam !== "barra") || (a.fam === "barra" && !cfg.barra)) continue;
-            const s = stock[a.i], ojo = cfg.pedido === "ojo", rj = azar(cfg.semilla, e.n, a.i, 5);
-            let k = temporada(a, fecha(e.n + pv.plazo + 4)) * factorMes(e.n + pv.plazo + 4) / (temporada(a, f) * factorMes(e.n));
-            if (ojo) k = Math.min(1.6, Math.max(.85, k)) * rj.log(1.12, .3);
-            const espera = e.prev[a.i] * k * H0, viene = suma(e.enCamino.filter(x => x.prov === pid).flatMap(x => x.lineas).filter(l => l[0] === a.i).map(l => l[1])), tasa = a.corte ? a.pieza * a.util * 1000 : 1;
-            const cestas = T.CESTA.lleva.includes(a.id) && f.clave >= "11-22" && f.clave <= "12-20" ? cfg.cestas - e.cestasHechas : 0;
-            const hay = a.corte ? s.g / tasa + enAlm(s) : enSala(s) + enAlm(s), necesita = espera / tasa + (ojo ? 0 : 1.1 * Math.sqrt(espera / tasa)) + cestas;
-            const minimo = a.corte ? 1.25 : a.mueble ? a.cara * .6 : 1, falta = Math.max(necesita, minimo) - hay - viene;
-            const tope = a.vida && a.vida < 60 ? Math.max(1, Math.floor(e.prev[a.i] * a.vida * .8 / a.caja)) * a.caja : 1e9;
-            if (falta > (a.corte ? .15 : 0)) { const n = Math.min(Math.ceil(falta / a.caja) * a.caja, tope); if (n > 0) { ls.push([a.i, n]); imp += n * a.coste; } }
-          }
-          return [ls, imp];
-        };
+        const hace1 = H0 => hacenFalta(e, pid, H0);
         let [ls, imp] = hace1(7 + pv.plazo + 3); if (!ls.length) continue;
         if (imp < pv.min) [ls, imp] = hace1(17); if (imp < pv.min) [ls, imp] = hace1(24);
         const roto = A.some(a => a.prov === pid && vende(cfg, a) && hayDe(e, a) <= 0); if (imp < pv.min && !roto) continue;
-        let n = e.n + 1, q = pv.plazo; for (;; n++) { if (franjas(cfg, fecha(n)).length && fecha(n).sem !== 0 && fecha(n).sem !== 6) q--; if (q <= 0) break; if (n > e.n + 40) break; }
+        const n = cuandoLlega(e, pid);
         e.enCamino.push({prov: pid, n, lineas: ls, portes: pv.portes + (imp < pv.min ? 15 : 0), pedido: e.n}); D.pedidos.push({prov: pid, n, imp: red(imp), lineas: ls});
         log("pedido", `Pedido a ${min(pv.n)}: ${ls.length} artículos, ${Math.round(imp)} €. Llega el ${fecha(n).texto}`);
       }
     }
-    const factorMes = n => { const x = fecha(n), ev = eventoDe(x); return P.meses[x.m - 1] * (ev ? ev[3] : 1); };
+    const factorMes = factorMesDe;
     const factorDia = x => { const dt = x.sem === 0 || x.festivo ? "su" : x.sem === 6 ? "we" : "wd"; return cfg.pedido === "ojo" ? 1 : suma(P.paso[dt]) / suma(P.paso.wd) * (x.sem === 6 ? 1.1 : 1); };
 
     // -------- el personal
@@ -705,5 +745,5 @@
   }
   function ano(c, o) { const g = anoPoco(c, o); for (;;) { const x = g.next(); if (x.done) return x.value; } }
 
-  return {abre, dia, ano, anoPoco, config, fecha, indice, franjas, turnos, tiempo, demanda, valor, hayDe, enSala, enAlm, azar, RUTAS, MESES, SEMANA, DIAS_MES, temporada, vende, LENTOS, acumula, NADA};
+  return {abre, dia, ano, anoPoco, config, fecha, indice, franjas, turnos, tiempo, demanda, valor, hayDe, enSala, enAlm, azar, RUTAS: (a, b) => RUTAS(a, b), libre: (x, z) => RUTAS.libre(x, z), ponReparto, repartoMal, leeReparto, escribeReparto, SUELTOS, PARED, FONDO, ORIGEN, propone, encarga, cuandoLlega, MESES, SEMANA, DIAS_MES, temporada, vende, LENTOS, acumula, NADA};
 });

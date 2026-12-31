@@ -210,7 +210,7 @@
     "05-27": "Corpus", "05-31": "Día de Castilla-La Mancha", "09-08": "Virgen del Prado", "10-12": "Fiesta Nacional", "11-01": "Todos los Santos",
     "12-06": "Constitución", "12-08": "Inmaculada", "12-25": "Navidad"};
   /* [desde, hasta, nombre, cuánta más gente entra] */
-  const EVENTOS = [["01-02", "01-05", "Compras de Reyes", 1.25], ["02-12", "02-14", "San Valentín", 1.1], ["03-20", "03-28", "Semana Santa y Mondas", 1.12],
+  const EVENTOS = [["01-02", "01-05", "Compras de Reyes", 1.25], ["02-12", "02-14", "San Valentín", 1.1], ["03-20", "03-28", "Semana Santa", 1.12],
     ["05-13", "05-16", "Ferias de San Isidro", 1.15], ["09-18", "09-23", "Ferias de San Mateo", 1.12], ["11-26", "11-27", "Viernes de noviembre", 1.1],
     ["12-04", "12-12", "Puente de diciembre", 1.2], ["12-13", "12-24", "Compras de Navidad", 1.45], ["12-26", "12-31", "Nochevieja", 1.25]];
   /* Festivos y domingos de diciembre en que la tienda abre por la mañana aunque no abra los domingos */
@@ -229,7 +229,7 @@
   const BASE = {
     horario: "partido", domingo: false, empleados: 1, media: 0, precio: 1, barra: true, probar: true, catas: 3, cestas: 60, surtido: "completo",
     pedido: "ojo", rebajas: true, envasado: false, alarma: false, agosto: true, tiron: 1, alquiler: 800, m2: 120, sueldo: 1500,
-    ahorros: 45000, prestamo: 45000, interes: .068, anos: 5, obra: 18000, equipo: 14000, traspaso: 19900, resto: 9000, rampa: false, paro: false, semilla: 7,
+    ahorros: 45000, prestamo: 45000, interes: .068, anos: 5, obra: 18000, equipo: 14000, traspaso: 19900, resto: 9000, rampa: false, paro: false, semilla: 7, reparto: "",
   };
   const HORARIOS = {
     partido: {n: "Partido", d: "10:00–14:00 y 17:30–21:00; sábados, media hora más por tramo", lv: [[10, 14], [17.5, 21]], s: [[10, 14.5], [17.5, 21.5]]},
@@ -270,6 +270,9 @@
     ["El sitio", "Gente que pasa por la Plaza del Reloj", "11.054 un laborable, 9.142 un sábado y 7.457 un domingo", "Simulador de negocios de Talavera (estimado, sin aforo real)", "../index.html#tab=negocio&biz=gourmet&en=Plaza%20del%20Reloj"],
     ["El sitio", "Local de 120 m² en la plaza", "800 € al mes y 19.900 € de traspaso", "Anuncio de idealista de una carnicería, dic. 2026", "https://javiergonzalezmartinez.github.io/talavera-sim/"],
     ["El sitio", "La torre del reloj se derribó en 1934 y el edificio actual lleva otro reloj", "", "Archivo Histórico Provincial de Toledo", "https://ahpto.wordpress.com/2018/03/14/la-plaza-del-reloj-de-talavera-de-la-reina/"],
+    ["El sitio", "La ciudad alrededor", "519 edificios con detalle, 347 tramos de calle, 956 árboles, dos puentes y el Tajo", "Overture Maps y OpenStreetMap, dic. 2026", "https://www.openstreetmap.org/copyright"],
+    ["El sitio", "Procesiones que pasan por la plaza", "Martes, Miércoles, Jueves y Viernes Santo", "Vivir Ediciones, 2026", "https://vivirediciones.es/la-semana-santa-de-talavera-entra-en-sus-dias-clave-conoce-todas-las-procesiones/"],
+    ["El sitio", "Cortejo de Mondas", "De la plaza del Pan a la Basílica del Prado, con unas 75 agrupaciones y un carro tirado por carneros", "Guías Viajar, 2026", "https://guias-viajar.com/"],
     ["El sitio", "Plano de la plaza", "111 edificios, 5 árboles, 3 setos, el quiosco, la parada y los negocios", "OpenStreetMap y Overture Maps, dic. 2026", "https://overturemaps.org/"],
     ["El sitio", "Edificios art déco", "los de los números 1, 3 y 12, y el de Arco de San Pedro 1", "Cultura Diversa", "https://culturadiversa.es/2017/08/edificios-art-deco-de-castilla-la-mancha.html"],
     ["El sitio", "El suelo: piezas de granito sobre hormigón negro, más juntas cerca de las fachadas", "proyecto de 2014", "Hombre de Palo", "https://hombredepalo.com/talavera-reconfiguracion-plaza-reloj-corredera-del-cristo"],
@@ -299,6 +302,12 @@
     "De la plaza son reales la planta de los edificios, las calles, los árboles, los setos, el quiosco, la parada y los negocios que figuran en el mapa. No he podido ver fotos: los colores, los balcones, las ventanas, la torre del reloj, los bancos, las farolas y la terraza son supuestos.",
     "De los 111 edificios, el mapa solo dice las plantas de unos pocos. Las demás alturas están puestas a ojo.",
     "Los rótulos de los comercios son inventados en letra y color, y su puerta exacta no se sabe. El autobús cada media hora y los coches también son supuestos.",
+    "De la ciudad son reales la planta de los edificios, las calles con su nombre, los árboles, los parques, los puentes y el río. Son supuestos las fachadas, los tejados, casi todas las alturas, la forma de las iglesias y del puente viejo, y cuánta gente y cuántos coches hay por cada calle.",
+    "La plaza de 1930: los solares son los de hoy. Las casas, el empedrado, la forma de la torre antigua y los rótulos en su sitio son supuestos; de los comercios, la Botica de Serranillos, Sucesores de Moro y Compañía y los almacenes de Marcelino Rodríguez salen en fuentes de la época. Dentro, la tienda es la de ahora.",
+    "Las fiestas: los días y las horas de salida de las procesiones son los de 2026 pasados al calendario de 2027. El recorrido dentro de la plaza, la hora de paso, los colores de las túnicas, los pasos y la cantidad de gente son supuestos. También lo son la cabalgata, las banderitas y el baile de San Isidro, y la fecha y el paso del cortejo de Mondas.",
+    "Al mover los muebles, lo que se anda y los atascos salen del simulador. Que lo que está más cerca de la puerta se venda algo más es supuesto: como mucho, un 15 % arriba o abajo.",
+    "En la partida, lo que ganas atendiendo tú, los imprevistos y lo que sube o baja la fama con ellos son inventados. Lo demás son las mismas cuentas.",
+    "Los muebles, el nombre y las visitas de los otros negocios son inventados; los clientes por hora y el dinero salen del simulador de negocios.",
     "En Nochevieja se da por hecho que hay campanadas en la plaza y que se llena. Los fuegos son adorno.",
     "Se simulan 60 artículos. Una tienda así tendría 200 o más: el resto, de poca salida, solo cuenta como 9.000 € de género parado al abrir.",
     "Los precios concretos, los costes, los pesos y las caducidades de cada artículo son cifras de trabajo dentro de lo que se ve en el mercado. Los proveedores no son empresas reales.",

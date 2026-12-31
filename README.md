@@ -75,6 +75,13 @@ Alrededor está la plaza, levantada sobre su plano: 111 edificios, árboles, set
 Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Los colores, los
 balcones y casi todas las alturas son supuestos, porque se ha hecho sin fotos. El 31 de diciembre hay campanadas.
 
+Más allá de la plaza sigue la ciudad, hasta la Basílica, los puentes y el Tajo, y se puede recorrer a pie. Además:
+
+- **Juega**: un año con la tienda a tu cargo, con pedidos, precios, turnos, clientes que atender e imprevistos.
+- **Diseña**: mover los muebles, el rótulo y los colores, y ver qué le hace el reparto a las ventas.
+- **Negocios**: otros once negocios en el mismo local, cada uno con su interior y su cuenta.
+- **Fiestas y 1930**: Reyes, Semana Santa, Mondas, San Isidro y la plaza con su torre antigua, derribada en 1934.
+
 Abierta de 10 a 22 vende lo que este simulador calcula para esa plaza; a partir de ahí mandan el horario, las colas y el género.
 El reparto del local, los clientes y los precios son supuestos, y la página los lista. Si cambian los datos o las cuentas de
 `docs/`, hay que volver a escribir sus cifras:
@@ -83,6 +90,8 @@ El reparto del local, los clientes y los precios son supuestos, y la página los
 node scripts/tienda_plaza.js     # paso por la plaza y cuenta del simulador
 node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo más de un minuto)
 python scripts/tienda_plano.py   # el plano de la plaza (necesita pyarrow y red)
+python scripts/tienda_ciudad.py  # la ciudad de alrededor, hasta la Basílica y los puentes
+node scripts/tienda_negocios.js  # la cuenta de otros once negocios en el mismo local
 node --test tests/tienda.test.js
 ```
 

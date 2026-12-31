@@ -16,13 +16,17 @@
   <p>Una tienda gourmet en la Plaza del Reloj<span> de Talavera, segundo a segundo</span></p>
 </header>
 <nav id="nav" aria-label="Secciones">
-  <a href="#tienda">Tienda</a><a href="#dia">El día</a><a href="#genero">Género</a><a href="#cuentas">Cuentas</a><a href="#decide">Decide</a><a href="#fuentes">Fuentes</a>
+  <a href="#tienda">Tienda</a><a href="#juega">Juega</a><a href="#disena">Diseña</a><a href="#negocios">Negocios</a><a href="#dia">El día</a><a href="#genero">Género</a><a href="#cuentas">Cuentas</a><a href="#decide">Decide</a><a href="#fuentes">Fuentes</a>
 </nav>
 <main>
   <section id="escena" aria-label="La tienda en 3D">
     <canvas id="lienzo" aria-label="Vista en 3D de la tienda y de la plaza. Arrastra para girar, pellizca para acercar y toca a alguien o algo para saber más."></canvas>
     <div id="globos" aria-hidden="true"></div>
     <div id="vistas" class="tira" role="group" aria-label="Vistas"></div>
+    <div id="aviso1930" class="cartel" hidden><b>La plaza hacia 1930.</b> La torre se derribó en 1934. Su forma y las casas son supuestas.</div>
+    <div id="aviso" class="cartel" hidden></div>
+    <div id="pie" hidden><canvas id="mapa" width="260" height="260" aria-hidden="true"></canvas><div id="lugar"></div><div id="palo" aria-label="Mando para andar"><i></i></div><div id="iras"><select id="ira" aria-label="Ir a un sitio"></select><button id="salpie">Dejar de andar</button></div></div>
+    <div id="jugada" hidden></div><div id="mini" role="dialog" aria-label="Atender a un cliente" hidden></div>
     <div id="ficha" hidden></div>
     <div id="cargando"><b>Abriendo la tienda</b><span id="cargatxt"></span></div>
     <div id="mandos">
@@ -37,11 +41,11 @@
     </div>
   </section>
   <div id="panel">
-    <section id="p-tienda"></section><section id="p-dia" hidden></section><section id="p-genero" hidden></section>
+    <section id="p-tienda"></section><section id="p-juega" hidden></section><section id="p-disena" hidden></section><section id="p-negocios" hidden></section><section id="p-dia" hidden></section><section id="p-genero" hidden></section>
     <section id="p-cuentas" hidden></section><section id="p-decide" hidden></section><section id="p-fuentes" hidden></section>
   </div>
 </main>
 <script src="js/datos.js"></script><script src="js/plaza.js"></script><script src="js/ajuste.js"></script><script src="js/resultados.js"></script>
-<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/plano.js"></script><script src="js/plazareal.js"></script><script src="js/gente.js"></script><script src="js/sonido.js"></script><script src="js/escena.js"></script><script src="js/app.js"></script>
+<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/plano.js"></script><script src="js/plazareal.js"></script><script src="js/gente.js"></script><script src="js/ciudad.js"></script><script src="js/ciudad3d.js"></script><script src="js/negocios.js"></script><script src="js/fiestas.js"></script><script src="js/kits.js"></script><script src="js/sonido.js"></script><script src="js/escena.js"></script><script src="js/mas.js"></script><script src="js/app.js"></script>
 </body>
 </html>
