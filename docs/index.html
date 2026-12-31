@@ -1220,7 +1220,17 @@ function leeClave(k){
   const h = new URLSearchParams(k), type = MOT.tipoDe(h.get("biz")), p = MOT.parametros(type, h.get("dentro")==="1");
   leeAjustes(h.get("aj"), p);
   const n = parseInt(h.get("seg"),10), loc = SEG[n] ? MOT.lugarDeTramo(n) : MOT.lugarDeCalle(h.get("en"));
-  return loc && {k, type, p, loc, c: MOT.cuenta(type, p, loc)};
+  const tr = +h.get("tr") || null;      // si el candidato es un negocio en venta, lo que piden por él
+  return loc && {k, type, p, loc, tr, c: MOT.cuenta(type, p, loc)};
+}
+// La clave de un candidato guardado desde «Negocios en venta»: el negocio que ya es, sus metros, su
+// canon y lo que piden por el traspaso (para poder compararlo con un local en alquiler).
+function claveTraspaso(t){
+  const type = MOT.tipoDe(t.tipo), base = MOT.parametros(type, true);
+  const p = {...base, m2: t.m2, rentOverride: t.canon / t.m2};
+  const cambios = AJUSTES.filter(k=>p[k]!==base[k]).map(k=>k+":"+p[k]);
+  cambios.push("rentOverride:" + p.rentOverride.toFixed(2));
+  return `biz=${type.id}&dentro=1&aj=${cambios.join(",")}&en=${encodeURIComponent(t.calle_modelo)}&tr=${t.precio}`;
 }
 function leeAjustes(aj, p){
   for(const par of (aj||"").split(",")){
@@ -1233,8 +1243,10 @@ function renderCandidatos(){
   const el = document.getElementById("candidatos"), filas = CAND.lista.map(leeClave).filter(Boolean).sort((a,b)=>b.c.p50-a.c.p50);
   el.innerHTML = `<h2>Tus candidatos</h2>` + (filas.length ? `<div class="muted">Los que has guardado, de mejor a peor. Se quedan en este navegador.</div>
     <table><thead><tr><th>Negocio</th><th class="num">Te queda</th><th class="num">Año malo</th><th></th></tr></thead><tbody>
-    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"}${otroHorario(f.type, f.p)?" · "+horarioTxt(f.p.abre, f.p.cierra, f.p.partido):""} · ${f.p.dentro?"tú dentro":"todo en nómina"} · abrir, ${eur(redondea(f.c.inversion))}</div>
-      <div class="muted">${textoYaHay(rivalesEn(f.type.id, f.loc.street), f.loc.street)}</div></td>
+    ${filas.map((f,i)=>`<tr class="click" data-i="${i}"><td>${f.type.nombre}<div class="muted">${esc(f.loc.street)}${f.loc.seg==null?"":" (un tramo)"}${otroHorario(f.type, f.p)?" · "+horarioTxt(f.p.abre, f.p.cierra, f.p.partido):""} · ${f.p.dentro?"tú dentro":"todo en nómina"}${f.tr?` · traspaso ${eur(f.tr)}`:`, abrir, ${eur(redondea(f.c.inversion))}`}</div>
+      <div class="muted">${textoYaHay(rivalesEn(f.type.id, f.loc.street), f.loc.street)}</div>
+      ${f.tr?`<div class="muted">Se paga solo ${f.c.p50>0?`en ${fmt(f.tr/f.c.p50,0)} meses`:"nunca: el modelo no le ve beneficio"}.
+        El negocio ya está montado; lo que se paga es la clientela.</div>`:""}</td>
       <td class="num">${colorea(f.c.p50, f.p.dentro?SMI:0)}</td><td class="num">${colorea(f.c.p10)}</td>
       <td><button class="quitar" aria-label="Quitar">✕</button></td></tr>`).join("")}</tbody></table>`
     : `<div class="muted">Pulsa «Guardar» en la cuenta de un negocio y aparecerá aquí, para comparar varios a la vez aunque sean distintos.</div>`);
@@ -1813,7 +1825,8 @@ function renderVenta(){
       ${f.tipo ? `<div style="margin-top:4px">Deja <b>${colorea(f.p50, SMI)}/mes</b> <span class="muted">contigo dentro, según el modelo</span></div>
         <div class="muted">En un año malo, ${eur(f.p10)}. Con todo el personal en nómina, ${eur(f.p50_nomina)}/mes.</div>
         <div style="margin-top:3px"><b>Se paga solo en ${plazo(f)}</b>
-          <span class="muted">— aquí ya está montado: el modelo pediría ${eur(f.montar)} para abrirlo desde cero.</span></div>`
+          <span class="muted">— aquí ya está montado: el modelo pediría ${eur(f.montar)} para abrirlo desde cero.</span></div>
+        <div class="botones" style="margin-top:4px"><button class="boton" data-guarda-venta="${f.i}">${CAND.tiene(claveTraspaso(f))?"Quitar de candidatos":"Guardar"}</button></div>`
         : `<div class="muted" style="margin-top:4px">${esc(f.motivo || "no se puede valorar con el modelo")}.</div>`}
     </div>`;
   wrap.innerHTML = `
@@ -1847,6 +1860,15 @@ function renderVenta(){
       contrato, cuyos años hay que mirar. Y el plazo supone que el negocio va como un negocio medio de su tipo en esa calle: si el que
       vende tiene algo que lo hace distinto, ni bueno ni malo lo va a ver el modelo.</div>
     </div>`;
+  wrap.querySelectorAll("[data-guarda-venta]").forEach(b=>{
+    b.onclick = e=>{ e.stopPropagation();
+      const f = filas.find(x=>x.i===+b.dataset.guardaVenta);
+      if(!f || !f.tipo) return;
+      CAND.cambia(claveTraspaso(f));
+      b.textContent = CAND.tiene(claveTraspaso(f)) ? "Quitar de candidatos" : "Guardar";
+      if(window.AVANZADO) renderCandidatos();
+    };
+  });
   wrap.querySelectorAll("[data-venta]").forEach(d=>{
     d.onclick = ()=>{ const f = filas.find(x=>x.i===+d.dataset.venta);
       if(!f || !f.tipo) return;

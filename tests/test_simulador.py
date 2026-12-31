@@ -1706,3 +1706,25 @@ class TestRivalesEnCandidatos(unittest.TestCase):
     def test_la_fila_no_sale_en_los_que_venden_a_empresas(self):
         marca = 'esB2B ? "" : filaCmp("Rivales del mismo tipo en la calle"'
         self.assertIn(marca, self.html)
+
+
+class TestTraspasoComoCandidato(unittest.TestCase):
+    """Un traspaso se puede guardar como candidato y compararse con un local en alquiler."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_la_clave_lleva_metros_canon_y_precio(self):
+        self.assertIn("function claveTraspaso(t)", self.html)
+        self.assertIn('cambios.push("rentOverride:" + p.rentOverride.toFixed(2));', self.html)
+        self.assertIn("&tr=${t.precio}", self.html)
+
+    def test_el_candidato_recuerda_el_precio_del_traspaso(self):
+        self.assertIn('const tr = +h.get("tr") || null;', self.html)
+        self.assertIn("${f.tr?`<div class=\"muted\">Se paga solo", self.html)
+
+    def test_un_candidato_viejo_sigue_abriendose(self):
+        # sin tr no hay precio de traspaso y la fila se pinta como siempre
+        self.assertIn('${f.tr?` · traspaso ${eur(f.tr)}`:`, abrir, ${eur(redondea(f.c.inversion))}`}', self.html)
