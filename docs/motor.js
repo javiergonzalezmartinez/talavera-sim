@@ -453,7 +453,14 @@
     function clavesMismoTipo(tipo) {
       return Object.entries(tipo.compite || {}).filter(([, peso]) => peso === 1).map(([clave]) => clave);
     }
+    const cacheRivales = new Map();      // el mismo tipo da siempre la misma lista: se guarda una vez
     function rivalesDe(tipo) {
+      if (cacheRivales.has(tipo.id)) return cacheRivales.get(tipo.id);
+      const lista = rivalesDeVerdad(tipo);
+      cacheRivales.set(tipo.id, lista);
+      return lista;
+    }
+    function rivalesDeVerdad(tipo) {
       const claves = clavesMismoTipo(tipo);
       if (!claves.length) return null;     // los que venden a empresas no tienen rivales de calle
       const vistos = new Set(), fuera = [];

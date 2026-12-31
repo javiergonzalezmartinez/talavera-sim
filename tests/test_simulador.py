@@ -1517,3 +1517,33 @@ class TestLoQueYaHayEnLaCalle(unittest.TestCase):
         y = competencia.en_la_calle(self.tipo("consultoria"), city, 0.0, 0.0, "Calle A")
         self.assertTrue(y["b2b"])
         self.assertIsNone(y["cerca"])
+
+
+class TestRivalesEnLaApp(unittest.TestCase):
+    """El conteo de rivales del mismo tipo, en las tres pantallas de la app.
+
+    La regla vive dos veces (Python en el build, JavaScript en el motor) y las dos tienen que ser
+    la misma: peso 1 en el catálogo. Aquí se comprueba que la app la usa en los tres sitios; que los
+    números coincidan lo comprueba el test de Node contra lo publicado.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        raiz = pathlib.Path(__file__).resolve().parents[1]
+        cls.html = (raiz / "docs" / "index.html").read_text(encoding="utf-8")
+        cls.motor = (raiz / "docs" / "motor.js").read_text(encoding="utf-8")
+
+    def test_el_motor_lleva_la_regla(self):
+        self.assertIn("function rivalesDe(", self.motor)
+        self.assertIn("function enLaCalle(", self.motor)
+        self.assertIn("peso === 1", self.motor)
+
+    def test_las_tres_pantallas_lo_usan(self):
+        self.assertIn("textoYaHay(MOT.enLaCalle(type, loc.street", self.html)
+        self.assertIn("rivalesEn(sel.value, x.calle)", self.html)
+        self.assertIn("rivalesEn(x.id, x.mejor_dentro.calle)", self.html)
+
+    def test_la_tabla_y_el_csv_llevan_la_columna(self):
+        self.assertIn('<th class="num">Rivales</th>', self.html)
+        self.assertIn("rivales_mismo_tipo_calle", self.html)

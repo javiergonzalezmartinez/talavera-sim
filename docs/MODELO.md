@@ -645,6 +645,15 @@ peso 1. Un test de Node compara los 35 locales publicados fila a fila: la cuenta
 Python tienen que dar el mismo número de rivales en la calle, el mismo total en el mapa y la misma
 distancia. Si alguien cambia una de las dos, se ve ahí.
 
-El mapa no tiene todos los locales, y eso vale para las dos pantallas: el conteo es de los que están
+La tercera pantalla que lo usa es «Qué abrir y dónde», que es donde se comparan calles de verdad: la
+tabla de las mejores calles de cada negocio lleva una columna **Rivales** (cuántos del mismo tipo tiene
+ya esa calle, y debajo lo lejos que está el más cercano) y el resumen por negocio dice, junto a la
+mejor calle, cuántos rivales tiene allí. Para que quepa en un móvil de 430 px sin scroll lateral, «Tú
+dentro» y «Año malo» comparten columna: la cifra buena arriba y la del año malo debajo. El CSV completo
+lleva las dos columnas nuevas (`rivales_mismo_tipo_calle`, `rival_mas_cercano_m`). Aquí el cálculo se
+hace una vez por tipo y se guarda: recorrer 3.080 combinaciones con 2.178 locales delante no puede
+costar una lista nueva cada fila.
+
+El mapa no tiene todos los locales, y eso vale para las tres pantallas: el conteo es de los que están
 dibujados. Los que faltan siguen dentro de la cuenta —el motor reparte su gasto por donde vive la gente
 y donde ya hay comercio—, pero no se pueden señalar en un mapa que no los tiene.

@@ -1633,6 +1633,17 @@ function textoYaHay(y, calle){
     : "";
   return donde + cerca + ".";
 }
+// Los rivales del mismo tipo que ya tiene una calle, con el punto que usa el motor para esa calle.
+function rivalesEn(tipoId, calle){
+  const loc = MOT.lugarDeCalle(calle);
+  return loc ? MOT.enLaCalle(MOT.tipoDe(tipoId), calle, loc.x, loc.y) : null;
+}
+// En una celda: cuántos hay y, debajo, lo lejos que está el más cercano.
+function celdaRivales(y){
+  if(!y || y.b2b) return "–";
+  const cerca = y.cerca ? `<div class="muted">a ${metros(y.cerca.m)}</div>` : "";
+  return `${fmt(y.n_calle)}${cerca}`;
+}
 function loQueYaHay(f){
   const y = f.ya_hay;
   return y ? `<div class="muted" style="margin-top:2px">${textoYaHay(y, f.calle_modelo)}</div>` : "";
@@ -2238,7 +2249,8 @@ function renderReco(){
       <table><thead><tr><th>Negocio</th><th class="num">Año normal</th><th class="num">Año malo</th><th class="num">Calles</th></tr></thead><tbody>
       ${A.tipos.slice().sort((a,b)=>b.sueldo_dentro-a.sueldo_dentro||b.mejor_dentro.p50-a.mejor_dentro.p50).map(x=>`<tr class="click"
         data-calle="${esc(x.mejor_dentro.calle)}" data-tipo="${x.id}" data-dentro="1">
-        <td>${x.tipo}<div class="muted">${esc(x.mejor_dentro.calle)}</div></td>
+        <td>${x.tipo}<div class="muted">${esc(x.mejor_dentro.calle)}${(()=>{const y=rivalesEn(x.id, x.mejor_dentro.calle);
+          return !y||y.b2b ? "" : y.n_calle ? ` · ${fmt(y.n_calle)} rival${y.n_calle===1?"":"es"} en la calle` : " · sin rivales en la calle";})()}</div></td>
         <td class="num">${colorea(x.mejor_dentro.p50, SMI)}</td><td class="num">${colorea(x.mejor_dentro.p10)}</td>
         <td class="num">${x.sueldo_dentro}</td></tr>`).join("")}
       </tbody></table>
@@ -2279,21 +2291,27 @@ function renderReco(){
   const sel = document.getElementById("recoTipo");
   sel.onchange = ()=>{
     const cont = document.getElementById("recoCalles"), b2b = MOT.tipoDe(sel.value).canal==="b2b";
-    cont.innerHTML = `<div class="scroll"><table><thead><tr><th>Calle</th><th class="num">El sitio</th><th class="num">Tú dentro</th>
-      <th class="num">Año malo</th><th class="num">En nómina</th></tr></thead><tbody>
+    cont.innerHTML = `<div class="scroll"><table><thead><tr><th>Calle</th><th class="num">Rivales</th><th class="num">El sitio</th>
+      <th class="num">Tú dentro<div class="muted">y año malo</div></th><th class="num">En nómina</th></tr></thead><tbody>
       ${cuentas(sel.value).slice(0,20).map(x=>`<tr class="click" data-calle="${esc(x.calle)}" data-tipo="${sel.value}" data-dentro="1">
-        <td>${esc(x.calle)}</td><td class="num">${b2b?"–":veces(x.dentro.sitio)}</td><td class="num">${colorea(x.dentro.p50, SMI)}</td>
-        <td class="num">${colorea(x.dentro.p10)}</td><td class="num">${colorea(x.con.p50)}</td></tr>`).join("")}</tbody></table></div>
-      <div class="muted" style="margin-top:4px">${b2b?"No vive de la calle: ganan las más baratas de alquilar.":"«El sitio» es cuánto vende de más o de menos que uno normal."}</div>`;
+        <td>${esc(x.calle)}</td><td class="num">${celdaRivales(rivalesEn(sel.value, x.calle))}</td>
+        <td class="num">${b2b?"–":veces(x.dentro.sitio)}</td>
+        <td class="num">${colorea(x.dentro.p50, SMI)}<div class="muted">${colorea(x.dentro.p10)}</div></td>
+        <td class="num">${colorea(x.con.p50)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="muted" style="margin-top:4px">${b2b?"No vive de la calle: ganan las más baratas de alquilar.":"«El sitio» es cuánto vende de más o de menos que uno normal."}
+      «Rivales» son los locales del mismo tipo que ya hay en esa calle, y debajo, lo lejos que está el más cercano. Bajo cada
+      cifra de «Tú dentro» va lo que queda en un año malo.</div>`;
     conectaFilas(cont);
   };
   sel.onchange();
   document.getElementById("csvReco").onclick = ()=>descargarCSV("recomendador_talavera.csv",
     ["negocio","calle","sitio","clientes","ventas_mes","queda_tu_dentro","queda_tu_dentro_ano_malo","queda_en_nomina","queda_en_nomina_ano_malo",
-     "prob_perdida_tu_dentro","dinero_para_abrir","peatones_dia"],
+     "prob_perdida_tu_dentro","dinero_para_abrir","peatones_dia","rivales_mismo_tipo_calle","rival_mas_cercano_m"],
     A.tipos.flatMap(t=>cuentas(t.id).map(({calle,con,dentro})=>{ const n = Math.round;
+      const y = rivalesEn(t.id, calle) || {};
       return [t.tipo, calle, dentro.sitio.toFixed(2), dentro.clientes==null?"":dentro.clientes.toFixed(1), n(dentro.ingresos), n(dentro.p50), n(dentro.p10),
-        n(con.p50), n(con.p10), dentro.prob.toFixed(2), n(dentro.inversion), n(dentro.loc.flow.wd)]; })));
+        n(con.p50), n(con.p10), dentro.prob.toFixed(2), n(dentro.inversion), n(dentro.loc.flow.wd),
+        y.b2b || y.n_calle == null ? "" : y.n_calle, y.cerca ? y.cerca.m : ""]; })));
   conectaFilas(wrap); conectaEncaje(wrap);
 }
 
