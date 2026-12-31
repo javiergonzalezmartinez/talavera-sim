@@ -25,6 +25,29 @@ def norm(texto: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", texto).strip()
 
 
+PARTICULAS = ("alquiler en ", "local en ", "se alquila ", "alquilo ", "local comercial en ")
+
+
+def limpia_calle(texto: str) -> str:
+    """Deja la calle del anuncio en una calle, o nada si lo que hay es prosa.
+
+    Los textos de los portales mezclan la dirección con la descripción: «alquiler en zona
+    céntrica con excelentes oportunidades…» llega como si fuera una calle. Se descarta.
+    """
+    t = texto.strip()
+    bajo = t.lower()
+    for pre in PARTICULAS:
+        if bajo.startswith(pre):
+            t = t[len(pre):].strip()
+            bajo = t.lower()
+    t = re.sub(r"^C/\s*", "Calle ", t).strip()
+    if not t or len(t) > 45 or len(t.split()) > 6 or "." in t:
+        return ""
+    if t[0].islower():
+        return ""
+    return t
+
+
 def parsear() -> list[dict]:
     items: dict[tuple, dict] = {}
     for ruta in sorted(glob.glob("raw/alquiler/pagina*.txt")):
@@ -38,7 +61,9 @@ def parsear() -> list[dict]:
                 continue
             eurm2 = re.search(r"([\d,]+)\s*€/m²", bloque)
             partes = [p.strip() for p in cabecera.split(",")]
-            calle = partes[0]
+            calle = limpia_calle(partes[0])
+            if not calle:
+                continue
             numero = None
             coincidencia = re.match(r"^(.*?),\s*(\d+)$", calle)
             if coincidencia:
@@ -70,6 +95,12 @@ def parsear() -> list[dict]:
     return list(items.values())
 
 
+def sin_particulas(nombre: str) -> str:
+    """«Avenida de Pío XII» y «Avenida Pío XII» son la misma calle."""
+    palabras = [p for p in nombre.split() if p.lower() not in ("de", "del", "la", "el", "los", "las", "al")]
+    return " ".join(palabras)
+
+
 def geolocalizar(items: list[dict]) -> list[dict]:
     """Coloca cada local en la calle del callejero que mejor encaja con su dirección."""
     with open("docs/data.js", encoding="utf-8") as fh:
@@ -92,8 +123,11 @@ def geolocalizar(items: list[dict]) -> list[dict]:
         c["x"] /= c["n"]
         c["y"] /= c["n"]
     indice = {norm(n): n for n in calles}
+    indice.update({norm(sin_particulas(n)): n for n in calles})
     for it in items:
         n = norm(it["calle"])
+        if n not in indice:
+            n = norm(sin_particulas(it["calle"]))
         objetivo = indice.get(n)
         if objetivo is None:
             # "Calle Trinidad" y "Trinidad", o con el tipo delante

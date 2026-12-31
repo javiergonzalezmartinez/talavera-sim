@@ -1622,24 +1622,29 @@ function renderLocales(){
   const L = window.LOCALES;
   if(!L){ wrap.innerHTML = `<div class="card"><h2>Locales en alquiler</h2><div class="muted">No se han cargado los anuncios.</div></div>`; return; }
   const r = L.resumen, filas = L.filas.slice(), fuera = L.fuera || [];
+  // los locales donde no cabe ningún negocio van siempre al final
+  const deja = f => f.mejor ? f.mejor.p50 : -1e9;
   const orden = {
-    queda: (a,b)=>b.mejor.p50-a.mejor.p50,
+    queda: (a,b)=>deja(b)-deja(a),
     eurm2: (a,b)=>a.eur_m2-b.eur_m2,
     alquiler: (a,b)=>a.precio-b.precio,
     paso: (a,b)=>b.peatones-a.peatones,
-  }[ORDEN_LOCALES] || ((a,b)=>b.mejor.p50-a.mejor.p50);
+  }[ORDEN_LOCALES] || ((a,b)=>deja(b)-deja(a));
   filas.sort(orden);
   const boton = (k, t) => `<button class="${ORDEN_LOCALES===k?"on":""}" data-orden="${k}">${t}</button>`;
   const fila = f => {
     const m = f.mejor, cat = f.locales_calle ? `${fmt(f.locales_calle)} locales en la calle` : "";
-    return `<div class="click" data-local="${f.i}" style="padding:10px 0;border-top:1px solid #1e2833">
+    const cuerpo = m ? `<div style="margin-top:4px">${esc(m.tipo)}: <b>${colorea(m.p50, SMI)}/mes</b>
+        <span class="muted">contigo dentro</span></div>
+      <div class="muted">En un año malo, ${eur(m.p10)}. Con todo el personal en nómina, ${eur(m.p50_nomina)}/mes.</div>`
+      : `<div class="muted" style="margin-top:4px">En ${fmt(f.m2)} m² no cabe ninguno de los negocios del
+        catálogo: el más pequeño necesita ${fmt(Math.round(f.m2*2))} m².</div>`;
+    return `<div class="${m?"click":""}"${m?` data-local="${f.i}"`:""} style="padding:10px 0;border-top:1px solid #1e2833">
       <div><b>${esc(f.calle)}${f.numero?", "+esc(f.numero):""}</b>
         <span class="muted">${f.barrio?esc(f.barrio):""}</span></div>
       <div class="muted">${fmt(f.m2)} m² · ${eur(f.precio)}/mes · ${fmt(f.eur_m2,2)} €/m² ·
         ${fmt(f.peatones)} peatones/día${cat?" · "+cat:""}</div>
-      <div style="margin-top:4px">${esc(m.tipo)}: <b>${colorea(m.p50, SMI)}/mes</b>
-        <span class="muted">contigo dentro</span></div>
-      <div class="muted">En un año malo, ${eur(m.p10)}. Con todo el personal en nómina, ${eur(m.p50_nomina)}/mes.</div>
+      ${cuerpo}
     </div>`;
   };
   wrap.innerHTML = `
@@ -1649,7 +1654,7 @@ function renderLocales(){
       los metros y el alquiler que pide, y se prueban los negocios que caben en ese tamaño, en esa calle. Lo que sale es el que
       mejor le va, contigo dentro y sin pagarte sueldo. Toca uno para probarlo con sus números.</div>
       <div class="kpis" style="margin-top:10px">
-        <div class="kpi"><b>${r.sueldo} de ${r.colocados}</b><span>dan el salario mínimo con el mejor negocio que cabe</span></div>
+        <div class="kpi"><b>${r.sueldo} de ${r.colocados - (r.sin_negocio||0)}</b><span>dan el salario mínimo con el mejor negocio que cabe</span></div>
         <div class="kpi"><b>${eur(r.mediana_p50)}</b><span>al mes, la mediana de los ${r.colocados} colocados</span></div>
         <div class="kpi"><b>${fmt(r.fuera)}</b><span>no están en una calle del modelo</span></div>
       </div>
@@ -1671,9 +1676,9 @@ function renderLocales(){
       <h2>Los ${fuera.length} que no se han podido colocar</h2>
       <div class="muted">Su calle no está en el callejero del modelo o el nombre del anuncio no coincide con ninguna. Se quedan
       fuera del cálculo antes que inventarles una calle.</div>
-      <table><thead><tr><th>Local</th><th class="num">m²</th><th class="num">€/mes</th><th class="num">€/m²</th></tr></thead>
+      <div class="scroll"><table><thead><tr><th>Local</th><th class="num">m²</th><th class="num">€/mes</th><th class="num">€/m²</th></tr></thead>
       <tbody>${fuera.map(f=>`<tr><td>${esc(f.calle)}${f.numero?", "+esc(f.numero):""}</td>
-        <td class="num">${fmt(f.m2)}</td><td class="num">${fmt(f.precio)}</td><td class="num">${fmt(f.eur_m2,2)}</td></tr>`).join("")}</tbody></table>
+        <td class="num">${fmt(f.m2)}</td><td class="num">${fmt(f.precio)}</td><td class="num">${fmt(f.eur_m2,2)}</td></tr>`).join("")}</tbody></table></div>
     </div>`:""}
     <div class="card">
       <h2>Lo que esto no dice</h2>
@@ -1681,7 +1686,7 @@ function renderLocales(){
       anuncio. El negocio que sale es el mejor de los que caben en ese tamaño según el modelo: un local de menos de la mitad del
       tamaño típico de un negocio se descarta, porque ese formato no existe tan pequeño. Y el paso de la calle es calculado, no
       contado (en «Contar gente» se corrige).</div>
-      <div class="muted" style="margin-top:6px">Que los ${r.colocados} salgan con sueldo no significa que cualquier negocio lo consiga:
+      <div class="muted" style="margin-top:6px">Que casi todos salgan con sueldo no significa que cualquier negocio lo consiga:
       en cada local se enseña el mejor de los ${21} que caben, elegido después de ver los resultados. Si en un local concreto ya
       tienes decidido el negocio, pruébalo en «Probar un negocio» con esos metros y ese alquiler.</div>
     </div>`;

@@ -39,7 +39,7 @@ def elige(pruebas: list[dict]) -> tuple[dict, dict | None]:
     """
     pruebas = sorted(pruebas, key=lambda r: -r["p50"])
     caben = [r for r in pruebas if r["cabe"] and not r["licencia"]]
-    mejor = caben[0] if caben else pruebas[0]
+    mejor = caben[0] if caben else None
     con_licencia = next((r for r in pruebas if r["licencia"]), None)
     return mejor, con_licencia
 
@@ -93,12 +93,13 @@ def main() -> None:
                      "licencia": con_licencia})
         filas.append(fila)
 
-    filas.sort(key=lambda f: -f["mejor"]["p50"])
+    filas.sort(key=lambda f: (f["mejor"] is None, -(f["mejor"]["p50"] if f["mejor"] else 0)))
     resumen = {
         "anuncios": len(alq["locales"]), "colocados": len(filas), "fuera": len(fuera),
-        "sueldo": sum(1 for f in filas if f["mejor"]["p50"] >= datos.SMI_MES),
-        "pierde": sum(1 for f in filas if f["mejor"]["p50"] < 0),
-        "mediana_p50": round(statistics.median(f["mejor"]["p50"] for f in filas)) if filas else None,
+        "sin_negocio": sum(1 for f in filas if f["mejor"] is None),
+        "sueldo": sum(1 for f in filas if f["mejor"] and f["mejor"]["p50"] >= datos.SMI_MES),
+        "pierde": sum(1 for f in filas if f["mejor"] and f["mejor"]["p50"] < 0),
+        "mediana_p50": round(statistics.median(f["mejor"]["p50"] for f in filas if f["mejor"])) if filas else None,
         "mediana_eur_m2": round(statistics.median(f["eur_m2"] for f in filas), 2) if filas else None,
         "smi_mes": datos.SMI_MES,
     }
@@ -110,8 +111,10 @@ def main() -> None:
         fh.write(";\n")
     print(json.dumps(resumen, ensure_ascii=False))
     for f in filas[:12]:
+        quien = f["mejor"]["tipo"][:26] if f["mejor"] else "(no cabe ninguno)"
+        cuanto = f["mejor"]["p50"] if f["mejor"] else 0
         print(f"  {f['calle'][:30]:30s} {f['m2']:>4} m2 {f['precio']:>5} EUR {f['eur_m2']:>5} EUR/m2  "
-              f"{f['mejor']['tipo'][:26]:26s} {f['mejor']['p50']:>7} EUR")
+              f"{quien:26s} {cuanto:>7} EUR")
 
 
 if __name__ == "__main__":

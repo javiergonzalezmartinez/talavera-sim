@@ -1402,11 +1402,13 @@ class TestElegirNegocioParaUnLocal(unittest.TestCase):
                                         self.fila("cafeteria", 4000)])
         self.assertEqual(mejor["id"], "cafeteria")
 
-    def test_si_nada_cabe_se_devuelve_el_que_mas_deja(self):
+    def test_si_nada_cabe_no_se_recomienda_ninguno(self):
+        # antes que recomendar un negocio que no cabe, la app dice que no cabe
         import build_locales
-        mejor, _ = build_locales.elige([self.fila("super", 9000, cabe=False),
-                                        self.fila("gimnasio", 1000, cabe=False)])
-        self.assertEqual(mejor["id"], "super")
+        mejor, lic = build_locales.elige([self.fila("super", 9000, cabe=False),
+                                          self.fila("farmacia", 8000, cabe=False, licencia=True)])
+        self.assertIsNone(mejor)
+        self.assertEqual(lic["id"], "farmacia")
 
 
 class TestLocalesPublicados(unittest.TestCase):
@@ -1425,7 +1427,13 @@ class TestLocalesPublicados(unittest.TestCase):
         self.assertEqual(len(d["filas"]) + len(d["fuera"]), d["resumen"]["anuncios"])
 
     def test_ninguna_recomendacion_es_la_farmacia(self):
-        self.assertTrue(all(f["mejor"]["id"] != "farmacia" for f in self.datos["filas"]))
+        self.assertTrue(all(f["mejor"]["id"] != "farmacia" for f in self.datos["filas"] if f["mejor"]))
+
+    def test_un_local_donde_no_cabe_nada_no_recomienda_la_farmacia(self):
+        # el local más pequeño (16 m²) no admite ninguno de los negocios del catálogo
+        for f in self.datos["filas"]:
+            if f["mejor"] is None:
+                self.assertLess(f["m2"], 20)
 
     def test_cada_fila_lleva_sus_metros_y_su_alquiler(self):
         for f in self.datos["filas"]:
@@ -1433,5 +1441,7 @@ class TestLocalesPublicados(unittest.TestCase):
             self.assertAlmostEqual(f["eur_m2"], f["precio"] / f["m2"], places=2)
 
     def test_las_filas_van_de_mas_a_menos_lo_que_dejan(self):
-        p50 = [f["mejor"]["p50"] for f in self.datos["filas"]]
+        p50 = [f["mejor"]["p50"] for f in self.datos["filas"] if f["mejor"]]
         self.assertEqual(p50, sorted(p50, reverse=True))
+        # los locales donde no cabe ningún negocio van al final
+        self.assertFalse(any(f["mejor"] for f in self.datos["filas"][len(p50):]))
