@@ -1367,6 +1367,7 @@ function renderBizResult(){
     <div style="margin:6px 0 10px"><span class="verdict ${v[0]}">${v[1]}</span>
       <span class="pill">${p.dentro?"contigo dentro":"todo el personal en nómina"}</span>
       <span class="pill">${loc.seg==null?"calle entera":"este tramo"} · ${loc.cls}</span></div>
+    <div class="muted" style="margin:-4px 0 10px">${textoYaHay(MOT.enLaCalle(type, loc.street, loc.x, loc.y), loc.street)}</div>
     <div class="kpis">
       <div class="kpi"><b>${colorea(c.p50, p.dentro?SMI:0)}</b><span>${p.dentro?"te queda":"beneficio"} al mes, año normal</span></div>
       <div class="kpi"><b>${colorea(c.p10)}</b><span>al mes en un año malo</span></div>
@@ -1621,17 +1622,20 @@ function renderStreets(filter=""){
 let ORDEN_LOCALES = "queda";
 // Lo que ya hay del mismo tipo en esa calle y dónde está el rival más cercano. Los locales son los
 // del mapa (OpenStreetMap y Overture), los mismos con los que el modelo reparte el gasto.
-function loQueYaHay(f){
-  const y = f.ya_hay;
+function textoYaHay(y, calle){
   if(!y) return "";
-  if(y.b2b) return `<div class="muted" style="margin-top:2px">Vende a empresas, no al que pasa: el modelo no le cuenta rivales de calle.</div>`;
+  if(y.b2b) return "Vende a empresas, no al que pasa: el modelo no le cuenta rivales de calle.";
   const donde = !y.n_ciudad ? "De este tipo no hay ninguno en el mapa"
     : y.n_calle ? `Del mismo tipo ya hay ${fmt(y.n_calle)} en esta calle`
     : `Del mismo tipo no hay ninguno en esta calle, de los ${fmt(y.n_ciudad)} del mapa`;
   const cerca = y.cerca
-    ? `; el más cerca, a ${metros(y.cerca.m)}${y.cerca.calle && y.cerca.calle !== f.calle_modelo ? `, en ${esc(y.cerca.calle)}` : ""}`
+    ? `; el más cerca, a ${metros(y.cerca.m)}${y.cerca.calle && y.cerca.calle !== calle ? `, en ${esc(y.cerca.calle)}` : ""}`
     : "";
-  return `<div class="muted" style="margin-top:2px">${donde}${cerca}.</div>`;
+  return donde + cerca + ".";
+}
+function loQueYaHay(f){
+  const y = f.ya_hay;
+  return y ? `<div class="muted" style="margin-top:2px">${textoYaHay(y, f.calle_modelo)}</div>` : "";
 }
 function renderLocales(){
   const wrap = document.getElementById("localesWrap");

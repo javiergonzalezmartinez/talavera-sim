@@ -297,3 +297,41 @@ test("las ayudas entran en la cuenta el mes que tocan y no se cuentan como venta
   assert.equal(con.serie[0].saldo, sin.serie[0].saldo);
   assert.deepEqual(con.serie.map(s => s.neto), sin.serie.map(s => s.neto));
 });
+
+// ---------------------------------------------------------------- rivales del mismo tipo
+// Lo que ya hay en la calle: la app (docs/motor.js) y Python (talavera_sim/competencia.py, que
+// publica docs/locales.js) tienen que contar exactamente lo mismo. Se compara fila a fila con lo
+// que dejó escrito el build.
+test("la app cuenta los mismos rivales del mismo tipo que Python, local por local", () => {
+  const L = carga("locales.js");
+  let comparados = 0;
+  for (const f of L.filas) {
+    if (!f.mejor || !f.ya_hay) continue;
+    const loc = motor.lugarDeCalle(f.calle_modelo);
+    const mio = motor.enLaCalle(motor.tipoDe(f.mejor.id), f.calle_modelo, loc.x, loc.y);
+    if (f.ya_hay.b2b) { assert.equal(mio.b2b, true, f.calle); continue; }
+    assert.equal(mio.n_calle, f.ya_hay.n_calle, `${f.calle}: rivales en la calle`);
+    assert.equal(mio.n_ciudad, f.ya_hay.n_ciudad, `${f.calle}: rivales en el mapa`);
+    if (!f.ya_hay.cerca) { assert.equal(mio.cerca, null, `${f.calle}: sin nadie a quien medir`); continue; }
+    assert.equal(mio.cerca.m, f.ya_hay.cerca.m, `${f.calle}: distancia al más cercano`);
+    comparados++;
+  }
+  assert.ok(comparados >= 30, `solo se compararon ${comparados} locales`);
+});
+
+test("un bar no es un restaurante del mismo tipo, y una coctelería no cuenta los bares", () => {
+  const restaurante = motor.tipoDe("restaurante"), cafeteria = motor.tipoDe("cafeteria"), copas = motor.tipoDe("copas");
+  const barras = D.biz.filter(b => b.k === "bar");
+  assert.ok(barras.length > 10, "la ciudad tiene bares");
+  const suyos = motor.rivalesDe(restaurante).map(b => b.id);
+  assert.equal(suyos.filter(id => barras.some(b => b.id === id)).length, 0);
+  assert.ok(motor.rivalesDe(cafeteria).length >= barras.length - 1);
+  assert.ok(motor.rivalesDe(copas).length < motor.rivalesDe(cafeteria).length);
+});
+
+test("los que venden a empresas no tienen rivales de calle", () => {
+  for (const id of ["consultoria", "coworking"]) {
+    assert.equal(motor.rivalesDe(motor.tipoDe(id)), null);
+    assert.equal(motor.enLaCalle(motor.tipoDe(id), "Calle Trinidad", 0, 0).b2b, true);
+  }
+});

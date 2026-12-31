@@ -636,3 +636,15 @@ parecería un dato.
 La pestaña gana además el orden «Menos competencia»: primero los locales cuya calle no tiene todavía
 ninguno de ese tipo y, a igualdad, el rival más lejano. Hay tests del conteo por calle, del redondeo de
 la distancia y de que cada fila publicada lleva su bloque.
+
+La misma línea sale en «Probar un negocio», debajo del veredicto y para el negocio que se esté
+probando, no solo para el recomendado: quien ya tiene decidido qué abrir ve sus rivales del mismo tipo
+antes de mirar la cuenta. Ahí el número no viene publicado: lo calcula la app con los locales que ya
+lleva `docs/data.js` (cada uno con su actividad, su etiqueta de OSM y su calle) y la misma regla de
+peso 1. Un test de Node compara los 35 locales publicados fila a fila: la cuenta de la app y la de
+Python tienen que dar el mismo número de rivales en la calle, el mismo total en el mapa y la misma
+distancia. Si alguien cambia una de las dos, se ve ahí.
+
+El mapa no tiene todos los locales, y eso vale para las dos pantallas: el conteo es de los que están
+dibujados. Los que faltan siguen dentro de la cuenta —el motor reparte su gasto por donde vive la gente
+y donde ya hay comercio—, pero no se pueden señalar en un mapa que no los tiene.

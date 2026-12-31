@@ -448,6 +448,41 @@
     const ponAforo = factores => { aforo = factores || new Map(); };
 
     // ------------------------------------------------------------ competencia
+    // Los locales del mapa que hacen exactamente lo mismo: las claves del catálogo con peso 1.
+    // Misma regla que talavera_sim/competencia.py, para que la app y Python cuenten igual.
+    function clavesMismoTipo(tipo) {
+      return Object.entries(tipo.compite || {}).filter(([, peso]) => peso === 1).map(([clave]) => clave);
+    }
+    function rivalesDe(tipo) {
+      const claves = clavesMismoTipo(tipo);
+      if (!claves.length) return null;     // los que venden a empresas no tienen rivales de calle
+      const vistos = new Set(), fuera = [];
+      for (const clave of claves) {
+        const sector = clave.split(":")[0], etiqueta = clave.split(":")[1] || null;
+        // «bar» a secas no vuelve a contar los pubs, que ya van con su propia etiqueta
+        const aparte = new Set(Object.keys(tipo.compite).filter(c => c.startsWith(sector + ":"))
+          .map(c => c.split(":")[1]));
+        for (const b of D.biz) {
+          if (vistos.has(b.id) || b.k !== sector) continue;
+          if (etiqueta ? b.t === etiqueta : !aparte.has(b.t)) { vistos.add(b.id); fuera.push(b); }
+        }
+      }
+      return fuera;
+    }
+    // Cuántos rivales del mismo tipo tiene ya esa calle, cuántos hay en el mapa y a qué distancia
+    // está el más cercano (redondeada a 10 m: el mapa no da para más).
+    function enLaCalle(tipo, calle, x, y) {
+      const rivales = rivalesDe(tipo);
+      if (!rivales) return {b2b: true, n_calle: 0, n_ciudad: 0, cerca: null};
+      const n_calle = rivales.filter(b => calle && b.s === calle).length;
+      let cerca = null;
+      for (const b of rivales) {
+        const m = Math.hypot(b.x - x, b.y - y);
+        if (!cerca || m < cerca.m) cerca = {m, calle: b.s || null};
+      }
+      if (cerca) cerca.m = Math.max(10, Math.round(cerca.m / 10) * 10);
+      return {n_calle, n_ciudad: rivales.length, cerca};
+    }
     function tironDe(tipo, b) {
       if (!b.k) return 0;
       const exacto = tipo.compite[b.k + ":" + b.t], peso = exacto !== undefined ? exacto : tipo.compite[b.k];
@@ -512,6 +547,7 @@
     }
 
     return {tipoDe, parametros, lugarDeCalle, lugarDeTramo, campo, ventasAno, cuenta, equilibrio, tironPara,
+            rivalesDe, enLaCalle,
             conteo, calibra, ponAforo, subidaPara, anual, caja, vivosA5, horario, siAbres, localPorHoras, encajan, canibaliza, montecarlo, ranking, alquilerM2, cuotaAutonomo, efectoPaso, tironDe,
             topePorPersona, calles: [...captacion.keys()]};
   }
