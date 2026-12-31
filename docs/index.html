@@ -75,7 +75,9 @@
   tr.click:hover td{background:var(--panel2)}
   .scroll{max-height:52vh;overflow:auto;border-radius:10px}
   @media (max-width:520px){
-    #streetTable th:nth-child(5), #streetTable td:nth-child(5){display:none}
+    #streetTable th:nth-child(3), #streetTable td:nth-child(3),
+    #streetTable th:nth-child(6), #streetTable td:nth-child(6),
+    #streetTable th:nth-child(7), #streetTable td:nth-child(7){display:none}
   }
   .row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px}
   .row:last-child{border-bottom:0}
@@ -300,9 +302,13 @@
       <button id="csvCalles" style="background:var(--panel2);color:var(--txt);border:1px solid var(--line);
         border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px">Descargar CSV</button>
       <input id="streetSearch" type="text" placeholder="Buscar calle…" style="width:100%;margin-bottom:8px">
+      <div class="muted" style="margin-bottom:8px">«Locales» son los que el Catastro tiene dados de alta
+      como comercio a pie de calle; «negocios» son los que hay mapeados. Donde hay muchos más locales que
+      negocios, o hay locales cerrados o el mapa no los tiene: las dos cosas se parecen desde aquí.</div>
       <div class="scroll"><table id="streetTable"><thead><tr>
         <th>Calle</th><th class="num">Peatones/día</th><th class="num">Pico/h</th>
-        <th class="num">Negocios</th><th class="num">m</th></tr></thead><tbody></tbody></table></div>
+        <th class="num">Negocios</th><th class="num">Locales</th><th class="num">m² local</th>
+        <th class="num">m</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -351,6 +357,7 @@
 <script src="data.js"></script>
 <script src="analysis.js"></script>
 <script src="alquiler.js"></script>
+<script src="catastro.js"></script>
 <script src="sensibilidad.js"></script>
 <script src="avanzado.js"></script>
 <script src="robustez.js"></script>
@@ -1585,9 +1592,13 @@ function conectaFilas(wrap){
 function renderStreets(filter=""){
   const tb = document.querySelector("#streetTable tbody");
   const rows = STREETS.filter(s=>sinTildes(s.name).includes(sinTildes(filter)));
-  tb.innerHTML = rows.map(s=>`<tr class="click" data-street="${esc(s.name)}">
+  const C = (window.CATASTRO && window.CATASTRO.calles) || {};
+  tb.innerHTML = rows.map(s=>{
+    const c = C[s.name];
+    return `<tr class="click" data-street="${esc(s.name)}">
     <td>${esc(s.name)}</td><td class="num">${fmt(s.footfall)}</td><td class="num">${fmt(s.peak_hour)}</td>
-    <td class="num">${s.businesses}</td><td class="num">${fmt(s.length_m)}</td></tr>`).join("");
+    <td class="num">${s.businesses}</td><td class="num">${c?fmt(c.locales):"–"}</td>
+    <td class="num">${c?fmt(c.m2_total):"–"}</td><td class="num">${fmt(s.length_m)}</td></tr>`;}).join("");
   tb.querySelectorAll("tr[data-street]").forEach(tr=>tr.onclick=()=>verCalle(tr.dataset.street));
 }
 function renderOport(){
@@ -2422,8 +2433,9 @@ document.getElementById("btnBest").onclick = ()=>{ state.pick=false;
 document.getElementById("streetSearch").oninput = e=>renderStreets(e.target.value);
 document.getElementById("csvCalles").onclick = ()=>descargarCSV(
   "calles_talavera.csv",
-  ["calle","peatones_dia","pico_hora","negocios","metros","tipo"],
-  STREETS.map(r=>[r.name, r.footfall, r.peak_hour, r.businesses, r.length_m, r.class]));
+  ["calle","peatones_dia","pico_hora","negocios","locales_catastro","m2_comercial","metros","tipo"],
+  STREETS.map(r=>{ const c = ((window.CATASTRO||{}).calles||{})[r.name] || {};
+    return [r.name, r.footfall, r.peak_hour, r.businesses, c.locales ?? "", c.m2_total ?? "", r.length_m, r.class]; }));
 
 window.addEventListener("resize", ()=>{ dpr = Math.min(2, window.devicePixelRatio||1); resize(); });
 
