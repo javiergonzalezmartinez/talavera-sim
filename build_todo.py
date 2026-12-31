@@ -19,7 +19,7 @@ PASOS = [
     [["build.py"]],
     [["scripts/alquiler.py"]],
     [["build_analisis.py", "base"], ["build_avanzado.py"]],
-    [["build_sensibilidad.py"], ["build_robustez.py"], ["build_locales.py"], ["build_traspasos.py"],
+    [["build_sensibilidad.py"], ["build_robustez.py"], ["build_locales.py"], ["build_traspasos.py"], ["build_farmacias.py"],
      *(["build_analisis.py", f"esc:{k}"] for k in ESCENARIOS)],
     [["build_analisis.py", "merge"]],
     [["scripts/contraste.py"]],

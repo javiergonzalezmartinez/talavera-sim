@@ -1603,3 +1603,46 @@ class TestNegociosEnVenta(unittest.TestCase):
         self.assertIsNone(build_traspasos.plazo(50000, 0))
         self.assertIsNone(build_traspasos.plazo(50000, -100))
         self.assertAlmostEqual(build_traspasos.plazo(12000, 1000), 12.0)
+
+
+class TestFarmaciasEnVenta(unittest.TestCase):
+    """docs/farmacias.js: lo que las gestoras publican, con su fuente y su fecha.
+
+    Una farmacia no se puede situar en una calle, así que lo único que se publica es lo que la
+    gestora declara. Aquí se fija que nada entre sin fuente, sin fecha o con un estado inventado.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        raiz = pathlib.Path(__file__).resolve().parents[1]
+        crudo = (raiz / "docs" / "farmacias.js").read_text(encoding="utf-8")
+        cls.datos = json.loads(crudo.split("window.FARMACIAS=", 1)[1].rstrip(";\n"))
+
+    def test_cada_ficha_lleva_fuente_fecha_y_estado(self):
+        d = self.datos
+        self.assertTrue(d["consultado"])
+        self.assertTrue(d["farmacias"])
+        for f in d["farmacias"]:
+            self.assertTrue(f["gestora"] and f["titulo"] and f["provincia"])
+            self.assertIn(f["estado"], ("en venta", "vendida", "reservada"))
+            self.assertTrue(f["url"].startswith("https://"))
+
+    def test_ninguna_ficha_se_inventa_una_calle_ni_un_precio(self):
+        for f in self.datos["farmacias"]:
+            for prohibido in ("calle", "precio", "x", "y", "calle_modelo"):
+                self.assertNotIn(prohibido, f)
+
+    def test_las_fuentes_que_no_se_usan_dicen_por_que(self):
+        for u in self.datos["fuentes_no_usadas"]:
+            self.assertTrue(u["gestora"] and u["motivo"] and u["url"].startswith("https://"))
+
+    def test_el_validador_rechaza_lo_que_no_tiene_fuente(self):
+        import build_farmacias
+        malo = {"consultado": "2026-12-31", "farmacias": [{"gestora": "X", "titulo": "Y", "provincia": "Toledo",
+                                                           "estado": "en venta"}]}
+        with self.assertRaises(ValueError):
+            build_farmacias.valida(malo)
+        otro = {"consultado": "2026-12-31", "farmacias": [{"gestora": "X", "titulo": "Y", "provincia": "Toledo",
+                                                           "estado": "en venta", "url": "https://x.es/"}]}
+        self.assertEqual(build_farmacias.valida(otro)["consultado"], "2026-12-31")

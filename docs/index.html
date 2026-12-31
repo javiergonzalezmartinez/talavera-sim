@@ -374,6 +374,7 @@
 <script src="avanzado.js"></script>
 <script src="locales.js"></script>
 <script src="traspasos.js"></script>
+<script src="farmacias.js"></script>
 <script src="robustez.js"></script>
 <script>
 "use strict";
@@ -1749,6 +1750,32 @@ function renderLocales(){
 // ---------------------------------------------------------------- negocios en venta
 // Un traspaso no se compara por lo que deja, sino por lo que tarda en devolver lo que pagas.
 // Los anuncios y su fecha vienen de build_traspasos.py.
+// Farmacias en venta: son zonas, no portales. Lo que se copia es lo que declara la gestora.
+function farmaciasHTML(){
+  const F = window.FARMACIAS;
+  if(!F || !F.farmacias || !F.farmacias.length) return "";
+  const campo = (k, v) => v ? `${k}: ${esc(v)}` : "";
+  return `<div class="card">
+      <h2>Farmacias en venta, por zonas</h2>
+      <div class="muted">Una farmacia no se puede poner en una calle: lo que se traspasa es la licencia, la dirección no se
+      publica hasta contactar y el precio casi nunca está en la ficha. Se copia lo que declara la gestora, con la fecha de la
+      consulta (${esc(F.consultado)}). Son ${fmt(F.farmacias.length)} fichas de la provincia de Toledo.</div>
+      ${F.farmacias.map(f=>`<div style="padding:10px 0;border-top:1px solid #1e2833">
+        <div><b>${esc(f.titulo)}</b> <span class="pill">${esc(f.estado)}</span></div>
+        <div class="muted">${esc(f.gestora)}${f.ref?" · "+esc(f.ref):""} · ${esc(f.provincia)}${
+          [campo("tipología", f.tipologia && f.tipologia.toLowerCase()), campo("facturación", f.facturacion),
+           campo("local", f.local), campo("motivo", f.motivo)].filter(Boolean).map(x=>" · "+x).join("")}</div>
+        ${f.detalle?`<div class="muted">${esc(f.detalle)}</div>`:""}
+        <div class="muted"><a href="${esc(f.url)}" target="_blank" rel="noopener">Ver la ficha en ${esc(f.gestora)}</a></div>
+      </div>`).join("")}
+      <div class="muted" style="margin-top:8px">Por qué no se valoran: lo que se compra es una licencia y una facturación que
+      declara el vendedor, no un local en una calle. El modelo no sabe de licencias ni de clientela heredada, así que aquí no
+      hay cuenta: poner una cifra sería inventarla.</div>
+      ${(F.fuentes_no_usadas||[]).length?`<div class="muted" style="margin-top:6px">Las otras gestoras, y por qué no salen:
+      ${F.fuentes_no_usadas.map(u=>`<b>${esc(u.gestora)}</b> (${esc(u.motivo)})`).join("; ")}.</div>`:""}
+    </div>`;
+}
+
 function renderVenta(){
   const wrap = document.getElementById("ventaWrap"), T = window.TRASPASOS;
   if(!T){ wrap.innerHTML = `<div class="card"><h2>Negocios en venta</h2><div class="muted">No se han cargado los traspasos.</div></div>`; return; }
@@ -1786,6 +1813,7 @@ function renderVenta(){
       <div class="muted">Se quedan fuera antes que inventarles una cuenta:</div>
       ${fuera.map(f=>`<div class="muted" style="margin-top:4px">${esc(f.rotulo)} en ${esc(f.calle)}: ${esc(f.motivo)}.</div>`).join("")}
     </div>`:""}
+    ${farmaciasHTML()}
     <div class="card">
       <h2>Lo que esto no dice</h2>
       <div class="muted">Lo que deja es lo que dejaría <b>según el modelo</b>, no lo que factura hoy quien lo vende: el anuncio no lo dice
