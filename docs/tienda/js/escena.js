@@ -247,7 +247,7 @@
     function aPie(v, en) {
       if (!v) { pie = null; ctl.enabled = true; return; } sigueA(null); vuelo = null; paseoK = -1; ctl.enabled = false; if (pza === hoy) ponCiudad(true);
       const [x, z, r] = en || [4, -4.5, 0]; pie = {x, z, r, c: 0, paso: 0, v: 0}; if (pared3(x, z)) for (let k = 1; k < 60; k++) { const a = k * 2.4, d = k * .35; if (!pared3(x + Math.cos(a) * d, z + Math.sin(a) * d)) { pie.x = x + Math.cos(a) * d; pie.z = z + Math.sin(a) * d; break; } }
-      if (en && en.length === 5) pie.r = Math.atan2(en[3] - pie.x, en[4] - pie.z);
+      if (en && en.length === 5) { pie.r = Math.atan2(en[3] - pie.x, en[4] - pie.z); if (Math.hypot(en[0], en[1]) > 90) pie.c = .16; }
     }
     function andaPie(dt) {
       const p = pie, m = Math.min(1, Math.hypot(palo.x, palo.y)), tope = DENTRO(p.x, p.z) ? 1.9 : palo.corre || m > .92 ? 5 : 2.4; p.v += (m * tope - p.v) * Math.min(1, dt * 7);

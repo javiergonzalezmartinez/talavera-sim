@@ -72,8 +72,8 @@ puede tocar a cualquiera, saltar a cualquier día del año y cambiar horario, pl
 entero.
 
 Alrededor está la plaza, levantada sobre su plano: 111 edificios, árboles, setos, quiosco, parada y comercios de OpenStreetMap y
-Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Los colores, los
-balcones y casi todas las alturas son supuestos, porque se ha hecho sin fotos. El 31 de diciembre hay campanadas.
+Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Cinco
+fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las alturas, son supuestas. El 31 de diciembre hay campanadas.
 
 Más allá de la plaza sigue la ciudad, hasta la Basílica, los puentes y el Tajo, y se puede recorrer a pie. Además:
 
