@@ -1728,3 +1728,27 @@ class TestTraspasoComoCandidato(unittest.TestCase):
     def test_un_candidato_viejo_sigue_abriendose(self):
         # sin tr no hay precio de traspaso y la fila se pinta como siempre
         self.assertIn('${f.tr?` · traspaso ${eur(f.tr)}`:`, abrir, ${eur(redondea(f.c.inversion))}`}', self.html)
+
+
+class TestFuentesDeLosNegociosEnVenta(unittest.TestCase):
+    """Las fuentes nuevas salen en «Fuentes» y el resumen de la portada las menciona."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_las_fuentes_se_leen_de_los_ficheros_publicados(self):
+        self.assertIn("function fuentesVenta()", self.html)
+        self.assertIn("const T = window.TRASPASOS, F = window.FARMACIAS", self.html)
+        self.assertIn("${fuentesVenta()}", self.html)
+
+    def test_la_ficha_de_cada_fuente_lleva_fecha_y_enlace(self):
+        self.assertIn("T.url", self.html)
+        self.assertIn("T.fecha", self.html)
+        self.assertIn("F.consultado", self.html)
+
+    def test_el_resumen_de_la_portada_menciona_los_negocios_en_venta(self):
+        self.assertIn('data-ir="venta"', self.html)
+        self.assertIn("negocios en venta</a>", self.html)
+        self.assertIn("locales en alquiler con el negocio que mejor les va", self.html)

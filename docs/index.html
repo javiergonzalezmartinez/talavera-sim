@@ -1935,6 +1935,8 @@ function renderResumen(){
       calle, a quien trabaja dentro le queda al menos el salario mínimo (${eur(SMI)} al mes: los 18.004 € del
       mínimo anual de 2027 repartidos en doce pagas) en un año normal. Con todo el personal en
       nómina, solo ${r.tipos_aguantan===1 ? `aguanta un mal año ${lista(R.tipos.filter(t=>t.aguanta>0).map(t=>"la "+corto(t.id)))}` : `aguantan un mal año ${r.tipos_aguantan} tipos de negocio`}.</div>
+      ${window.TRASPASOS?`<div class="muted" style="margin-top:6px">Y con lo que ya está abierto: <a href="#" data-ir="venta">${(window.TRASPASOS.resumen||{}).anuncios||(window.TRASPASOS.filas||[]).length} negocios en venta</a>
+      en Talavera, cada uno con los meses que tarda en devolver lo que piden, y ${(window.LOCALES&&window.LOCALES.filas||[]).length} locales en alquiler con el negocio que mejor les va.</div>`:""}
       <div class="kpis" style="margin-top:10px">
         <div class="kpi"><b>${sueldo.length} de ${R.tipos.length}</b><span>negocios que dan un sueldo en alguna calle</span></div>
         <div class="kpi"><b>${fmt((I.supervivencia||[])[4]*100)}%</b><span>de las empresas españolas llega a cinco años</span></div>
@@ -2223,6 +2225,28 @@ function renderEjemplos(){
 }
 
 // ---------------------------------------------------------------- fuentes
+// Las fuentes de los negocios en venta, leídas de lo que publican sus ficheros (no de data.js):
+// así la fecha y el enlace que se enseñan son los de la captura, no los de la última reconstrucción.
+function fuentesVenta(){
+  const T = window.TRASPASOS, F = window.FARMACIAS, filas = [];
+  if(T) filas.push({dato: "Los negocios en venta de Talavera",
+    valor: `${(T.filas||[]).length + (T.fuera||[]).length} anuncios de traspaso copiados uno a uno, con su precio, su canon, sus metros y su calle`,
+    fuente: T.fuente ? T.fuente[0].toUpperCase()+T.fuente.slice(1) : "el portal", url: T.url, ano: T.fecha,
+    uso: "calcular los meses que tarda en pagarse lo que piden. El precio es el que piden y el anuncio puede estar ya vendido"});
+  if(F) filas.push({dato: "Las farmacias en venta de la provincia",
+    valor: `${(F.farmacias||[]).length} fichas con la zona, la tipología y la banda de facturación que declara la gestora`,
+    fuente: [...new Set((F.farmacias||[]).map(f=>f.gestora))].join(" y ") || "la gestora", url: (F.farmacias[0]||{}).url,
+    ano: F.consultado,
+    uso: "enseñar el mercado de farmacias sin inventar: no dan calle ni precio, así que no se valoran con el modelo"});
+  if(!filas.length) return "";
+  return `<div class="card"><h2>Los negocios en venta</h2>
+    <div class="muted">Dos fuentes más, con su fecha de consulta. Se leen de los ficheros que publican las pestañas de alquiler y venta.</div>
+    ${filas.map(f=>`<div class="dato"><b>${f.dato}</b><div>${esc(f.valor)}</div>
+      <div class="muted">${f.url?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fuente)}</a>`:esc(f.fuente)} · ${esc(f.ano||"")}<br>Sirve para ${esc(f.uso)}</div></div>`).join("")}
+    ${T?`<div class="muted">La regla de «rivales del mismo tipo» y el plazo de retorno están explicados en «El modelo» (§38 y §39).</div>`:""}
+  </div>`;
+}
+
 function renderFuentes(){
   const grupos = [...new Set(D.fuentes.map(f=>f.grupo))];
   document.getElementById("fuentesWrap").innerHTML = `
@@ -2234,6 +2258,7 @@ function renderFuentes(){
     <div class="card"><h2>Lo que gasta cada persona en Castilla-La Mancha</h2>
       <div class="muted">Euros al año por persona, con IVA (INE, 2025). Es el dinero que se reparten los negocios.</div>
       ${tablaSimple(["Grupo de gasto","€ al año"], Object.entries(D.ciudad_ine.gasto_clm).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k, fmt(v)]))}</div>
+    ${fuentesVenta()}
     <div class="card"><h2>Lo que no tiene fuente</h2>
       <div class="muted">Son decisiones del modelo. Si tienes un dato mejor, cámbialo.</div>
       ${D.supuestos.map(([a,b])=>`<div class="dato"><b>${a}</b><div>${b.charAt(0).toUpperCase()+b.slice(1)}</div></div>`).join("")}</div>`;
