@@ -259,7 +259,9 @@
       <label class="muted pHoras" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="pPartido" type="checkbox">
         Cierro a mediodía, de 14 a 17 h</label>
       <div class="muted" style="margin-top:8px">El tirón es lo que tú pones: 100 vende como la media de tu sector y 130, un 30% más. El ticket no cambia lo que
-      vendes: cambia cuántos clientes hacen falta y cuánto puede atender cada persona.</div>
+      vendes: cambia cuántos clientes hacen falta y cuánto puede atender cada persona. El margen es lo que te
+      queda de cada venta después de pagar la mercancía: el de tu sector lo dice el INE y viene ya puesto; los
+      metros y las personas son los del local que tienes en mente.</div>
     </div>
     <div class="card">
       <h2>2. Dónde ponerlo</h2>
@@ -1646,7 +1648,8 @@ function renderResumen(){
     <div class="card">
       <h2>Lo que dice el simulador, en una pantalla</h2>
       <div style="font-size:13.5px;line-height:1.5">En <b>${fmt(r.sueldo_dentro)} de ${fmt(r.combinaciones)}</b> combinaciones de negocio y
-      calle, a quien trabaja dentro le queda al menos el salario mínimo (${eur(SMI)} al mes) en un año normal. Con todo el personal en
+      calle, a quien trabaja dentro le queda al menos el salario mínimo (${eur(SMI)} al mes: los 18.004 € del
+      mínimo anual de 2027 repartidos en doce pagas) en un año normal. Con todo el personal en
       nómina, solo ${r.tipos_aguantan===1 ? `aguanta un mal año ${lista(R.tipos.filter(t=>t.aguanta>0).map(t=>"la "+corto(t.id)))}` : `aguantan un mal año ${r.tipos_aguantan} tipos de negocio`}.</div>
       <div class="kpis" style="margin-top:10px">
         <div class="kpi"><b>${sueldo.length} de ${R.tipos.length}</b><span>negocios que dan un sueldo en alguna calle</span></div>
@@ -1658,10 +1661,11 @@ function renderResumen(){
 
     <div class="card">
       <h2>Lo que deja cada negocio</h2>
-      <div class="muted">Al mes, contigo dentro, en una calle corriente y en la mejor. Toca uno para ver su cuenta.</div>
-      <table><thead><tr><th>Negocio</th><th class="num">Calle media</th><th class="num">La mejor</th></tr></thead>
+      <div class="muted">Al mes y contigo dentro: a la izquierda, la media de todas las calles probadas; a la derecha, lo que
+      deja en la calle que mejor le va a ese negocio. Toca uno para ver su cuenta.</div>
+      <table><thead><tr><th>Negocio</th><th class="num">Media de<br>calles</th><th class="num">En su mejor<br>calle</th></tr></thead>
       <tbody>${R.tipos.map(t=>`<tr class="click" data-calle="${esc(t.mejor_dentro.calle)}" data-tipo="${t.id}" data-dentro="1">
-        <td>${t.tipo}<div class="muted">${esc(t.mejor_dentro.calle)}</div></td><td class="num">${colorea(redondea(t.p50_medio_dentro), SMI)}</td>
+        <td>${t.tipo}<div class="muted">en ${esc(t.mejor_dentro.calle)}</div></td><td class="num">${colorea(redondea(t.p50_medio_dentro), SMI)}</td>
         <td class="num">${colorea(redondea(t.mejor_dentro.p50), SMI)}</td></tr>`).join("")}</tbody></table>
       <div class="muted" style="margin-top:6px">En verde, más que el salario mínimo; en naranja, menos; en rojo, pierde. La farmacia
       no cuenta el precio de la licencia, que es lo caro.</div>

@@ -545,3 +545,27 @@ el reparto por calles sea correcto, pero sí que el volumen total es humano.
 Los tres tests fijan el orden de magnitud: entre 1,2 y 4 km por vecino y día, tramo medio de entre 12 y 60
 metros, y entre 100 y 2.000 pases por tramo. Si alguien toca el reparto de viajes o el número de viajes por
 persona y el resultado se sale de ahí, el test lo caza.
+
+## 36. El recorrido de la app, revisado en el móvil
+
+La app se usa desde el teléfono, de pie en la calle o en casa mirando dos locales. Una revisión del
+recorrido completo a 430 px (el ancho de un móvil normal) dejó cuatro cosas que hacían pensar de más, y
+esto es lo que se ha cambiado:
+
+- **El salario mínimo se llamaba igual que la cifra del BOE y no era la misma.** El mínimo de 2027 son
+  1.286 € al mes en catorce pagas, o sea 18.004 € al año. El motor compara beneficios mensuales con la
+  referencia anual partida en doce: 1.500 € al mes. El número es correcto, pero quien tenga en la cabeza
+  los 1.286 € podía creer que la app se equivocaba. Ahora la frase lo dice: «1.500 € al mes: los 18.004 €
+  del mínimo anual de 2027 repartidos en doce pagas».
+- **La tabla «Lo que deja cada negocio» tenía dos columnas mal rotuladas.** «Calle media» y «La mejor»
+  parecían dos calles distintas de la misma fila, cuando la primera es la media de todas las calles
+  probadas y la segunda es la calle que mejor le va a ese negocio. Ahora se llaman «Media de calles» y
+  «En su mejor calle», y el nombre de la calle va con «en» delante.
+- **El margen y los metros no decían qué son.** El tirón y el ticket ya tenían su explicación; el margen
+  es lo que queda de cada venta después de pagar la mercancía, y los metros y las personas son los del
+  local que se tiene en mente. Ahora se dice en la misma línea de ayuda.
+- **Ninguna pestaña fallaba.** Las nueve se cargan sin un solo error de JavaScript en consola, también
+  con enlace directo (`#tab=…&biz=…&seg=…`), que es como se comparte una simulación por WhatsApp.
+
+La regla que se ha seguido: si un número en pantalla necesita que alguien pregunte «¿y esto qué es?»,
+el fallo es de la pantalla, no de quien pregunta.
