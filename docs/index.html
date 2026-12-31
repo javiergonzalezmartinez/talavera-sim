@@ -753,6 +753,11 @@ function vacantesDe(calle){
   if(!window.ALQUILER) return [];
   return window.ALQUILER.locales.filter(l=>l.calle_modelo===calle);
 }
+// Los negocios en venta (traspasos) que están en esta calle, si hay alguno.
+function traspasosDe(calle){
+  if(!window.TRASPASOS) return [];
+  return (window.TRASPASOS.filas||[]).filter(t=>t.calle_modelo===calle);
+}
 
 // ---- el día y la hora elegidos en el mapa mandan en todas las cifras de las fichas
 const DIAS = {wd:"un laborable", we:"un sábado", su:"un domingo"};
@@ -837,6 +842,13 @@ function renderSelection(){
         <div class="muted" style="margin-top:4px">Lo que te queda al mes trabajando tú dentro. «El sitio» es cuánto se vende aquí frente a una
         calle normal. Falta la farmacia, que necesita licencia.</div>`:""}
       <div class="botones"><button id="btnProbarAqui" class="boton fuerte">Probar un negocio en este tramo</button></div>
+      ${traspasosDe(name).length?`<h3>En venta en esta calle</h3>
+        <table><tbody>${traspasosDe(name).map(t=>`<tr class="click" data-venta-calle="${t.i}">
+        <td>${esc(t.rotulo)}${t.numero?` <span class="muted">${esc(t.numero)}</span>`:""}</td>
+        <td class="num">${eur(t.precio)}</td><td class="num">${eur(t.canon)}/mes</td>
+        <td class="num">${t.plazo?`${fmt(t.plazo,0)} meses`:"no se paga solo"}</td></tr>`).join("")}</tbody></table>
+        <div class="muted" style="margin-top:4px">El precio es el del traspaso y el canon, el alquiler que heredas. Los meses son lo que
+        tarda lo que deja al mes en devolver lo que pagas.</div>`:""}
       ${vacantesDe(name).length?`<h3>Locales en alquiler en esta calle</h3>
         <table><tbody>${vacantesDe(name).map(l=>`<tr><td>${esc(l.numero||"local")}</td>
         <td class="num">${eur(l.precio)}/mes</td><td class="num">${fmt(l.m2)} m²</td>
@@ -857,6 +869,7 @@ function renderSelection(){
     });
     const bp = document.getElementById("btnProbarAqui");
     if(bp) bp.onclick = ()=>setLocation(MOT.lugarDeTramo(i));
+    conectaTraspasos(el);
     conectaReloj(el);
   } else if(state.sel.kind==="alq"){
     const l = window.ALQUILER.locales[state.sel.i];
@@ -1603,6 +1616,16 @@ function verCalle(nombre){
   renderSelection(); draw();
 }
 // filas con data-calle: si llevan data-tipo prueban ese negocio; si no, enseñan la calle
+// Las filas de traspaso de la ficha de calle llevan a la pestaña de negocios en venta.
+function conectaTraspasos(wrap){
+  wrap.querySelectorAll("[data-venta-calle]").forEach(tr=>tr.onclick=()=>{
+    showTab("venta");
+    const f = (window.TRASPASOS.filas||[]).find(x=>x.i===+tr.dataset.ventaCalle);
+    if(!f) return;
+    const card = document.querySelectorAll("#ventaWrap .card")[1];
+    if(card) scrollTo(0, card.offsetTop - 60);
+  });
+}
 function conectaFilas(wrap){
   wrap.querySelectorAll("tr[data-calle]").forEach(tr=>tr.onclick=()=>{
     if(!tr.dataset.tipo){ verCalle(tr.dataset.calle); return; }

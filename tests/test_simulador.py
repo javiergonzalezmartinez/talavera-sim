@@ -1646,3 +1646,22 @@ class TestFarmaciasEnVenta(unittest.TestCase):
         otro = {"consultado": "2026-12-31", "farmacias": [{"gestora": "X", "titulo": "Y", "provincia": "Toledo",
                                                            "estado": "en venta", "url": "https://x.es/"}]}
         self.assertEqual(build_farmacias.valida(otro)["consultado"], "2026-12-31")
+
+
+class TestTraspasoEnLaFichaDeCalle(unittest.TestCase):
+    """La ficha de una calle dice si allí hay un negocio en venta, y con qué plazo."""
+
+    @classmethod
+    def setUpClass(cls):
+        import pathlib
+        cls.html = (pathlib.Path(__file__).resolve().parents[1] / "docs" / "index.html").read_text(encoding="utf-8")
+
+    def test_la_ficha_usa_los_traspasos_publicados(self):
+        self.assertIn("function traspasosDe(calle)", self.html)
+        self.assertIn("window.TRASPASOS.filas||[]).filter(t=>t.calle_modelo===calle)", self.html)
+        self.assertIn("<h3>En venta en esta calle</h3>", self.html)
+
+    def test_la_linea_lleva_precio_canon_y_plazo(self):
+        self.assertIn("${eur(t.precio)}", self.html)
+        self.assertIn("${eur(t.canon)}/mes", self.html)
+        self.assertIn('"no se paga solo"', self.html)
