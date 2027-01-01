@@ -146,7 +146,7 @@
     const focos = Array.from({length: movil ? 2 : 4}, () => { const l = new G.PointLight("#ffcf8a", 0, 17, 1.5); grupo.add(l); return l; }); mLad.emissive = new G.Color("#c8703a"); mLad.emissiveMap = lad; lumin.push([mLad, .05]);
     return {
       /* Cuando llega Talavera entera, el centro se dibuja con ella y de aquí quedan los monumentos, los puentes y los árboles. */
-      cede() { cerco.visible = false; for (const m of simples) m.visible = false; },
+      cede() { cerco.visible = false; for (const m of simples) { m.visible = false; m.geometry.dispose(); } },
       grupo, cerco, TOCA, arbol: mArb, hitos: C.hitos, luz(dia, noche, cerca) { for (const [m, k] of lumin) m.emissiveIntensity = noche * k; mHalo.opacity = noche * .6; const c = cerca || [0, 0]; if (noche > .3) { const v = L.map(p => [Math.hypot(p[0] - c[0], p[1] - c[1]), p]).sort((a, b) => a[0] - b[0]); focos.forEach((l, i) => { const p = v[i][1]; l.position.set(p[0], 4.1, p[1]); l.intensity = v[i][0] < 60 ? noche * 34 : 0; }); } else for (const l of focos) l.intensity = 0; }, farolas: L,
       ficha(x, z) { const e = EDI.find(e => dentro(e.p, x, z)) || EDI.map(e => [Math.hypot(e.p[0][0] - x, e.p[0][1] - z), e]).sort((a, b) => a[0] - b[0])[0][1], pl = plantaDe.find(k => k[0] === e); return {edificio: {titulo: e.n || "Edificio sin nombre en el mapa", sabe: "", m2: Math.round(Math.abs(area(e.p))), plantas: e.h ? Math.max(1, Math.round((e.h - 1.2) / 3.1)) : null, supuestas: pl ? Math.round((pl[1] - .95) / 3.1) : 0, x, z}}; },
     };

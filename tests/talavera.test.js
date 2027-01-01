@@ -57,3 +57,8 @@ test("los negocios: los de verdad, en su sitio, y ninguno repetido ni inventado"
 test("las torres de la Ronda del Cañillo se levantan y sus bajos no", () => {
   const c = T.casas.filter(c => c.x > -396 && c.x < -314 && c.z > -336 && c.z < -270); assert.ok(c.some(c => c.n >= 12), "las dos torres"); assert.ok(c.some(c => c.n <= 3), "los bajos");
 });
+test("el mapa grande encuentra calles, sitios y negocios, aunque se escriban sin tildes o con número", () => {
+  const M = require(J("js/mapa.js")), l = M.indice(T, [{n: "El Corte Inglés", x: -500, z: -94}]), q = s => M.busca(l, s).map(o => o.n);
+  assert.match(q("ronda del canillo 33")[0], /Ronda del Cañillo/); assert.equal(q("corte ingles")[0], "El Corte Inglés"); assert.ok(q("mercadona").length > 0);
+  assert.deepEqual(q("zzzzz"), []); assert.deepEqual(q("a"), []); assert.ok(l.length > 1500); for (const o of l) assert.ok(Number.isFinite(o.x) && Number.isFinite(o.z), o.n);
+});
