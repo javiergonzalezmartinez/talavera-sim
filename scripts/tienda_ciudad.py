@@ -11,13 +11,16 @@ from __future__ import annotations
 import concurrent.futures as cf
 import json
 import math
+import os
 import re
 import sys
 
+import numpy as np
 import shapely
 from shapely import wkb
 
 import tienda_alturas as th
+import tienda_ign as ig
 import tienda_plano as tp
 
 SALIDA = "docs/tienda/js/ciudad.js"
@@ -69,6 +72,7 @@ def main() -> None:
     centro = tp.local(shapely.Point(tp.LON, tp.LAT))
     zona = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(105) for c in CAMINOS] + [centro.buffer(210)])
     ver = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(190) for c in CAMINOS] + [centro.buffer(300)])
+    ruta = f"{sys.argv[2] if len(sys.argv) > 2 else 'datos'}/lidar.json"; laser = {k: float(np.median(v)) for k, v in json.load(open(ruta)).items() if v and np.median(v) > 2} if os.path.exists(ruta) else {}      # de tienda_ign.py
     ed_, lejos, macizo, plantas = [], [], [], []
     mide = th.estimador(casas)
     for d in casas:
@@ -84,7 +88,7 @@ def main() -> None:
             h = d.get("height") or (d["num_floors"] * 3.1 + 1.2 if d.get("num_floors") else 0)
             ed_.append([anillo(g, .45), round(h), 1 if d.get("class") in ("church", "chapel", "temple") else 0] + ([n] if n else []))
             c = (d["geometry"] if hasattr(d["geometry"], "geom_type") else wkb.loads(d["geometry"])).centroid
-            plantas.append(0 if h else th.redondea(mide(c.x, c.y), g.area, d.get("class"), n))
+            plantas.append(0 if h else th.redondea(ig.plantas(laser[d['id']]) if d['id'] in laser else mide(c.x, c.y), g.area, d.get("class"), n))
     vias = []
     for d in calles:
         if d.get("subtype") != "road" or d.get("class") in ("motorway", "steps"):

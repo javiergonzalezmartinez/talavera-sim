@@ -39,6 +39,7 @@ from shapely import wkb
 
 import tienda_alturas as th
 import tienda_ciudad as tc
+import tienda_ign as ig
 import tienda_plano as tp
 
 CAJA = (-4.9000, -4.7650, 39.9180, 40.0050)
@@ -54,6 +55,8 @@ CLASE = {"motorway": 7, "trunk": 6, "primary": 5, "secondary": 4, "tertiary": 3,
          "service": 1, "pedestrian": 1, "track": 0, "footway": 0, "path": 0, "cycleway": 0, "bridleway": 0, "unknown": 1}
 R, PASO, LADO = 7200, 48, 301                     # la malla fina del relieve: ±7,2 km cada 48 metros
 RL, PASOL, LADOL = 24000, 400, 121                # la de lejos
+LETRAS = shapely.box(-127, -393, -97, -368)          # delante de las letras de la Ronda del Cañillo no se pone nada
+RC = 1640                                         # hasta dónde llega la foto aérea de más detalle
 _O, _A, _B = [np.array(tp.local(shapely.Point(tp.LON + a, tp.LAT + b)).coords[0]) for a, b in ((0, 0), (.01, 0), (0, .01))]
 GIRO = np.c_[_A - _O, _B - _O] / .01              # grados → ejes de la tienda, que van girados con la plaza
 ORIG = np.linalg.inv(GIRO)
@@ -140,6 +143,30 @@ def copas(carpeta):
         b = (mx(-4.886), my(39.918), mx(-4.776), my(40.002)); return {"a": r.read(1, window=from_bounds(*b, r.transform)), "b": np.array(b)}
 
 
+def unico(d):
+    """1 si solo se circula en el sentido en que está dibujada, -1 si es al revés y 0 si va en los dos."""
+    for r in d.get("access_restrictions") or []:
+        w = r.get("when") or {}
+        if r.get("access_type") == "denied" and w.get("heading") and not (w.get("mode") or w.get("vehicle") or w.get("using") or w.get("during")) and not r.get("between"):
+            return 1 if w["heading"] == "backward" else -1
+    return 0
+
+
+def anchuras(vias, casas, tope=14):
+    """Lo que hay libre a cada lado de una calle hasta las fachadas (mediana de varios cortes): [(izquierda, derecha)]. Sin casas, el tope."""
+    t, rayos, de = shapely.STRtree(casas), [], []
+    for i, (l, k) in enumerate(vias):
+        if k > 5: continue
+        n = max(3, min(24, int(l.length / 7)))
+        for j in range(n):
+            s = (j + .5) / n * l.length; a, b = l.interpolate(max(0, s - .4)).coords[0], l.interpolate(min(l.length, s + .4)).coords[0]; d = math.dist(a, b) or 1; nx, nz = (b[1] - a[1]) / d, -(b[0] - a[0]) / d; c = l.interpolate(s).coords[0]
+            for la in (0, 1): g = 1 if la else -1; rayos.append([c, (c[0] + nx * tope * g, c[1] + nz * tope * g)]); de.append((i, la))
+    R_ = shapely.linestrings(np.array(rayos)); ii, jj = t.query(R_, predicate="intersects"); dist = np.full(len(rayos), float(tope)); q = shapely.distance(shapely.points([rayos[i][0] for i in ii]), shapely.intersection(R_[ii], np.array(casas, object)[jj])); np.minimum.at(dist, ii, q)
+    out = [[[], []] for _ in vias]
+    for (i, la), v in zip(de, dist): out[i][la].append(v)
+    return [tuple(float(np.percentile(x, 45)) if x else tope for x in o) for o in out]
+
+
 def main() -> None:
     os.environ.update(AWS_NO_SIGN_REQUEST="YES", GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR")
     carpeta = sys.argv[1] if len(sys.argv) > 1 else "/tmp/cat"
@@ -154,8 +181,8 @@ def main() -> None:
     G = {k: [(d, mueve(d)) for d in v] for k, v in T.items()}
     centro = shapely.Point(0, 0)
     zona = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(105) for c in tc.CAMINOS] + [centro.buffer(210)])
-    shapely.prepare(zona)
-    polis = lambda g: [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon"]
+    shapely.prepare(zona); nucleo = shapely.Point(0, -20).buffer(96)      # la plaza y su contorno ya están puestos, con más detalle
+    polis = lambda g: [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and not x.is_empty]
     nombres, indice = [], {}
     def nom(n):
         if not n: return 0
@@ -214,22 +241,37 @@ def main() -> None:
         E, N = rw.transform("EPSG:4326", "EPSG:32630", *[v.ravel() for v in a_grados(XX, ZZ)])
         u = (np.array(E) - UTM[0]) / px + medio - .5; w = (UTM[1] - np.array(N)) / px + medio - .5
         return np.stack([ndimage.map_coordinates(c.astype(float), [w, u], order=1, mode="nearest").reshape(n, n) for c in a], -1)
-    F, FL = foto(cer, 720, 10, R, 1440), foto(lej, 600, 40, RL, 1024)
+    (S2, FL) = foto(cer, 720, 10, R, 1440), foto(lej, 600, 40, RL, 1024); E0, N0 = (v[0] for v in rw.transform("EPSG:4326", "EPSG:25830", *[[float(v)] for v in a_grados(0, 0)]))
+    def aerea(nombre, medio, px, r, n):         # la foto aérea del PNOA, girada a los ejes de la tienda
+        a, q = ig.foto(carpeta, nombre, E0, N0, medio, px); v = (np.arange(n) + .5) / n * 2 * r - r; out = np.zeros((n, n, 3), np.uint8); m = len(a) / 2; (x1, x2), (y1, y2) = [np.array(c) - o for c, o in zip(rw.transform("EPSG:4326", "EPSG:25830", *a_grados(np.array([1000., 0]), np.array([0, 1000.]))), (E0, N0))]
+        for j in range(0, n, 512):
+            XX, ZZ = np.meshgrid(v, v[j:j + 512]); u, w = (XX * x1 + ZZ * x2) / 1000 / q + m - .5, m - (XX * y1 + ZZ * y2) / 1000 / q - .5
+            for c in range(3): out[j:j + 512, :, c] = ndimage.map_coordinates(a[..., c], [w, u], order=1, mode="nearest")
+        return out
+    FC, FX = aerea("centro", 2360, .8, RC, 4096), aerea("cerca", 10250, 3.5, R, 4096); F = np.asarray(Image.fromarray(FX).resize((1440, 1440), Image.BOX)).astype(float)
+    S2 = np.asarray(S2).astype(float); gana = [((S2[..., c].std() / F[..., c].std()) * .5 + .5, F[..., c].mean(), S2[..., c].mean()) for c in range(3)]; iguala = lambda a: np.stack([np.clip((a[..., c].astype(np.float32) - m) * g + n, 0, 255).astype(np.uint8) for c, (g, m, n) in enumerate(gana)], -1)   # mismo tono que la de satélite, que sigue más allá
+    FC, FX, F = iguala(FC), iguala(FX), iguala(F).astype(float)
 
     # ---------------------------------------------------------------- edificios
     usos = [(d.get("class"), g) for d, g in G["land_use"] if g.geom_type in ("Polygon", "MultiPolygon")]
     ind = [g for k, g in usos if k in ("industrial", "works", "commercial", "depot", "warehouse")]; arb_i = shapely.STRtree(ind)
-    casas = []
+    casas = []; muralla = shapely.unary_union([g.buffer(1) for d, g in G["infrastructure"] if d.get("class") == "city_wall"]); shapely.prepare(muralla)
     for d, g0 in G["building"]:
-        if nombre(d) in tc.HITOS: continue
+        if nombre(d) in tc.HITOS or nombre(d) == "Monumento a la Virgen de Guadalupe": continue
         for g in polis(g0):
             if g.area < 14 or max(map(abs, g.bounds)) > 7000 or g.intersects(zona) or d.get("is_underground"): continue
+            if g.intersection(muralla).area > .35 * g.area: continue      # la muralla, que el IGN también cuenta como edificio
             casas.append([d, g])
     C = np.array([g.centroid.coords[0] for _, g in casas]); areas = np.array([g.area for _, g in casas])
     pl = np.array([d.get("num_floors") or (round((d["height"] - .9) / 3) if (d.get("height") or 0) > 3.2 and d.get("sources") and "Geogr" not in str(d["sources"][0].get("dataset")) else 0) for d, _ in casas]); sabe = pl > 0
     fab = np.array([len(arb_i.query(shapely.Point(*c), predicate="within")) > 0 for c in C]); mide = th.estimador(T["building"], carpeta); lo, la = a_grados(C[:, 0], C[:, 1]); supuestas = int((~sabe).sum())
+    ruta = f"{carpeta}/lidar.json"; crudo = json.load(open(ruta)) if os.path.exists(ruta) else {};      # lo escribe tienda_ign.py
+    nada = lambda d, g: not d.get("num_floors") and not d.get("class") and not nombre(d) and g.area > 40 and max(crudo.get(d["id"]) or [9]) == 0 and g.centroid.distance(centro) < RC      # en el plano, pero el láser no encuentra ahí ningún edificio: ruinas y solares
+    queda = [not nada(d, g) for d, g in casas]; print("solares y ruinas", queda.count(False)); casas = [c for c, q in zip(casas, queda) if q]; C, areas, pl, sabe, fab, lo, la = [v[np.array(queda)] for v in (C, areas, pl, sabe, fab, np.asarray(lo), np.asarray(la))]
+    laser = {k: float(np.median(v)) for k, v in crudo.items() if v and np.median(v) > 2}      # lo escribe tienda_ign.py
+    hl = np.array([laser.get(d["id"], 0) for d, _ in casas])
     for i in np.where(~sabe)[0]:
-        n = th.redondea(mide(lo[i], la[i]), areas[i], casas[i][0].get("class"), nombre(casas[i][0])); pl[i] = min(2, n) if fab[i] or areas[i] > 2500 and not casas[i][0].get("class") in ("residential", "apartments", "hospital") else n
+        n = th.redondea(ig.plantas(hl[i]) if hl[i] else mide(lo[i], la[i]), areas[i], casas[i][0].get("class"), nombre(casas[i][0])); pl[i] = min(2, n) if not hl[i] and (fab[i] or areas[i] > 2500) and not casas[i][0].get("class") in ("residential", "apartments", "hospital") else n
     lugares = []
     for d, g in G["place"]:
         n, k = nombre(d), ((d.get("categories") or {}).get("primary") or "") if isinstance(d.get("categories"), dict) else ""
@@ -251,7 +293,7 @@ def main() -> None:
     for i in orden:
         d, g = casas[i]; t, n = tipo[i], int(pl[i]); s = g.simplify(.5 if np.hypot(*C[i]) < 2600 else .9); s = s if s.geom_type == "Polygon" and not s.is_empty else g
         s = shapely.geometry.polygon.orient(s); ps = list(s.exterior.coords)[:-1]
-        alto = (d["height"] if (d.get("height") or 0) > max(2.6, n * 2.5) else 0) or {2: max(6.2, n * 3.6 + 1.5), 6: max(7, n * 4.5), 7: 4.6, 4: 2.7, 8: 3.4, 3: max(9, n * 3.4)}.get(t, n * 3.02 + .9)
+        alto = (hl[i] - (.9 if t == 1 else .3) if hl[i] > 2.6 and (not sabe[i] or .6 < hl[i] / (n * 3.3) < 1.7) else 0) or (d["height"] if (d.get("height") or 0) > max(2.6, n * 2.5) else 0) or {2: max(6.2, n * 3.6 + 1.5), 6: max(7, n * 4.5), 7: 4.6, 4: 2.7, 8: 3.4, 3: max(9, n * 3.4)}.get(t, n * 3.02 + .9)
         u, w = [int((v + R) / 10) for v in C[i]]; col = np.median(F[max(0, w - 1):w + 2, max(0, u - 1):u + 2].reshape(-1, 3), 0) if areas[i] > 250 else F[min(1439, max(0, w)), min(1439, max(0, u))]
         f.u(t | (16 if i in tienda else 0) | (32 if sabe[i] else 0)); f.u(min(60, n)); f.u(round(alto * 10)); f.u(nom(nombre(d))); q5 = np.clip(col / 8, 0, 31).astype(int); f.b += bytes([int(v) for v in q5]); f.u(len(ps)); a = f.puntos(ps, a)
     print("edificios", len(casas), "con plantas", int(sabe.sum()), "supuestas", supuestas, collections.Counter(tipo), "con tienda", len(tienda), len(f.b))
@@ -270,14 +312,21 @@ def main() -> None:
     red = collections.defaultdict(list); cl = lambda p: (round(p[0] * 2), round(p[1] * 2))
     for i, v in enumerate(vias):
         for j, p in enumerate(v["p"]): red[cl(p)].append((i, j))
-    alza = {}; cola = []; shapely.prepare(rio)
+    alza = {}; cola = []; shapely.prepare(rio); hypo = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+    extremo = collections.Counter(); punta = {}  # los cabos de cada puente sobre el río: donde solo llega un trozo con tablero
+    for v in vias:
+        for a, b in v["pu"]:
+            for s in (a, b):
+                q = shapely.LineString(v["p"]).interpolate(s).coords[0]; extremo[cl(q)] += 1; punta[cl(q)] = q
+    cabos = [q for k, q in punta.items() if extremo[k] == 1 and rio.distance(shapely.Point(q)) < 400 and not rio.contains(shapely.Point(q))]
     for i, v in enumerate(vias):
         for a, b in v["pu"]:
             m = shapely.LineString([p for p, s in zip(v["p"], v["s"]) if a - .1 <= s <= b + .1] * (1 if b - a > .5 else 2)) if b - a > .5 else None
             if m is None or m.length < 2: continue
             if (v["d"].get("class") in ("track", "footway", "path", "cycleway", "service") and m.length < 25): continue
-            up = (7 if v["k"] >= 5 else 2.5) if m.intersects(rio) else 6.2 if m.length > 12 else .5
+            agua = m.intersects(rio); tope = (7 if v["k"] >= 5 else 2.5) if agua else 6.2 if m.length > 12 else .5
             for p, s in zip(v["p"], v["s"]):
+                up = min(tope, 1.2 + .05 * min(hypo(p, e) for e in cabos)) if agua and cabos else tope
                 if a - .1 <= s <= b + .1 and alza.get(cl(p), 0) < up: alza[cl(p)] = up; cola.append(cl(p))
     while cola:                                 # las rampas: se baja al 5 % por toda la red hasta tocar el suelo
         c0 = cola.pop(0)
@@ -291,19 +340,26 @@ def main() -> None:
     for v in vias:
         l = shapely.LineString(v["p"])
         trozos = [(0, v["L"])]
-        if l.intersects(zona):                  # dentro del centro detallado ya están puestas
-            r = l.difference(zona); trozos = [(l.project(shapely.Point(x.coords[0])), l.project(shapely.Point(x.coords[-1]))) for x in getattr(r, "geoms", [r]) if x.geom_type == "LineString" and x.length > 6]
+        if l.intersects(nucleo):
+            r = l.difference(nucleo); trozos = [(l.project(shapely.Point(x.coords[0])), l.project(shapely.Point(x.coords[-1]))) for x in getattr(r, "geoms", [r]) if x.geom_type == "LineString" and x.length > 6]
         for a, b in trozos:
             ss = sorted({a, b, *[s for s in v["s"] if a < s < b]}); ps = [l.interpolate(s).coords[0] for s in ss]; ys = [suelo(*p) if (w := alza.get(cl(p), 0)) == 0 else max(suelo(*p), -.4) + w for p in ps]; hay = any(alza.get(cl(p), 0) > 0 for p in ps)
             if not hay and len(ps) > 2:         # lo llano, con menos puntos
                 q = shapely.LineString(ps).simplify(.5).coords; ps = list(q); ys = None
             puente = [any(x - .1 <= s <= y + .1 for x, y in v["pu"]) for s in ss] if hay else None; buenas.append((v, ps, ys if hay else None, puente)); largo += b - a
-    f.u(len(buenas)); a = (0, 0)
-    for v, ps, ys, pu in buenas:
-        n = nombre(v["d"]); sup = (v["d"].get("road_surface") or [{}])[0].get("value"); f.u(v["k"] | (16 if ys else 0) | (32 if v["enl"] else 0) | (64 if sup in ("dirt", "gravel", "unpaved") else 0)); f.u(nom(n)); f.u(len(ps)); a = f.puntos(ps, a)
+    libre = anchuras([(shapely.LineString(ps), v["k"]) for v, ps, _, _ in buenas], [g for _, g in G["building"] if g.area > 12])
+    def clara(ps):                              # en la foto, la calzada es de arena, tierra o losa, no de asfalto
+        l = shapely.LineString(ps); q = np.array([l.interpolate(s).coords[0] for s in np.arange(2, l.length - 1, 2.5)] or [(9e3, 9e3)])
+        if np.abs(q).max() > RC - 2: return False
+        c = np.median(FC[((q[:, 1] + RC) / (2 * RC) * len(FC)).astype(int), ((q[:, 0] + RC) / (2 * RC) * len(FC)).astype(int)].astype(float), 0); return bool(c[0] > c[1] + 8 and c.sum() > 335)
+    f.u(len(buenas)); a = (0, 0); nc = 0; anchas = collections.Counter()
+    for (v, ps, ys, pu), (di, dd) in zip(buenas, libre):
+        n = nombre(v["d"]); sup = (v["d"].get("road_surface") or [{}])[0].get("value"); uno = unico(v["d"]); anda = v["d"].get("class") == "pedestrian"
+        if uno < 0: ps = ps[::-1]; ys = ys and ys[::-1]; pu = pu and pu[::-1]; di, dd = dd, di
+        f.u((9 if anda else v["k"]) | (16 if ys else 0) | (32 if v["enl"] else 0) | (64 if sup in ("dirt", "gravel", "unpaved") else 0) | (128 if uno else 0) | (256 if shapely.LineString(ps).interpolate(.5, normalized=True).within(zona) else 0) | (512 if (cl_ := v["k"] in (1, 2) and not ys and clara(ps)) else 0)); nc += bool(cl_); f.u(round(di * 10)); f.u(round(dd * 10)); anchas[v["k"], min(15, round(di + dd))] += 1; f.u(nom(n)); f.u(len(ps)); a = f.puntos(ps, a)
         if ys:
             for y, x in zip(ys, pu): f.s(round(y * 10)); f.u(int(x))
-    print("vías", len(buenas), round(largo / 1000), "km", "levantadas", len(alza), len(f.b))
+    print("vías", len(buenas), round(largo / 1000), "km", "claras", nc, "levantadas", len(alza), len(f.b))
 
     # ---------------------------------------------------------------- lo urbano, para el pavimento
     macizo = shapely.unary_union([g.buffer(16, 2) for _, g in casas if math.hypot(g.centroid.x, g.centroid.y) < 6800]); im = Image.new("L", (1440, 1440)); dr = ImageDraw.Draw(im); px = lambda r: [((x + R) / 10, (z + R) / 10) for x, z in r.coords]
@@ -323,8 +379,14 @@ def main() -> None:
         k = CAPA.get(d.get("class"), 0)
         if k and g0.geom_type in ("Polygon", "MultiPolygon"):
             for p in polis(g0):
-                if p.area > 60 and p.area < 400000 and not p.representative_point().within(zona) and p.representative_point().distance(centro) < 6000: manchas.append((k, p.simplify(.8), nombre(d)))
-    manchas = [(k, x, n) for k, p, n in manchas for x in polis(p.difference(zona))]; f = bloque["manchas"] = Flujo(); f.u(len(manchas)); a = (0, 0)
+                if p.area > 60 and p.area < 400000 and not p.representative_point().within(nucleo) and p.representative_point().distance(centro) < 6000: manchas.append((k, p.simplify(.8), nombre(d)))
+    def seria(k, p):                            # la foto dice si lo pintado en el mapa está ahí: ni césped donde hay arena ni asfalto donde hay jardín
+        b = p.bounds
+        if k not in (1, 2, 5) or max(map(abs, b)) > RC - 5 or p.area < (2500 if k == 2 else 300): return True
+        xx, zz = np.meshgrid(np.linspace(b[0], b[2], 24), np.linspace(b[1], b[3], 24)); q = shapely.contains_xy(p, xx, zz); c = np.median(FC[((zz[q] + RC) / (2 * RC) * len(FC)).astype(int), ((xx[q] + RC) / (2 * RC) * len(FC)).astype(int)].astype(float), 0) if q.any() else np.zeros(3)
+        return c[1] > c[0] + 1 if k == 1 else not (c[0] > c[1] + 8 and c.sum() > 420) if k == 2 else c.sum() < 330
+    n0 = len(manchas); manchas = [m for m in manchas if seria(m[0], m[1]) and m[2] != "Aparcamiento Castilla-La Mancha"]; print("manchas que la foto desmiente", n0 - len(manchas))      # ese aparcamiento es subterráneo, bajo los jardines
+    manchas = [(k, x, n) for k, p, n in manchas for x in polis(p.difference(nucleo))]; f = bloque["manchas"] = Flujo(); f.u(len(manchas)); a = (0, 0)
     for k, p, n in manchas: ps = list(shapely.geometry.polygon.orient(p).exterior.coords)[:-1]; f.u(k); f.u(nom(n)); f.u(len(ps)); a = f.puntos(ps, a)
     print("manchas", collections.Counter(k for k, _, _ in manchas), len(f.b))
 
@@ -335,14 +397,18 @@ def main() -> None:
     mxx, myy = x0 + (ii + .5) / a_.shape[1] * (x1 - x0), y1 - (jj + .5) / a_.shape[0] * (y1 - y0)
     tx, tz = a_escena(mxx / 6378137 * 180 / math.pi, np.degrees(2 * np.arctan(np.exp(myy / 6378137)) - math.pi / 2))
     k = np.hypot(tx, tz) < 5600; tx, tz, hh = tx[k], tz[k], hh[k]; print("máximos", len(tx))
+    verde = ndimage.uniform_filter(FC.astype(np.float32), (5, 5, 0)); verde = (verde[..., 1] > verde[..., 0] + 9) & (verde[..., 1] > verde[..., 2] + 12) & (verde.sum(-1) < 270)      # las arboledas que se ven en la foto y el mapa de copas se deja
+    ya = cKDTree(np.c_[tx, tz]); gg = np.arange(-RC + 20, RC - 20, 6.); gx, gz = [q.ravel() + np.random.default_rng(3).uniform(-1.9, 1.9, q.size) for q in np.meshgrid(gg, gg)]
+    k = verde[((gz + RC) / (2 * RC) * len(FC)).astype(int), ((gx + RC) / (2 * RC) * len(FC)).astype(int)] & (ya.query(np.c_[gx, gz])[0] > 5.2); print("de la foto", int(k.sum())); nuevo = np.r_[np.zeros(len(tx), bool), np.ones(int(k.sum()), bool)]
+    tx, tz, hh = np.r_[tx, gx[k]], np.r_[tz, gz[k]], np.r_[hh, np.random.default_rng(4).uniform(6, 11, int(k.sum()))]
     pts = shapely.points(tx, tz); mal = np.zeros(len(pts), bool)
-    mal |= shapely.contains(zona, pts) | shapely.contains(rio, pts)
+    mal |= shapely.contains(zona, pts) | shapely.contains(rio, pts) | shapely.contains(LETRAS, pts)
     mal[np.unique(shapely.STRtree([g.buffer(1.2) for _, g in casas]).query(pts, predicate="within")[0])] = True
-    AN = {0: 1, 1: 2.3, 2: 3.4, 3: 4.3, 4: 5, 5: 6, 6: 7, 7: 8, 8: 4}; mal[np.unique(shapely.STRtree([shapely.LineString(p).buffer(AN[v["k"]]) for v, p, _, _ in buenas if len(p) > 1]).query(pts, predicate="within")[0])] = True
+    AN = {9: 1, 0: 1, 1: 2.3, 2: 3.4, 3: 4.3, 4: 5, 5: 6, 6: 7, 7: 8, 8: 4}; mal[np.unique(shapely.STRtree([shapely.LineString(p).buffer(AN[v["k"]]) for v, p, _, _ in buenas if len(p) > 1]).query(pts, predicate="within")[0])] = True
     mal[np.unique(shapely.STRtree([p for k, p, _ in manchas if k == 2]).query(pts, predicate="within")[0])] = True
-    tx, tz, hh = tx[~mal], tz[~mal], hh[~mal]; enc = im[np.clip(((tz + R) / 10).astype(int), 0, 1439), np.clip(((tx + R) / 10).astype(int), 0, 1439)] > 80
-    azar = np.random.default_rng(7).random(len(tx)); nota = np.hypot(tx, tz) / 4000 - enc * .9 - np.clip(hh, 0, 16) / 22 + azar * .6; k = np.argsort(nota)[:26000]
-    OSM = [(g.x, g.y, 6.) for d, g in G["land"] if d.get("class") == "tree" and g.geom_type == "Point" and not g.within(zona)]
+    tx, tz, hh, nuevo = tx[~mal], tz[~mal], hh[~mal], nuevo[~mal]; enc = im[np.clip(((tz + R) / 10).astype(int), 0, 1439), np.clip(((tx + R) / 10).astype(int), 0, 1439)] > 80
+    azar = np.random.default_rng(7).random(len(tx)); nota = np.hypot(tx, tz) / 4000 - enc * .9 - np.clip(hh, 0, 16) / 22 + azar * .6 - nuevo * .5; k = np.argsort(nota)[:31000]
+    OSM = [(g.x, g.y, 6.) for d, g in G["land"] if d.get("class") == "tree" and g.geom_type == "Point" and not g.within(zona) and not g.within(LETRAS)]
     tt = cKDTree(np.c_[tx[k], tz[k]]); extra = [o for o in OSM if tt.query(o[:2])[0] > 4.5]; ar = [(tx[i], tz[i], float(hh[i])) for i in k] + extra
     ar.sort(key=lambda p: (int((p[0] + 9000) // 400), int((p[1] + 9000) // 400), int(p[0] // 50), p[1])); f = bloque["arboles"] = Flujo(); f.u(len(ar)); a = (0, 0)
     for x, z, h in ar: b = (round(x * 2), round(z * 2)); f.s(b[0] - a[0]); f.s(b[1] - a[1]); f.u(min(25, round(h))); a = b
@@ -353,9 +419,34 @@ def main() -> None:
     cosas = []
     for d, g in G["infrastructure"]:
         k = COSA.get(d.get("class"), 0); c0 = g.centroid
-        if k and not c0.within(zona): cosas.append((k, c0.x, c0.y, nombre(d)))
+        if k and not c0.within(nucleo): cosas.append((k, c0.x, c0.y, nombre(d)))
     f = bloque["cosas"] = Flujo(); f.u(len(cosas)); a = (0, 0)
     for k, x, z, n in sorted(cosas, key=lambda p: (p[0], p[1])): f.u(k); f.u(nom(n)); a = f.puntos([(x, z)], a)
+    muros = []                                  # 1 muralla, 2 tapia, 3 seto, 4 verja, 5 muro de contención; los tres primeros, con grosor o con planta
+    paso = shapely.STRtree([shapely.LineString(p).buffer(AN[v["k"]] + .4) for v, p, _, _ in buenas if v["k"] > 0]); hace = {"city_wall": 1, "wall": 2, "hedge": 3, "fence": 4, "retaining_wall": 5}
+    for d, g in G["infrastructure"]:
+        k = hace.get(d.get("class"), 0)
+        if not k or nombre(d) in ("Puerta de Zamora", "Pavimentos Moro") or (nombre(d) or "").startswith("Alcazaba") or g.distance(centro) > 5600: continue
+        g = g.difference(nucleo) if k > 1 else g
+        if k == 3: g = g.difference(LETRAS)
+        for q in getattr(g, "geoms", [g]):
+            if q.geom_type == "Polygon" and (k == 1 or k == 3 and q.area > 4):
+                q = q.simplify(.5 if k == 1 else .3)
+                for h in polis(q if k == 1 else q.difference(shapely.unary_union([paso.geometries[j] for j in paso.query(q)]))): muros.append((k, 1, list(h.exterior.coords)[:-1], [list(i.coords)[:-1] for i in h.interiors]))
+                continue
+            q = q.exterior if q.geom_type == "Polygon" else q
+            if q.geom_type not in ("LineString", "LinearRing"): continue
+            q = shapely.LineString(q.coords).difference(shapely.unary_union([paso.geometries[j] for j in paso.query(q)])).simplify(.25)
+            for l in getattr(q, "geoms", [q]):
+                if l.geom_type == "LineString" and l.length > 1.2: muros.append((k, 0, list(l.coords), []))
+    # el murete de piedra y su verja, en la orilla de la ciudad, a la altura de la Ronda del Cañillo (fotos de Google Maps); es a ojo hasta dónde llega
+    orilla = shapely.unary_union([g for _, g in rios]).buffer(1.6).boundary.intersection(shapely.Polygon([(-20, -330), (345, -300), (345, -490), (-20, -490)]))
+    orilla = shapely.line_merge(orilla) if orilla.geom_type == "MultiLineString" else orilla; l = max(getattr(orilla, "geoms", [orilla]), key=lambda g: g.length).simplify(.8); muros.append((6, 0, list(l.coords), [])); print("murete", round(l.length), [tuple(round(v) for v in p) for p in (l.coords[0], l.coords[-1])])
+    f = bloque["muros"] = Flujo(); f.u(len(muros)); a = (0, 0)
+    for k, cerrado, ps, hs in muros:
+        f.u(k | cerrado * 8); f.u(1 + len(hs))
+        for r in [ps] + hs: f.u(len(r)); a = f.puntos(r, a)
+    print("muros", collections.Counter((k, c) for k, c, *_ in muros), len(f.b), "anchuras", sorted(anchas.items())[:60])
     lin = [g for d, g in G["infrastructure"] if d.get("class") in ("power_line", "minor_line") and g.geom_type == "LineString"]; f = bloque["cables"] = Flujo(); f.u(len(lin)); a = (0, 0)
     for g in lin: f.u(len(g.coords)); a = f.puntos(g.coords, a)
     print("cosas", collections.Counter(k for k, *_ in cosas), "cables", len(lin), collections.Counter(d.get("class") for d, _ in G["infrastructure"]).most_common(40))
@@ -378,7 +469,8 @@ def main() -> None:
                 '(function (r, v) { if (typeof module === "object" && module.exports) module.exports = v; else r.TIENDA_TALAVERA = v; })(typeof self !== "undefined" ? self : this, {"datos":"' + base64.b64encode(z).decode() + '",' + json.dumps(cab, ensure_ascii=False, separators=(",", ":"))[1:] + ");\n")
     json.dump(sitios, open(f"{carpeta}/sitios.json", "w"), ensure_ascii=False)
     def saca(a, n, q): Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(IMG + n, quality=q, optimize=True, progressive=True)
-    saca(F, "talavera-cerca.jpg", 84); saca(FL, "talavera-lejos.jpg", 82); saca(im, "talavera-urbano.jpg", 80)
+    for n, a, q in (("talavera-centro", FC, 66), ("talavera-cerca", FX, 66)): saca(a if n == "talavera-centro" else np.asarray(Image.fromarray(a).resize((3072, 3072), Image.LANCZOS)), n + ".webp", q); saca(np.asarray(Image.fromarray(a).resize((2048, 2048), Image.LANCZOS)), n + "-m.webp", q)
+    saca(FL, "talavera-lejos.jpg", 82); saca(im, "talavera-urbano.jpg", 80)
     print({k: v[1] for k, v in trozos.items()}, "comprimido", len(z), "nombres", len(nombres), {n: os.path.getsize(IMG + n) for n in os.listdir(IMG)}, os.path.getsize(JS))
 
 
