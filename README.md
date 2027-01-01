@@ -64,6 +64,39 @@ Con todo el personal en nómina, solo la farmacia aguanta un mal año, y su cuen
 Un supermercado de barrio da para vivir en 122 calles, pero solo en 10 si se cambian los supuestos: depende de cuánto pesen
 los Mercadona. Es el resultado menos firme de todos.
 
+## La Despensa del Reloj
+
+[`docs/tienda/`](docs/tienda/) es una tienda gourmet de 120 m² en la Plaza del Reloj, simulada segundo a segundo y dibujada en 3D.
+Cada cliente entra, mira, espera, pide y paga; cada pieza de queso y cada botella tiene su lote, su coste y su caducidad. Se
+puede tocar a cualquiera, saltar a cualquier día del año y cambiar horario, plantilla, precios, barra o catas para ver el año
+entero.
+
+Alrededor está la plaza, levantada sobre su plano: 111 edificios, árboles, setos, quiosco, parada y comercios de OpenStreetMap y
+Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Cinco
+fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las alturas, son supuestas. El 31 de diciembre hay campanadas.
+
+Más allá de la plaza sigue la ciudad, hasta la Basílica, los puentes y el Tajo, y se puede recorrer a pie. Además:
+
+- **Tu negocio**: cualquier negocio en cualquier calle, con plan a tres años en PDF, ajuste a las ventas reales de una tienda (CSV), preguntas escritas, una partida para clase y seis cambios de la ciudad.
+- **Juega**: un año con la tienda a tu cargo, con pedidos, precios, turnos, clientes que atender e imprevistos.
+- **Diseña**: mover los muebles, el rótulo y los colores, y ver qué le hace el reparto a las ventas.
+- **Negocios**: otros once negocios en el mismo local, cada uno con su interior y su cuenta.
+- **Fiestas y 1930**: Reyes, Semana Santa, Mondas, San Isidro y la plaza con su torre antigua, derribada en 1934.
+
+Abierta de 10 a 22 vende lo que este simulador calcula para esa plaza; a partir de ahí mandan el horario, las colas y el género.
+El reparto del local, los clientes y los precios son supuestos, y la página los lista. Si cambian los datos o las cuentas de
+`docs/`, hay que volver a escribir sus cifras:
+
+```bash
+node scripts/tienda_plaza.js     # paso por la plaza y cuenta del simulador
+node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo más de un minuto)
+python scripts/tienda_plano.py   # el plano de la plaza (necesita pyarrow y red)
+python scripts/tienda_ciudad.py  # la ciudad de alrededor, hasta la Basílica y los puentes
+node scripts/tienda_negocios.js  # la cuenta de otros once negocios en el mismo local
+python scripts/tienda_escenarios.py  # los seis cambios de la ciudad (un minuto)
+node --test tests/tienda.test.js tests/taller.test.js
+```
+
 ## Comparar
 
 La pestaña **Comparar** pone la misma cuenta en dos sitios y dice cuál deja más y por qué. Un sitio es una calle o uno de
