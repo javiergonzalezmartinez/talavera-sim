@@ -11,7 +11,7 @@ test("trae la ciudad entera", () => {
 });
 test("los números son de este mundo", () => {
   for (const c of T.casas) { assert.ok(c.h > 1.5 && c.h < 75, `altura ${c.h}`); assert.ok(c.n >= 1 && c.n <= 20); assert.ok(c.p.length >= 6); assert.ok(Number.isFinite(c.y)); }
-  for (const v of T.vias) { assert.ok(v.k >= 0 && v.k <= 8); if (v.y) for (const y of v.y) assert.ok(y > -6 && y < 260); }
+  for (const v of T.vias) { assert.ok(v.k >= 0 && v.k <= 9); if (v.y) for (const y of v.y) assert.ok(y > -6 && y < 260); }
   assert.ok(T.casas.filter(c => c.sabe).length > 9000, "más de la mitad con plantas conocidas");
 });
 test("el suelo: llano en el centro, cerros al sur y río por debajo", () => {
@@ -28,9 +28,32 @@ test("los destinos del desplegable dejan en un sitio libre y cerca", () => {
   const s = fs.readFileSync(J("js/mas.js"), "utf8"), l = JSON.parse(s.match(/const LEJANOS = (\[\[.*?\]\]);/)[1]); assert.ok(l.length >= 15);
   for (const [, n, x, z, d] of l) { const e = T.delante(x, z, d); assert.ok(!T.choca(e[0], e[1], .28, 0), `${n}: sitio ocupado`); assert.ok(Math.hypot(e[0] - x, e[1] - z) < d + 170, `${n}: queda lejos`); }
 });
-test("las fotos del satélite están y no pesan de más", () => { for (const f of ["cerca", "lejos", "urbano"]) { const n = fs.statSync(J(`img/talavera-${f}.jpg`)).size; assert.ok(n > 20000 && n < 700000, `${f}: ${n}`); } assert.ok(fs.statSync(J("js/talavera.js")).size < 1.1e6); });
+test("las fotos están y no pesan de más", () => { for (const [f, m] of [["cerca.webp", 1.6e6], ["cerca-m.webp", 9e5], ["centro.webp", 2.6e6], ["centro-m.webp", 1e6], ["lejos.jpg", 4e5], ["urbano.jpg", 2e5]]) { const n = fs.statSync(J(`img/talavera-${f}`)).size; assert.ok(n > 20000 && n < m, `${f}: ${n}`); } assert.ok(fs.statSync(J("js/talavera.js")).size < 1.1e6); });
+test("la Ronda del Cañillo: casas bajas y no torres, calzada de dos carriles y acera", () => {
+  const r = T.vias.filter(v => v.n === "Ronda del Cañillo"); assert.ok(r.length > 3);
+  const casas = T.casas.filter(c => c.x > -40 && c.x < 420 && c.z > -410 && c.z < -290); assert.ok(casas.length > 5); assert.ok(casas.every(c => c.n <= 7), "sin torres junto al río");
+  for (const v of r) { const m = T.corte(v).m; assert.ok(m > 2.5 && m < 5.5, `media calzada ${m}`); }
+});
+test("calles: sentido único, arena, aceras y murallas", () => {
+  assert.ok(T.vias.filter(v => v.uno).length > 500); assert.ok(T.vias.filter(v => v.clara).length > 300);
+  for (const v of T.vias) { const c = T.corte(v); for (const q of [0, 1]) { assert.ok(c.ace[q] >= 0 && c.ace[q] < 25); assert.ok(c.apa[q] >= 0 && c.apa[q] < 4); } }
+  assert.ok(T.muros.length > 2000); for (const k of [1, 2, 3, 4, 6]) assert.ok(T.muros.some(m => m.k === k), `muro ${k}`);
+});
+test("los faldones quedan dentro de la planta", () => { const r = X.faldon([0, 0, 20, 0, 20, 12, 0, 12], 1, 3); assert.ok(r && r.d === 3); for (let i = 0; i < 8; i += 2) assert.ok(r.q[i] >= 3 && r.q[i] <= 17 && r.q[i + 1] >= 3 && r.q[i + 1] <= 9); });
 test("el vuelo guiado no atraviesa ni edificios ni cerros", () => {
   const V = JSON.parse(/const VUELO = (\[\[.*?\]\]);/.exec(fs.readFileSync(J("js/escena.js"), "utf8"))[1]), cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t), mal = [];
   for (let k = 0; k < V.length - 1; k += .02) { const i = Math.floor(k), t = k - i, P = j => V[Math.max(0, Math.min(V.length - 1, j))], [x, y, z] = [0, 1, 2].map(n => cr(P(i - 1)[n], P(i)[n], P(i + 1)[n], P(i + 2)[n], t)); const c = T.casa(x, z); if (y < T.alto(x, z) + 8 || c && y < c.y + c.h + 3) mal.push([k.toFixed(2), x | 0, y | 0, z | 0]); }
   assert.deepEqual(mal, []);
+});
+
+test("los negocios: los de verdad, en su sitio, y ninguno repetido ni inventado", () => {
+  const N = require(J("js/comercios.js")), E = ["portal", "taller", "regalos", "moda", "zapatos", "farmacia", "bar", "optica", "libros", "oficina", "joyeria", "ultramarinos", "peluqueria", "telefonos", "panaderia", "flores", "ceramica"], de = n => N.LISTA.find(c => c.n === n);
+  for (const c of N.TODO) { assert.ok(c.n && E.includes(c.e), c.n); if (c.e !== "portal") assert.ok(/^#[0-9a-f]{6}$/.test(c.f) && /^#[0-9a-f]{6}$/.test(c.t), c.n); }
+  assert.equal(new Set(N.TODO.map(c => c.n + c.p)).size, N.TODO.length);
+  const plaza = N.TODO.filter(c => Math.hypot(c.p[0], c.p[1] + 14) < 27); assert.ok(plaza.some(c => c.n === "JOYERÍA ISABEL")); assert.ok(!plaza.some(c => c.e === "farmacia"), "la farmacia está en la Corredera, no en la plaza"); assert.equal(de("FARMACIA").dir, "Corredera del Cristo, 7");
+  const ronda = N.LISTA.filter(c => /Cañillo, 33/.test(c.dir)).map(c => c.n); assert.deepEqual(ronda, ["CIAGAR · NEUMÁTICOS", "REALE SEGUROS", "33"]);
+  assert.ok(N.repe("Reale Seguros", -331, -330)); assert.ok(N.repe("Farmacia Ldo José Ramón", -330, -330)); assert.ok(!N.repe("Carpintería Inventada", 900, 900));
+});
+test("las torres de la Ronda del Cañillo se levantan y sus bajos no", () => {
+  const c = T.casas.filter(c => c.x > -396 && c.x < -314 && c.z > -336 && c.z < -270); assert.ok(c.some(c => c.n >= 12), "las dos torres"); assert.ok(c.some(c => c.n <= 3), "los bajos");
 });

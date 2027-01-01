@@ -73,11 +73,11 @@ entero.
 
 Alrededor está la plaza, levantada sobre su plano: 111 edificios, árboles, setos, quiosco, parada y comercios de OpenStreetMap y
 Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edificio y dice qué se sabe de él. Cinco
-fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las alturas, son supuestas. El 31 de diciembre hay campanadas.
+fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las alturas, son supuestas. Los negocios del centro y de la Ronda del Cañillo están en `js/comercios.js`, repasados con sus fichas de Google Maps; donde no consta ninguno hay un portal o un cierre echado. El 31 de diciembre hay campanadas.
 
 Más allá está Talavera entera, unos 5,5 km a la redonda: 15.856 edificios, 831 km de calles, caminos y vías, 31.400 árboles, el Tajo, el
-Alberche y el relieve hasta 24 km, con el suelo de una foto de satélite de abril de 2026. Se recorre andando o volando. Las fachadas son
-supuestas; las plantas del centro, estimadas con radar. Además:
+Alberche y el relieve hasta 24 km, con el suelo y los tejados de la foto aérea del IGN. Se recorre andando o volando. Las fachadas son
+supuestas; la altura de cada edificio está medida con láser (LiDAR del IGN). Además:
 
 - **Tu negocio**: cualquier negocio en cualquier calle, con plan a tres años en PDF, ajuste a las ventas reales de una tienda (CSV), preguntas escritas, una partida para clase y seis cambios de la ciudad.
 - **Juega**: un año con la tienda a tu cargo, con pedidos, precios, turnos, clientes que atender e imprevistos.
@@ -94,7 +94,8 @@ node scripts/tienda_plaza.js     # paso por la plaza y cuenta del simulador
 node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo más de un minuto)
 python scripts/tienda_plano.py   # el plano de la plaza (necesita pyarrow y red)
 python scripts/tienda_ciudad.py  # la ciudad de alrededor, hasta la Basílica y los puentes
-python scripts/tienda_talavera.py  # Talavera entera: mapa, satélite, relieve y árboles (además, scipy, pillow y rasterio)
+python scripts/tienda_ign.py CARPETA  # alturas por láser del IGN (unos diez minutos); después se repite la línea de abajo, que la primera vez baja el mapa
+python scripts/tienda_talavera.py CARPETA  # Talavera entera: mapa, satélite, relieve y árboles (además, scipy, pillow y rasterio)
 node scripts/tienda_negocios.js  # la cuenta de otros once negocios en el mismo local
 python scripts/tienda_escenarios.py  # los seis cambios de la ciudad (un minuto)
 node --test tests/tienda.test.js tests/taller.test.js tests/talavera.test.js
