@@ -17,6 +17,7 @@ import sys
 import shapely
 from shapely import wkb
 
+import tienda_alturas as th
 import tienda_plano as tp
 
 SALIDA = "docs/tienda/js/ciudad.js"
@@ -68,7 +69,8 @@ def main() -> None:
     centro = tp.local(shapely.Point(tp.LON, tp.LAT))
     zona = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(105) for c in CAMINOS] + [centro.buffer(210)])
     ver = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(190) for c in CAMINOS] + [centro.buffer(300)])
-    ed_, lejos, macizo = [], [], []
+    ed_, lejos, macizo, plantas = [], [], [], []
+    mide = th.estimador(casas)
     for d in casas:
         for g in partes(loc(d)):
             n = nombre(d)
@@ -81,6 +83,8 @@ def main() -> None:
                 continue                                    # está en plano.js
             h = d.get("height") or (d["num_floors"] * 3.1 + 1.2 if d.get("num_floors") else 0)
             ed_.append([anillo(g, .45), round(h), 1 if d.get("class") in ("church", "chapel", "temple") else 0] + ([n] if n else []))
+            c = (d["geometry"] if hasattr(d["geometry"], "geom_type") else wkb.loads(d["geometry"])).centroid
+            plantas.append(0 if h else th.redondea(mide(c.x, c.y), g.area, d.get("class"), n))
     vias = []
     for d in calles:
         if d.get("subtype") != "road" or d.get("class") in ("motorway", "steps"):
@@ -102,7 +106,7 @@ def main() -> None:
     conhuecos = lambda p, tol: [dm(list(r.coords)[:-1]) for q in [shapely.geometry.polygon.orient(p.simplify(tol) if tol else p)] for r in [q.exterior, *[i for i in q.interiors if shapely.Polygon(i).area > 150]]]
     c = {
         "tierra": [conhuecos(p, 0) for p in partes(suelo.simplify(1.5)) if p.area > 200], "urbano": [conhuecos(p, 0) for p in partes(urbano) if p.area > 400], "lejos": lejos,
-        "generado": ed, "edificios": ed_, "vias": vias, "arboles": dm([g.coords[0] for g in sorted(arboles, key=lambda g: g.coords[0])]),
+        "generado": ed, "edificios": ed_, "plantas": plantas, "vias": vias, "arboles": dm([g.coords[0] for g in sorted(arboles, key=lambda g: g.coords[0])]),
         "verde": [anillo(p, .8) for _, p in verde], "agua": [[anillo(p, .8), nombre(d) or ""] for d, p in rio if d.get("class") != "river"] + [[anillo(p, 1.5), nombre(d) or "Río Tajo"] for d, p in orillas],
         "puentes": [[n, tp.red(l.coords)] for n, g in puentes for l in getattr(g, "geoms", [g])], "fuentes": fuentes,
         "hitos": {n: [*(round(v, 1) for v in loc(next(d for d in casas if nombre(d) == n)).centroid.coords[0]), t] for n, t in HITOS.items() if any(nombre(d) == n for d in casas)},
