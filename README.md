@@ -77,6 +77,7 @@ fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las altura
 
 Más allá de la plaza sigue la ciudad, hasta la Basílica, los puentes y el Tajo, y se puede recorrer a pie. Además:
 
+- **Tu negocio**: cualquier negocio en cualquier calle, con plan a tres años en PDF, ajuste a las ventas reales de una tienda (CSV), preguntas escritas, una partida para clase y seis cambios de la ciudad.
 - **Juega**: un año con la tienda a tu cargo, con pedidos, precios, turnos, clientes que atender e imprevistos.
 - **Diseña**: mover los muebles, el rótulo y los colores, y ver qué le hace el reparto a las ventas.
 - **Negocios**: otros once negocios en el mismo local, cada uno con su interior y su cuenta.
@@ -92,7 +93,8 @@ node scripts/tienda_ajuste.js    # ajuste, palancas y sorteo de 200 años (algo 
 python scripts/tienda_plano.py   # el plano de la plaza (necesita pyarrow y red)
 python scripts/tienda_ciudad.py  # la ciudad de alrededor, hasta la Basílica y los puentes
 node scripts/tienda_negocios.js  # la cuenta de otros once negocios en el mismo local
-node --test tests/tienda.test.js
+python scripts/tienda_escenarios.py  # los seis cambios de la ciudad (un minuto)
+node --test tests/tienda.test.js tests/taller.test.js
 ```
 
 ## Comparar

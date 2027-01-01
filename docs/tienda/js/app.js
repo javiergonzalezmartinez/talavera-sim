@@ -177,12 +177,14 @@
 
   // ------------------------------------------------------------ secciones
   const arriba = () => { caja().scrollTop = 0; };
+  function dice(txt) { const b = document.createElement("div"); b.className = "tostada"; b.setAttribute("role", "status"); b.textContent = txt; document.body.append(b); setTimeout(() => b.remove(), 3800); }
   const MAS = TIENDA_MAS({esc, eur, num, pct, lee, guarda, barras, lineas, escena: () => escena, t: () => t, finDia, ponDia, vista: v => vista(v), conSitio, arriba, dibuja: () => dibuja(), cambios: () => cambios, ano: () => ano(), soloReparto: () => Object.keys(cambios).every(k => k === "reparto"),
-    ritmo: r => { ritmo = r; pinRitmo(); }, para: () => { marcha = false; pinPlay(); }, sigue: () => { marcha = true; pinPlay(); }, fuera: () => { fotos = new Map(); irA(dia); }, dice(txt) { const b = document.createElement("div"); b.className = "tostada"; b.setAttribute("role", "status"); b.textContent = txt; document.body.append(b); setTimeout(() => b.remove(), 3800); },
+    ritmo: r => { ritmo = r; pinRitmo(); }, para: () => { marcha = false; pinPlay(); }, sigue: () => { marcha = true; pinPlay(); }, fuera: () => { fotos = new Map(); irA(dia); }, dice: txt => dice(txt),
     async aplica(c, corto) { if (simulando) await simulando; borrador = limpia(c); cambios = {...borrador}; guarda("despensa.cfg", cambios); fotos = new Map(); anoMio = null; await irA(dia); if (!corto && !esBase()) await simula(); }});
-  const SEC = {tienda: () => vivo(true), ...MAS.sec, dia: pDia, genero: pGenero, cuentas: pCuentas, decide: pDecide, fuentes: pFuentes}; let ver = "tienda";
+  const TALLER = TIENDA_TALLER({esc, eur, num, pct, lee, guarda, barras, lineas, escena: () => escena, mas: () => MAS, vista: v => vista(v), conSitio, arriba, dice: x => dice(x)});
+  const SEC = {tienda: () => vivo(true), ...MAS.sec, local: TALLER.pinta, dia: pDia, genero: pGenero, cuentas: pCuentas, decide: pDecide, fuentes: pFuentes}; let ver = "tienda";
   function dibuja() { if (D) SEC[ver](); vivo(true); }
-  function ruta() { const v = location.hash.slice(1); ver = SEC[v] ? v : "tienda"; document.body.dataset.ver = ver; for (const k in SEC) $("p-" + k).hidden = k !== ver; for (const a of $("nav").children) { const si = a.hash === "#" + ver; if (si) { a.setAttribute("aria-current", "page"); a.scrollIntoView({block: "nearest", inline: "nearest"}); } else a.removeAttribute("aria-current"); } $("panel").scrollTop = 0; if (innerWidth < 960) scrollTo(0, 0); if (escena) escena.mide(); dibuja(); }
+  function ruta() { const v = location.hash.slice(1).split("/")[0]; ver = SEC[v] ? v : "tienda"; document.body.dataset.ver = ver; for (const k in SEC) $("p-" + k).hidden = k !== ver; for (const a of $("nav").children) { const si = a.hash === "#" + ver; if (si) { a.setAttribute("aria-current", "page"); a.scrollIntoView({block: "nearest", inline: "nearest"}); } else a.removeAttribute("aria-current"); } $("panel").scrollTop = 0; if (innerWidth < 960) scrollTo(0, 0); if (escena) escena.mide(); dibuja(); }
   addEventListener("hashchange", ruta); let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (escena) escena.mide(); if (ver !== "tienda" && ver !== "decide") dibuja(); }, 150); });
 
   // ------------------------------------------------------------ en marcha
@@ -194,5 +196,5 @@
     try { escena = TIENDA_ESCENA.crea($("lienzo"), {alTocar: x => { sel = x; ficha(); }}); } catch (e) { $("lienzo").replaceWith(Object.assign(document.createElement("p"), {textContent: "Este navegador no puede dibujar en 3D. Lo demás funciona igual.", style: "padding:80px 20px;color:#14213d"})); console.error(e); }
     document.body.dataset.ver = "tienda"; ruta(); await irA(dia, t); if (escena) { escena.mide(); MAS.alAbrir(); } requestAnimationFrame(bucle);
   })();
-  window.DESPENSA = {mas: () => MAS, fiesta: v => { $("saltar").value = "f:" + v; $("saltar").onchange({target: $("saltar")}); }, vista: v => vista(v), ir: irA, cam: () => vistaYa, hora: v => { t = v * 3600; ultLog = -1; }, para: () => { marcha = false; pinPlay(); }, dia: () => D, escena: () => escena};
+  window.DESPENSA = {taller: TALLER, mas: () => MAS, fiesta: v => { $("saltar").value = "f:" + v; $("saltar").onchange({target: $("saltar")}); }, vista: v => vista(v), ir: irA, cam: () => vistaYa, hora: v => { t = v * 3600; ultLog = -1; }, para: () => { marcha = false; pinPlay(); }, dia: () => D, escena: () => escena};
 })();

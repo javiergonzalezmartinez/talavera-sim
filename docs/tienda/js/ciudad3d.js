@@ -121,5 +121,8 @@
       ficha(x, z) { const e = EDI.find(e => dentro(e.p, x, z)) || EDI.map(e => [Math.hypot(e.p[0][0] - x, e.p[0][1] - z), e]).sort((a, b) => a[0] - b[0])[0][1], pl = plantaDe.find(k => k[0] === e); return {edificio: {titulo: e.n || "Edificio sin nombre en el mapa", sabe: "", m2: Math.round(Math.abs(area(e.p))), plantas: e.h ? Math.max(1, Math.round((e.h - 1.2) / 3.1)) : null, supuestas: pl ? Math.round((pl[1] - .95) / 3.1) : 0, x, z}}; },
     };
   }
-  raiz.TIENDA_CIUDAD3D = {crea, choca, donde, delante, VIAS, EDI, RIO, PUENTES, enPuente, dentro, hitos: C.hitos};
+  /* Una calle por su nombre: el punto más cercano a (x, z), libre, y otro a unos metros para mirarlo. */
+  const pela = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(calle|avenida|plaza|paseo|ronda|travesia|callejon|carretera|camino) /, "").replace(/^(de |del |la |las |los |el )+/, "");
+  function enCalle(n, x0, z0) { const k = pela(n); let m = null, d0 = 1e9; for (const v of VIAS) { if (pela(v.n) !== k) continue; for (let i = 1; i < v.p.length; i++) { const [ax, az] = v.p[i - 1], [bx, bz] = v.p[i], l = Math.hypot(bx - ax, bz - az); for (let s = 1; s < l; s += 2) { const ux = (bx - ax) / l, uz = (bz - az) / l, x = ax + ux * s, z = az + uz * s, d = Math.hypot(x - x0, z - z0); if (d > d0) continue; for (const g of [9, 7, -9, -7, 5, -5]) { let ok = true; for (let q = 0; q <= 1; q += .125) if (choca(x + ux * g * q, z + uz * g * q, .35)) { ok = false; break; } if (ok) { d0 = d; m = {en: [x, z, Math.atan2(ux * g, uz * g)], pie: [x + ux * g, z + uz * g, 0, x, z], d}; break; } } } } } return m; }
+  raiz.TIENDA_CIUDAD3D = {enCalle, crea, choca, donde, delante, VIAS, EDI, RIO, PUENTES, enPuente, dentro, hitos: C.hitos};
 })(typeof self !== "undefined" ? self : this);

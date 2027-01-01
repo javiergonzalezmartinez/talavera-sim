@@ -20,4 +20,4 @@ jobs:
       - name: Tests de las cuentas de la app
         run: node --test tests/motor.test.js
       - name: Tests de la tienda en 3D
-        run: node --test tests/tienda.test.js
+        run: node --test tests/tienda.test.js tests/taller.test.js
