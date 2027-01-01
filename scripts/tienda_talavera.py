@@ -262,14 +262,20 @@ def main() -> None:
             if g.area < 14 or max(map(abs, g.bounds)) > 7000 or g.intersects(zona) or d.get("is_underground"): continue
             if g.intersection(muralla).area > .35 * g.area: continue      # la muralla, que el IGN también cuenta como edificio
             casas.append([d, g])
+    ruta = f"{carpeta}/lidar.json"; crudo = json.load(open(ruta)) if os.path.exists(ruta) else {};      # lo escribe tienda_ign.py
+    nada = lambda d, g: not d.get("num_floors") and not d.get("class") and not nombre(d) and g.area > 40 and max(crudo.get(d["id"]) or [9]) == 0 and g.centroid.distance(centro) < RC      # en el plano, pero el láser no encuentra ahí ningún edificio: ruinas y solares
+    mallas, trozos_ = ig.en_ejes(carpeta), {}; sueltas = []
+    for c in casas:                      # un solo edificio en el plano puede ser una torre y unos bajos
+        q = ig.partes(c[1], mallas[c[0]["id"]]) if c[0]["id"] in mallas and not c[0].get("class") in ("church", "chapel", "temple", "monastery") else []
+        if len(q) > 1: trozos_[c[0]["id"]] = len(q)
+        sueltas += [[{**{k: v for k, v in c[0].items() if k not in ("num_floors", "height")}, "id": f"{c[0]['id']}#{i}", "metros": h}, g] for i, (g, h) in enumerate(q)] if len(q) > 1 else [c]
+    casas = sueltas; print("edificios partidos", len(trozos_), "en", sum(trozos_.values()))
     C = np.array([g.centroid.coords[0] for _, g in casas]); areas = np.array([g.area for _, g in casas])
     pl = np.array([d.get("num_floors") or (round((d["height"] - .9) / 3) if (d.get("height") or 0) > 3.2 and d.get("sources") and "Geogr" not in str(d["sources"][0].get("dataset")) else 0) for d, _ in casas]); sabe = pl > 0
     fab = np.array([len(arb_i.query(shapely.Point(*c), predicate="within")) > 0 for c in C]); mide = th.estimador(T["building"], carpeta); lo, la = a_grados(C[:, 0], C[:, 1]); supuestas = int((~sabe).sum())
-    ruta = f"{carpeta}/lidar.json"; crudo = json.load(open(ruta)) if os.path.exists(ruta) else {};      # lo escribe tienda_ign.py
-    nada = lambda d, g: not d.get("num_floors") and not d.get("class") and not nombre(d) and g.area > 40 and max(crudo.get(d["id"]) or [9]) == 0 and g.centroid.distance(centro) < RC      # en el plano, pero el láser no encuentra ahí ningún edificio: ruinas y solares
     queda = [not nada(d, g) for d, g in casas]; print("solares y ruinas", queda.count(False)); casas = [c for c, q in zip(casas, queda) if q]; C, areas, pl, sabe, fab, lo, la = [v[np.array(queda)] for v in (C, areas, pl, sabe, fab, np.asarray(lo), np.asarray(la))]
     laser = {k: float(np.median(v)) for k, v in crudo.items() if v and np.median(v) > 2}      # lo escribe tienda_ign.py
-    hl = np.array([laser.get(d["id"], 0) for d, _ in casas])
+    hl = np.array([d.get("metros") or laser.get(d["id"], 0) for d, _ in casas])
     for i in np.where(~sabe)[0]:
         n = th.redondea(ig.plantas(hl[i]) if hl[i] else mide(lo[i], la[i]), areas[i], casas[i][0].get("class"), nombre(casas[i][0])); pl[i] = min(2, n) if not hl[i] and (fab[i] or areas[i] > 2500) and not casas[i][0].get("class") in ("residential", "apartments", "hospital") else n
     lugares = []
@@ -450,7 +456,7 @@ def main() -> None:
     lin = [g for d, g in G["infrastructure"] if d.get("class") in ("power_line", "minor_line") and g.geom_type == "LineString"]; f = bloque["cables"] = Flujo(); f.u(len(lin)); a = (0, 0)
     for g in lin: f.u(len(g.coords)); a = f.puntos(g.coords, a)
     print("cosas", collections.Counter(k for k, *_ in cosas), "cables", len(lin), collections.Counter(d.get("class") for d, _ in G["infrastructure"]).most_common(40))
-    GRUPO = [("restaurant|pizz|burger|food_stand|diner|tapas|eat", 1), ("bar|pub|cafe|coffee|brewery|night|churr", 2), ("grocer|supermarket|food|butcher|fruit|fish|bak|deli|gourmet|wine|market|candy|ice_cream|dessert|liquor", 3), ("cloth|fashion|shoe|jewel|accessor|boutique|lingerie|bridal", 4), ("beauty|hair|spa|nail|barber|tattoo|cosmetic", 5), ("pharm|health|doctor|dent|clinic|optic|medical|physio|veter|hospital|eye", 6), ("bank|insur|lawyer|professional|real_estate|estate|account|notary|agency|financ", 7), ("school|educ|academy|college|universi", 8), ("auto|car_|tire|motor|gas_station|garage", 9), ("gym|sport|fitness|dance|swim", 10)]
+    GRUPO = [("restaurant|pizz|burger|food_stand|diner|tapas|eat", 1), ("bar|pub|cafe|coffee|brewery|night|churr", 2), ("grocer|supermarket|food|butcher|fruit|fish|bak|deli|gourmet|wine|market|candy|ice_cream|dessert|liquor", 3), ("cloth|fashion|shoe|jewel|accessor|boutique|lingerie|bridal", 4), ("beauty|hair|spa|nail|barber|tattoo|cosmetic", 5), ("pharm|health|doctor|dent|clinic|optic|medical|physio|veter|hospital|eye", 6), ("bank|insur|lawyer|professional|real_estate|estate|account|notary|agency|financ", 7), ("school|educ|academy|college|universi", 8), ("auto|car_|tire|motor|gas_station|garage", 9), ("gym|sport|fitness|dance|swim", 10), ("hotel|hostel|lodging|accommodation", 12), ("store|shop|retail|florist|flower|book|hardware|furniture|electronic|phone|gift|tobacco|lottery|laundry|stationery|pet|toy|jewel", 11)]
     f = bloque["negocios"] = Flujo(); vis = {}; 
     for x, z, n, k in lugares: vis.setdefault((n.lower(), round(x / 25), round(z / 25)), (x, z, n, k))
     ng = sorted(vis.values(), key=lambda p: (int(p[0] // 200), p[1])); f.u(len(ng)); a = (0, 0)

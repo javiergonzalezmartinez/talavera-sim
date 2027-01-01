@@ -17,6 +17,7 @@ import time
 import numpy as np
 import requests
 import shapely
+from shapely import affinity
 from PIL import Image
 
 LIDAR = "https://wms-mapa-lidar.idee.es/lidar"
@@ -74,9 +75,61 @@ def alturas(plantas, carpeta, segundos=1e9, hilos=8):
     return ya
 
 
+def malla(plantas, carpeta, segundos=1e9, hilos=8, paso=5):
+    """Los edificios en los que el láser da alturas muy distintas se miden en cuadrícula: {clave: [lado, [[x, y, metros]…]]}, en huso 30."""
+    ruta = f"{carpeta}/malla.json"; ya = json.load(open(ruta)) if os.path.exists(ruta) else {}; h = json.load(open(f"{carpeta}/lidar.json")); t0 = time.time(); todo = []
+    for k, g in plantas.items():
+        v = h.get(k) or [0]
+        if k in ya or len(v) < 3 or max(v) - min(v) < 7 or max(v) < 10: continue
+        b, l = g.bounds, max(paso, (g.area / 220) ** .5); todo.append((k, l, [(x, y) for x in np.arange(b[0] + l / 2, b[2], l) for y in np.arange(b[1] + l / 2, b[3], l) if g.contains(shapely.Point(x, y))]))
+    with cf.ThreadPoolExecutor(hilos) as ex:
+        for k, l, ps in todo:
+            if time.time() - t0 > segundos: break
+            ya[k] = [round(l, 2), [[round(x, 1), round(y, 1), m] for (x, y), m in zip(ps, ex.map(lambda p: altura(*p), ps))]]
+    json.dump(ya, open(ruta, "w")); print("edificios medidos en cuadrícula", len(ya), "de", len(ya) + sum(k not in ya for k, *_ in todo)); return ya
+
+
+def en_ejes(carpeta):
+    """Lo de ``malla``, pasado a los ejes de la tienda."""
+    import pyproj
+    import tienda_plano as tp
+    ruta = f"{carpeta}/malla.json"; T = pyproj.Transformer.from_crs(25830, 4326, always_xy=True); out = {}
+    for k, (l, ps) in (json.load(open(ruta)) if os.path.exists(ruta) else {}).items():
+        if not ps: continue
+        a = np.array(ps); q = tp.local(shapely.MultiPoint(np.c_[T.transform(a[:, 0], a[:, 1])])); out[k] = [l, [(p.x, p.y, m) for p, m in zip(q.geoms, a[:, 2])]]
+    return out
+
+
+def partes(g, medidas):
+    """Una planta y su cuadrícula de alturas → [(trozo, metros)]: la torre por un lado y los bajos comerciales por otro. ``medidas`` ya en los ejes de ``g``."""
+    lado, ps = medidas; ps = [p for p in ps if g.buffer(1).contains(shapely.Point(p[0], p[1]))]; hs = sorted(p[2] for p in ps if p[2] > 2.2)
+    if len(hs) < 4: return []
+    cortes = [(a + b) / 2 for a, b in zip(hs, hs[1:]) if b - a > 2.4]; r = g.minimum_rotated_rectangle; c = list(r.exterior.coords); ang = np.degrees(np.arctan2(c[1][1] - c[0][1], c[1][0] - c[0][0])) if r.geom_type == "Polygon" else 0
+    nivel = [0, *cortes, 1e9]; fuera, out = None, []
+    for corte, sup in zip(nivel[-2::-1], nivel[:0:-1]):                      # de la torre más alta a los bajos
+        celdas = [p for p in ps if corte <= p[2] < sup]
+        resto = g if fuera is None else g.difference(fuera)
+        if not corte: trozos = [resto]
+        else:
+            m = shapely.unary_union([affinity.rotate(shapely.box(x - lado * .5, y - lado * .5, x + lado * .5, y + lado * .5), ang) for x, y, _ in celdas]).buffer(lado * .35, join_style=2); trozos = []
+            for q in getattr(m, "geoms", [m]):
+                if q.is_empty or q.area < 2.6 * lado * lado: continue
+                q = q.buffer(-lado * .35, join_style=2); e = affinity.rotate(q, -ang, origin=(0, 0)); caja = affinity.rotate(shapely.box(*e.bounds), ang, origin=(0, 0)).intersection(g)
+                trozos.append((caja if q.intersection(g).area > .68 * caja.area else q.simplify(lado * .8).buffer(0)).intersection(resto))
+        for t in trozos:
+            for q in getattr(t, "geoms", [t]):
+                q = q.buffer(-.7, join_style=2).buffer(.7, join_style=2) if q.geom_type == "Polygon" else None
+                for w in getattr(q, "geoms", [q]) if q is not None else []:
+                    if w.geom_type != "Polygon" or w.area < 25: continue
+                    v = [p[2] for p in celdas if w.buffer(1).contains(shapely.Point(p[0], p[1]))]; v = [x for x in v if x > 2.2] or ([] if v else [min(hs)])
+                    if v: out.append((shapely.Polygon(w.exterior), float(np.median(v))))
+                    fuera = w if fuera is None else fuera.union(w)
+    return out
+
+
 def foto(carpeta, nombre, cx, cy, medio, px):
     """Un cuadrado de la foto aérea, con el centro y la mitad del lado en metros: (matriz, metros por píxel)."""
-    ruta = f"{carpeta}/pnoa-{nombre}.png"
+    ruta = f"{carpeta}/pnoa-{nombre}-{round(cx)}-{round(cy)}.png"          # con el centro en el nombre: si cambia, hay que bajarla otra vez
     if not os.path.exists(ruta):
         n = int(round(2 * medio / px)); k = -(-n // 2400); l = 2 * medio / k; m = n // k; im = Image.new("RGB", (m * k, m * k))
         def t(ij):
@@ -99,7 +152,8 @@ def main():
         g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
         if g.geom_type == "Polygon" and g.area > 40: P[d["id"]] = g
     c = P and np.mean([[g.centroid.x, g.centroid.y] for g in P.values()], 0)
-    alturas(dict(sorted(P.items(), key=lambda kv: np.hypot(kv[1].centroid.x - c[0], kv[1].centroid.y - c[1]))), sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 1e9)
+    orden = dict(sorted(P.items(), key=lambda kv: np.hypot(kv[1].centroid.x - c[0], kv[1].centroid.y - c[1]))); s = float(sys.argv[2]) if len(sys.argv) > 2 else 1e9
+    alturas(orden, sys.argv[1], s); malla({k: g for k, g in orden.items() if np.hypot(g.centroid.x - c[0], g.centroid.y - c[1]) < 2600}, sys.argv[1], s)
 
 
 if __name__ == "__main__":

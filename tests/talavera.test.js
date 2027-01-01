@@ -45,3 +45,15 @@ test("el vuelo guiado no atraviesa ni edificios ni cerros", () => {
   for (let k = 0; k < V.length - 1; k += .02) { const i = Math.floor(k), t = k - i, P = j => V[Math.max(0, Math.min(V.length - 1, j))], [x, y, z] = [0, 1, 2].map(n => cr(P(i - 1)[n], P(i)[n], P(i + 1)[n], P(i + 2)[n], t)); const c = T.casa(x, z); if (y < T.alto(x, z) + 8 || c && y < c.y + c.h + 3) mal.push([k.toFixed(2), x | 0, y | 0, z | 0]); }
   assert.deepEqual(mal, []);
 });
+
+test("los negocios: los de verdad, en su sitio, y ninguno repetido ni inventado", () => {
+  const N = require(J("js/comercios.js")), E = ["portal", "taller", "regalos", "moda", "zapatos", "farmacia", "bar", "optica", "libros", "oficina", "joyeria", "ultramarinos", "peluqueria", "telefonos", "panaderia", "flores", "ceramica"], de = n => N.LISTA.find(c => c.n === n);
+  for (const c of N.TODO) { assert.ok(c.n && E.includes(c.e), c.n); if (c.e !== "portal") assert.ok(/^#[0-9a-f]{6}$/.test(c.f) && /^#[0-9a-f]{6}$/.test(c.t), c.n); }
+  assert.equal(new Set(N.TODO.map(c => c.n + c.p)).size, N.TODO.length);
+  const plaza = N.TODO.filter(c => Math.hypot(c.p[0], c.p[1] + 14) < 27); assert.ok(plaza.some(c => c.n === "JOYERÍA ISABEL")); assert.ok(!plaza.some(c => c.e === "farmacia"), "la farmacia está en la Corredera, no en la plaza"); assert.equal(de("FARMACIA").dir, "Corredera del Cristo, 7");
+  const ronda = N.LISTA.filter(c => /Cañillo, 33/.test(c.dir)).map(c => c.n); assert.deepEqual(ronda, ["CIAGAR · NEUMÁTICOS", "REALE SEGUROS", "33"]);
+  assert.ok(N.repe("Reale Seguros", -331, -330)); assert.ok(N.repe("Farmacia Ldo José Ramón", -330, -330)); assert.ok(!N.repe("Carpintería Inventada", 900, 900));
+});
+test("las torres de la Ronda del Cañillo se levantan y sus bajos no", () => {
+  const c = T.casas.filter(c => c.x > -396 && c.x < -314 && c.z > -336 && c.z < -270); assert.ok(c.some(c => c.n >= 12), "las dos torres"); assert.ok(c.some(c => c.n <= 3), "los bajos");
+});

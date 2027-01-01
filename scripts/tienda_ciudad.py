@@ -32,7 +32,7 @@ CAMINOS = [
 HITOS = {
     "Basílica Nuestra Señora del Prado": "basilica", "Iglesia de Santa María La Mayor": "colegial", "Iglesia de San Francisco": "iglesia",
     "Convento de Santa Catalina": "convento", "Museo de Cerámica Ruiz de Luna": "museo", "Puerta de Zamora": "puerta",
-    "El Corte Inglés": "", "Edificio de La Paz": "", "Teatro Victoria": "", "Casa de la Juventud": "", "Mercado de Abastos": "",
+    "El Corte Inglés": "corte", "Edificio de La Paz": "", "Teatro Victoria": "", "Casa de la Juventud": "", "Mercado de Abastos": "",
     "Palacio de los Marqueses de Villatoya": "", "Iglesia de Santiago el Nuevo": "iglesia", "Liceo de San Agustín": "iglesia",
     "Centro Cultural Rafael Morales": "", "Estación de Autobuses de Talavera de la Reina": "", "Multicines Calderón": "",
     "Templete de Música": "templete", "Hotel Be Live City": "", "Centro Regional de Innovación Digital": "",
@@ -73,7 +73,7 @@ def main() -> None:
     zona = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(105) for c in CAMINOS] + [centro.buffer(210)])
     ver = shapely.unary_union([tp.local(shapely.LineString(c)).buffer(190) for c in CAMINOS] + [centro.buffer(300)])
     ruta = f"{sys.argv[2] if len(sys.argv) > 2 else 'datos'}/lidar.json"; laser = {k: float(np.median(v)) for k, v in json.load(open(ruta)).items() if v and np.median(v) > 2} if os.path.exists(ruta) else {}      # de tienda_ign.py
-    ed_, lejos, macizo, plantas = [], [], [], []
+    ed_, lejos, macizo, plantas = [], [], [], []; mallas = ig.en_ejes(ruta[:-11])
     mide = th.estimador(casas)
     for d in casas:
         for g in partes(loc(d)):
@@ -86,6 +86,11 @@ def main() -> None:
             if g.distance(centro) < 95:
                 continue                                    # está en plano.js
             h = d.get("height") or (d["num_floors"] * 3.1 + 1.2 if d.get("num_floors") else 0)
+            q = ig.partes(g, mallas[d["id"]]) if d["id"] in mallas and n not in HITOS and d.get("class") not in ("church", "chapel", "temple") else []
+            if len(q) > 1:                                  # torre y bajos, según el láser
+                for t, m in q:
+                    ed_.append([anillo(t, .45), round(max(3, m - .3)), 0] + ([n] if n else [])); plantas.append(0)
+                continue
             ed_.append([anillo(g, .45), round(h), 1 if d.get("class") in ("church", "chapel", "temple") else 0] + ([n] if n else []))
             c = (d["geometry"] if hasattr(d["geometry"], "geom_type") else wkb.loads(d["geometry"])).centroid
             plantas.append(0 if h else th.redondea(ig.plantas(laser[d['id']]) if d['id'] in laser else mide(c.x, c.y), g.area, d.get("class"), n))
