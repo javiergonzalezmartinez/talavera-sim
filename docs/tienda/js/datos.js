@@ -324,6 +324,7 @@
     "En la partida, lo que ganas atendiendo tú, los imprevistos y lo que sube o baja la fama con ellos son inventados. Lo demás son las mismas cuentas.",
     "Los muebles, el nombre y las visitas de los otros negocios son inventados; los clientes por hora y el dinero salen del simulador de negocios.",
     "Tu negocio: las ventas, los gastos y lo que cuesta abrir salen del simulador de negocios de Talavera. Son supuestos el interés del préstamo, el 10 % de imprevistos, que al abrir se venda la mitad, y que subir un 1 % los precios quite un 2,5 % de lo que se vende. No lleva IRPF ni IVA.",
+    "En las calles con comercio, los escaparates sin rótulo son supuestos: dónde hay un local sale de los negocios que trae el mapa cerca, pero no qué vende cada uno. Los que llevan nombre sí constan. De la muralla son reales el sitio y la planta de las ocho torres; el arco y las almenas siguen fotos, y la altura, el láser del IGN en dos de ellas.",
     "Las preguntas: si no cargas tus ventas, el peso de cada día de la semana es supuesto. Parte de los clientes de un día cerrado vuelve otro día: entre el 30 % y el 70 %, según el negocio.",
     "La clase: todas las tiendas abren con la obra pagada. Cuánto atrae la publicidad es inventado. Se reparten un trozo de la ciudad a su medida, para que se noten unas a otras.",
     "Los cambios de la ciudad los calcula el simulador entero, pero su tamaño es supuesto: que la plaza peatonal atraiga un 18 % más, el supermercado de 30 personas o los 5.000 vecinos del barrio nuevo.",
