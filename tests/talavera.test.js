@@ -87,3 +87,5 @@ test("el menú: primero tu negocio, y el mapa en su desplegable", () => {
   const h = fs.readFileSync(J("index.html"), "utf8"), nav = h.slice(h.indexOf('<nav id="nav"'), h.indexOf("</nav>")), va = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.deepEqual(va.slice(0, 3), ["local", "negocios", "tienda"]); for (const s of ["dia", "genero", "cuentas", "decide", "juega", "disena", "fuentes"]) assert.ok(va.includes(s), s);
   const mas = fs.readFileSync(J("js/mas.js"), "utf8"); for (const [, id] of nav.matchAll(/data-ir="([^"]+)"/g)) assert.ok(id === "plaza" || mas.includes(`["${id}",`) || require(J("js/ciudad.js")).hitos[id], id);
 });
+
+test("las texturas del suelo están, pesan poco y citan su origen", () => { for (const f of ["asfalto", "losas", "hierba"]) { const b = fs.readFileSync(J(`img/suelo-${f}.webp`)); assert.ok(b.length > 1e4 && b.length < 9e4, f); } assert.match(fs.readFileSync(J("js/datos.js"), "utf8"), /Poly Haven, CC0/); });
