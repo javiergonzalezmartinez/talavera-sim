@@ -97,13 +97,15 @@
     /* ¿Es un patio cerrado? Se mira en redondo: si en todas las direcciones hay pared, de ahí no se sale andando. */
     const patio = (x, z, hay = (a, b) => rCasas.en(a, b).some(c => c.t !== 7 && dentro(c.p, a, b))) => { if (calzada(x, z, 3)) return false; for (let k = 0; k < 24; k++) { const a = k * TAU / 24; let d = .6; while (d < 32 && !hay(x + Math.cos(a) * d, z + Math.sin(a) * d)) d += .6; if (d >= 32) return false; } return true; };
     /* Hasta dónde llega lo construido en un punto: la altura del tejado, o nada. */
+    /* Para la cámara: si a esa altura hay edificio. De una marquesina (7) solo estorba la cubierta. */
+    const macizo = (x, y, z, r) => { for (const c of rCasas.en(x, z)) if (y < c.y + c.h + 1.3 && (c.t !== 7 || y > c.y + c.h - 1) && (dentro(c.p, x, z) || pega(c.p, x, z, r))) return true; return false; };
     const techo = (x, z, r = .6) => { let m = -1e9; for (const c of rCasas.en(x, z)) if (c.y + c.h > m && (dentro(c.p, x, z) || pega(c.p, x, z, r))) m = c.y + c.h; return m; };
     /* Las tapias de los chalés: el mapa casi no las trae. Se suponen a la orilla de la acera, con su cancela cada pocos metros. */
     { const nuevas = []; for (const v of o.vias) { if (v.k < 2 || v.k > 3 || v.y || v.centro) continue; const K = corte(v); if (!K.jardin) continue; for (const q of [0, 1]) { if (!(K.jardin >> q & 1)) continue; const g = q ? 1 : -1, w = K.ace[q] + .15; let l = [], clase = 0; const echa = () => { if (l.length > 3) nuevas.push({k: clase, lleno: false, supuesta: true, r: [Float32Array.from(l)]}); l = []; };
       let i = 1, n = Math.floor(v.l / 4.2); for (let j = 0; j <= n; j++) { const s = Math.min(v.l - .01, j * 4.2); while (i < v.s.length - 1 && v.s[i] < s) i++; const d = v.s[i] - v.s[i - 1] || 1, f = (s - v.s[i - 1]) / d, dx = (v.p[i * 2] - v.p[i * 2 - 2]) / d, dz = (v.p[i * 2 + 1] - v.p[i * 2 - 1]) / d, x = v.p[i * 2 - 2] + dx * d * f + dz * w * g, z = v.p[i * 2 - 1] + dz * d * f - dx * w * g, bien = !calzada(x, z, 1.9, v) && !rCasas.en(x, z).some(c => dentro(c.p, x, z) || pega(c.p, x, z, .6)) && !muro(x, z, 1.5) && [...rCasas.cerca(x + dz * g * 9, z - dx * g * 9, 2)].some(c => c.t === 1 && Math.hypot(c.x - x, c.z - z) < 24);
         const sale = j % 5 === 3 ? 4 : AL(Math.floor(j / 5) + v.p[0], v.p[1], 17 + q) < .3 ? 3 : 2; if (!bien) { echa(); clase = 0; continue; } if (sale !== clase) { if (l.length) l.push(x, z); echa(); clase = sale; } l.push(x, z); } echa(); } }
       for (const m of nuevas) { const cx = m.r[0]; for (let i = 2; i < cx.length; i += 2) rMuros.mete([m, i], Math.min(cx[i - 2], cx[i]) - 1, Math.min(cx[i - 1], cx[i + 1]) - 1, Math.max(cx[i - 2], cx[i]) + 1, Math.max(cx[i - 1], cx[i + 1]) + 1); } if (nuevas.length) o = {...o, muros: o.muros.concat(nuevas)}; }
-    return {...o, alto, techo, calzada, acera, patio, piso, mojado, choca, calle, casa, urbano, corte, enVia, muro, delante, porNombre, rMuros, rCasas, rVias, rArb, rNeg, rAgua, aTramo};
+    return {...o, alto, techo, macizo, calzada, acera, patio, piso, mojado, choca, calle, casa, urbano, corte, enVia, muro, delante, porNombre, rMuros, rCasas, rVias, rArb, rNeg, rAgua, aTramo};
   }
 
   // ------------------------------------------------------------ dibujarla

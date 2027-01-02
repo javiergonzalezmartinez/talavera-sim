@@ -111,12 +111,14 @@ float gru(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(g
     { const g = new G.PlaneGeometry(260, 260).rotateX(-Math.PI / 2).translate(0, -.03, -20), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) * .9 + p.getZ(i) * .43, p.getX(i) * -.43 + p.getZ(i) * .9); pon(g, mS, raizG, {sombra: false}); }
 
     // ---------------- los edificios
+    const altos = [];
     const inst = {}, mete = (tipo, m, color) => { (inst[tipo] = inst[tipo] || []).push([m, color]); }, O = new G.Object3D(), geosCasa = [], frentes = [], aceras = [];
     const centro = [0, -18];
     P.edificios.forEach((b, ib) => {
       const clave = Object.keys(ESTILO).find(k => b.dir.includes(k)), q = M.azar(ib + 3, 81), e = viejo ? antes(clave, q) : clave ? ESTILO[clave] : {c: PALETA[Math.floor(q() * PALETA.length)], c2: q() < .5 ? "#fbf4e4" : "#d9c9a8", deco: b.m2 > 260 ? "moderno" : "clasico", ladrillo: b.m2 > 260 && q() < .5};
       const muralla = !b.dir.length && !b.clase && b.p.length > 25, xs = b.p.map(p => p[0]), zs = b.p.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2, dist = Math.min(...b.p.map(p => Math.hypot(p[0] - centro[0], p[1] - centro[1])));
       const n = muralla ? 0 : viejo ? e.n : b.plantas || e.n || (b.m2 < 30 ? 2 : b.m2 > 260 ? 4 : 3), PB = 3.9, PP = e.deco === "clasico" ? 3.25 : 3.05, H = muralla ? 7 : e.deco === "capilla" ? 9 : PB + (n - 1) * PP + .5, cerca = dist < (movil ? 36 : 46), grupo = e.casa ? casa : raizG, muros = [], liso = [], uvs = e.ladrillo ? .5 : .25, lados = b.p.length;
+      altos.push({p: b.p, casa: !!e.casa, h: H + (e.torre ? viejo ? 16 : 12 : e.atico || e.mirador || ["pilastras", "curva", "zigzag"].includes(e.deco) ? 4.5 : muralla ? .3 : 1.9)});   // hasta dónde llega de verdad, para la cámara
       const W = (g, c, a) => { const v = pinta(g, c, true); (a || muros).push(v); };
       for (let i = 0; i < lados; i++) {
         const A = b.p[i], B = b.p[(i + 1) % lados], l = Math.hypot(B[0] - A[0], B[1] - A[1]); if (l < .08) continue; const dx = (B[0] - A[0]) / l, dz = (B[1] - A[1]) / l, ang = Math.atan2(-dz, dx), nx = dz, nz = -dx;
@@ -281,7 +283,7 @@ float gru(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(g
     /* De lejos sobran las hojas una a una, las rejas y los marcos. */
     function vista(cam) { const c = cam.position; cielo.position.copy(c); const d = Math.hypot(c.x, c.y, c.z + 18), v = d < (movil ? 190 : 420); iH.count = Math.round(hojas.length * clamp((movil ? 60 : 160) / d, .12, 1)); if (finos[0] && finos[0].visible !== v) for (const m of finos) m.visible = v; }
 
-    return {luz, vista, casa, hueco, cielo, raiz: raizG, frentes: raiz.TIENDA_PLAZA3D.frentes = frentes.map(f => [Math.round(f.x * 10) / 10, Math.round(f.z * 10) / 10, Math.round(f.w * 10) / 10, f.negocio ? f.negocio[0] : ""]), ve(v) { raizG.visible = cielo.visible = v; if (!v) casa.visible = hueco.visible = false; envClave = ""; }, TOCA, sillas, bancos: BANCOS, reloj: torre.p, solEn};
+    return {altos, luz, vista, casa, hueco, cielo, raiz: raizG, frentes: raiz.TIENDA_PLAZA3D.frentes = frentes.map(f => [Math.round(f.x * 10) / 10, Math.round(f.z * 10) / 10, Math.round(f.w * 10) / 10, f.negocio ? f.negocio[0] : ""]), ve(v) { raizG.visible = cielo.visible = v; if (!v) casa.visible = hueco.visible = false; envClave = ""; }, TOCA, sillas, bancos: BANCOS, reloj: torre.p, solEn};
   }
 
   // ------------------------------------------------------------ por dónde se anda: calles y pasos entre los setos, a un lado de los coches (COCHES) salvo para cruzar
