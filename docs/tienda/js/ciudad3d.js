@@ -37,6 +37,13 @@
     let m = MAS.T ? MAS.T.techo(x, z, r) : -1e9;
     for (const o of red.get(clave(Math.floor(x / CAS), Math.floor(z / CAS))) || []) if (o.p && o.h > m && (dentro(o.p, x, z) || pega(o.p, x, z, r))) m = o.h; return m;
   }
+  /* Lo macizo para la cámara: edificios, tapias y murallas. ``altos`` son las casas de la plaza con su altura dibujada; ``plaza``, que solo está la plaza puesta. */
+  const cajon = new WeakMap(), PLAZA = new Set(P.edificios.map(e => e.p));
+  function lleno(x, y, z, r, altos, plaza) {
+    for (const a of altos) { if (y > a.h || plaza && a.casa) continue; let c = cajon.get(a); if (!c) { const xs = a.p.map(q => q[0]), zs = a.p.map(q => q[1]); cajon.set(a, c = [Math.min(...xs) - 1, Math.min(...zs) - 1, Math.max(...xs) + 1, Math.max(...zs) + 1]); } if (x > c[0] && x < c[2] && z > c[1] && z < c[3] && (dentro(a.p, x, z) || pega(a.p, x, z, r))) return true; }
+    if (plaza || y > 330) return false; const T = MAS.T; if (T) { if (T.macizo(x, y, z, r)) return true; const m = T.muro(x, z, r); if (m && y < T.alto(x, z) + (m.torre ? 15 : m.k === 1 ? 7.4 : 2.9)) return true; }
+    for (const o of red.get(clave(Math.floor(x / CAS), Math.floor(z / CAS))) || []) if (o.p && o.h > 3 && !PLAZA.has(o.p) && o.h + (T ? 0 : 1.3) > y && (dentro(o.p, x, z) || pega(o.p, x, z, r))) return true; return false;
+  }
   /* La calle más cercana con nombre, y el hito que se tiene al lado. */
   function donde(x, z) {
     let m = null, dm = 26; for (const v of VIAS) { if (!v.n || Math.hypot(v.x - x, v.z - z) > v.l + 30) continue; for (let i = 1; i < v.p.length; i++) { const [ax, az] = v.p[i - 1], [bx, bz] = v.p[i], l = (bx - ax) ** 2 + (bz - az) ** 2 || 1, k = clamp(((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l, 0, 1), d = Math.hypot(ax + (bx - ax) * k - x, az + (bz - az) * k - z); if (d < dm) { dm = d; m = v.n; } } }
@@ -164,5 +171,5 @@
   /* Una calle por su nombre: el punto más cercano a (x, z), libre, y otro a unos metros para mirarlo. */
   const pela = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^(calle|avenida|plaza|paseo|ronda|travesia|callejon|carretera|camino) /, "").replace(/^(de |del |la |las |los |el )+/, "");
   function enCalle(n, x0, z0) { const k = pela(n); let m = null, d0 = 1e9; for (const v of VIAS) { if (pela(v.n) !== k) continue; for (let i = 1; i < v.p.length; i++) { const [ax, az] = v.p[i - 1], [bx, bz] = v.p[i], l = Math.hypot(bx - ax, bz - az); for (let s = 1; s < l; s += 2) { const ux = (bx - ax) / l, uz = (bz - az) / l, x = ax + ux * s, z = az + uz * s, d = Math.hypot(x - x0, z - z0); if (d > d0) continue; for (const g of [9, 7, -9, -7, 5, -5]) { let ok = true; for (let q = 0; q <= 1; q += .125) if (choca(x + ux * g * q, z + uz * g * q, .35)) { ok = false; break; } if (ok) { d0 = d; m = {en: [x, z, Math.atan2(ux * g, uz * g)], pie: [x + ux * g, z + uz * g, 0, x, z], d}; break; } } } } } return m; }
-  raiz.TIENDA_CIUDAD3D = {MAS, abre, area, enCalle, crea, choca, techo, donde, delante, VIAS, EDI, RIO, PUENTES, enPuente, dentro, hitos: C.hitos};
+  raiz.TIENDA_CIUDAD3D = {MAS, abre, area, enCalle, crea, choca, lleno, techo, donde, delante, VIAS, EDI, RIO, PUENTES, enPuente, dentro, hitos: C.hitos};
 })(typeof self !== "undefined" ? self : this);
