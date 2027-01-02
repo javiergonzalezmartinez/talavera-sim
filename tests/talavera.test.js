@@ -28,7 +28,7 @@ test("los destinos del desplegable dejan en un sitio libre y cerca", () => {
   const s = fs.readFileSync(J("js/mas.js"), "utf8"), l = JSON.parse(s.match(/const LEJANOS = (\[\[.*?\]\]);/)[1]); assert.ok(l.length >= 15);
   for (const [, n, x, z, d] of l) { const e = T.delante(x, z, d); assert.ok(!T.choca(e[0], e[1], .28, 0), `${n}: sitio ocupado`); assert.ok(Math.hypot(e[0] - x, e[1] - z) < d + 170, `${n}: queda lejos`); }
 });
-test("las fotos están y no pesan de más", () => { for (const [f, m] of [["cerca.webp", 1.6e6], ["cerca-m.webp", 9e5], ["centro.webp", 2.6e6], ["centro-m.webp", 1e6], ["lejos.jpg", 4e5], ["urbano.jpg", 2e5]]) { const n = fs.statSync(J(`img/talavera-${f}`)).size; assert.ok(n > 20000 && n < m, `${f}: ${n}`); } assert.ok(fs.statSync(J("js/talavera.js")).size < 1.1e6); });
+test("las fotos están y no pesan de más", () => { for (const [f, m] of [["cerca.webp", 1.6e6], ["cerca-m.webp", 9e5], ["centro.webp", 2.6e6], ["centro-m.webp", 1e6], ["arca.webp", 9e5], ["arca-m.webp", 3e5], ["lejos.jpg", 4e5], ["urbano.jpg", 2e5]]) { const n = fs.statSync(J(`img/talavera-${f}`)).size; assert.ok(n > 20000 && n < m, `${f}: ${n}`); } assert.ok(fs.statSync(J("js/talavera.js")).size < 1.1e6); });
 test("la Ronda del Cañillo: casas bajas y no torres, calzada de dos carriles y acera", () => {
   const r = T.vias.filter(v => v.n === "Ronda del Cañillo"); assert.ok(r.length > 3);
   const casas = T.casas.filter(c => c.x > -40 && c.x < 420 && c.z > -410 && c.z < -290); assert.ok(casas.length > 5); assert.ok(casas.every(c => c.n <= 7), "sin torres junto al río");
@@ -66,4 +66,24 @@ test("quien vuela sabe lo alto que es cada tejado, y quien llega andando aparece
   const c = T.casas.find(c => c.t === 0 && X.dentro(c.p, c.x, c.z)); assert.ok(T.techo(c.x, c.z, .1) >= c.y + c.h - 1e-6);
   const vs = T.vias.filter(v => v.k === 3 && v.l > 60 && !v.y && T.urbano(v.p[2], v.p[3])).slice(0, 300); let hay = 0; for (const v of vs) { const i = v.s.length >> 1, x = (v.p[i * 2] + v.p[i * 2 - 2]) / 2, z = (v.p[i * 2 + 1] + v.p[i * 2 - 1]) / 2; assert.ok(T.calzada(x, z)); assert.ok(!T.patio(x, z)); const a = T.acera(x, z); if (!a) continue; hay++; assert.ok(!T.calzada(a[0], a[1]) && !T.choca(a[0], a[1], .4)); }
   assert.ok(vs.length > 100 && hay / vs.length > .8, `${hay} de ${vs.length}`);
+});
+
+test("se llega andando hasta Prado del Arca y más allá", () => {
+  const calles = T.vias.filter(v => v.n && Math.hypot(v.p[0] + 5020, v.p[1] - 1290) < 600), e = T.delante(-5020, 1330, 45); assert.ok(calles.length > 30); assert.ok(!T.choca(e[0], e[1], .3, 0));
+  for (const v of calles) for (let i = 1; i < v.s.length - 1; i++) assert.ok(!T.choca(v.p[i * 2], v.p[i * 2 + 1], .2, v.y ? v.y[i] : undefined), `${v.n}: calzada cortada`);
+});
+test("los sentidos únicos dejan llegar a todas partes: la red de calles no tiene ratoneras", () => {
+  const va = new Map(), viene = new Map(), k = (v, i) => Math.round(v.p[i * 2] * 2) + "," + Math.round(v.p[i * 2 + 1] * 2), une = (m, a, b) => { if (!m.has(a)) m.set(a, []); m.get(a).push(b); };
+  for (const v of T.vias) if (v.k >= 2 && v.k <= 7) for (let i = 1; i < v.s.length; i++) { const a = k(v, i - 1), b = k(v, i); une(va, a, b); une(viene, b, a); if (!v.uno) { une(va, b, a); une(viene, a, b); } }
+  const anda = m => { const v0 = T.vias.filter(v => v.n === "Avenida de Pío XII" && v.k >= 2)[0], ya = new Set([k(v0, 0)]), cola = [...ya]; while (cola.length) for (const q of m.get(cola.pop()) || []) if (!ya.has(q)) { ya.add(q); cola.push(q); } return ya; };
+  const a = anda(va), b = anda(viene), todos = new Set([...va.keys(), ...viene.keys()]), buenos = [...a].filter(q => b.has(q)).length; assert.ok(buenos / todos.size > .88, `${buenos} de ${todos.size}`);
+});
+test("la plaza de toros y los patios están abiertos, y las pistas llevan el color de la foto", () => {
+  const O = require(J("js/ciudad.js")).edificios, hueco = O.some(e => { const p = []; let x = 0, z = 0; for (let i = 0; i < e[0].length; i += 2) { x += e[0][i]; z += e[0][i + 1]; p.push(x / 10, z / 10); } return X.dentro(p, -783, -420) && !X.dentro(p, -738, -423); }); assert.ok(hueco, "el ruedo no está techado");
+  assert.ok(!T.casa(-978, 52), "el césped del estadio no está techado"); for (const c of ["azul", "rojo", "verde", "duro"]) assert.ok(T.manchas.some(m => m.k === 2 && m.n === c), c);
+  const lago = T.agua.filter(a => a.k === 1 && Math.abs(X.area(a.r[0])) > 2000); let dentro = 0; for (let i = 0; i < T.arboles.length; i += 3) for (const a of lago) if (X.dentro(a.r[0], T.arboles[i], T.arboles[i + 1]) && !a.r.slice(1).some(r => X.dentro(r, T.arboles[i], T.arboles[i + 1]))) dentro++; assert.ok(lago.length && dentro < 60, `${dentro} árboles en los lagos`);
+});
+test("el menú: primero tu negocio, y el mapa en su desplegable", () => {
+  const h = fs.readFileSync(J("index.html"), "utf8"), nav = h.slice(h.indexOf('<nav id="nav"'), h.indexOf("</nav>")), va = [...nav.matchAll(/href="#(\w+)"/g)].map(m => m[1]); assert.deepEqual(va.slice(0, 3), ["local", "negocios", "tienda"]); for (const s of ["dia", "genero", "cuentas", "decide", "juega", "disena", "fuentes"]) assert.ok(va.includes(s), s);
+  const mas = fs.readFileSync(J("js/mas.js"), "utf8"); for (const [, id] of nav.matchAll(/data-ir="([^"]+)"/g)) assert.ok(id === "plaza" || mas.includes(`["${id}",`) || require(J("js/ciudad.js")).hitos[id], id);
 });

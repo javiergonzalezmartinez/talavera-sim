@@ -53,7 +53,16 @@ def anillo(g, tol):
     s = g.simplify(tol)
     if s.is_empty or s.geom_type != "Polygon":
         s = g
-    return dm(list(shapely.geometry.polygon.orient(s).exterior.coords)[:-1])
+    return dm(sin_patio(s))
+
+
+def sin_patio(g, minimo=25):
+    """Un edificio con patio, dicho con un solo anillo: se entra al patio por una rendija sin anchura. Sin esto, el patio saldría techado."""
+    g = shapely.geometry.polygon.orient(g); r = list(g.exterior.coords)[:-1]; hs = [list(i.coords)[:-1] for i in g.interiors if shapely.Polygon(i).area > minimo]
+    while hs:
+        _, k, i, j = min((math.hypot(a[0] - b[0], a[1] - b[1]), k, i, j) for k, h in enumerate(hs) for i, a in enumerate(r) for j, b in enumerate(h))
+        h = hs.pop(k); r = r[:i + 1] + h[j:] + h[:j + 1] + r[i:]
+    return r
 
 
 def partes(g):
