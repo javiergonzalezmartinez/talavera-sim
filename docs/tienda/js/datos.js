@@ -277,6 +277,7 @@
     ["Talavera entera", "Color del suelo y los tejados, arboledas, y qué calles son de asfalto", "foto aérea a 0,8 m por píxel hasta 1,6 km de la plaza y en Prado del Arca, y a 4,7 m en lo demás", "PNOA, Instituto Geográfico Nacional, CC BY 4.0 scne.es", "https://pnoa.ign.es/"],
     ["Talavera entera", "Color del suelo y los campos a más de 7 km", "foto del 27 de abril de 2026, a 10 m por píxel", "Contiene datos de Copernicus Sentinel-2 de 2026", "https://dataspace.copernicus.eu/"],
     ["Talavera entera", "Textura del asfalto, las losas y la hierba", "fotos genéricas, no de Talavera: Asphalt 04, Concrete Pavement 02 y Grass Ground", "Poly Haven, CC0", "https://polyhaven.com/license"],
+    ["Talavera entera", "Agua del Tajo", "el código es propio; las rachas de viento, la calma de la orilla y el reflejo que se ensancha con la ola siguen las ideas de Cozywater. Los carrizos de la orilla son supuestos", "Cozywater, LeanEntropy, licencia MIT", "https://github.com/LeanEntropy/cozywater"],
     ["Talavera entera", "Árboles", "36.893: del mapa de copas a 1,2 m por píxel, del mapa y de la foto aérea", "Meta y World Resources Institute, CC BY 4.0", "https://registry.opendata.aws/dataforgood-fb-forests/"],
     ["Talavera entera", "Altura de los pocos edificios que el láser no ve", "estimada con radar a 30 m por píxel", "Copernicus DEM GLO-30, © DLR y Airbus, ESA", "https://registry.opendata.aws/copernicus-dem/"],
     ["Talavera entera", "Relieve, hasta 24 km", "", "Terrain Tiles (SRTM y otros)", "https://registry.opendata.aws/terrain-tiles/"],
