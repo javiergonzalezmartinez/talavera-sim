@@ -86,6 +86,8 @@
     const porNombre = new Map(); for (const v of o.vias) if (v.n && v.k < 8) { if (!porNombre.has(v.n)) porNombre.set(v.n, []); porNombre.get(v.n).push(v); }
     /* ¿Está en la calzada? Ahí ni se aparca ni se pone una farola. */
     const calzada = (x, z, r = 0, menos) => { for (const [v, i] of rVias.en(x, z)) if (v !== menos && v.k >= 2 && v.k <= 7 && !v.y && aTramo(v, i, x, z)[0] < corte(v).m + r) return true; return false; };
+    /* El punto de una calle a s metros de su principio, y hacia dónde va. */
+    const enVia = (v, s) => { let i = 1; while (i < v.s.length - 1 && v.s[i] < s) i++; const l = v.s[i] - v.s[i - 1] || 1, f = (s - v.s[i - 1]) / l, a = v.p[i * 2 - 2], b = v.p[i * 2 - 1], dx = (v.p[i * 2] - a) / l, dz = (v.p[i * 2 + 1] - b) / l; return [a + dx * l * f, b + dz * l * f, dx, dz]; };
     /* De la calzada a la acera más cercana que esté libre: quien llega andando no aparece en medio del tráfico. */
     const acera = (x, z) => { let m = null, d0 = 1e9; for (const [v, i] of rVias.en(x, z)) { if (v.k < 2 || v.k > 7 || v.y) continue; const [d, k] = aTramo(v, i, x, z), K = corte(v); if (d > K.m + 2.5 || d > d0 || K.piso) continue; d0 = d; m = [v, i, k, K]; } if (!m) return null; const [v, i, k, K] = m, l = v.s[i] - v.s[i - 1] || 1, dx = (v.p[i * 2] - v.p[i * 2 - 2]) / l, dz = (v.p[i * 2 + 1] - v.p[i * 2 - 1]) / l, a = v.p[i * 2 - 2] + dx * l * k, b = v.p[i * 2 - 1] + dz * l * k, mano = (x - a) * dz - (z - b) * dx >= 0 ? 1 : -1;
       for (const va of [0, 3, -3, 6, -6, 9, -9]) for (const s of [mano, -mano]) for (const e of [1.5, 1, .6]) { const w = K.m + K.apa[s > 0 ? 1 : 0] + e, X = a + dx * va + dz * w * s, Z = b + dz * va - dx * w * s; if (!choca(X, Z, .45) && !calzada(X, Z, .3)) return [X, Z]; } return null; };
@@ -98,7 +100,7 @@
       let i = 1, n = Math.floor(v.l / 4.2); for (let j = 0; j <= n; j++) { const s = Math.min(v.l - .01, j * 4.2); while (i < v.s.length - 1 && v.s[i] < s) i++; const d = v.s[i] - v.s[i - 1] || 1, f = (s - v.s[i - 1]) / d, dx = (v.p[i * 2] - v.p[i * 2 - 2]) / d, dz = (v.p[i * 2 + 1] - v.p[i * 2 - 1]) / d, x = v.p[i * 2 - 2] + dx * d * f + dz * w * g, z = v.p[i * 2 - 1] + dz * d * f - dx * w * g, bien = !calzada(x, z, 1.9, v) && !rCasas.en(x, z).some(c => dentro(c.p, x, z) || pega(c.p, x, z, .6)) && !muro(x, z, 1.5) && [...rCasas.cerca(x + dz * g * 9, z - dx * g * 9, 2)].some(c => c.t === 1 && Math.hypot(c.x - x, c.z - z) < 24);
         const sale = j % 5 === 3 ? 4 : AL(Math.floor(j / 5) + v.p[0], v.p[1], 17 + q) < .3 ? 3 : 2; if (!bien) { echa(); clase = 0; continue; } if (sale !== clase) { if (l.length) l.push(x, z); echa(); clase = sale; } l.push(x, z); } echa(); } }
       for (const m of nuevas) { const cx = m.r[0]; for (let i = 2; i < cx.length; i += 2) rMuros.mete([m, i], Math.min(cx[i - 2], cx[i]) - 1, Math.min(cx[i - 1], cx[i + 1]) - 1, Math.max(cx[i - 2], cx[i]) + 1, Math.max(cx[i - 1], cx[i + 1]) + 1); } if (nuevas.length) o = {...o, muros: o.muros.concat(nuevas)}; }
-    return {...o, alto, techo, calzada, acera, patio, piso, mojado, choca, calle, casa, urbano, corte, muro, delante, porNombre, rMuros, rCasas, rVias, rArb, rNeg, rAgua, aTramo};
+    return {...o, alto, techo, calzada, acera, patio, piso, mojado, choca, calle, casa, urbano, corte, enVia, muro, delante, porNombre, rMuros, rCasas, rVias, rArb, rNeg, rAgua, aTramo};
   }
 
   // ------------------------------------------------------------ dibujarla
