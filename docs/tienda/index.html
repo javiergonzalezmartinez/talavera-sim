@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Despensa del Reloj</title>
+<title>Simulador de negocios de Talavera</title>
 <meta name="claude:search" content="Simulador en 3D de una tienda gourmet de 120 m² en la Plaza del Reloj de Talavera de la Reina. Se ve entrar a cada cliente, cortar el queso y el jamón, reponer, recibir género y cerrar la caja; se cambian horario, personal, precios y barra, y se ve el año entero. Gemelo digital de un comercio, en español.">
-<meta name="description" content="Simulador en 3D de una tienda gourmet en la Plaza del Reloj de Talavera, segundo a segundo.">
+<meta name="description" content="Elige un negocio y un local en Talavera de la Reina y mira si salen las cuentas. Con la ciudad en 3D para andarla.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="css/tienda.css">
 </head>
 <body>
 <header>
-  <h1>La Despensa del Reloj</h1>
-  <p>Una tienda gourmet en la Plaza del Reloj<span> de Talavera, segundo a segundo</span></p>
+  <h1>Simulador de negocios</h1>
+  <p>Talavera de la Reina<span>: elige negocio y local, y mira si salen las cuentas</span></p>
 </header>
 <nav id="nav" aria-label="Secciones">
-  <a href="#tienda">Tienda</a><a href="#juega">Juega</a><a href="#disena">Diseña</a><a href="#negocios">Negocios</a><a href="#local">Tu negocio</a><a href="#dia">El día</a><a href="#genero">Género</a><a href="#cuentas">Cuentas</a><a href="#decide">Decide</a><a href="#fuentes">Fuentes</a>
+  <a href="#local">Tu negocio</a><a href="#negocios">Comparar</a><a href="#tienda">En 3D</a><button id="mas" aria-expanded="false" aria-controls="menumas">Más</button><button id="ver3d" aria-expanded="false" aria-controls="menumapa">Mapa</button>
+  <div id="menumas" class="menu" hidden><b>La Despensa del Reloj, la tienda de ejemplo</b><a href="#dia">El día</a><a href="#genero">Género</a><a href="#cuentas">Cuentas</a><a href="#decide">Decide</a><b>Otras cosas</b><a href="#juega">Juega a llevarla</a><a href="#disena">Diseña el local</a><a href="#fuentes">Fuentes</a></div>
+  <div id="menumapa" class="menu" hidden><b>Moverse por Talavera</b><button data-v="mapa">Abrir el mapa y buscar</button><button data-v="andar">Andar</button><button data-v="vuelo">Vuelo guiado</button><button data-v="talavera">Toda Talavera</button><b>Ir andando a</b><button data-ir="plaza">Plaza del Reloj</button><button data-ir="arca">Prado del Arca</button><button data-ir="ronda">Ronda del Cañillo</button><button data-ir="corte">El Corte Inglés</button><button data-ir="Basílica Nuestra Señora del Prado">Basílica del Prado</button><button data-ir="hosp">Hospital</button><button data-ir="tren">Estación de tren</button><button data-ir="alfares">Los Alfares</button><b>Verlo desde arriba</b><button data-v="ciudad">El centro</button><button data-v="arca">Prado del Arca</button><button data-v="puente">Puente viejo</button><button data-v="atirantado">Puente atirantado</button></div>
 </nav>
 <main>
   <section id="escena" aria-label="La tienda en 3D">
