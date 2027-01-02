@@ -76,7 +76,7 @@ Overture Maps, con el sol en su sitio según el día y la hora. Se toca un edifi
 fachadas siguen fotos vistas en Google Maps; las demás, y casi todas las alturas, son supuestas. Los negocios del centro y de la Ronda del Cañillo están en `js/comercios.js`, repasados con sus fichas de Google Maps; donde no consta ninguno hay un portal o un cierre echado. El 31 de diciembre hay campanadas.
 
 Más allá está Talavera entera, unos 5,5 km a la redonda: 15.856 edificios, 831 km de calles, caminos y vías, 31.400 árboles, el Tajo, el
-Alberche y el relieve hasta 24 km, con el suelo y los tejados de la foto aérea del IGN. Se recorre andando o volando. Las fachadas son
+Alberche y el relieve hasta 24 km, con el suelo y los tejados de la foto aérea del IGN. Se recorre andando o volando, y tiene un mapa grande con buscador para tocar un sitio e ir. En el móvil se dibuja una versión más ligera. Las fachadas son
 supuestas; la altura de cada edificio está medida con láser (LiDAR del IGN). Además:
 
 - **Tu negocio**: cualquier negocio en cualquier calle, con plan a tres años en PDF, ajuste a las ventas reales de una tienda (CSV), preguntas escritas, una partida para clase y seis cambios de la ciudad.

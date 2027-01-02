@@ -25,9 +25,10 @@
     <div id="vistas" class="tira" role="group" aria-label="Vistas"></div>
     <div id="aviso1930" class="cartel" hidden><b>La plaza hacia 1930.</b> La torre se derribó en 1934. Su forma y las casas son supuestas.</div>
     <div id="aviso" class="cartel" hidden></div>
-    <div id="pie" hidden><canvas id="mapa" width="260" height="260" aria-hidden="true"></canvas><div id="lugar"></div><div id="palo" aria-label="Mando para andar"><i></i></div><div id="alas"><button id="sube" aria-label="Subir y volar"><svg viewBox="0 0 24 24"><path d="M12 5l7 8h-4v6H9v-6H5z"/></svg></button><button id="baja" aria-label="Bajar" disabled><svg viewBox="0 0 24 24"><path d="M12 19l7-8h-4V5H9v6H5z"/></svg></button><span id="altura"></span></div><div id="iras"><select id="ira" aria-label="Ir a un sitio"></select><button id="salpie">Dejar de andar</button></div></div>
+    <div id="pie" hidden><canvas id="mapa" width="260" height="260" role="button" tabindex="0" aria-label="Abrir el mapa grande"></canvas><div id="lugar"></div><div id="palo" aria-label="Mando para andar"><i></i></div><div id="alas"><button id="sube" aria-label="Subir y volar"><svg viewBox="0 0 24 24"><path d="M12 5l7 8h-4v6H9v-6H5z"/></svg></button><button id="baja" aria-label="Bajar" disabled><svg viewBox="0 0 24 24"><path d="M12 19l7-8h-4V5H9v6H5z"/></svg></button><span id="altura"></span></div><div id="iras"><button id="abremapa">Mapa y sitios</button><select id="ira" aria-label="Ir a un sitio"></select><button id="salpie">Dejar de andar</button></div></div>
     <div id="levanta" role="status" hidden><i></i><span></span></div><div id="jugada" hidden></div><div id="mini" role="dialog" aria-label="Atender a un cliente" hidden></div>
     <div id="ficha" hidden></div>
+    <p id="comoir" role="status" hidden></p><div id="granmapa" role="dialog" aria-label="Mapa de Talavera" hidden></div><div id="corte" role="alertdialog" aria-label="Aviso" hidden></div>
     <div id="cargando"><b>Abriendo la tienda</b><span id="cargatxt"></span></div>
     <div id="mandos">
       <div class="fila">
@@ -46,6 +47,6 @@
   </div>
 </main>
 <script src="js/datos.js"></script><script src="js/plaza.js"></script><script src="js/ajuste.js"></script><script src="js/resultados.js"></script>
-<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/plano.js"></script><script src="js/comercios.js"></script><script src="js/plazareal.js"></script><script src="js/gente.js"></script><script src="js/ciudad.js"></script><script src="js/talavera3d.js"></script><script src="js/ciudad3d.js"></script><script src="js/negocios.js"></script><script src="js/fiestas.js"></script><script src="js/kits.js"></script><script src="js/sonido.js"></script><script src="js/escena.js"></script><script src="js/mas.js"></script><script src="js/escenarios.js"></script><script src="js/taller_motor.js"></script><script src="js/taller.js"></script><script src="js/app.js"></script>
+<script src="js/motor.js"></script><script src="js/three.js"></script><script src="js/plano.js"></script><script src="js/comercios.js"></script><script src="js/plazareal.js"></script><script src="js/gente.js"></script><script src="js/ciudad.js"></script><script src="js/talavera3d.js"></script><script src="js/ciudad3d.js"></script><script src="js/negocios.js"></script><script src="js/fiestas.js"></script><script src="js/kits.js"></script><script src="js/sonido.js"></script><script src="js/escena.js"></script><script src="js/mapa.js"></script><script src="js/mas.js"></script><script src="js/escenarios.js"></script><script src="js/taller_motor.js"></script><script src="js/taller.js"></script><script src="js/app.js"></script>
 </body>
 </html>
