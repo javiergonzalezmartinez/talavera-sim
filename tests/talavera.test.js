@@ -62,3 +62,8 @@ test("el mapa grande encuentra calles, sitios y negocios, aunque se escriban sin
   assert.match(q("ronda del canillo 33")[0], /Ronda del Cañillo/); assert.equal(q("corte ingles")[0], "El Corte Inglés"); assert.ok(q("mercadona").length > 0);
   assert.deepEqual(q("zzzzz"), []); assert.deepEqual(q("a"), []); assert.ok(l.length > 1500); for (const o of l) assert.ok(Number.isFinite(o.x) && Number.isFinite(o.z), o.n);
 });
+test("quien vuela sabe lo alto que es cada tejado, y quien llega andando aparece en la acera", () => {
+  const c = T.casas.find(c => c.t === 0 && X.dentro(c.p, c.x, c.z)); assert.ok(T.techo(c.x, c.z, .1) >= c.y + c.h - 1e-6);
+  const vs = T.vias.filter(v => v.k === 3 && v.l > 60 && !v.y && T.urbano(v.p[2], v.p[3])).slice(0, 300); let hay = 0; for (const v of vs) { const i = v.s.length >> 1, x = (v.p[i * 2] + v.p[i * 2 - 2]) / 2, z = (v.p[i * 2 + 1] + v.p[i * 2 - 1]) / 2; assert.ok(T.calzada(x, z)); assert.ok(!T.patio(x, z)); const a = T.acera(x, z); if (!a) continue; hay++; assert.ok(!T.calzada(a[0], a[1]) && !T.choca(a[0], a[1], .4)); }
+  assert.ok(vs.length > 100 && hay / vs.length > .8, `${hay} de ${vs.length}`);
+});
